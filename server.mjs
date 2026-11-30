@@ -515,11 +515,27 @@ const vanityRedirects = {
 
 app.use((req, res, next) => {
   const cleanPath = req.path.length > 1 && req.path.endsWith('/') ? req.path.slice(0, -1) : req.path;
-  const target = vanityRedirects[cleanPath.toLowerCase()];
+  const lowerPath = cleanPath.toLowerCase();
+  const target = vanityRedirects[lowerPath];
   if (target) {
     res.redirect(301, target);
     return;
   }
+
+  const toolMatch = lowerPath.match(/^\/tools?\/([a-z0-9-]+)$/);
+  if (toolMatch) {
+    const id = toolMatch[1];
+    if (TOOL_LABELS[id]) {
+      const qs = req.url.includes('?') ? '&' + req.url.slice(req.url.indexOf('?') + 1) : '';
+      res.redirect(301, `/?tool=${id}${qs}`);
+      return;
+    }
+    if (VIEW_META[id] && id !== 'directory') {
+      res.redirect(301, `/?view=${id}`);
+      return;
+    }
+  }
+
   next();
 });
 

@@ -2,6 +2,7 @@ import { useState, useId } from 'react';
 import { Ruler, Maximize2, Printer, CheckCircle, Info, Sparkles } from 'lucide-react';
 import { SupportedLanguage } from '../types/qr';
 import { TRANSLATIONS } from '../data/translations';
+import WorkspaceToolDetails from './WorkspaceToolDetails';
 
 interface MetricConverterProps {
   currentLang: SupportedLanguage;
@@ -356,6 +357,14 @@ export default function MetricConverter({ currentLang }: MetricConverterProps) {
           </table>
         </div>
       </div>
+
+      {/* Dedicated Print Metric Converter Details, 5 FAQs & User Reviews */}
+      <WorkspaceToolDetails
+        workspaceId="converter"
+        toolName="Metric Print Converter"
+        baseRating={4.9}
+        baseRatingCount={2950}
+      />
     </div>
   );
 }

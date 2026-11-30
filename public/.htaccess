@@ -36,6 +36,10 @@ ErrorDocument 404 /404.html
   RewriteRule ^terms(-of-service)?/?$ /?view=terms [R=301,L,NC,QSA]
   RewriteRule ^video/?$ /?view=video [R=301,L,NC,QSA]
 
+  # 301 Redirect clean /tools/<id> or /tool/<id> vanity URLs to canonical tool/workspace pages
+  RewriteRule ^tools?/(batch|customizer|converter|agent|video)/?$ /?view=$1 [R=301,L,NC,QSA]
+  RewriteRule ^tools?/(url|multilink|landing|appstore|bookmark|shortlink|form|portfolio|instagram|whatsapp|facebook|youtube|tiktok|twitter|linkedin|telegram|discord|spotify|threads|vcard|menu|coupon|business|reviews|sku|realestate|booking|job|email|sms|phone|facetime|skype|viber|mecard|pdf|mp3|video|images|presentation|ebook|event|zoom|meet|geo|boardingpass|hotel|wedding|wifi|2fa|plaintext|clipboard|github|ssh|wireguard|bitcoin|ethereum|solana|paypal|upi|venmo|cashapp|sepa|pix|podcast|twitch|pinterest|calendly|airbnb|matter|docker|rss)/?$ /?tool=$1 [R=301,L,NC,QSA]
+
   # Serve existing static files, CSS, JS, images, audio & video directly
   RewriteCond %{REQUEST_FILENAME} -f [OR]
   RewriteCond %{REQUEST_FILENAME} -d

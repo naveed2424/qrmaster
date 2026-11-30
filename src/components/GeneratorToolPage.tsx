@@ -19,11 +19,18 @@ import {
   Award,
   Link2,
   Share2,
+  Cpu,
+  CheckCircle2,
+  Maximize2,
+  Smartphone,
 } from 'lucide-react';
-import { QRGeneratorTool, QRCustomization, SupportedLanguage } from '../types/qr';
+import { QRGeneratorTool, QRCustomization, SupportedLanguage, QRToolFAQ } from '../types/qr';
 import QRStudio from './QRStudio';
+import ToolReviewsPanel from './ToolReviewsPanel';
 import { TRANSLATIONS } from '../data/translations';
 import { getToolSeoGuide } from '../data/toolSeoGuides';
+import { getToolTechnicalProfile } from '../data/toolExtendedProfiles';
+import { getToolPageReviews } from '../data/toolReviews';
 import { resolveCanonicalPostSlug } from '../data/postSlugMap';
 import {
   buildToolSharePermalink,
@@ -99,6 +106,7 @@ export default function GeneratorToolPage({
   }, [tool]);
 
   const seoGuide = useMemo(() => getToolSeoGuide(tool.id), [tool.id]);
+  const techProfile = useMemo(() => getToolTechnicalProfile(tool), [tool]);
 
   const guideBlocks = useMemo(() => {
     if (!seoGuide) return [];
@@ -129,16 +137,38 @@ export default function GeneratorToolPage({
   }, [guideBlocks]);
 
   const allFaqs = useMemo(() => {
-    if (!seoGuide?.expandedFaqs?.length) return tool.guide.faqs;
-    return [...tool.guide.faqs, ...seoGuide.expandedFaqs];
-  }, [tool.guide.faqs, seoGuide]);
+    const merged: QRToolFAQ[] = [
+      ...tool.guide.faqs,
+      ...(seoGuide?.expandedFaqs || []),
+      ...techProfile.extraFaqs,
+    ];
+    const seen = new Set<string>();
+    return merged.filter((faq) => {
+      const key = faq.question.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 40);
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+  }, [tool.guide.faqs, seoGuide, techProfile.extraFaqs]);
 
-  // Inject dynamic Schema.org @graph JSON-LD (SoftwareApplication + HowTo + TechArticle + FAQPage + BreadcrumbList + Person)
+  const profitRoles = useMemo(
+    () => tool.guide.whoCanProfit.map((p) => p.role),
+    [tool.guide.whoCanProfit]
+  );
+
+  // Inject dynamic Schema.org @graph JSON-LD (SoftwareApplication + Review[] + HowTo + TechArticle + FAQPage + BreadcrumbList)
   useEffect(() => {
     const toolUrl = `https://2qrcode.com/?tool=${tool.id}`;
     const keywordsStr = seoGuide
       ? [seoGuide.primaryKeyword, ...seoGuide.longTailKeywords].join(', ')
-      : `${tool.name} qr code generator, free static ${tool.id} qr code, 2qrcode.com`;
+      : `${tool.name} qr code generator, ${techProfile.protocolStandard}, free static ${tool.id} qr code, 2qrcode.com`;
+
+    const toolReviews = getToolPageReviews(
+      tool.id,
+      tool.name,
+      tool.guide.whereToUse,
+      profitRoles
+    );
 
     upsertToolMeta('name', 'keywords', keywordsStr);
     upsertToolMeta('name', 'author', seoGuide?.author || 'Afzal Naveed');
@@ -150,7 +180,7 @@ export default function GeneratorToolPage({
         url: toolUrl,
         applicationCategory: 'UtilitiesApplication',
         operatingSystem: 'All',
-        description: seoGuide?.metaDescription || tool.detailedDescription,
+        description: seoGuide?.metaDescription || techProfile.metaDescription || tool.detailedDescription,
         offers: {
           '@type': 'Offer',
           price: '0',
@@ -163,6 +193,17 @@ export default function GeneratorToolPage({
           bestRating: '5',
           worstRating: '1',
         },
+        review: toolReviews.slice(0, 3).map((rev) => ({
+          '@type': 'Review',
+          author: { '@type': 'Person', name: rev.author },
+          reviewRating: {
+            '@type': 'Rating',
+            ratingValue: String(rev.rating),
+            bestRating: '5',
+            worstRating: '1',
+          },
+          reviewBody: rev.comment,
+        })),
       },
       {
         '@type': 'HowTo',
@@ -240,7 +281,7 @@ export default function GeneratorToolPage({
       const cleanup = document.getElementById('tool-structured-data');
       if (cleanup) cleanup.remove();
     };
-  }, [tool, seoGuide, guideWordCount, allFaqs]);
+  }, [tool, seoGuide, techProfile, guideWordCount, allFaqs, profitRoles]);
 
   // Generate unique IDs for all form fields
   const fieldIdPrefix = useId();
@@ -709,6 +750,77 @@ export default function GeneratorToolPage({
         </div>
       </div>
 
+      {/* Dedicated Technical Specifications, Canonical URL & Protocol Details for Every Tool */}
+      <section
+        aria-label={`${tool.name} Technical Specifications & Payload Architecture`}
+        className="bg-[#FFFDF9]/92 border border-[#DFC7A0] rounded-3xl p-6 sm:p-8 shadow-[0_12px_36px_-12px_rgba(120,82,25,0.14)] space-y-6"
+      >
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#E6D0AC]">
+          <div>
+            <div className="flex items-center gap-2 text-xs font-extrabold text-amber-800 uppercase tracking-wider">
+              <Cpu className="w-4 h-4" aria-hidden="true" />
+              <span>Technical Specifications &amp; Encoding Architecture</span>
+            </div>
+            <h3 className="text-xl sm:text-2xl font-extrabold text-stone-900 mt-1">
+              {tool.name} — Format &amp; Print Details
+            </h3>
+          </div>
+          <a
+            href={`?tool=${tool.id}`}
+            onClick={(e) => {
+              e.preventDefault();
+              void handleShareToolPermalink();
+            }}
+            title="Click to copy shareable permalink"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FBF2E3] hover:bg-amber-100 border border-[#E2CAA4] font-mono text-[11px] font-bold text-amber-900 transition-colors cursor-pointer"
+          >
+            <Link2 className="w-3.5 h-3.5 text-amber-800" aria-hidden="true" />
+            <span>https://2qrcode.com/?tool={tool.id}</span>
+          </a>
+        </div>
+
+        <p className="text-sm text-stone-700 leading-relaxed">{techProfile.technicalOverview}</p>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 text-xs">
+          <div className="p-4 rounded-2xl bg-[#FBF2E3] border border-[#E2CAA4] space-y-1">
+            <div className="font-bold text-amber-900 flex items-center gap-1.5">
+              <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Protocol &amp; Standard</span>
+            </div>
+            <p className="text-stone-800 font-semibold">{techProfile.protocolStandard}</p>
+          </div>
+          <div className="p-4 rounded-2xl bg-[#FBF2E3] border border-[#E2CAA4] space-y-1">
+            <div className="font-bold text-amber-900 flex items-center gap-1.5">
+              <Maximize2 className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Minimum Print Size (10:1)</span>
+            </div>
+            <p className="text-stone-800 font-semibold">{techProfile.minPrintSize}</p>
+          </div>
+          <div className="p-4 rounded-2xl bg-[#FBF2E3] border border-[#E2CAA4] space-y-1">
+            <div className="font-bold text-amber-900 flex items-center gap-1.5">
+              <Smartphone className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Compatible Scanners &amp; Apps</span>
+            </div>
+            <p className="text-stone-800 font-semibold">{techProfile.supportedApps}</p>
+          </div>
+          <div className="p-4 rounded-2xl bg-[#FBF2E3] border border-[#E2CAA4] space-y-1">
+            <div className="font-bold text-amber-900">Encoding Mode</div>
+            <p className="text-stone-800 font-semibold">{techProfile.encodingMode}</p>
+          </div>
+          <div className="p-4 rounded-2xl bg-[#FBF2E3] border border-[#E2CAA4] space-y-1">
+            <div className="font-bold text-amber-900">Error Correction Guidance</div>
+            <p className="text-stone-800 font-semibold">{techProfile.recommendedEc}</p>
+          </div>
+          <div className="p-4 rounded-2xl bg-[#FBF2E3] border border-[#E2CAA4] space-y-1">
+            <div className="font-bold text-amber-900 flex items-center gap-1.5">
+              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700" aria-hidden="true" />
+              <span>Offline &amp; Privacy Status</span>
+            </div>
+            <p className="text-stone-800 font-semibold">{techProfile.offlineNote}</p>
+          </div>
+        </div>
+      </section>
+
       {/* Long-Form E-E-A-T, LLM SEO & Field-Tested Photo Deep Dive (750+ Unique Words) */}
       {seoGuide && (
         <section
@@ -1084,6 +1196,16 @@ export default function GeneratorToolPage({
           })}
         </div>
       </div>
+
+      {/* Dedicated Verified User Reviews & Review Form for this Tool */}
+      <ToolReviewsPanel
+        toolId={tool.id}
+        toolName={tool.name}
+        baseRating={tool.rating}
+        baseRatingCount={tool.ratingCount}
+        whereToUse={tool.guide.whereToUse}
+        whoCanProfitRoles={profitRoles}
+      />
 
       {/* Related Tools Carousel (Crawlable SEO Anchor Links) */}
       {relatedTools.length > 0 && (

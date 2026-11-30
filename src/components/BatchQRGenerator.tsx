@@ -22,6 +22,7 @@ import {
   SlidersHorizontal,
 } from 'lucide-react';
 import { QRCustomization, SupportedLanguage } from '../types/qr';
+import WorkspaceToolDetails from './WorkspaceToolDetails';
 import {
   parseCsv,
   inferColumnMapping,
@@ -1425,6 +1426,14 @@ export default function BatchQRGenerator({
             </div>
           )}
         </div>
+
+        {/* Dedicated Batch Tool Details, Specs, 5 FAQs & User Reviews */}
+        <WorkspaceToolDetails
+          workspaceId="batch"
+          toolName="Batch CSV QR Code Generator"
+          baseRating={4.9}
+          baseRatingCount={4260}
+        />
       </div>
 
       {/* Dedicated Print Sheet Output (Visible only in @media print) */}

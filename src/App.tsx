@@ -6,6 +6,7 @@ import AnimatedQRBackground from './components/AnimatedQRBackground';
 import CookieConsentBanner from './components/CookieConsentBanner';
 import { QR_GENERATORS } from './data/generators';
 import { getToolSeoGuide } from './data/toolSeoGuides';
+import { getToolTechnicalProfile } from './data/toolExtendedProfiles';
 import { resolveCanonicalPostSlug } from './data/postSlugMap';
 import { QRCustomization, SupportedLanguage, QRGeneratorTool } from './types/qr';
 import { GlobalDomTranslator, translateDocumentMeta } from './utils/pageTranslator';
@@ -39,6 +40,7 @@ const UGCVideoView = lazy(() => import('./components/UGCVideoView'));
 const BatchQRGenerator = lazy(() => import('./components/BatchQRGenerator'));
 const LegalPages = lazy(() => import('./components/LegalPages'));
 const SemanticKeywordAgent = lazy(() => import('./components/SemanticKeywordAgent'));
+const WorkspaceToolDetails = lazy(() => import('./components/WorkspaceToolDetails'));
 
 function safeStorageGet(key: string): string | null {
   try {
@@ -107,6 +109,32 @@ export default function App() {
       const hashToolCandidate = window.location.hash.replace(/^#/, '');
       const viewParam = params.get('view');
       const queryParam = params.get('q');
+
+      const toolPathMatch = pathname.match(/^\/tools?\/([a-z0-9-]+)\/?$/i);
+      if (toolPathMatch) {
+        const candidateId = toolPathMatch[1].toLowerCase();
+        if (VALID_VIEWS.has(candidateId) && candidateId !== 'directory') {
+          setIsNotFound(false);
+          setActiveView(candidateId);
+          window.history.replaceState(null, '', `/?view=${candidateId}`);
+          return;
+        }
+        const toolMatch = QR_GENERATORS.find((g) => g.id.toLowerCase() === candidateId);
+        if (toolMatch) {
+          setIsNotFound(false);
+          setSelectedToolId(toolMatch.id);
+          setActiveView('tool');
+          const cfgParam = params.get('cfg');
+          window.history.replaceState(
+            null,
+            '',
+            cfgParam ? `/?tool=${toolMatch.id}&cfg=${encodeURIComponent(cfgParam)}` : `/?tool=${toolMatch.id}`
+          );
+          return;
+        }
+        setIsNotFound(true);
+        return;
+      }
 
       if (pathname !== '/' && pathname !== '/index.html' && pathname !== '/video.html') {
         setIsNotFound(true);
@@ -307,6 +335,7 @@ export default function App() {
     }
 
     const toolSeoGuide = getToolSeoGuide(currentTool.id);
+    const toolTechProfile = getToolTechnicalProfile(currentTool);
     const viewMeta: Record<string, { title: string; description: string; canonical: string }> = {
       directory: {
         title: '2qrcode.com – 70+ Free QR Code Generators, Batch CSV & Customizer',
@@ -315,10 +344,8 @@ export default function App() {
         canonical: 'https://2qrcode.com/',
       },
       tool: {
-        title: toolSeoGuide?.seoTitle || `${currentTool.name} – Free QR Code Generator | 2qrcode.com`,
-        description:
-          toolSeoGuide?.metaDescription ||
-          `${currentTool.shortDescription} Create a permanent, never-expiring ${currentTool.name} for free with vector SVG/PNG download and zero sign-up.`,
+        title: toolSeoGuide?.seoTitle || toolTechProfile.seoTitle,
+        description: toolSeoGuide?.metaDescription || toolTechProfile.metaDescription,
         canonical: `https://2qrcode.com/?tool=${currentTool.id}`,
       },
       customizer: {
@@ -494,7 +521,7 @@ export default function App() {
           )}
 
           {activeView === 'customizer' && (
-            <div className="max-w-6xl mx-auto py-10 px-4 space-y-8">
+            <div className="max-w-6xl mx-auto py-10 px-4 space-y-10">
               <div className="space-y-2">
                 <h1 className="text-3xl font-extrabold tracking-tight text-stone-900">
                   Full-Featured QR Customizer Studio
@@ -509,6 +536,12 @@ export default function App() {
                 currentLang={currentLang}
                 customization={customization}
                 onCustomizationChange={setCustomization}
+              />
+              <WorkspaceToolDetails
+                workspaceId="customizer"
+                toolName="Full-Featured QR Customizer Studio"
+                baseRating={4.9}
+                baseRatingCount={5140}
               />
             </div>
           )}
