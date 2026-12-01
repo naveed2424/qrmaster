@@ -68,7 +68,7 @@ export default function ToolReviewsPanel({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[#E6D0AC]">
         <div>
           <span className="text-xs font-extrabold uppercase tracking-wider text-amber-800">
-            Verified Community Reviews
+            Verified User Reviews
           </span>
           <h3 className="text-xl sm:text-2xl font-extrabold text-stone-900 mt-1">
             What Users Say About <span className="text-gold-gradient">{toolName}</span>

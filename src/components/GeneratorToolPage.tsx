@@ -28,7 +28,7 @@ import { QRGeneratorTool, QRCustomization, SupportedLanguage, QRToolFAQ } from '
 import QRStudio from './QRStudio';
 import ToolReviewsPanel from './ToolReviewsPanel';
 import { TRANSLATIONS } from '../data/translations';
-import { getToolSeoGuide } from '../data/toolSeoGuides';
+import { getFullToolSeoGuide } from '../data/toolSeoGuidesFull';
 import { getToolTechnicalProfile } from '../data/toolExtendedProfiles';
 import { getToolPageReviews } from '../data/toolReviews';
 import { resolveCanonicalPostSlug } from '../data/postSlugMap';
@@ -105,12 +105,26 @@ export default function GeneratorToolPage({
     setUserRating(0);
   }, [tool]);
 
-  const seoGuide = useMemo(() => getToolSeoGuide(tool.id), [tool.id]);
   const techProfile = useMemo(() => getToolTechnicalProfile(tool), [tool]);
+  const seoGuide = useMemo(() => getFullToolSeoGuide(tool, techProfile), [tool, techProfile]);
 
   const guideBlocks = useMemo(() => {
     if (!seoGuide) return [];
-    return seoGuide.content.split('\n\n');
+    const chunks = seoGuide.content.split(/(```[\s\S]*?```)/g);
+    const result: string[] = [];
+    for (const chunk of chunks) {
+      const trimmedChunk = chunk.trim();
+      if (!trimmedChunk) continue;
+      if (trimmedChunk.startsWith('```') && trimmedChunk.endsWith('```')) {
+        result.push(trimmedChunk);
+      } else {
+        for (const sub of chunk.split('\n\n')) {
+          const clean = sub.trim();
+          if (clean) result.push(clean);
+        }
+      }
+    }
+    return result;
   }, [seoGuide]);
 
   const guideWordCount = useMemo(() => {
@@ -990,8 +1004,23 @@ export default function GeneratorToolPage({
           <div className="space-y-5 text-sm sm:text-base leading-relaxed text-stone-700">
             {guideBlocks.map((paragraph, idx) => {
               const trimmed = paragraph.trim();
+              if (!trimmed || /^!\[[^\]]*\]\([^)]+\)$/.test(trimmed)) {
+                return null;
+              }
               if (trimmed === '---') {
                 return <hr key={idx} className="border-[#E6D0AC] my-6" />;
+              }
+              if (trimmed.startsWith('```') && trimmed.endsWith('```')) {
+                const lines = trimmed.split('\n');
+                const codeBody = lines.slice(1, -1).join('\n');
+                return (
+                  <pre
+                    key={idx}
+                    className="overflow-x-auto p-4 rounded-xl bg-stone-900 text-amber-100 border border-[#DFC7A0] font-mono text-xs leading-relaxed"
+                  >
+                    <code>{codeBody}</code>
+                  </pre>
+                );
               }
               if (trimmed.startsWith('### ')) {
                 return (
