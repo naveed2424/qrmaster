@@ -484,8 +484,8 @@ export class GlobalDomTranslator {
     this.onBusyChange = onBusyChange;
   }
 
-  start(initialLang: SupportedLanguage) {
-    this.currentLang = initialLang;
+  private attachObserver() {
+    if (this.observer) return;
     this.observer = new MutationObserver((mutations) => {
       if (this.isApplying) return;
       if (this.currentLang === 'en') return;
@@ -515,8 +515,19 @@ export class GlobalDomTranslator {
       subtree: true,
       characterData: true,
     });
+  }
 
+  private detachObserver() {
+    if (this.observer) {
+      this.observer.disconnect();
+      this.observer = null;
+    }
+  }
+
+  start(initialLang: SupportedLanguage) {
+    this.currentLang = initialLang;
     if (initialLang !== 'en') {
+      this.attachObserver();
       this.scheduleSweep(40);
     }
   }
@@ -525,15 +536,18 @@ export class GlobalDomTranslator {
     this.currentLang = lang;
     this.generationToken += 1;
     if (lang === 'en') {
+      this.detachObserver();
       this.restoreEnglish();
       this.onBusyChange?.(false);
     } else {
+      this.attachObserver();
       this.scheduleSweep(20);
     }
   }
 
   triggerResync() {
     if (this.currentLang !== 'en') {
+      this.attachObserver();
       this.scheduleSweep(60);
     }
   }

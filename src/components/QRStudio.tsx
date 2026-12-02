@@ -156,7 +156,7 @@ export default function QRStudio({
   };
 
   return (
-    <div className="bg-[#FFFDF9]/92 border border-[#DFC7A0] rounded-3xl p-6 sm:p-8 shadow-[0_14px_40px_-12px_rgba(120,82,25,0.16)] backdrop-blur-xl space-y-6">
+    <div className="bg-[#FFFDF9]/98 md:bg-[#FFFDF9]/92 border border-[#DFC7A0] rounded-3xl p-4 sm:p-8 shadow-[0_14px_40px_-12px_rgba(120,82,25,0.16)] md:backdrop-blur-md space-y-6">
       {/* Studio Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[#E6D0AC]">
         <div>
@@ -654,7 +654,7 @@ export default function QRStudio({
         </div>
 
         {/* Live Preview & Download Column (5 cols) */}
-        <div className="lg:col-span-5 flex flex-col items-center space-y-5 bg-[#FBF2E3]/90 p-6 sm:p-7 rounded-3xl border border-[#DFC7A0] backdrop-blur-md shadow-[0_10px_28px_-10px_rgba(120,82,25,0.14)]">
+        <div className="lg:col-span-5 flex flex-col items-center space-y-5 bg-[#FBF2E3] md:bg-[#FBF2E3]/90 p-5 sm:p-7 rounded-3xl border border-[#DFC7A0] md:backdrop-blur-md shadow-[0_10px_28px_-10px_rgba(120,82,25,0.14)]">
           <div className="w-full flex items-center justify-between text-xs text-stone-700 font-semibold">
             <span className="flex items-center gap-1.5 text-amber-800 font-bold">
               <Sparkles className="w-3.5 h-3.5 text-amber-800" aria-hidden="true" />

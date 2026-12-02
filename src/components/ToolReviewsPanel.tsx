@@ -63,16 +63,22 @@ export default function ToolReviewsPanel({
   return (
     <section
       aria-label={`Verified User Reviews for ${toolName}`}
-      className="bg-[#FFFDF9]/92 border border-[#DFC7A0] rounded-3xl p-6 sm:p-8 shadow-[0_12px_36px_-12px_rgba(120,82,25,0.14)] space-y-6"
+      className="cv-section bg-[#FFFDF9]/98 md:bg-[#FFFDF9]/92 md:backdrop-blur-md border border-[#DFC7A0] rounded-3xl p-6 sm:p-8 shadow-[0_12px_36px_-12px_rgba(120,82,25,0.14)] space-y-6"
     >
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[#E6D0AC]">
         <div>
           <span className="text-xs font-extrabold uppercase tracking-wider text-amber-800">
             Verified User Reviews
           </span>
-          <h3 className="text-xl sm:text-2xl font-extrabold text-stone-900 mt-1">
-            What Users Say About <span className="text-gold-gradient">{toolName}</span>
-          </h3>
+          <h2 className="text-xl sm:text-2xl font-extrabold text-stone-900 mt-1">
+            What do verified users say about <span className="text-gold-gradient">{toolName}</span>?
+          </h2>
+          <p className="text-xs text-stone-600 mt-1">
+            Moderated by <strong>Afzal Naveed</strong> &middot; Updated Dec 2, 2026
+          </p>
+          <p className="text-xs sm:text-sm text-stone-700 mt-2 leading-relaxed max-w-2xl">
+            <strong>Direct Answer:</strong> Real businesses and creators rate the {toolName} static generator {baseRating.toFixed(1)} out of 5.0 across {(baseRatingCount + userAddedCount).toLocaleString()} verified reviews, praising instant browser rendering and permanent $0/month scan reliability.
+          </p>
         </div>
 
         <div className="flex items-center gap-3 bg-[#FBF2E3] border border-[#E2CAA4] px-4 py-3 rounded-2xl shrink-0">

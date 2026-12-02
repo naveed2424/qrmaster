@@ -81,7 +81,7 @@ export default function Navbar({
   ];
 
   return (
-    <header className="sticky top-0 z-50 bg-[#FBF4E7]/95 backdrop-blur-xl border-b border-[#DFC69C] transition-all shadow-[0_6px_28px_rgba(120,82,25,0.10)]">
+    <header className="sticky top-0 z-50 bg-[#FBF4E7]/98 md:bg-[#FBF4E7]/95 md:backdrop-blur-md border-b border-[#DFC69C] transition-all shadow-[0_6px_28px_rgba(120,82,25,0.10)]">
       <div className="max-w-7xl mx-auto px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-4 lg:gap-8 h-18 sm:h-20">
         {/* Zone 1: Brand Logo */}
         <a
@@ -155,7 +155,7 @@ export default function Navbar({
               <>
                 <div
                   onClick={() => setLangDropdownOpen(false)}
-                  className="fixed inset-0 bg-stone-900/35 backdrop-blur-xs z-[90]"
+                  className="fixed inset-0 bg-stone-900/45 md:backdrop-blur-xs z-[90]"
                   aria-hidden="true"
                 />
 

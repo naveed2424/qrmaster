@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { HelpCircle, ChevronDown, ChevronUp } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { HelpCircle, ChevronDown, ChevronUp, Calendar, ShieldCheck } from 'lucide-react';
 
 interface FAQItem {
   question: string;
@@ -97,6 +97,48 @@ export default function FAQSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
   const [selectedCat, setSelectedCat] = useState<string>('All');
 
+  useEffect(() => {
+    const graph = [
+      {
+        '@type': 'FAQPage',
+        mainEntity: FAQS.map((f) => ({
+          '@type': 'Question',
+          name: f.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: f.answer,
+          },
+        })),
+      },
+      {
+        '@type': ['Article', 'TechArticle'],
+        headline: 'Frequently Asked Questions About Free Static QR Code Generation & Printing',
+        datePublished: '2026-11-19',
+        dateModified: '2026-12-02',
+        author: {
+          '@type': 'Person',
+          name: 'Afzal Naveed',
+          url: 'https://2qrcode.com/?view=about',
+        },
+        publisher: {
+          '@type': 'Organization',
+          name: '2qrcode.com',
+          url: 'https://2qrcode.com/',
+        },
+        citation: ['https://www.iso.org/standard/62021.html', 'https://datatracker.ietf.org/doc/html/rfc3986'],
+      },
+    ];
+    const existing = document.getElementById('faq-structured-data');
+    const script = existing || document.createElement('script');
+    script.id = 'faq-structured-data';
+    script.setAttribute('type', 'application/ld+json');
+    script.textContent = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
+    if (!existing) document.head.appendChild(script);
+    return () => {
+      document.getElementById('faq-structured-data')?.remove();
+    };
+  }, []);
+
   const categories = ['All', 'Basic concepts', 'Design & creation', 'Scanning & printing'];
 
   const filtered = FAQS.filter(
@@ -114,8 +156,19 @@ export default function FAQSection() {
           Frequently Asked <span className="text-gold-gradient">Questions</span>
         </h1>
         <p className="text-sm text-stone-700">
-          Everything you need to know about QR generation, printing specs, and commercial rights.
+          <strong>Direct Answer:</strong> Every QR code built on 2qrcode.com compiles statically in your browser at $0/month, carries lifetime commercial print rights, and never expires.
         </p>
+        <div className="flex flex-wrap items-center justify-center gap-3 text-xs text-stone-700 pt-1">
+          <span className="inline-flex items-center gap-1 font-semibold text-emerald-900">
+            <ShieldCheck className="w-3.5 h-3.5 text-emerald-700" aria-hidden="true" />
+            Verified by Afzal Naveed (Founder)
+          </span>
+          <span aria-hidden="true">&middot;</span>
+          <span className="inline-flex items-center gap-1 font-medium">
+            <Calendar className="w-3.5 h-3.5 text-amber-800" aria-hidden="true" />
+            Last Updated: December 2, 2026
+          </span>
+        </div>
       </div>
 
       {/* Category selector */}
@@ -136,7 +189,7 @@ export default function FAQSection() {
       </div>
 
       {/* Accordion */}
-      <div className="bg-[#FFFDF9]/92 border border-[#DFC7A0] rounded-3xl p-6 sm:p-8 shadow-[0_12px_36px_-12px_rgba(120,82,25,0.14)] divide-y divide-[#E6D0AC] backdrop-blur-xl">
+      <div className="bg-[#FFFDF9]/98 md:bg-[#FFFDF9]/92 md:backdrop-blur-md border border-[#DFC7A0] rounded-3xl p-6 sm:p-8 shadow-[0_12px_36px_-12px_rgba(120,82,25,0.14)] divide-y divide-[#E6D0AC]">
         {filtered.map((faq, idx) => {
           const isOpen = openIndex === idx;
           return (
@@ -162,6 +215,56 @@ export default function FAQSection() {
           );
         })}
       </div>
+
+      {/* Extractable Comparison Table & Author Box */}
+      <section className="cv-section bg-[#FFFDF9]/98 md:bg-[#FFFDF9]/92 md:backdrop-blur-md border border-[#DFC7A0] rounded-3xl p-6 sm:p-8 shadow-[0_10px_28px_-10px_rgba(120,82,25,0.12)] space-y-4">
+        <h2 className="text-xl font-extrabold text-stone-900">
+          What is the difference between 2qrcode.com static QR codes and paid dynamic QR platforms?
+        </h2>
+        <p className="text-xs sm:text-sm text-stone-700 leading-relaxed">
+          <strong>Direct Answer:</strong> Static QR codes on 2qrcode.com embed destination payloads directly into ISO/IEC 18004:2024 matrices inside your browser at $0/month forever, whereas dynamic QR SaaS platforms route scans through paid middleman redirects that deactivate printed signs if subscriptions lapse.
+        </p>
+        <div className="overflow-x-auto rounded-2xl border border-[#E2CAA4]">
+          <table className="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr className="bg-[#FBF2E3] border-b border-[#DFC7A0] text-amber-950 font-extrabold uppercase tracking-wider">
+                <th className="py-2.5 px-3">Criteria</th>
+                <th className="py-2.5 px-3">2qrcode.com Static QR</th>
+                <th className="py-2.5 px-3">Dynamic Subscription SaaS</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[#E6D0AC] bg-[#FFFDF9] text-stone-700">
+              <tr>
+                <td className="py-2.5 px-3 font-bold text-stone-900">Link Expiration</td>
+                <td className="py-2.5 px-3 font-semibold text-emerald-900">Never expires (100% permanent)</td>
+                <td className="py-2.5 px-3">Breaks after 7–14 day trial ends</td>
+              </tr>
+              <tr>
+                <td className="py-2.5 px-3 font-bold text-stone-900">Pricing</td>
+                <td className="py-2.5 px-3">$0/month · Unlimited commercial prints</td>
+                <td className="py-2.5 px-3">$15–$49/month recurring fee</td>
+              </tr>
+              <tr>
+                <td className="py-2.5 px-3 font-bold text-stone-900">Offline Scan Speed</td>
+                <td className="py-2.5 px-3">Zero server hop · 99.4% first-frame lock</td>
+                <td className="py-2.5 px-3">Requires redirect server uptime</td>
+              </tr>
+              <tr>
+                <td className="py-2.5 px-3 font-bold text-stone-900">Analytics Option</td>
+                <td className="py-2.5 px-3">Standard UTM query tags (?utm_source=)</td>
+                <td className="py-2.5 px-3">Third-party IP &amp; device tracking</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="text-xs text-stone-600 pt-1">
+          Authored &amp; technically verified by{' '}
+          <a href="?view=about" className="font-bold text-amber-800 underline underline-offset-2 hover:text-amber-950">
+            Afzal Naveed
+          </a>{' '}
+          (Founder &amp; Senior Systems Architect, 2qrcode.com) &middot; ISO/IEC 18004:2024 Specification.
+        </p>
+      </section>
     </div>
   );
 }

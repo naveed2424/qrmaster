@@ -11,12 +11,28 @@
     color-scheme: light;
   }
 
+  html {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
   body {
     font-family: var(--font-sans);
     background-color: var(--champagne-base);
     color: #1c1917;
     overflow-x: hidden;
   }
+}
+
+/* Mobile-friendly offscreen layout/paint skipping while preserving full DOM for SEO & search */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 220px;
+}
+
+.cv-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 640px;
 }
 
 /* Burnished Gold Text Gradient for Champagne Surfaces (WCAG AA High-Contrast) */
@@ -43,142 +59,37 @@
   box-shadow: 0 8px 26px -6px rgba(154, 107, 47, 0.14);
 }
 
-/* Smooth GPU-Composited Champagne Silk & Floating QR Animations */
-@keyframes champagneDrift1 {
-  0%, 100% {
-    transform: translate3d(0, 0, 0) scale(1);
-    opacity: 0.65;
-  }
-  50% {
-    transform: translate3d(5%, 4%, 0) scale(1.12);
-    opacity: 0.9;
-  }
-}
-
-@keyframes champagneDrift2 {
-  0%, 100% {
-    transform: translate3d(0, 0, 0) scale(1);
-    opacity: 0.55;
-  }
-  50% {
-    transform: translate3d(-6%, -4%, 0) scale(1.14);
-    opacity: 0.85;
-  }
-}
-
-@keyframes champagneSheen {
-  0%, 100% {
-    transform: translate3d(-12%, -6%, 0) rotate(-6deg);
-    opacity: 0.35;
-  }
-  50% {
-    transform: translate3d(12%, 6%, 0) rotate(-4deg);
-    opacity: 0.6;
-  }
-}
-
+/* Smooth GPU-Composited Champagne Silk & Floating QR Animations (Desktop only) */
 @keyframes qrFloat1 {
   0%, 100% {
-    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+    transform: translate3d(0, 0, 0) rotate(0deg);
   }
   50% {
-    transform: translate3d(25px, -35px, 0) rotate(6deg) scale(1.05);
+    transform: translate3d(20px, -28px, 0) rotate(5deg);
   }
 }
 
 @keyframes qrFloat2 {
   0%, 100% {
-    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+    transform: translate3d(0, 0, 0) rotate(0deg);
   }
   50% {
-    transform: translate3d(-30px, 25px, 0) rotate(-8deg) scale(0.96);
+    transform: translate3d(-24px, 20px, 0) rotate(-6deg);
   }
-}
-
-@keyframes qrFloat3 {
-  0%, 100% {
-    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
-  }
-  50% {
-    transform: translate3d(20px, 30px, 0) rotate(10deg) scale(1.04);
-  }
-}
-
-@keyframes qrFloat4 {
-  0%, 100% {
-    transform: translate3d(0, 0, 0) rotate(0deg) scale(0.95);
-  }
-  50% {
-    transform: translate3d(-25px, -40px, 0) rotate(-6deg) scale(1.03);
-  }
-}
-
-@keyframes laserScan {
-  0% {
-    transform: translate3d(0, -100%, 0);
-    opacity: 0;
-  }
-  20% {
-    opacity: 0.5;
-  }
-  80% {
-    opacity: 0.5;
-  }
-  100% {
-    transform: translate3d(0, 120vh, 0);
-    opacity: 0;
-  }
-}
-
-.animate-champagne-drift-1 {
-  animation: champagneDrift1 16s ease-in-out infinite;
-  will-change: transform, opacity;
-}
-
-.animate-champagne-drift-2 {
-  animation: champagneDrift2 22s ease-in-out infinite;
-  will-change: transform, opacity;
-}
-
-.animate-champagne-sheen {
-  animation: champagneSheen 18s ease-in-out infinite;
-  will-change: transform, opacity;
 }
 
 .animate-qr-float-1 {
-  animation: qrFloat1 18s ease-in-out infinite;
-  will-change: transform;
+  animation: qrFloat1 20s ease-in-out infinite;
 }
 
 .animate-qr-float-2 {
-  animation: qrFloat2 24s ease-in-out infinite;
-  will-change: transform;
+  animation: qrFloat2 26s ease-in-out infinite;
 }
 
-.animate-qr-float-3 {
-  animation: qrFloat3 21s ease-in-out infinite;
-  will-change: transform;
-}
-
-.animate-qr-float-4 {
-  animation: qrFloat4 26s ease-in-out infinite;
-  will-change: transform;
-}
-
-.animate-laser-scan {
-  animation: laserScan 12s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-  will-change: transform, opacity;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .animate-champagne-drift-1,
-  .animate-champagne-drift-2,
-  .animate-champagne-sheen,
+/* Disable continuous background animations on mobile viewports & reduced-motion for instant 60fps scrolling */
+@media (max-width: 767px), (prefers-reduced-motion: reduce) {
   .animate-qr-float-1,
-  .animate-qr-float-2,
-  .animate-qr-float-3,
-  .animate-qr-float-4,
-  .animate-laser-scan {
+  .animate-qr-float-2 {
     animation: none !important;
   }
 }

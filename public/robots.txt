@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
 
+# Major Search Engines
 User-agent: Googlebot
 Allow: /
 
@@ -8,9 +9,6 @@ User-agent: Googlebot-Image
 Allow: /
 
 User-agent: Google-InspectionTool
-Allow: /
-
-User-agent: Google-Extended
 Allow: /
 
 User-agent: Mediapartners-Google
@@ -37,6 +35,10 @@ Allow: /
 User-agent: Applebot
 Allow: /
 
+# LLM Search & AI Answer Engine Crawlers (ChatGPT, Perplexity, Claude, Gemini, Meta, Cohere)
+User-agent: Google-Extended
+Allow: /
+
 User-agent: OAI-SearchBot
 Allow: /
 
@@ -49,9 +51,40 @@ Allow: /
 User-agent: PerplexityBot
 Allow: /
 
+User-agent: Perplexity-User
+Allow: /
+
 User-agent: ClaudeBot
 Allow: /
 
+User-agent: Claude-Web
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: DuckAssistBot
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: cohere-ai
+Allow: /
+
+User-agent: YouBot
+Allow: /
+
+User-agent: Meta-ExternalAgent
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+# Social Previews
 User-agent: Twitterbot
 Allow: /
 
@@ -62,3 +95,4 @@ User-agent: LinkedInBot
 Allow: /
 
 Sitemap: https://2qrcode.com/sitemap.xml
+# AI Context Summary: https://2qrcode.com/llms.txt

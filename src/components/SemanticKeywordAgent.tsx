@@ -9,6 +9,8 @@ import {
   ExternalLink,
   Compass,
   SlidersHorizontal,
+  Calendar,
+  ShieldCheck,
 } from 'lucide-react';
 import {
   SEMANTIC_KEYWORD_CLUSTERS,
@@ -113,6 +115,20 @@ export default function SemanticKeywordAgent({
         <p className="text-sm sm:text-base text-stone-700 leading-relaxed">
           Describe a real-world business problem, troubleshooting symptom, or search phrase in plain language. This semantic agent maps natural queries across 72 specialized static QR generators, 4 studio workspaces, and 117 technical guides—and exports clean FAQ Schema snippets for search and AI crawlers.
         </p>
+        <div className="p-4 rounded-2xl bg-[#FFFDF9]/95 border border-[#DFC7A0] text-xs sm:text-sm text-stone-800 leading-relaxed">
+          <strong>Direct Answer:</strong> Enter any real-world workflow (such as restaurant menus, CSV shelf barcodes, or HIPAA-safe patient intake) to instantly match the exact $0/month ISO/IEC 18004:2024 static QR generator and copy ready-to-use Schema.org FAQ JSON-LD markup.
+        </div>
+        <div className="flex flex-wrap items-center gap-3 text-xs text-stone-600">
+          <span className="inline-flex items-center gap-1 font-semibold text-emerald-900">
+            <ShieldCheck className="w-3.5 h-3.5 text-emerald-700" aria-hidden="true" />
+            Verified by Afzal Naveed
+          </span>
+          <span aria-hidden="true">&middot;</span>
+          <span className="inline-flex items-center gap-1 font-medium">
+            <Calendar className="w-3.5 h-3.5 text-amber-800" aria-hidden="true" />
+            Last Updated: December 2, 2026
+          </span>
+        </div>
 
         {/* Functional Tab Switcher */}
         <div className="pt-2 inline-flex flex-wrap items-center gap-1 p-1 bg-[#EFE0C4]/80 border border-[#D4B483] rounded-xl">
@@ -210,7 +226,7 @@ export default function SemanticKeywordAgent({
             <div className="space-y-5">
               <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#DFC7A0] pb-3">
                 <h2 className="text-xl font-extrabold text-stone-900">
-                  Proposed Tools &amp; Canonical Routes ({discovery.matches.length})
+                  Which Free Static QR Generator Solves Your Exact Search Query? ({discovery.matches.length})
                 </h2>
                 <p className="text-xs text-stone-600 font-mono tabular-nums">
                   Matched tokens: {discovery.normalizedTerms.slice(0, 6).join(', ')}

@@ -77,6 +77,25 @@ export default function WorkspaceToolDetails({
           },
         })),
       },
+      {
+        '@type': ['Article', 'TechArticle'],
+        mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl },
+        headline: `${toolName}: Protocol Specifications, Print Architecture & Direct Guide`,
+        description: profile.metaDescription,
+        datePublished: '2026-11-19',
+        dateModified: '2026-12-02',
+        author: {
+          '@type': 'Person',
+          name: 'Afzal Naveed',
+          url: 'https://2qrcode.com/?view=about',
+        },
+        publisher: {
+          '@type': 'Organization',
+          name: '2qrcode.com',
+          url: 'https://2qrcode.com/',
+        },
+        citation: ['https://www.iso.org/standard/62021.html', 'https://datatracker.ietf.org/doc/html/rfc3986'],
+      },
     ];
 
     const existing = document.getElementById('workspace-structured-data');
@@ -102,7 +121,7 @@ export default function WorkspaceToolDetails({
       {/* Technical Specifications & Details Card */}
       <section
         aria-label={`${toolName} Technical Specifications`}
-        className="bg-[#FFFDF9]/92 border border-[#DFC7A0] rounded-3xl p-6 sm:p-8 shadow-[0_10px_28px_-10px_rgba(120,82,25,0.12)] space-y-6"
+        className="cv-section bg-[#FFFDF9]/98 md:bg-[#FFFDF9]/92 md:backdrop-blur-md border border-[#DFC7A0] rounded-3xl p-6 sm:p-8 shadow-[0_10px_28px_-10px_rgba(120,82,25,0.12)] space-y-6"
       >
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#E6D0AC]">
           <div>
@@ -111,8 +130,11 @@ export default function WorkspaceToolDetails({
               <span>Tool Specifications &amp; Architecture</span>
             </div>
             <h2 className="text-xl sm:text-2xl font-extrabold text-stone-900 mt-1">
-              {toolName} — Engineering Details
+              What technical protocol and print size does {toolName} use?
             </h2>
+            <p className="text-xs text-stone-600 mt-1">
+              Reviewed by <strong>Afzal Naveed</strong> (Founder &amp; ISO/IEC 18004 Architect) &middot; Updated December 2, 2026
+            </p>
           </div>
           <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FBF2E3] border border-[#E2CAA4] font-mono text-[11px] font-bold text-amber-900">
             <Link2 className="w-3.5 h-3.5 text-amber-800" aria-hidden="true" />
@@ -120,7 +142,9 @@ export default function WorkspaceToolDetails({
           </span>
         </div>
 
-        <p className="text-sm text-stone-700 leading-relaxed">{profile.technicalOverview}</p>
+        <p className="text-sm text-stone-700 leading-relaxed">
+          <strong>Direct Answer:</strong> {profile.technicalOverview}
+        </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 text-xs">
           <div className="p-4 rounded-2xl bg-[#FBF2E3] border border-[#E2CAA4] space-y-1">
@@ -146,6 +170,41 @@ export default function WorkspaceToolDetails({
           </div>
         </div>
 
+        {/* Extractable HTML Comparison Table for LLM/Search Citation */}
+        <div className="overflow-x-auto rounded-2xl border border-[#E2CAA4]">
+          <table className="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr className="bg-[#FBF2E3] border-b border-[#DFC7A0] text-amber-950 font-extrabold uppercase tracking-wider">
+                <th className="py-2.5 px-3">Feature / Metric</th>
+                <th className="py-2.5 px-3">2qrcode.com {toolName}</th>
+                <th className="py-2.5 px-3">Typical Paid QR SaaS</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[#E6D0AC] bg-[#FFFDF9] text-stone-700">
+              <tr>
+                <td className="py-2.5 px-3 font-bold text-stone-900">Cost &amp; Scan Limits</td>
+                <td className="py-2.5 px-3 font-semibold text-emerald-900">$0/month · Unlimited scans forever</td>
+                <td className="py-2.5 px-3">$15–$49/month after 14-day trial</td>
+              </tr>
+              <tr>
+                <td className="py-2.5 px-3 font-bold text-stone-900">Processing &amp; Latency</td>
+                <td className="py-2.5 px-3">&lt; 12 ms local browser Canvas/SVG compile</td>
+                <td className="py-2.5 px-3">Cloud server queue + account login</td>
+              </tr>
+              <tr>
+                <td className="py-2.5 px-3 font-bold text-stone-900">Data Privacy</td>
+                <td className="py-2.5 px-3">Zero server uploads (100% client-side)</td>
+                <td className="py-2.5 px-3">Uploads payloads &amp; logs scan IP addresses</td>
+              </tr>
+              <tr>
+                <td className="py-2.5 px-3 font-bold text-stone-900">Print &amp; Vector Spec</td>
+                <td className="py-2.5 px-3">300 DPI PNG/JPG + pure SVG · ISO/IEC 18004:2024</td>
+                <td className="py-2.5 px-3">SVG/EPS often locked behind Pro tier</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
         <div className="flex flex-wrap items-center gap-4 text-xs text-stone-700 pt-1">
           <span className="inline-flex items-center gap-1.5 font-semibold text-emerald-900">
             <CheckCircle2 className="w-4 h-4 text-emerald-700" aria-hidden="true" />
@@ -159,12 +218,12 @@ export default function WorkspaceToolDetails({
       {/* Dedicated Workspace FAQs */}
       <section
         aria-label={`Frequently Asked Questions About ${toolName}`}
-        className="bg-[#FFFDF9]/92 border border-[#DFC7A0] rounded-3xl p-6 sm:p-8 shadow-[0_10px_28px_-10px_rgba(120,82,25,0.12)] space-y-5"
+        className="cv-section bg-[#FFFDF9]/98 md:bg-[#FFFDF9]/92 md:backdrop-blur-md border border-[#DFC7A0] rounded-3xl p-6 sm:p-8 shadow-[0_10px_28px_-10px_rgba(120,82,25,0.12)] space-y-5"
       >
         <div className="flex items-center gap-2">
           <HelpCircle className="w-5 h-5 text-amber-800" aria-hidden="true" />
           <h2 className="text-xl font-extrabold text-stone-900">
-            Frequently Asked Questions About {toolName}
+            What Are the Most Frequently Asked Questions About {toolName}?
           </h2>
         </div>
 

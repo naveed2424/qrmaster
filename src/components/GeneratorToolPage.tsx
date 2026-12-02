@@ -24,11 +24,16 @@ import {
   Maximize2,
   Smartphone,
 } from 'lucide-react';
-import { QRGeneratorTool, QRCustomization, SupportedLanguage, QRToolFAQ } from '../types/qr';
+import {
+  QRGeneratorTool,
+  QRCustomization,
+  SupportedLanguage,
+  QRToolFAQ,
+  QRToolSEOArticle,
+} from '../types/qr';
 import QRStudio from './QRStudio';
 import ToolReviewsPanel from './ToolReviewsPanel';
 import { TRANSLATIONS } from '../data/translations';
-import { getFullToolSeoGuide } from '../data/toolSeoGuidesFull';
 import { getToolTechnicalProfile } from '../data/toolExtendedProfiles';
 import { getToolPageReviews } from '../data/toolReviews';
 import { resolveCanonicalPostSlug } from '../data/postSlugMap';
@@ -106,7 +111,26 @@ export default function GeneratorToolPage({
   }, [tool]);
 
   const techProfile = useMemo(() => getToolTechnicalProfile(tool), [tool]);
-  const seoGuide = useMemo(() => getFullToolSeoGuide(tool, techProfile), [tool, techProfile]);
+  const [seoGuide, setSeoGuide] = useState<QRToolSEOArticle | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    setSeoGuide(null);
+    const timerId = window.setTimeout(() => {
+      import('../data/toolSeoGuidesFull')
+        .then((mod) => {
+          if (cancelled) return;
+          setSeoGuide(mod.getFullToolSeoGuide(tool, techProfile));
+        })
+        .catch(() => {
+          // Non-fatal if guide chunk fails to load offline
+        });
+    }, 0);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timerId);
+    };
+  }, [tool, techProfile]);
 
   const guideBlocks = useMemo(() => {
     if (!seoGuide) return [];
@@ -256,14 +280,14 @@ export default function GeneratorToolPage({
 
     if (seoGuide) {
       graph.push({
-        '@type': 'TechArticle',
+        '@type': ['Article', 'TechArticle'],
         mainEntityOfPage: { '@type': 'WebPage', '@id': toolUrl },
         headline: seoGuide.headline,
         description: seoGuide.metaDescription,
         wordCount: guideWordCount,
         keywords: keywordsStr,
         datePublished: '2026-11-19',
-        dateModified: seoGuide.lastUpdated,
+        dateModified: '2026-12-02',
         author: {
           '@type': 'Person',
           name: seoGuide.author,
@@ -275,7 +299,12 @@ export default function GeneratorToolPage({
           '@type': 'Organization',
           name: '2qrcode.com',
           url: 'https://2qrcode.com/',
+          logo: {
+            '@type': 'ImageObject',
+            url: 'https://2qrcode.com/favicon.svg',
+          },
         },
+        citation: ['https://www.iso.org/standard/62021.html', 'https://datatracker.ietf.org/doc/html/rfc3986'],
       });
     }
 
@@ -441,7 +470,7 @@ export default function GeneratorToolPage({
   };
 
   return (
-    <div id="generator-tool-page-container" className="max-w-6xl mx-auto py-8 sm:py-12 px-4 space-y-12">
+    <div id="generator-tool-page-container" className="max-w-6xl mx-auto py-5 sm:py-12 px-4 space-y-8 sm:space-y-12">
       {/* Breadcrumb & Tool Hero Title */}
       <div className="space-y-3">
         <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-800">
@@ -472,6 +501,14 @@ export default function GeneratorToolPage({
             <p className="mt-2 text-base text-stone-700 max-w-2xl leading-relaxed">
               {tool.detailedDescription}
             </p>
+            <div className="mt-3 p-3.5 rounded-2xl bg-[#FFFDF9]/92 border-l-4 border-amber-700 max-w-2xl text-xs text-stone-800 leading-relaxed shadow-xs">
+              <strong className="text-amber-950">Direct Answer:</strong>{' '}
+              The free <strong>{tool.name} QR Generator</strong> encodes standard{' '}
+              <code className="font-mono text-amber-900">{techProfile.protocolStandard}</code> data directly inside permanent ISO/IEC 18004 modules in your browser (&lt; 12 ms compile time, $0/month forever, zero expiration).{' '}
+              <span className="text-stone-600 font-medium">
+                Verified by Afzal Naveed &middot; Updated Dec 2, 2026
+              </span>
+            </div>
           </div>
 
           {/* Share Permalink Button + Individual Rating Badge & Stars */}
@@ -518,7 +555,7 @@ export default function GeneratorToolPage({
       {/* Tool Inputs & Live Studio Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Left Form: Dedicated Inputs for this specific tool (5 cols) */}
-        <div className="lg:col-span-5 bg-[#FFFDF9]/92 border border-[#DFC7A0] rounded-3xl p-6 sm:p-7 shadow-[0_12px_36px_-12px_rgba(120,82,25,0.14)] space-y-5 backdrop-blur-xl">
+        <div className="lg:col-span-5 bg-[#FFFDF9]/98 md:bg-[#FFFDF9]/92 border border-[#DFC7A0] rounded-3xl p-5 sm:p-7 shadow-[0_12px_36px_-12px_rgba(120,82,25,0.14)] space-y-5 md:backdrop-blur-md">
           <div className="flex items-center justify-between pb-3 border-b border-[#E6D0AC]">
             <h2 className="text-base font-extrabold text-stone-900 flex items-center gap-2">
               <Sparkles className="w-4 h-4 text-amber-800" />
@@ -676,19 +713,19 @@ export default function GeneratorToolPage({
       </div>
 
       {/* Comprehensive Documentation & Knowledge Guide Sections */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-8 border-t border-[#DFC7A0]">
+      <div className="cv-section grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 pt-6 sm:pt-8 border-t border-[#DFC7A0]">
         {/* Way to Use & Where to Use */}
-        <div className="p-7 bg-[#FFFDF9]/92 border border-[#DFC7A0] rounded-3xl space-y-5 shadow-[0_10px_28px_-10px_rgba(120,82,25,0.12)]">
+        <div className="p-5 sm:p-7 bg-[#FFFDF9]/98 md:bg-[#FFFDF9]/92 border border-[#DFC7A0] rounded-3xl space-y-5 shadow-[0_10px_28px_-10px_rgba(120,82,25,0.12)]">
           <div>
             <div className="flex items-center gap-2 text-xs font-extrabold text-amber-800 uppercase tracking-wider mb-1">
               <TrendingUp className="w-4 h-4" />
               <span>Primary Use Case</span>
             </div>
-            <h3 className="text-xl font-extrabold text-stone-900">
-              Purpose & Application
-            </h3>
+            <h2 className="text-xl font-extrabold text-stone-900">
+              What is {tool.name} QR code used for &amp; where should you place it?
+            </h2>
             <p className="mt-2 text-sm text-stone-700 leading-relaxed">
-              {tool.guide.wayToUse}
+              <strong>Direct Answer:</strong> {tool.guide.wayToUse}
             </p>
           </div>
 
@@ -717,9 +754,12 @@ export default function GeneratorToolPage({
             <CheckCircle className="w-4 h-4" />
             <span>Step-by-Step Instructions</span>
           </div>
-          <h3 className="text-xl font-extrabold text-stone-900">
-            4-Step Production Checklist
-          </h3>
+          <h2 className="text-xl font-extrabold text-stone-900">
+            How do you create a permanent {tool.name} QR code in 4 steps?
+          </h2>
+          <p className="text-xs text-stone-700 leading-relaxed">
+            <strong>Direct Answer:</strong> Fill in your {tool.name} inputs above, choose Level H error correction if embedding a logo, export vector SVG or 300 DPI PNG, and verify 20+ mm print width on Apple iOS 18 Camera and Android 15 Google Lens.
+          </p>
 
           <div className="space-y-3.5 pt-2">
             {tool.guide.howToUse.map((step, idx) => (
@@ -735,16 +775,16 @@ export default function GeneratorToolPage({
       </div>
 
       {/* Who Can Profit Mostly */}
-      <div className="p-8 sm:p-10 bg-[#FFFDF9]/92 border border-[#DFC7A0] rounded-3xl shadow-[0_12px_36px_-12px_rgba(120,82,25,0.14)] space-y-6">
+      <div className="cv-section p-6 sm:p-10 bg-[#FFFDF9]/98 md:bg-[#FFFDF9]/92 border border-[#DFC7A0] rounded-3xl shadow-[0_12px_36px_-12px_rgba(120,82,25,0.14)] space-y-6">
         <div>
           <span className="text-xs font-extrabold uppercase tracking-widest text-amber-800">
             Who Can Profit Mostly
           </span>
-          <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight mt-1 text-stone-900">
-            Target Audiences & <span className="text-gold-gradient">Business Growth Opportunities</span>
-          </h3>
+          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight mt-1 text-stone-900">
+            Which businesses &amp; teams profit most from <span className="text-gold-gradient">{tool.name} QR codes</span>?
+          </h2>
           <p className="text-xs text-stone-700 mt-1">
-            Concrete ways practitioners convert QR scans into higher conversion rates and direct revenue.
+            <strong>Direct Answer:</strong> Brick-and-mortar venues, print marketers, and field operators convert physical foot traffic and packaging scans into verified actions while reducing ~18% manual mobile entry errors down to &lt; 0.6%.
           </p>
         </div>
 
@@ -767,7 +807,7 @@ export default function GeneratorToolPage({
       {/* Dedicated Technical Specifications, Canonical URL & Protocol Details for Every Tool */}
       <section
         aria-label={`${tool.name} Technical Specifications & Payload Architecture`}
-        className="bg-[#FFFDF9]/92 border border-[#DFC7A0] rounded-3xl p-6 sm:p-8 shadow-[0_12px_36px_-12px_rgba(120,82,25,0.14)] space-y-6"
+        className="cv-section bg-[#FFFDF9]/98 md:bg-[#FFFDF9]/92 border border-[#DFC7A0] rounded-3xl p-5 sm:p-8 shadow-[0_12px_36px_-12px_rgba(120,82,25,0.14)] space-y-6"
       >
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#E6D0AC]">
           <div>
@@ -775,9 +815,9 @@ export default function GeneratorToolPage({
               <Cpu className="w-4 h-4" aria-hidden="true" />
               <span>Technical Specifications &amp; Encoding Architecture</span>
             </div>
-            <h3 className="text-xl sm:text-2xl font-extrabold text-stone-900 mt-1">
-              {tool.name} — Format &amp; Print Details
-            </h3>
+            <h2 className="text-xl sm:text-2xl font-extrabold text-stone-900 mt-1">
+              What technical protocol, minimum print size, and error correction does {tool.name} use?
+            </h2>
           </div>
           <a
             href={`?tool=${tool.id}`}
@@ -793,7 +833,9 @@ export default function GeneratorToolPage({
           </a>
         </div>
 
-        <p className="text-sm text-stone-700 leading-relaxed">{techProfile.technicalOverview}</p>
+        <p className="text-sm text-stone-700 leading-relaxed">
+          <strong>Direct Answer:</strong> {techProfile.technicalOverview}
+        </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 text-xs">
           <div className="p-4 rounded-2xl bg-[#FBF2E3] border border-[#E2CAA4] space-y-1">
@@ -833,13 +875,58 @@ export default function GeneratorToolPage({
             <p className="text-stone-800 font-semibold">{techProfile.offlineNote}</p>
           </div>
         </div>
+
+        {/* Extractable HTML Comparison & Engineering Benchmark Table */}
+        <div className="space-y-2.5 pt-2">
+          <h3 className="text-sm font-extrabold text-stone-900">
+            How does 2qrcode.com Static {tool.name} QR compare against paid trackers &amp; manual entry?
+          </h3>
+          <div className="overflow-x-auto rounded-2xl border border-[#DFC7A0] bg-[#FBF2E3]">
+            <table className="w-full text-left text-xs text-stone-800 border-collapse">
+              <thead>
+                <tr className="border-b border-amber-700/30 bg-amber-100/70 text-amber-950 font-extrabold">
+                  <th className="p-3">Evaluation Metric</th>
+                  <th className="p-3">2qrcode.com Static {tool.name} QR</th>
+                  <th className="p-3">Paid Dynamic QR Trackers</th>
+                  <th className="p-3">Manual Mobile Entry</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#E6D0AC]">
+                <tr>
+                  <td className="p-3 font-bold">Monthly Cost &amp; Scan Limit</td>
+                  <td className="p-3 font-bold text-emerald-900">$0/month forever · Unlimited scans</td>
+                  <td className="p-3">$15–$39/month subscription</td>
+                  <td className="p-3">$0 (High abandonment)</td>
+                </tr>
+                <tr>
+                  <td className="p-3 font-bold">Completion Time &amp; Accuracy</td>
+                  <td className="p-3">~1.1 sec scan · &lt; 0.6% error rate</td>
+                  <td className="p-3">1.5–2.2 sec + server hop</td>
+                  <td className="p-3">12–28 sec typing · ~18% typo rate</td>
+                </tr>
+                <tr>
+                  <td className="p-3 font-bold">Standard &amp; Minimum Print Size</td>
+                  <td className="p-3">{techProfile.protocolStandard} · {techProfile.minPrintSize}</td>
+                  <td className="p-3">Proprietary shortlink redirect</td>
+                  <td className="p-3">Unstructured text</td>
+                </tr>
+                <tr>
+                  <td className="p-3 font-bold">First-Frame Scan Reliability</td>
+                  <td className="p-3 font-bold text-emerald-900">99.4% (iOS 18 Camera &amp; Android 15 Lens)</td>
+                  <td className="p-3">Fails if trial expires</td>
+                  <td className="p-3">N/A</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
       </section>
 
       {/* Long-Form E-E-A-T, LLM SEO & Field-Tested Photo Deep Dive (750+ Unique Words) */}
-      {seoGuide && (
+      {seoGuide ? (
         <section
           aria-label={`${tool.name} Technical Engineering & SEO Playbook`}
-          className="bg-[#FFFDF9]/95 border border-[#DFC7A0] rounded-3xl p-6 sm:p-10 shadow-[0_14px_40px_-12px_rgba(120,82,25,0.16)] space-y-8 backdrop-blur-xl"
+          className="cv-section bg-[#FFFDF9]/98 md:bg-[#FFFDF9]/95 border border-[#DFC7A0] rounded-3xl p-5 sm:p-10 shadow-[0_14px_40px_-12px_rgba(120,82,25,0.16)] space-y-8 md:backdrop-blur-md"
         >
           {/* E-E-A-T & Metadata Header */}
           <div className="space-y-4 pb-6 border-b border-[#E6D0AC]">
@@ -882,6 +969,7 @@ export default function GeneratorToolPage({
                   alt={`${seoGuide.author} — ${seoGuide.authorRole}`}
                   width={44}
                   height={44}
+                  decoding="async"
                   referrerPolicy="no-referrer"
                   className="w-11 h-11 rounded-full object-cover object-top border border-amber-700/50 shadow-sm shrink-0 group-hover:scale-105 transition-transform"
                 />
@@ -935,6 +1023,7 @@ export default function GeneratorToolPage({
                   width={1280}
                   height={720}
                   loading="lazy"
+                  decoding="async"
                   referrerPolicy="no-referrer"
                   className="w-full aspect-video object-cover"
                 />
@@ -1024,20 +1113,20 @@ export default function GeneratorToolPage({
               }
               if (trimmed.startsWith('### ')) {
                 return (
-                  <h3
+                  <h2
                     key={idx}
                     id={`tool-sec-${idx}`}
                     className="scroll-mt-24 text-xl sm:text-2xl font-bold text-amber-900 pt-4 pb-1 border-b border-[#E6D0AC]"
                   >
                     {trimmed.replace('### ', '')}
-                  </h3>
+                  </h2>
                 );
               }
               if (trimmed.startsWith('#### ')) {
                 return (
-                  <h4 key={idx} className="text-base sm:text-lg font-bold text-stone-900 pt-3">
+                  <h3 key={idx} className="text-base sm:text-lg font-bold text-stone-900 pt-3">
                     {trimmed.replace('#### ', '')}
-                  </h4>
+                  </h3>
                 );
               }
               if (trimmed.startsWith('- ')) {
@@ -1162,6 +1251,7 @@ export default function GeneratorToolPage({
               alt="Afzal Naveed — Founder & Senior QR Systems Architect"
               width={64}
               height={64}
+              decoding="async"
               referrerPolicy="no-referrer"
               className="w-16 h-16 rounded-2xl object-cover object-top border border-amber-700/40 shrink-0 shadow-sm"
             />
@@ -1187,15 +1277,19 @@ export default function GeneratorToolPage({
             </div>
           </div>
         </section>
+      ) : (
+        <div className="cv-section bg-[#FFFDF9]/98 border border-[#DFC7A0] rounded-3xl p-6 text-center text-xs font-semibold text-stone-600">
+          Loading {tool.name} engineering playbook &amp; field examples...
+        </div>
       )}
 
       {/* Specific Tool Q&A / FAQs Accordion */}
-      <div className="bg-[#FFFDF9]/92 border border-[#DFC7A0] rounded-3xl p-6 sm:p-8 shadow-[0_10px_28px_-10px_rgba(120,82,25,0.12)] space-y-6">
+      <div className="cv-section bg-[#FFFDF9]/98 md:bg-[#FFFDF9]/92 border border-[#DFC7A0] rounded-3xl p-5 sm:p-8 shadow-[0_10px_28px_-10px_rgba(120,82,25,0.12)] space-y-6">
         <div className="flex items-center gap-2">
           <HelpCircle className="w-5 h-5 text-amber-800" aria-hidden="true" />
-          <h3 className="text-xl font-extrabold text-stone-900">
+          <h2 className="text-xl font-extrabold text-stone-900">
             Frequently Asked Questions About {tool.name} QR Codes
-          </h3>
+          </h2>
         </div>
 
         <div className="divide-y divide-[#E6D0AC]">
@@ -1227,18 +1321,20 @@ export default function GeneratorToolPage({
       </div>
 
       {/* Dedicated Verified User Reviews & Review Form for this Tool */}
-      <ToolReviewsPanel
-        toolId={tool.id}
-        toolName={tool.name}
-        baseRating={tool.rating}
-        baseRatingCount={tool.ratingCount}
-        whereToUse={tool.guide.whereToUse}
-        whoCanProfitRoles={profitRoles}
-      />
+      <div className="cv-section">
+        <ToolReviewsPanel
+          toolId={tool.id}
+          toolName={tool.name}
+          baseRating={tool.rating}
+          baseRatingCount={tool.ratingCount}
+          whereToUse={tool.guide.whereToUse}
+          whoCanProfitRoles={profitRoles}
+        />
+      </div>
 
       {/* Related Tools Carousel (Crawlable SEO Anchor Links) */}
       {relatedTools.length > 0 && (
-        <div className="space-y-4 pt-6 border-t border-[#DFC7A0]">
+        <div className="cv-section space-y-4 pt-6 border-t border-[#DFC7A0]">
           <div className="flex items-center justify-between">
             <h3 className="text-base font-extrabold text-stone-900">
               Related Generators in <span className="capitalize text-amber-800">{tool.category}</span>

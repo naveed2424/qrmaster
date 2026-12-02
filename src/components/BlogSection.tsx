@@ -107,6 +107,7 @@ export default function BlogSection({
   const [copiedLink, setCopiedLink] = useState(false);
   const [showGuidelinesModal, setShowGuidelinesModal] = useState(false);
   const [expandedFaqIndex, setExpandedFaqIndex] = useState<number | null>(null);
+  const [visibleCount, setVisibleCount] = useState<number>(18);
 
   const handleShare = () => {
     if (navigator.clipboard) {
@@ -210,7 +211,7 @@ export default function BlogSection({
 
       const graph: Record<string, unknown>[] = [
         {
-          '@type': 'TechArticle',
+          '@type': ['Article', 'TechArticle'],
           mainEntityOfPage: {
             '@type': 'WebPage',
             '@id': canonicalUrl,
@@ -220,7 +221,7 @@ export default function BlogSection({
           description: metaDesc,
           image: [imageAbs],
           datePublished: isoDate,
-          dateModified: '2026-11-27',
+          dateModified: '2026-12-02',
           wordCount: articleWordCount,
           keywords: keywordsList,
           articleSection: selectedPost.category,
@@ -359,6 +360,12 @@ export default function BlogSection({
       return matchesCategory && matchesSearch;
     });
   }, [activeCategory, searchQuery]);
+
+  const showAllFiltered = searchQuery.trim() !== '' || activeCategory !== 'All';
+  const displayedPosts = useMemo(
+    () => (showAllFiltered ? filteredPosts : filteredPosts.slice(0, visibleCount)),
+    [filteredPosts, showAllFiltered, visibleCount]
+  );
 
   // Map category to color scheme
   const getCategoryBadgeClass = (category: BlogCategory) => {
@@ -604,7 +611,7 @@ export default function BlogSection({
           </span>
         </div>
 
-        <article className="bg-[#FFFDF9]/95 border border-[#DFC7A0] rounded-3xl p-6 sm:p-10 shadow-[0_14px_40px_-12px_rgba(120,82,25,0.16)] space-y-8 backdrop-blur-xl">
+        <article className="bg-[#FFFDF9]/98 md:bg-[#FFFDF9]/95 border border-[#DFC7A0] rounded-3xl p-5 sm:p-10 shadow-[0_14px_40px_-12px_rgba(120,82,25,0.16)] space-y-8 md:backdrop-blur-md">
           {/* Metadata Bar */}
           <div className="space-y-3 pb-6 border-b border-[#E6D0AC]">
             <div className="flex flex-wrap items-center gap-2 text-xs">
@@ -624,7 +631,7 @@ export default function BlogSection({
               <span className="text-stone-600" aria-hidden="true">·</span>
               <span className="flex items-center gap-1 text-emerald-900 font-semibold">
                 <ShieldCheck className="w-3.5 h-3.5 text-emerald-700" aria-hidden="true" />
-                Fact-Checked &amp; ISO/IEC 18004 Verified · Updated Nov 19, 2026
+                Fact-Checked &amp; ISO/IEC 18004 Verified · Updated Dec 2, 2026
               </span>
             </div>
 
@@ -672,6 +679,7 @@ export default function BlogSection({
                 alt={selectedPost.featuredImageAlt || selectedPost.title}
                 width={1280}
                 height={720}
+                decoding="async"
                 referrerPolicy="no-referrer"
                 className={`w-full aspect-video ${
                   selectedPost.featuredImage.toLowerCase().endsWith('.svg')
@@ -686,6 +694,16 @@ export default function BlogSection({
               )}
             </figure>
           )}
+
+          {/* Direct Answer Lead Fragment (GEO / LLM Extraction Ready) */}
+          <div className="p-4 sm:p-5 bg-[#FBF2E3] border-l-4 border-amber-700 rounded-r-2xl space-y-1">
+            <div className="text-[11px] font-black uppercase tracking-wider text-amber-900">
+              Direct Answer Summary
+            </div>
+            <p className="text-xs sm:text-sm text-stone-900 font-semibold leading-relaxed">
+              {selectedPost.excerpt}
+            </p>
+          </div>
 
           {/* Key Takeaways Box (GEO & Answer Engine Optimization) */}
           {selectedPost.keyTakeaways && selectedPost.keyTakeaways.length > 0 && (
@@ -770,6 +788,7 @@ export default function BlogSection({
                       width={1280}
                       height={720}
                       loading="lazy"
+                      decoding="async"
                       referrerPolicy="no-referrer"
                       className={`w-full h-auto ${isSvg ? 'object-contain bg-[#FBF2E3]' : 'object-cover'}`}
                     />
@@ -1052,6 +1071,12 @@ export default function BlogSection({
           {BLOG_POSTS.length} comprehensive, E-E-A-T verified master guides detailing physical print engineering, CSV batch automation, payment &amp; security QR workflows, and strategies to profit from QR codes without subscription traps.
         </p>
 
+        <div className="max-w-2xl mx-auto p-3.5 rounded-2xl bg-[#FFFDF9]/98 border-l-4 border-amber-700 text-left text-xs text-stone-800 leading-relaxed shadow-xs">
+          <strong className="text-amber-950">Direct Answer:</strong>{' '}
+          Every 2qrcode.com guide opens with a self-contained answer, pairs ISO/IEC 18004 print benchmarks (99.4% first-frame scan lock at 20 mm, Level H) with structured HTML data tables, and links straight to free client-side tools with zero paywalls.{' '}
+          <span className="text-stone-600 font-medium">Author: Afzal Naveed &middot; Updated Dec 2, 2026</span>
+        </div>
+
         {/* Master Prompt Guidelines Registry & Semantic Tool Finder Buttons */}
         <div className="pt-2 flex flex-wrap items-center justify-center gap-2.5">
           <button
@@ -1171,31 +1196,33 @@ export default function BlogSection({
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
-          {filteredPosts.map((post) => {
-            const postHref = `?view=blog&post=${post.slug || post.id}`;
-            return (
-              <article
-                key={post.id}
-                className="relative overflow-hidden bg-[#FFFDF9]/94 border border-[#DFC7A0] hover:border-amber-700/50 rounded-3xl shadow-[0_10px_28px_-10px_rgba(120,82,25,0.12)] hover:shadow-[0_16px_36px_-10px_rgba(180,120,18,0.22)] transition-all flex flex-col justify-between group backdrop-blur-md focus-within:ring-2 focus-within:ring-amber-700"
-              >
-                {post.featuredImage && (
-                  <div className="w-full aspect-video overflow-hidden border-b border-[#E6D0AC] bg-[#FBF2E3]">
-                    <img
-                      src={post.featuredImage}
-                      alt={post.featuredImageAlt || post.title}
-                      width={1280}
-                      height={720}
-                      loading="lazy"
-                      referrerPolicy="no-referrer"
-                      className={`w-full h-full ${
-                        post.featuredImage.toLowerCase().endsWith('.svg')
-                          ? 'object-contain bg-[#FBF2E3]'
-                          : 'object-cover'
-                      } group-hover:scale-[1.02] transition-transform duration-500`}
-                    />
-                  </div>
-                )}
+        <>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+            {displayedPosts.map((post) => {
+              const postHref = `?view=blog&post=${post.slug || post.id}`;
+              return (
+                <article
+                  key={post.id}
+                  className="cv-auto relative overflow-hidden bg-[#FFFDF9]/98 md:bg-[#FFFDF9]/94 border border-[#DFC7A0] hover:border-amber-700/50 rounded-3xl shadow-[0_10px_28px_-10px_rgba(120,82,25,0.12)] hover:shadow-[0_16px_36px_-10px_rgba(180,120,18,0.22)] transition-all flex flex-col justify-between group focus-within:ring-2 focus-within:ring-amber-700"
+                >
+                  {post.featuredImage && (
+                    <div className="w-full aspect-video overflow-hidden border-b border-[#E6D0AC] bg-[#FBF2E3]">
+                      <img
+                        src={post.featuredImage}
+                        alt={post.featuredImageAlt || post.title}
+                        width={1280}
+                        height={720}
+                        loading="lazy"
+                        decoding="async"
+                        referrerPolicy="no-referrer"
+                        className={`w-full h-full ${
+                          post.featuredImage.toLowerCase().endsWith('.svg')
+                            ? 'object-contain bg-[#FBF2E3]'
+                            : 'object-cover'
+                        } group-hover:scale-[1.02] transition-transform duration-500`}
+                      />
+                    </div>
+                  )}
                 <div className="p-6 sm:p-8 flex-1 flex flex-col justify-between">
                   <div className="space-y-4">
                     {/* Category & Time */}
@@ -1249,6 +1276,8 @@ export default function BlogSection({
                         alt={post.author}
                         width={28}
                         height={28}
+                        loading="lazy"
+                        decoding="async"
                         referrerPolicy="no-referrer"
                         className="w-7 h-7 rounded-full object-cover object-top border border-amber-700/40 shrink-0"
                       />
@@ -1263,16 +1292,36 @@ export default function BlogSection({
               </article>
             );
           })}
-        </div>
+          </div>
+
+          {!showAllFiltered && filteredPosts.length > displayedPosts.length && (
+            <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+              <button
+                type="button"
+                onClick={() => setVisibleCount((prev) => prev + 24)}
+                className="px-5 py-2.5 bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-stone-950 border border-amber-700/25 font-extrabold rounded-xl text-xs cursor-pointer shadow-sm"
+              >
+                Load More Guides (Showing {displayedPosts.length} of {filteredPosts.length})
+              </button>
+              <button
+                type="button"
+                onClick={() => setVisibleCount(filteredPosts.length)}
+                className="px-4 py-2.5 bg-[#FFFDF9] hover:bg-[#FBF2E3] text-stone-900 border border-[#DFC7A0] font-bold rounded-xl text-xs cursor-pointer shadow-xs"
+              >
+                Show All {filteredPosts.length}
+              </button>
+            </div>
+          )}
+        </>
       )}
 
       {/* Persistent AI Insights Newsletter CTA */}
-      <div className="pt-2">
+      <div className="cv-section pt-2">
         <SubscribeAIInsightsCTA />
       </div>
 
       {/* Compliant AdSense Placement (Catalog Footer) */}
-      <div className="pt-4">
+      <div className="cv-section pt-4">
         <AdSenseUnit slot="8358033803" />
       </div>
 
@@ -1282,7 +1331,7 @@ export default function BlogSection({
           role="dialog"
           aria-modal="true"
           aria-labelledby="guidelines-modal-title"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-900/60 backdrop-blur-md"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-900/65 md:backdrop-blur-md"
         >
           <div className="bg-[#FFFDF9] border border-[#DFC7A0] rounded-3xl max-w-3xl w-full max-h-[85vh] overflow-y-auto p-6 sm:p-8 space-y-6 shadow-2xl">
             <div className="flex items-center justify-between pb-4 border-b border-[#E6D0AC]">

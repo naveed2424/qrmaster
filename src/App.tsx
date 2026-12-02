@@ -5,8 +5,6 @@ import GeneratorsDirectory from './components/GeneratorsDirectory';
 import AnimatedQRBackground from './components/AnimatedQRBackground';
 import CookieConsentBanner from './components/CookieConsentBanner';
 import { QR_GENERATORS } from './data/generators';
-import { getToolSeoGuide } from './data/toolSeoGuides';
-import { getToolTechnicalProfile } from './data/toolExtendedProfiles';
 import { resolveCanonicalPostSlug } from './data/postSlugMap';
 import { QRCustomization, SupportedLanguage, QRGeneratorTool } from './types/qr';
 import { GlobalDomTranslator, translateDocumentMeta } from './utils/pageTranslator';
@@ -334,8 +332,29 @@ export default function App() {
       );
     }
 
-    const toolSeoGuide = getToolSeoGuide(currentTool.id);
-    const toolTechProfile = getToolTechnicalProfile(currentTool);
+    let cancelled = false;
+
+    const applyDocumentMeta = (title: string, description: string, canonical: string) => {
+      document.title = title;
+
+      const descEl = document.querySelector('meta[name="description"]');
+      if (descEl) descEl.setAttribute('content', description);
+
+      void translateDocumentMeta(title, description, currentLang);
+
+      const ogTitle = document.querySelector('meta[property="og:title"]');
+      if (ogTitle) ogTitle.setAttribute('content', title);
+
+      const ogDesc = document.querySelector('meta[property="og:description"]');
+      if (ogDesc) ogDesc.setAttribute('content', description);
+
+      const ogUrl = document.querySelector('meta[property="og:url"]');
+      if (ogUrl) ogUrl.setAttribute('content', canonical);
+
+      const canonicalEl = document.querySelector('link[rel="canonical"]');
+      if (canonicalEl) canonicalEl.setAttribute('href', canonical);
+    };
+
     const viewMeta: Record<string, { title: string; description: string; canonical: string }> = {
       directory: {
         title: '2qrcode.com – 70+ Free QR Code Generators, Batch CSV & Customizer',
@@ -344,8 +363,8 @@ export default function App() {
         canonical: 'https://2qrcode.com/',
       },
       tool: {
-        title: toolSeoGuide?.seoTitle || toolTechProfile.seoTitle,
-        description: toolSeoGuide?.metaDescription || toolTechProfile.metaDescription,
+        title: `${currentTool.name} Free Static QR Code Generator | 2qrcode.com`,
+        description: currentTool.detailedDescription,
         canonical: `https://2qrcode.com/?tool=${currentTool.id}`,
       },
       customizer: {
@@ -423,25 +442,28 @@ export default function App() {
     };
 
     const meta = viewMeta[activeView] || viewMeta.directory;
-    document.title = meta.title;
+    applyDocumentMeta(meta.title, meta.description, meta.canonical);
 
-    const descEl = document.querySelector('meta[name="description"]');
-    if (descEl) descEl.setAttribute('content', meta.description);
+    if (activeView === 'tool') {
+      import('./data/toolExtendedProfiles')
+        .then(({ getToolTechnicalProfile }) => {
+          if (cancelled) return;
+          const profile = getToolTechnicalProfile(currentTool);
+          applyDocumentMeta(
+            profile.seoTitle || meta.title,
+            profile.metaDescription || meta.description,
+            meta.canonical
+          );
+        })
+        .catch(() => {
+          // Keep default tool metadata if offline/chunk unavailable
+        });
+    }
 
-    void translateDocumentMeta(meta.title, meta.description, currentLang);
-
-    const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', meta.title);
-
-    const ogDesc = document.querySelector('meta[property="og:description"]');
-    if (ogDesc) ogDesc.setAttribute('content', meta.description);
-
-    const ogUrl = document.querySelector('meta[property="og:url"]');
-    if (ogUrl) ogUrl.setAttribute('content', meta.canonical);
-
-    const canonicalEl = document.querySelector('link[rel="canonical"]');
-    if (canonicalEl) canonicalEl.setAttribute('href', meta.canonical);
-  }, [isNotFound, activeView, currentTool.id, currentTool.name, currentTool.shortDescription, currentLang]);
+    return () => {
+      cancelled = true;
+    };
+  }, [isNotFound, activeView, currentTool, currentLang]);
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F7E7CE] text-stone-900 relative selection:bg-amber-300/60 selection:text-stone-950">

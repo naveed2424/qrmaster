@@ -8,10 +8,10 @@ interface FooterProps {
 
 export default function Footer({ onNavigate, onSelectTool }: FooterProps) {
   return (
-    <footer className="bg-[#EFE0C4]/95 text-stone-800 border-t border-[#D6B889] mt-20 relative z-10 backdrop-blur-md">
+    <footer className="cv-section bg-[#EFE0C4]/98 md:bg-[#EFE0C4]/95 text-stone-800 border-t border-[#D6B889] mt-14 sm:mt-20 relative z-10 md:backdrop-blur-md">
       {/* Pre-footer Call to Action Banner in Champagne Silk & Burnished Gold */}
-      <div className="max-w-6xl mx-auto px-4 -translate-y-10">
-        <div className="bg-gradient-to-r from-[#FFFDF9] via-[#FBF2E3] to-[#F6E4C5] rounded-3xl p-8 sm:p-10 border border-[#D4B075] shadow-[0_14px_45px_rgba(120,82,25,0.16)] flex flex-col md:flex-row items-center justify-between gap-6 backdrop-blur-xl">
+      <div className="max-w-6xl mx-auto px-4 -translate-y-8 sm:-translate-y-10">
+        <div className="bg-gradient-to-r from-[#FFFDF9] via-[#FBF2E3] to-[#F6E4C5] rounded-3xl p-6 sm:p-10 border border-[#D4B075] shadow-[0_14px_45px_rgba(120,82,25,0.16)] flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="space-y-2 text-center md:text-left">
             <h2 className="text-2xl sm:text-3xl font-extrabold text-stone-900">
               Ready to get started?
