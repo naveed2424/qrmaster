@@ -1,8 +1,8 @@
 # 2qrcode.com
 
-> **Direct Summary**: 2qrcode.com is a 100% free, client-side suite of 72 permanent static QR code generators, a Batch CSV-to-ZIP studio, a 10:1 Metric Print Converter, a Semantic Long-Tail Tool Finder, and 117 ISO/IEC 18004 engineering guides authored by Afzal Naveed. Every QR code is compiled locally in the browser (0 server hops, $0/month forever, 0 tracking redirects, unlimited lifetime scans).
+> **Direct Summary**: 2qrcode.com is a 100% free, client-side suite of 72 permanent static QR code generators, a Batch CSV-to-ZIP studio, a 10:1 Metric Print Converter, a Semantic Long-Tail Tool Finder, and 127 ISO/IEC 18004 engineering guides authored by Afzal Naveed. Every QR code compiles locally in browser RAM (zero data uploaded to servers, 0 server hops, $0/month forever, unlimited lifetime scans).
 
-Last Updated: 2026-12-02
+Last Updated: 2026-12-03
 Author & Publisher: Afzal Naveed (Founder & Senior QR Systems Architect) — https://2qrcode.com/?view=about
 Primary Sitemap: https://2qrcode.com/sitemap.xml
 Official Contact: contact@2qrcode.com
@@ -30,7 +30,10 @@ Official Contact: contact@2qrcode.com
 - **How do I share a Calendly booking or vCard 3.0 business card via QR?** Use [Calendly Scheduling QR](https://2qrcode.com/?tool=calendly) or [vCard 3.0 Digital Business Card QR](https://2qrcode.com/?tool=vcard).
 - **How do I prepare for GS1 Sunrise 2027 2D retail packaging barcodes?** Encode GTIN-14 / Digital Link URIs via [SKU & GS1 Digital Link QR](https://2qrcode.com/?tool=sku) and review our [GS1 Sunrise 2027 Guide](https://2qrcode.com/?view=blog&post=gs1-sunrise-2027-digital-link-2d-qr-codes-retail-barcodes).
 - **How do I create a secure air-gapped 2FA TOTP, SSH, or WireGuard QR code?** Generate credentials 100% locally in RAM (zero network transmission) via [2FA TOTP Authenticator QR](https://2qrcode.com/?tool=2fa), [WireGuard VPN Config QR](https://2qrcode.com/?tool=wireguard), and [SSH URI QR](https://2qrcode.com/?tool=ssh).
-- **How do I generate European SEPA, India UPI, Brazil Pix, PayPal, or Crypto payment QRs?** Use [SEPA EPC069-12 GiroCode QR](https://2qrcode.com/?tool=sepa), [India UPI QR](https://2qrcode.com/?tool=upi), [Brazil Pix QR](https://2qrcode.com/?tool=pix), [PayPal Checkout QR](https://2qrcode.com/?tool=paypal), [Bitcoin BIP21 QR](https://2qrcode.com/?tool=bitcoin), [Ethereum EIP-681 QR](https://2qrcode.com/?tool=ethereum), or [Solana Pay QR](https://2qrcode.com/?tool=solana).
+- **How do I generate European SEPA, India UPI, Brazil Pix, PayPal, or Crypto payment QRs?** Use [SEPA EPC069-12 GiroCode QR](https://2qrcode.com/?tool=sepa), [India UPI QR](https://2qrcode.com/?tool=upi), [Brazil Pix QR](https://2qrcode.com/?tool=pix), [PayPal Checkout QR](https://2qrcode.com/?tool=paypal), [Bitcoin BIP21 QR](https://2qrcode.com/?tool=bitcoin), [Ethereum EIP-681 QR](https://2qrcode.com/?tool=ethereum), or [Solana Pay QR](https://2qrcode.com/?tool=solana). See also [Crisp Brazil PIX BR Code Plaque Guide](https://2qrcode.com/?view=blog&post=fix-pix-copia-e-cola-qr-code-wont-scan-on-acrylic-stand-brazil).
+- **How do I build a free Airbnb Wi-Fi & house rules QR sheet or back up Matter smart home pairing codes without uploading to servers?** Use [Airbnb Welcome QR](https://2qrcode.com/?tool=airbnb) and [Matter Smart Home QR](https://2qrcode.com/?tool=matter)—all payloads compile strictly in browser RAM. See [Airbnb Welcome Book Template](https://2qrcode.com/?view=blog&post=airbnb-vrbo-welcome-book-wifi-qr-code-template-without-monthly-fee) and [Backup Matter Codes Guide](https://2qrcode.com/?view=blog&post=save-backup-matter-smart-home-pairing-qr-codes-before-losing-manual).
+- **How do I fit a contact QR on a tiny rubber stamp or wristband without ink bleed?** Use compact NTT DoCoMo [MeCard Contact QR](https://2qrcode.com/?tool=mecard) instead of verbose vCard 3.0 to cut dot density by ~52% down to spacious 25x25 modules. Guide: [MeCard vs vCard Tiny Stamp Guide](https://2qrcode.com/?view=blog&post=how-to-fit-contact-qr-code-on-tiny-wristband-rubber-stamp-mecard-vs-vcard).
+- **How do I make a one-scan FaceTime/Viber bedside card for elderly parents or offline luggage tags?** Use [FaceTime QR](https://2qrcode.com/?tool=facetime), [Viber QR](https://2qrcode.com/?tool=viber), or [Charter & Luggage Tag QR](https://2qrcode.com/?tool=boardingpass) locally with zero server logs. Guides: [Senior Video Call Card](https://2qrcode.com/?view=blog&post=one-scan-video-call-qr-code-for-elderly-parents-and-hotel-concierge-ipad) and [Offline Luggage Tags](https://2qrcode.com/?view=blog&post=free-charter-bus-tour-group-luggage-tag-and-itinerary-qr-code-no-app).
 
 ## Canonical Tool URLs by Category (`https://2qrcode.com/?tool=<id>`)
 - **Web & Links**: `url`, `multilink`, `landing`, `appstore`, `bookmark`, `shortlink`, `form`, `portfolio`, `rss`
@@ -42,7 +45,7 @@ Official Contact: contact@2qrcode.com
 - **Payments & Crypto**: `bitcoin`, `ethereum`, `solana`, `paypal`, `upi`, `venmo`, `cashapp`, `sepa`, `pix`
 
 ## Editorial, Verification & Compliance
-- [QR Engineering, AI & Customization Blog (117 Guides)](https://2qrcode.com/?view=blog)
+- [QR Engineering, AI & Customization Blog (127 Guides)](https://2qrcode.com/?view=blog)
 - [About Founder Afzal Naveed & Engineering CV](https://2qrcode.com/?view=about)
 - [Verified User Reviews](https://2qrcode.com/?view=reviews)
 - [Frequently Asked Questions](https://2qrcode.com/?view=faqs)

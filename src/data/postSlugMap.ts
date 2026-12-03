@@ -1,4 +1,4 @@
-// Canonical slug lookup and legacy slug aliasing for all 117 blog posts.
+// Canonical slug lookup and legacy slug aliasing for all 127 blog posts.
 // Kept lightweight (~4 KB) so App.tsx, GeneratorToolPage.tsx, and BlogSection.tsx
 // can normalize URLs and <a href> links without pulling the full article corpus into main chunks.
 
@@ -136,6 +136,16 @@ export const POST_ID_TO_SLUG: Record<string, string> = {
   'post-115': 'museum-art-gallery-botanical-trail-audio-tour-qr-code-guide',
   'post-116': 'classroom-university-syllabus-parent-night-qr-code-toolkit',
   'post-117': 'nonprofit-charity-gala-church-zero-fee-donation-qr-code-guide',
+  'post-118': 'airbnb-vrbo-welcome-book-wifi-qr-code-template-without-monthly-fee',
+  'post-119': 'save-backup-matter-smart-home-pairing-qr-codes-before-losing-manual',
+  'post-120': 'how-to-put-hiring-apply-now-qr-code-on-storefront-window-without-signup',
+  'post-121': 'one-qr-code-for-ios-app-store-and-google-play-without-monthly-subscription',
+  'post-122': 'fix-pix-copia-e-cola-qr-code-wont-scan-on-acrylic-stand-brazil',
+  'post-123': 'how-to-fit-contact-qr-code-on-tiny-wristband-rubber-stamp-mecard-vs-vcard',
+  'post-124': 'one-scan-video-call-qr-code-for-elderly-parents-and-hotel-concierge-ipad',
+  'post-125': 'qr-code-inside-luxury-unboxing-box-for-assembly-video-and-changelog-rss',
+  'post-126': 'free-charter-bus-tour-group-luggage-tag-and-itinerary-qr-code-no-app',
+  'post-127': 'free-creator-and-local-shop-social-qr-kit-twitch-pinterest-facebook-threads-x',
 };
 
 export function resolveCanonicalPostSlug(slugOrId: string): string {

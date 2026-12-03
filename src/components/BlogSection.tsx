@@ -221,7 +221,7 @@ export default function BlogSection({
           description: metaDesc,
           image: [imageAbs],
           datePublished: isoDate,
-          dateModified: '2026-12-02',
+          dateModified: '2026-12-03',
           wordCount: articleWordCount,
           keywords: keywordsList,
           articleSection: selectedPost.category,
@@ -310,7 +310,7 @@ export default function BlogSection({
         existingScript.remove();
       }
       const notFoundTitle = 'Article Not Found (404) | 2qrcode.com';
-      const notFoundDesc = 'The requested guide could not be found. Browse all 117 QR engineering guides on 2qrcode.com.';
+      const notFoundDesc = 'The requested guide could not be found. Browse all 127 QR engineering guides on 2qrcode.com.';
       const selfUrl = `https://2qrcode.com/?view=blog&post=${encodeURIComponent(missingPostParam)}`;
       document.title = notFoundTitle;
       upsertMetaTag('name', 'robots', 'noindex, follow');
@@ -631,7 +631,7 @@ export default function BlogSection({
               <span className="text-stone-600" aria-hidden="true">·</span>
               <span className="flex items-center gap-1 text-emerald-900 font-semibold">
                 <ShieldCheck className="w-3.5 h-3.5 text-emerald-700" aria-hidden="true" />
-                Fact-Checked &amp; ISO/IEC 18004 Verified · Updated Dec 2, 2026
+                Fact-Checked &amp; ISO/IEC 18004 Verified · Updated Dec 3, 2026
               </span>
             </div>
 
@@ -1074,7 +1074,7 @@ export default function BlogSection({
         <div className="max-w-2xl mx-auto p-3.5 rounded-2xl bg-[#FFFDF9]/98 border-l-4 border-amber-700 text-left text-xs text-stone-800 leading-relaxed shadow-xs">
           <strong className="text-amber-950">Direct Answer:</strong>{' '}
           Every 2qrcode.com guide opens with a self-contained answer, pairs ISO/IEC 18004 print benchmarks (99.4% first-frame scan lock at 20 mm, Level H) with structured HTML data tables, and links straight to free client-side tools with zero paywalls.{' '}
-          <span className="text-stone-600 font-medium">Author: Afzal Naveed &middot; Updated Dec 2, 2026</span>
+          <span className="text-stone-600 font-medium">Author: Afzal Naveed &middot; Updated Dec 3, 2026</span>
         </div>
 
         {/* Master Prompt Guidelines Registry & Semantic Tool Finder Buttons */}
