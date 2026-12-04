@@ -287,7 +287,7 @@ export default function GeneratorToolPage({
         wordCount: guideWordCount,
         keywords: keywordsStr,
         datePublished: '2026-11-19',
-        dateModified: '2026-12-02',
+        dateModified: '2026-12-04',
         author: {
           '@type': 'Person',
           name: seoGuide.author,
@@ -506,7 +506,7 @@ export default function GeneratorToolPage({
               The free <strong>{tool.name} QR Generator</strong> encodes standard{' '}
               <code className="font-mono text-amber-900">{techProfile.protocolStandard}</code> data directly inside permanent ISO/IEC 18004 modules in your browser (&lt; 12 ms compile time, $0/month forever, zero expiration).{' '}
               <span className="text-stone-600 font-medium">
-                Verified by Afzal Naveed &middot; Updated Dec 2, 2026
+                Verified by Afzal Naveed &middot; Updated Dec 4, 2026
               </span>
             </div>
           </div>

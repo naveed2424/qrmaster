@@ -302,7 +302,7 @@ export default function App() {
     const robotsEl = document.querySelector('meta[name="robots"]');
     if (isNotFound) {
       const notFoundTitle = 'Page Not Found (404) | 2qrcode.com';
-      const notFoundDesc = 'The requested page could not be found. Browse 72 free QR code generators and 127 guides on 2qrcode.com.';
+      const notFoundDesc = 'The requested page could not be found. Browse 72 free QR code generators and 137 guides on 2qrcode.com.';
       const selfUrl = `https://2qrcode.com${window.location.pathname}${window.location.search}`;
       document.title = notFoundTitle;
       if (robotsEl) robotsEl.setAttribute('content', 'noindex, follow');
@@ -357,38 +357,38 @@ export default function App() {
 
     const viewMeta: Record<string, { title: string; description: string; canonical: string }> = {
       directory: {
-        title: '2qrcode.com – 70+ Free QR Code Generators, Batch CSV & Customizer',
+        title: 'Create Free Static QR Codes Online — Never Expires, No Signup | 2qrcode.com',
         description:
-          'Generate 70+ types of permanent static QR codes and bulk CSV batches for free on 2qrcode.com with custom logos, colors, CTA frames, and 300 DPI SVG/PNG/JPG export.',
+          'Create permanent static QR codes locally in your browser — 100% free, zero signup, never expires. Generate 72 tools (Wi-Fi, vCard, Menu, PDF, Batch CSV) with SVG/PNG export.',
         canonical: 'https://2qrcode.com/',
       },
       tool: {
-        title: `${currentTool.name} Free Static QR Code Generator | 2qrcode.com`,
-        description: currentTool.detailedDescription,
+        title: `Create Free ${currentTool.name} QR Code — No Signup, Never Expires | 2qrcode.com`,
+        description: `${currentTool.detailedDescription} Runs locally in your browser with vector SVG/300 DPI PNG export and zero monthly fees.`,
         canonical: `https://2qrcode.com/?tool=${currentTool.id}`,
       },
       customizer: {
-        title: 'Full-Featured QR Customizer Studio | 2qrcode.com',
+        title: 'Design Custom QR Code With Logo & Frame — Free, Browser-Local | 2qrcode.com',
         description:
-          'Customize QR code dot patterns, corner eyes, linear gradients, centered logos, and CTA frames with live scannability contrast checks.',
+          'Customize QR dot patterns, corner eyes, centered logos, and high-converting CTA frames locally in your browser with live contrast checks and SVG export.',
         canonical: 'https://2qrcode.com/?view=customizer',
       },
       batch: {
-        title: 'Batch CSV QR Code Generator (Bulk ZIP Export) | 2qrcode.com',
+        title: 'Bulk CSV to ZIP QR Code Generator — Free, No Row Limit | 2qrcode.com',
         description:
-          'Upload a CSV spreadsheet and generate dozens or hundreds of branded, static QR codes into one instant ZIP archive directly in your browser.',
+          'Upload any CSV spreadsheet and generate hundreds of branded static QR codes into one offline ZIP archive directly in browser memory—zero signup required.',
         canonical: 'https://2qrcode.com/?view=batch',
       },
       converter: {
-        title: 'QR Print Metric Converter (10:1 Rule & 300 DPI) | 2qrcode.com',
+        title: 'Calculate Exact QR Code Print Size (10:1 Rule & 300 DPI) — Free | 2qrcode.com',
         description:
-          'Calculate exact physical QR code dimensions in millimeters, inches, and 300 DPI pixels using the ISO/IEC 18004 10:1 scanning distance ratio.',
+          'Convert scanning distance into exact QR width in millimeters, inches, and 300 DPI pixels using the ISO/IEC 18004 10:1 print ratio.',
         canonical: 'https://2qrcode.com/?view=converter',
       },
       blog: {
-        title: 'QR Engineering, AI & Customization Blog | 2qrcode.com',
+        title: '137 Free QR Troubleshooting, Print & Privacy Guides | 2qrcode.com',
         description:
-          '127 E-E-A-T verified guides covering dedicated QR tools, GS1 Sunrise 2027 2D barcodes, quishing security, Google Review growth, offline QR codes, and print engineering.',
+          '137 step-by-step guides on fixing broken QR scans, offline Wi-Fi/2FA/SEPA setups, PDF QR hosting without monthly fees, and 300 DPI print math.',
         canonical: 'https://2qrcode.com/?view=blog',
       },
       reviews: {
@@ -429,14 +429,14 @@ export default function App() {
         canonical: 'https://2qrcode.com/?view=contact',
       },
       video: {
-        title: 'TikTok & Reels Promo Video Studio | 2qrcode.com',
-        description: 'Generate ready-to-share vertical QR promo videos for social media campaigns.',
+        title: 'Create Vertical QR Promo Videos for TikTok & Reels — Free | 2qrcode.com',
+        description: 'Build ready-to-share vertical QR promo videos directly in your browser for storefronts, TikTok, and Instagram Reels.',
         canonical: 'https://2qrcode.com/?view=video',
       },
       agent: {
-        title: 'Semantic QR Tool & Long-Tail Keyword Finder | 2qrcode.com',
+        title: 'Find the Right Free QR Tool for Any Problem — Semantic Finder | 2qrcode.com',
         description:
-          'Match any business workflow, search query, or AI prompt across 72 specialized QR code generators, 4 studio workspaces, and 127 engineering guides.',
+          'Match any business problem or long-tail query across 72 free browser-local QR generators, 4 studio workspaces, and 137 workflow guides.',
         canonical: 'https://2qrcode.com/?view=agent',
       },
     };
@@ -493,7 +493,7 @@ export default function App() {
                 This QR page does not exist
               </h1>
               <p className="text-sm text-stone-700 max-w-xl mx-auto leading-relaxed">
-                The requested URL could not be found on 2qrcode.com. Explore our 72 free static QR code generators, batch CSV studio, or 127 technical guides below.
+                The requested URL could not be found on 2qrcode.com. Explore our 72 free static QR code generators, batch CSV studio, or 137 technical guides below.
               </p>
               <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
                 <button
@@ -508,7 +508,7 @@ export default function App() {
                   onClick={() => handleNavigate('blog')}
                   className="px-5 py-2.5 bg-[#FBF2E3] hover:bg-[#F4E3C8] text-stone-900 border border-[#DFC7A0] font-bold rounded-xl text-xs cursor-pointer"
                 >
-                  Read All 127 Guides
+                  Read All 137 Guides
                 </button>
               </div>
             </div>

@@ -1,4 +1,4 @@
-// Canonical slug lookup and legacy slug aliasing for all 127 blog posts.
+// Canonical slug lookup and legacy slug aliasing for all 137 blog posts.
 // Kept lightweight (~4 KB) so App.tsx, GeneratorToolPage.tsx, and BlogSection.tsx
 // can normalize URLs and <a href> links without pulling the full article corpus into main chunks.
 
@@ -146,6 +146,16 @@ export const POST_ID_TO_SLUG: Record<string, string> = {
   'post-125': 'qr-code-inside-luxury-unboxing-box-for-assembly-video-and-changelog-rss',
   'post-126': 'free-charter-bus-tour-group-luggage-tag-and-itinerary-qr-code-no-app',
   'post-127': 'free-creator-and-local-shop-social-qr-kit-twitch-pinterest-facebook-threads-x',
+  'post-128': 'fix-wifi-qr-code-not-connecting-on-android-or-hidden-ssid-routers',
+  'post-129': 'how-to-turn-pdf-file-into-qr-code-that-never-expires-without-paying-monthly',
+  'post-130': 'generate-2fa-authenticator-and-wireguard-vpn-qr-code-offline-in-browser',
+  'post-131': 'add-sepa-epc-girocode-bank-transfer-qr-code-to-pdf-invoices-free',
+  'post-132': 'how-to-put-podcast-episode-and-spotify-song-qr-code-on-book-or-vinyl',
+  'post-133': 'conference-room-zoom-google-meet-qr-sign-and-ical-calendar-badge-free',
+  'post-134': 'prevent-expired-discord-invite-and-telegram-group-qr-code-on-posters',
+  'post-135': 'why-real-estate-yard-sign-qr-code-wont-scan-from-car-size-calculator',
+  'post-136': 'free-wedding-rsvp-and-guest-photo-upload-qr-code-without-paid-apps',
+  'post-137': 'safe-bitcoin-usdc-solana-and-upi-counter-payment-qr-code-no-tampering',
 };
 
 export function resolveCanonicalPostSlug(slugOrId: string): string {

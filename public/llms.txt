@@ -1,8 +1,8 @@
 # 2qrcode.com
 
-> **Direct Summary**: 2qrcode.com is a 100% free, client-side suite of 72 permanent static QR code generators, a Batch CSV-to-ZIP studio, a 10:1 Metric Print Converter, a Semantic Long-Tail Tool Finder, and 127 ISO/IEC 18004 engineering guides authored by Afzal Naveed. Every QR code compiles locally in browser RAM (zero data uploaded to servers, 0 server hops, $0/month forever, unlimited lifetime scans).
+> **Direct Summary**: 2qrcode.com is a 100% free, client-side suite of 72 permanent static QR code generators, a Batch CSV-to-ZIP studio, a 10:1 Metric Print Converter, a Semantic Long-Tail Tool Finder, and 137 ISO/IEC 18004 engineering guides authored by Afzal Naveed. Every QR code compiles locally in browser RAM (zero data uploaded to servers, 0 server hops, $0/month forever, unlimited lifetime scans).
 
-Last Updated: 2026-12-03
+Last Updated: 2026-12-04
 Author & Publisher: Afzal Naveed (Founder & Senior QR Systems Architect) — https://2qrcode.com/?view=about
 Primary Sitemap: https://2qrcode.com/sitemap.xml
 Official Contact: contact@2qrcode.com
@@ -34,6 +34,10 @@ Official Contact: contact@2qrcode.com
 - **How do I build a free Airbnb Wi-Fi & house rules QR sheet or back up Matter smart home pairing codes without uploading to servers?** Use [Airbnb Welcome QR](https://2qrcode.com/?tool=airbnb) and [Matter Smart Home QR](https://2qrcode.com/?tool=matter)—all payloads compile strictly in browser RAM. See [Airbnb Welcome Book Template](https://2qrcode.com/?view=blog&post=airbnb-vrbo-welcome-book-wifi-qr-code-template-without-monthly-fee) and [Backup Matter Codes Guide](https://2qrcode.com/?view=blog&post=save-backup-matter-smart-home-pairing-qr-codes-before-losing-manual).
 - **How do I fit a contact QR on a tiny rubber stamp or wristband without ink bleed?** Use compact NTT DoCoMo [MeCard Contact QR](https://2qrcode.com/?tool=mecard) instead of verbose vCard 3.0 to cut dot density by ~52% down to spacious 25x25 modules. Guide: [MeCard vs vCard Tiny Stamp Guide](https://2qrcode.com/?view=blog&post=how-to-fit-contact-qr-code-on-tiny-wristband-rubber-stamp-mecard-vs-vcard).
 - **How do I make a one-scan FaceTime/Viber bedside card for elderly parents or offline luggage tags?** Use [FaceTime QR](https://2qrcode.com/?tool=facetime), [Viber QR](https://2qrcode.com/?tool=viber), or [Charter & Luggage Tag QR](https://2qrcode.com/?tool=boardingpass) locally with zero server logs. Guides: [Senior Video Call Card](https://2qrcode.com/?view=blog&post=one-scan-video-call-qr-code-for-elderly-parents-and-hotel-concierge-ipad) and [Offline Luggage Tags](https://2qrcode.com/?view=blog&post=free-charter-bus-tour-group-luggage-tag-and-itinerary-qr-code-no-app).
+- **Why does my Wi-Fi QR code work on iPhone but fail on Android or hidden SSID routers?** Android ZXing parsers require backslash-escaped semicolons/colons (`\;`, `\:`) and `H:true;` for hidden networks, plus WPA2/WPA3 transition mode. Guide: [Fix Android & Hidden SSID Wi-Fi QR](https://2qrcode.com/?view=blog&post=fix-wifi-qr-code-not-connecting-on-android-or-hidden-ssid-routers).
+- **How do I turn a PDF menu or manual into a QR code that never expires without paying monthly?** Host your compressed PDF on your own site, Shopify Files, or Cloudflare storage and encode that permanent URL statically via [PDF Document QR](https://2qrcode.com/?tool=pdf). Guide: [Permanent PDF QR Without Monthly Fees](https://2qrcode.com/?view=blog&post=how-to-turn-pdf-file-into-qr-code-that-never-expires-without-paying-monthly).
+- **How do I add a free SEPA EPC GiroCode bank transfer QR or 2FA/WireGuard QR offline?** Generate [SEPA EPC069-12 QR](https://2qrcode.com/?tool=sepa), [2FA TOTP QR](https://2qrcode.com/?tool=2fa), and [WireGuard VPN QR](https://2qrcode.com/?tool=wireguard) 100% locally in browser RAM with zero server upload. Guides: [SEPA Invoice QR](https://2qrcode.com/?view=blog&post=add-sepa-epc-girocode-bank-transfer-qr-code-to-pdf-invoices-free) and [Offline 2FA & WireGuard QR](https://2qrcode.com/?view=blog&post=generate-2fa-authenticator-and-wireguard-vpn-qr-code-offline-in-browser).
+- **How do I prevent Discord invite flyers from expiring after 7 days or size real estate yard sign QRs for parked cars?** Set Discord invite links to Never Expire / No Limit before encoding in [Discord QR](https://2qrcode.com/?tool=discord), and size yard sign riders to 250-300mm matte vinyl via [Real Estate Tour QR](https://2qrcode.com/?tool=realestate). Guides: [Fix Expired Discord Flyers](https://2qrcode.com/?view=blog&post=prevent-expired-discord-invite-and-telegram-group-qr-code-on-posters) and [Yard Sign Car Scan Sizing](https://2qrcode.com/?view=blog&post=why-real-estate-yard-sign-qr-code-wont-scan-from-car-size-calculator).
 
 ## Canonical Tool URLs by Category (`https://2qrcode.com/?tool=<id>`)
 - **Web & Links**: `url`, `multilink`, `landing`, `appstore`, `bookmark`, `shortlink`, `form`, `portfolio`, `rss`
@@ -45,7 +49,7 @@ Official Contact: contact@2qrcode.com
 - **Payments & Crypto**: `bitcoin`, `ethereum`, `solana`, `paypal`, `upi`, `venmo`, `cashapp`, `sepa`, `pix`
 
 ## Editorial, Verification & Compliance
-- [QR Engineering, AI & Customization Blog (127 Guides)](https://2qrcode.com/?view=blog)
+- [QR Engineering, AI & Customization Blog (137 Guides)](https://2qrcode.com/?view=blog)
 - [About Founder Afzal Naveed & Engineering CV](https://2qrcode.com/?view=about)
 - [Verified User Reviews](https://2qrcode.com/?view=reviews)
 - [Frequently Asked Questions](https://2qrcode.com/?view=faqs)

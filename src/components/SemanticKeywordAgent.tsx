@@ -42,6 +42,10 @@ const EXAMPLE_PROBLEMS = [
   'how to backup matter smart home setup qr code before throwing away manual',
   'how to make smallest contact qr code for rubber stamp or lanyard badge',
   'easy facetime or viber video call qr code for elderly parents zero typing',
+  'wifi qr code connects on iphone but not android hidden ssid fix',
+  'how to make a qr code for a pdf file free that never expires',
+  'how to generate 2fa totp authenticator and wireguard vpn qr code offline without cloud',
+  'how to add sepa epc girocode payment qr code to pdf invoice free',
 ];
 
 const INTENT_LABELS: { id: 'all' | SearchIntentType; label: string }[] = [
@@ -117,7 +121,7 @@ export default function SemanticKeywordAgent({
           Find the exact QR tool for any search intent
         </h1>
         <p className="text-sm sm:text-base text-stone-700 leading-relaxed">
-          Describe a real-world business problem, troubleshooting symptom, or search phrase in plain language. This semantic agent maps natural queries across 72 specialized static QR generators, 4 studio workspaces, and 127 technical guides—and exports clean FAQ Schema snippets for search and AI crawlers.
+          Describe a real-world business problem, troubleshooting symptom, or search phrase in plain language. This semantic agent maps natural queries across 72 specialized static QR generators, 4 studio workspaces, and 137 technical guides—and exports clean FAQ Schema snippets for search and AI crawlers.
         </p>
         <div className="p-4 rounded-2xl bg-[#FFFDF9]/95 border border-[#DFC7A0] text-xs sm:text-sm text-stone-800 leading-relaxed">
           <strong>Direct Answer:</strong> Enter any real-world workflow (such as restaurant menus, CSV shelf barcodes, or HIPAA-safe patient intake) to instantly match the exact $0/month ISO/IEC 18004:2024 static QR generator and copy ready-to-use Schema.org FAQ JSON-LD markup.
@@ -130,7 +134,7 @@ export default function SemanticKeywordAgent({
           <span aria-hidden="true">&middot;</span>
           <span className="inline-flex items-center gap-1 font-medium">
             <Calendar className="w-3.5 h-3.5 text-amber-800" aria-hidden="true" />
-            Last Updated: December 3, 2026
+            Last Updated: December 4, 2026
           </span>
         </div>
 
