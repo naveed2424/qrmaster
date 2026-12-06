@@ -1,4 +1,4 @@
-// Canonical slug lookup and legacy slug aliasing for all 137 blog posts.
+// Canonical slug lookup and legacy slug aliasing for all 147 blog posts.
 // Kept lightweight (~4 KB) so App.tsx, GeneratorToolPage.tsx, and BlogSection.tsx
 // can normalize URLs and <a href> links without pulling the full article corpus into main chunks.
 
@@ -156,6 +156,16 @@ export const POST_ID_TO_SLUG: Record<string, string> = {
   'post-135': 'why-real-estate-yard-sign-qr-code-wont-scan-from-car-size-calculator',
   'post-136': 'free-wedding-rsvp-and-guest-photo-upload-qr-code-without-paid-apps',
   'post-137': 'safe-bitcoin-usdc-solana-and-upi-counter-payment-qr-code-no-tampering',
+  'post-138': 'how-to-fit-long-url-onto-tiny-product-label-qr-code-without-scanning-errors',
+  'post-139': 'put-interactive-portfolio-and-linkedin-qr-code-on-printed-resume-size-guide',
+  'post-140': 'prefilled-warranty-email-and-emergency-tap-to-call-qr-sticker-for-service-vans',
+  'post-141': 'turn-closed-storefront-glass-door-into-24-7-booking-and-hours-qr-hub-free',
+  'post-142': 'salon-mirror-and-mailer-box-instagram-tiktok-qr-code-to-grow-local-followers',
+  'post-143': 'boutique-hotel-room-key-folder-concierge-and-viber-desk-qr-card-free',
+  'post-144': 'offline-asset-tag-serial-number-and-software-license-clipboard-qr-stickers',
+  'post-145': 'share-class-syllabus-and-workshop-slides-via-bookmark-qr-poster-no-signup',
+  'post-146': 'weatherproof-delivery-bag-pix-payment-and-whatsapp-reorder-qr-sticker',
+  'post-147': 'modular-craft-booth-and-bridal-expo-social-qr-tiles-pinterest-facebook-twitch',
 };
 
 export function resolveCanonicalPostSlug(slugOrId: string): string {
