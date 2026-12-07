@@ -20,7 +20,7 @@ jobs:
           node-version: '22'
 
       - name: Install dependencies
-        run: npm install
+        run: npm install --legacy-peer-deps
 
       - name: Build production bundle
         run: npm run build
@@ -34,6 +34,7 @@ jobs:
           protocol: ${{ vars.FTP_PROTOCOL || 'ftps' }}
           port: 21
           security: loose
+          timeout: 60000
           local-dir: ./dist/
           server-dir: ${{ vars.FTP_SERVER_DIR || './' }}
           exclude: |
