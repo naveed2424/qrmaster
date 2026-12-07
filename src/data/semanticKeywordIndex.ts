@@ -899,4 +899,38 @@ export const SEMANTIC_KEYWORD_CLUSTERS: SemanticKeywordCluster[] = [
       'indie game convention booth twitch stream and x twitter qr stand',
     ],
   },
+  {
+    id: 'kw-matter-breaker-binder',
+    query: 'how to make an electrical breaker box and smart home matter qr binder for guests or buyers',
+    intent: 'privacy-offline',
+    targetType: 'tool',
+    targetId: 'matter',
+    targetLabel: 'Matter Smart Home, Breaker & Wi-Fi QR',
+    category: 'tech',
+    recommendedPostId: 'post-148',
+    answerHook:
+      'Laminate an offline breaker-door QR sheet pairing 30mm Matter commissioning codes, Plain Text circuit maps, and guest Wi-Fi logins strictly in browser RAM so homebuyers never unscrew wall plates.',
+    relatedLongTails: [
+      'transfer matter smart home switches to new homeowner qr binder',
+      'circuit breaker panel pdf schematic and wifi fallback qr sticker inside door',
+      'offline smart home device backup plaintext recovery sheet qr',
+    ],
+  },
+  {
+    id: 'kw-repair-bay-facetime-video',
+    query: 'free auto mechanic repair bay inspection video and facetime customer approval qr tag',
+    intent: 'commercial',
+    targetType: 'tool',
+    targetId: 'facetime',
+    targetLabel: 'Inspection Video, FaceTime, Skype & MeCard QR',
+    category: 'business',
+    recommendedPostId: 'post-149',
+    answerHook:
+      'Tag service tickets and 18mm key fobs with static Video Walkthrough, 1-tap FaceTime/Skype live lift check, and compact MeCard contact QRs at $0/month instead of $200/month DVI software.',
+    relatedLongTails: [
+      'avoid expensive digital vehicle inspection software monthly fees qr',
+      'instant facetime or skype live lift inspection qr sticker for repair desk',
+      'tiny keyfob technician contact tag mecard qr under 18mm',
+    ],
+  },
 ];

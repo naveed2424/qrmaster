@@ -302,7 +302,7 @@ export default function App() {
     const robotsEl = document.querySelector('meta[name="robots"]');
     if (isNotFound) {
       const notFoundTitle = 'Page Not Found (404) | 2qrcode.com';
-      const notFoundDesc = 'The requested page could not be found. Browse 72 free QR code generators and 147 guides on 2qrcode.com.';
+      const notFoundDesc = 'The requested page could not be found. Browse 72 free QR code generators and 149 guides on 2qrcode.com.';
       const selfUrl = `https://2qrcode.com${window.location.pathname}${window.location.search}`;
       document.title = notFoundTitle;
       if (robotsEl) robotsEl.setAttribute('content', 'noindex, follow');
@@ -386,9 +386,9 @@ export default function App() {
         canonical: 'https://2qrcode.com/?view=converter',
       },
       blog: {
-        title: '147 Free QR Troubleshooting, Print & Privacy Guides | 2qrcode.com',
+        title: '149 Free QR Troubleshooting, Print & Privacy Guides | 2qrcode.com',
         description:
-          '147 step-by-step guides on fixing broken QR scans, offline Wi-Fi/2FA/SEPA setups, PDF QR hosting without monthly fees, and 300 DPI print math.',
+          '149 step-by-step guides on fixing broken QR scans, offline Wi-Fi/2FA/SEPA setups, PDF QR hosting without monthly fees, and 300 DPI print math.',
         canonical: 'https://2qrcode.com/?view=blog',
       },
       reviews: {
@@ -436,7 +436,7 @@ export default function App() {
       agent: {
         title: 'Find the Right Free QR Tool for Any Problem — Semantic Finder | 2qrcode.com',
         description:
-          'Match any business problem or long-tail query across 72 free browser-local QR generators, 4 studio workspaces, and 147 workflow guides.',
+          'Match any business problem or long-tail query across 72 free browser-local QR generators, 4 studio workspaces, and 149 workflow guides.',
         canonical: 'https://2qrcode.com/?view=agent',
       },
     };
@@ -493,7 +493,7 @@ export default function App() {
                 This QR page does not exist
               </h1>
               <p className="text-sm text-stone-700 max-w-xl mx-auto leading-relaxed">
-                The requested URL could not be found on 2qrcode.com. Explore our 72 free static QR code generators, batch CSV studio, or 147 technical guides below.
+                The requested URL could not be found on 2qrcode.com. Explore our 72 free static QR code generators, batch CSV studio, or 149 technical guides below.
               </p>
               <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
                 <button
@@ -508,7 +508,7 @@ export default function App() {
                   onClick={() => handleNavigate('blog')}
                   className="px-5 py-2.5 bg-[#FBF2E3] hover:bg-[#F4E3C8] text-stone-900 border border-[#DFC7A0] font-bold rounded-xl text-xs cursor-pointer"
                 >
-                  Read All 147 Guides
+                  Read All 149 Guides
                 </button>
               </div>
             </div>
