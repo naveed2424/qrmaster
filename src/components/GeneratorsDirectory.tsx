@@ -73,7 +73,7 @@ import { TRANSLATIONS } from '../data/translations';
 import AdSenseUnit from './AdSenseUnit';
 import fallbackPortrait from '../assets/images/founder_portrait_polished_1794521132031.jpg';
 
-const FOUNDER_PORTRAIT = '/assets/aistudio/Portrait_professionnel_dans_un_bureau_moderne_7ddf5c42.png';
+const FOUNDER_PORTRAIT = '/assets/aistudio/Portrait_professionnel_au_bureau_parisien_2e8850fa.png';
 
 interface GeneratorsDirectoryProps {
   generators: QRGeneratorTool[];

@@ -68,16 +68,16 @@ export default function ToolReviewsPanel({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[#E6D0AC]">
         <div>
           <span className="text-xs font-extrabold uppercase tracking-wider text-amber-800">
-            Verified User Reviews
+            Workflow Feedback &amp; Notes
           </span>
           <h2 className="text-xl sm:text-2xl font-extrabold text-stone-900 mt-1">
-            What do verified users say about <span className="text-gold-gradient">{toolName}</span>?
+            Practical feedback on <span className="text-gold-gradient">{toolName}</span>
           </h2>
           <p className="text-xs text-stone-600 mt-1">
-            Moderated by <strong>Afzal Naveed</strong> &middot; Updated Dec 2, 2026
+            Curated by <strong>Afzal Naveed</strong> &middot; Updated Dec 15, 2026
           </p>
           <p className="text-xs sm:text-sm text-stone-700 mt-2 leading-relaxed max-w-2xl">
-            <strong>Direct Answer:</strong> Real businesses and creators rate the {toolName} static generator {baseRating.toFixed(1)} out of 5.0 across {(baseRatingCount + userAddedCount).toLocaleString()} verified reviews, praising instant browser rendering and permanent $0/month scan reliability.
+            <strong>Direct Answer:</strong> Example small-business use notes and local browser feedback for the {toolName} static generator, stored purely in your browser without third-party review brokers.
           </p>
         </div>
 
@@ -89,7 +89,7 @@ export default function ToolReviewsPanel({
               <span className="text-xs text-stone-600">/ 5.0</span>
             </div>
             <div className="text-[11px] font-medium text-stone-700">
-              {(baseRatingCount + userAddedCount).toLocaleString()} verified ratings
+              {reviews.length} displayed {userAddedCount > 0 ? `(${userAddedCount} local)` : 'examples'}
             </div>
           </div>
         </div>

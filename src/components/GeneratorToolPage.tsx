@@ -35,7 +35,6 @@ import QRStudio from './QRStudio';
 import ToolReviewsPanel from './ToolReviewsPanel';
 import { TRANSLATIONS } from '../data/translations';
 import { getToolTechnicalProfile } from '../data/toolExtendedProfiles';
-import { getToolPageReviews } from '../data/toolReviews';
 import { resolveCanonicalPostSlug } from '../data/postSlugMap';
 import {
   buildToolSharePermalink,
@@ -44,7 +43,7 @@ import {
 } from '../utils/sharePermalink';
 import fallbackPortrait from '../assets/images/founder_portrait_polished_1794521132031.jpg';
 
-const FOUNDER_PORTRAIT = '/assets/aistudio/Portrait_professionnel_dans_un_bureau_moderne_7ddf5c42.png';
+const FOUNDER_PORTRAIT = '/assets/aistudio/Portrait_professionnel_au_bureau_parisien_2e8850fa.png';
 
 function upsertToolMeta(attrName: 'name' | 'property', attrValue: string, content: string) {
   let el = document.querySelector(`meta[${attrName}="${attrValue}"]`) as HTMLMetaElement | null;
@@ -201,47 +200,22 @@ export default function GeneratorToolPage({
       ? [seoGuide.primaryKeyword, ...seoGuide.longTailKeywords].join(', ')
       : `${tool.name} qr code generator, ${techProfile.protocolStandard}, free static ${tool.id} qr code, 2qrcode.com`;
 
-    const toolReviews = getToolPageReviews(
-      tool.id,
-      tool.name,
-      tool.guide.whereToUse,
-      profitRoles
-    );
-
     upsertToolMeta('name', 'keywords', keywordsStr);
     upsertToolMeta('name', 'author', seoGuide?.author || 'Afzal Naveed');
 
     const graph: Record<string, unknown>[] = [
       {
         '@type': 'SoftwareApplication',
-        name: `${tool.name} QR Code Generator`,
+        name: `2QRCode – ${tool.name} QR Code Generator`,
         url: toolUrl,
         applicationCategory: 'UtilitiesApplication',
-        operatingSystem: 'All',
+        operatingSystem: 'Web',
         description: seoGuide?.metaDescription || techProfile.metaDescription || tool.detailedDescription,
         offers: {
           '@type': 'Offer',
           price: '0',
           priceCurrency: 'USD',
         },
-        aggregateRating: {
-          '@type': 'AggregateRating',
-          ratingValue: tool.rating.toFixed(1),
-          ratingCount: tool.ratingCount,
-          bestRating: '5',
-          worstRating: '1',
-        },
-        review: toolReviews.slice(0, 3).map((rev) => ({
-          '@type': 'Review',
-          author: { '@type': 'Person', name: rev.author },
-          reviewRating: {
-            '@type': 'Rating',
-            ratingValue: String(rev.rating),
-            bestRating: '5',
-            worstRating: '1',
-          },
-          reviewBody: rev.comment,
-        })),
       },
       {
         '@type': 'HowTo',
@@ -287,7 +261,7 @@ export default function GeneratorToolPage({
         wordCount: guideWordCount,
         keywords: keywordsStr,
         datePublished: '2026-11-19',
-        dateModified: '2026-12-07',
+        dateModified: '2026-12-15',
         author: {
           '@type': 'Person',
           name: seoGuide.author,
@@ -919,6 +893,27 @@ export default function GeneratorToolPage({
               </tbody>
             </table>
           </div>
+        </div>
+
+        {/* Honest Technical Scope & Limitations */}
+        <div className="p-4 sm:p-5 rounded-2xl bg-[#FBF2E3]/90 border border-[#DFC7A0] space-y-2 text-xs text-stone-700 leading-relaxed">
+          <h3 className="font-extrabold text-amber-950 text-sm">
+            How It Works &amp; Honest Technical Limitations ({tool.name})
+          </h3>
+          <ul className="list-disc pl-5 space-y-1">
+            <li>
+              <strong>Static Payload Permanence:</strong> 2qrcode.com compiles your {tool.name} data directly into geometric ISO/IEC 18004 modules locally inside browser RAM. Once printed, encoded text or URLs cannot be edited unless the link points to a page you control on your own domain.
+            </li>
+            <li>
+              <strong>Online vs. Offline Reachability:</strong> Every code decodes offline on smartphone cameras, but web-hosted destinations (<code className="font-mono">https://</code>, online menus, videos, forms) require active internet access on the scanner&apos;s device to open.
+            </li>
+            <li>
+              <strong>No Proprietary Analytics Dashboard:</strong> Because 2qrcode.com uses zero redirect servers or scan trackers, add standard Google Analytics UTM tags to web URLs if you wish to measure traffic.
+            </li>
+            <li>
+              <strong>Print Size &amp; Contrast Rules:</strong> Maintain at least a 4-module Quiet Zone, &ge; 4:1 color contrast, and test a 100%-scale paper proof ({techProfile.minPrintSize}) before mass printing.
+            </li>
+          </ul>
         </div>
       </section>
 

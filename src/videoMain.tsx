@@ -23,7 +23,7 @@ function VideoApp() {
             <a
               href="https://2qrcode.com/"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="text-xs font-extrabold text-stone-950 bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 border border-amber-700/25 px-3.5 py-1.5 rounded-xl shadow-xs hover:scale-105 transition-transform"
             >
               Open Site &rarr;

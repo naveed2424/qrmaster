@@ -1015,7 +1015,7 @@ Create your free QR code right now at https://2qrcode.com/ 🚀
                       <a
                         href="https://2qrcode.com/"
                         target="_blank"
-                        rel="noreferrer"
+                        rel="noopener noreferrer"
                         className="block px-4 py-3 bg-gradient-to-r from-amber-400 via-yellow-500 to-amber-600 text-black font-black text-xs rounded-xl shadow-[0_0_20px_rgba(245,158,11,0.5)] uppercase tracking-wider hover:scale-105 transition-transform"
                       >
                         Launch https://2qrcode.com/
@@ -1040,7 +1040,7 @@ Create your free QR code right now at https://2qrcode.com/ 🚀
                 <a
                   href="https://2qrcode.com/"
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   onClick={() => playSoundEffect('chime')}
                   className="flex items-center justify-between p-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-500 text-black font-black text-xs shadow-[0_0_20px_rgba(251,191,36,0.4)] hover:scale-102 transition-all cursor-pointer group"
                 >
@@ -1280,7 +1280,7 @@ Create your free QR code right now at https://2qrcode.com/ 🚀
               <a
                 href="https://2qrcode.com/"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="px-3.5 py-1.5 bg-white border border-amber-700/40 text-amber-900 rounded-xl font-bold hover:bg-amber-400 hover:text-stone-950 transition-colors"
               >
                 Test Link &rarr;

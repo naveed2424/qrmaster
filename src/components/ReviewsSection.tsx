@@ -119,48 +119,30 @@ export default function ReviewsSection() {
     const graph = [
       {
         '@type': 'SoftwareApplication',
-        name: '2qrcode.com Free Static QR Code Studio',
+        name: '2QRCode',
         url: 'https://2qrcode.com/?view=reviews',
         applicationCategory: 'UtilitiesApplication',
-        operatingSystem: 'All',
+        operatingSystem: 'Web',
         offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-        aggregateRating: {
-          '@type': 'AggregateRating',
-          ratingValue: avgRating,
-          ratingCount: reviews.length + 8420,
-          bestRating: '5',
-          worstRating: '1',
-        },
-        review: reviews.slice(0, 5).map((r) => ({
-          '@type': 'Review',
-          author: { '@type': 'Person', name: r.author },
-          reviewRating: {
-            '@type': 'Rating',
-            ratingValue: String(r.rating),
-            bestRating: '5',
-            worstRating: '1',
-          },
-          reviewBody: r.comment,
-        })),
       },
       {
         '@type': ['Article', 'TechArticle'],
         mainEntityOfPage: { '@type': 'WebPage', '@id': 'https://2qrcode.com/?view=reviews' },
-        headline: 'Verified Business & Creator Reviews of 2qrcode.com Static QR Generators',
+        headline: 'Small Business & Creator Workflow Feedback for 2QRCode Static QR Generators',
         datePublished: '2026-11-19',
-        dateModified: '2026-12-02',
+        dateModified: '2026-12-15',
         author: { '@type': 'Person', name: 'Afzal Naveed', url: 'https://2qrcode.com/?view=about' },
-        publisher: { '@type': 'Organization', name: '2qrcode.com', url: 'https://2qrcode.com/' },
+        publisher: { '@type': 'Organization', name: '2QRCode', url: 'https://2qrcode.com/' },
       },
       {
         '@type': 'FAQPage',
         mainEntity: [
           {
             '@type': 'Question',
-            name: 'How highly rated is 2qrcode.com among small businesses and print designers?',
+            name: 'Why do small businesses and print designers use 2qrcode.com?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: `2qrcode.com maintains a ${avgRating}/5.0 rating across ${(reviews.length + 8420).toLocaleString()} verified user ratings, praised for zero subscription traps, 300 DPI vector SVG exports, and instant browser rendering.`,
+              text: '2qrcode.com generates permanent static ISO/IEC 18004 QR codes locally in browser RAM with SVG, PDF, PNG, and WebP exports at $0 cost and no required signup or redirect subscription.',
             },
           },
         ],
@@ -175,7 +157,7 @@ export default function ReviewsSection() {
     return () => {
       document.getElementById('reviews-structured-data')?.remove();
     };
-  }, [avgRating, reviews]);
+  }, []);
 
   return (
     <div className="max-w-6xl mx-auto py-12 px-4 space-y-12">
@@ -183,23 +165,23 @@ export default function ReviewsSection() {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8 border-b border-[#DFC7A0]">
         <div className="space-y-2 max-w-3xl">
           <span className="text-xs font-extrabold uppercase tracking-wider text-amber-800">
-            Real Community Feedback
+            Workflow Feedback &amp; Examples
           </span>
           <h1 className="text-3xl font-extrabold tracking-tight text-stone-900 mt-1">
-            Loved by <span className="text-gold-gradient">Small Businesses, Cafes & Creators</span>
+            Built for <span className="text-gold-gradient">Small Businesses, Cafes & Creators</span>
           </h1>
           <p className="text-xs sm:text-sm text-stone-700 leading-relaxed">
-            <strong>Direct Answer:</strong> Across {(reviews.length + 8420).toLocaleString()} verified community ratings, businesses score 2qrcode.com {avgRating}/5.0 for delivering 72 permanent, non-expiring ISO/IEC 18004:2024 static QR tools at $0/month.
+            <strong>Direct Answer:</strong> Browse illustrative small-business workflow stories and leave your own feedback locally in your browser—every tool on 2qrcode.com compiles ISO/IEC 18004 static QR matrices at $0/month without account lockouts.
           </p>
           <div className="flex flex-wrap items-center gap-3 text-xs text-stone-600 pt-1">
             <span className="inline-flex items-center gap-1 font-semibold text-emerald-900">
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-700" aria-hidden="true" />
-              Moderated by Afzal Naveed
+              Curated by Afzal Naveed
             </span>
             <span aria-hidden="true">&middot;</span>
             <span className="inline-flex items-center gap-1 font-medium">
               <Calendar className="w-3.5 h-3.5 text-amber-800" aria-hidden="true" />
-              Last Updated: December 2, 2026
+              Last Updated: December 15, 2026
             </span>
           </div>
         </div>
@@ -214,7 +196,7 @@ export default function ReviewsSection() {
               <span className="text-xs text-stone-600">/ 5.0</span>
             </div>
             <p className="text-xs font-medium text-stone-600">
-              Based on {reviews.length + 8420} verified ratings
+              Across {reviews.length} displayed browser entries
             </p>
           </div>
         </div>
@@ -224,7 +206,7 @@ export default function ReviewsSection() {
         {/* Reviews List (8 cols) */}
         <div className="lg:col-span-8 space-y-4">
           <h2 className="text-base font-extrabold text-stone-900">
-            What Do Real Businesses &amp; Creators Say About 2qrcode.com?
+            Illustrative Business &amp; Creator Workflows on 2qrcode.com
           </h2>
 
           <div className="space-y-4">
@@ -240,7 +222,7 @@ export default function ReviewsSection() {
                       {rev.verified && (
                         <span className="inline-flex items-center gap-1 text-[11px] font-bold text-amber-800">
                           <CheckCircle className="w-3 h-3 text-amber-700" />
-                          Verified User
+                          {rev.id.startsWith('rev-') && rev.date === 'Just now' ? 'Saved Locally' : 'Example Case'}
                         </span>
                       )}
                     </div>

@@ -67,14 +67,14 @@ export default function LegalPages({ page, onNavigate }: LegalPagesProps) {
             </div>
             <h1 className="text-3xl font-extrabold text-stone-900">Privacy Policy</h1>
             <p className="text-xs text-stone-600 font-mono">
-              Effective Date: November 27, 2026 · Publisher: Afzal Naveed · https://2qrcode.com
+              Effective Date: December 15, 2026 · Publisher: Afzal Naveed · https://2qrcode.com
             </p>
           </div>
 
           <section className="space-y-2">
             <h2 className="text-lg font-bold text-amber-900">1. Client-Side QR Generation &amp; Zero Payload Storage</h2>
             <p>
-              At <strong>2qrcode.com</strong>, your privacy is built into our architecture. All 70+ individual QR generators and our Batch CSV QR Code Generator compile QR code matrices directly inside your local web browser using HTML5 Canvas and vector SVG. Website URLs, Wi-Fi network passwords, vCard contact details, 2FA TOTP secrets, cryptocurrency wallet addresses, and uploaded CSV spreadsheets are never uploaded to, logged on, or stored by our servers.
+              At <strong>2qrcode.com</strong>, your privacy is built into our architecture. All 72 individual QR generators and our Batch CSV QR Code Generator compile QR code matrices directly inside your local web browser using HTML5 Canvas and vector SVG. Website URLs, Wi-Fi network passwords, vCard contact details, 2FA TOTP secrets, cryptocurrency wallet addresses, and uploaded CSV spreadsheets are never uploaded to, logged on, or stored by our servers. If you manually switch the optional interface language selector away from English, only generic UI navigation labels (never your QR form inputs or generated payloads) may be translated through public translation APIs.
             </p>
           </section>
 
@@ -173,7 +173,7 @@ export default function LegalPages({ page, onNavigate }: LegalPagesProps) {
             </div>
             <h1 className="text-3xl font-extrabold text-stone-900">Cookie &amp; Advertising Policy</h1>
             <p className="text-xs text-stone-600 font-mono">
-              Updated: November 27, 2026 · AdSense ID: ca-pub-8358033803354457
+              Updated: December 15, 2026 · AdSense ID: ca-pub-8358033803354457
             </p>
           </div>
 
@@ -234,7 +234,7 @@ export default function LegalPages({ page, onNavigate }: LegalPagesProps) {
             </div>
             <h1 className="text-3xl font-extrabold text-stone-900">Terms of Service &amp; Disclaimer</h1>
             <p className="text-xs text-stone-600 font-mono">
-              Last Updated: November 27, 2026 · Publisher: Afzal Naveed (2qrcode.com)
+              Last Updated: December 15, 2026 · Publisher: Afzal Naveed (2qrcode.com)
             </p>
           </div>
 

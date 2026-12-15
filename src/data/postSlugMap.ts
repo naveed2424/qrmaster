@@ -1,4 +1,4 @@
-// Canonical slug lookup and legacy slug aliasing for all 149 blog posts.
+// Canonical slug lookup and legacy slug aliasing for all 159 blog posts.
 // Kept lightweight (~4 KB) so App.tsx, GeneratorToolPage.tsx, and BlogSection.tsx
 // can normalize URLs and <a href> links without pulling the full article corpus into main chunks.
 
@@ -168,6 +168,16 @@ export const POST_ID_TO_SLUG: Record<string, string> = {
   'post-147': 'modular-craft-booth-and-bridal-expo-social-qr-tiles-pinterest-facebook-twitch',
   'post-148': 'matter-smart-home-guest-and-electrician-panel-qr-binder-without-cloud-app',
   'post-149': 'auto-repair-bay-inspection-video-and-facetime-approval-qr-tag-no-monthly-fee',
+  'post-150': 'what-is-a-qr-code-and-how-static-url-qr-codes-work',
+  'post-151': 'how-to-test-qr-code-before-printing-1000-copies-checklist',
+  'post-152': 'qr-code-security-risks-quishing-and-browser-local-privacy-guide',
+  'post-153': 'best-qr-code-format-for-app-downloads-multi-link-inserts-and-manuals',
+  'post-154': 'free-cafe-wifi-and-digital-menu-qr-codes-step-by-step-guide',
+  'post-155': 'feedback-survey-and-patient-intake-form-qr-codes-free-guide',
+  'post-156': 'whatsapp-chat-and-mailto-email-qr-codes-for-customer-support-packaging',
+  'post-157': 'trade-show-landing-page-multilink-and-portfolio-qr-badges-guide',
+  'post-158': 'instagram-short-link-and-mailer-box-qr-stickers-for-ecommerce',
+  'post-159': 'bookmark-handbook-gps-location-and-batch-csv-qr-operations-guide',
 };
 
 export function resolveCanonicalPostSlug(slugOrId: string): string {

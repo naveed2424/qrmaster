@@ -11,7 +11,6 @@ import {
   Smartphone,
 } from 'lucide-react';
 import { getWorkspaceProfile } from '../data/toolExtendedProfiles';
-import { getToolPageReviews } from '../data/toolReviews';
 import ToolReviewsPanel from './ToolReviewsPanel';
 
 interface WorkspaceToolDetailsProps {
@@ -31,40 +30,21 @@ export default function WorkspaceToolDetails({
   const [expandedFaqIndex, setExpandedFaqIndex] = useState<number | null>(0);
   const canonicalUrl = `https://2qrcode.com/?view=${workspaceId}`;
 
-  // Inject SoftwareApplication + FAQPage + Review Schema.org JSON-LD for workspace tools
+  // Inject SoftwareApplication + FAQPage + TechArticle Schema.org JSON-LD for workspace tools
   useEffect(() => {
-    const reviews = getToolPageReviews(workspaceId, toolName);
     const graph = [
       {
         '@type': 'SoftwareApplication',
-        name: `${toolName} | 2qrcode.com`,
+        name: `2QRCode – ${toolName}`,
         url: canonicalUrl,
         applicationCategory: 'UtilitiesApplication',
-        operatingSystem: 'All',
+        operatingSystem: 'Web',
         description: profile.metaDescription,
         offers: {
           '@type': 'Offer',
           price: '0',
           priceCurrency: 'USD',
         },
-        aggregateRating: {
-          '@type': 'AggregateRating',
-          ratingValue: baseRating.toFixed(1),
-          ratingCount: baseRatingCount,
-          bestRating: '5',
-          worstRating: '1',
-        },
-        review: reviews.slice(0, 3).map((r) => ({
-          '@type': 'Review',
-          author: { '@type': 'Person', name: r.author },
-          reviewRating: {
-            '@type': 'Rating',
-            ratingValue: String(r.rating),
-            bestRating: '5',
-            worstRating: '1',
-          },
-          reviewBody: r.comment,
-        })),
       },
       {
         '@type': 'FAQPage',
@@ -83,7 +63,7 @@ export default function WorkspaceToolDetails({
         headline: `${toolName}: Protocol Specifications, Print Architecture & Direct Guide`,
         description: profile.metaDescription,
         datePublished: '2026-11-19',
-        dateModified: '2026-12-02',
+        dateModified: '2026-12-15',
         author: {
           '@type': 'Person',
           name: 'Afzal Naveed',
@@ -133,7 +113,7 @@ export default function WorkspaceToolDetails({
               What technical protocol and print size does {toolName} use?
             </h2>
             <p className="text-xs text-stone-600 mt-1">
-              Reviewed by <strong>Afzal Naveed</strong> (Founder &amp; ISO/IEC 18004 Architect) &middot; Updated December 2, 2026
+              Reviewed by <strong>Afzal Naveed</strong> (Founder &amp; ISO/IEC 18004 Architect) &middot; Updated December 15, 2026
             </p>
           </div>
           <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FBF2E3] border border-[#E2CAA4] font-mono text-[11px] font-bold text-amber-900">
@@ -212,6 +192,13 @@ export default function WorkspaceToolDetails({
           </span>
           <span className="text-stone-400" aria-hidden="true">·</span>
           <span className="font-medium">{profile.recommendedEc}</span>
+        </div>
+
+        <div className="p-4 rounded-2xl bg-[#FBF2E3]/90 border border-[#DFC7A0] text-xs text-stone-700 leading-relaxed space-y-1">
+          <div className="font-extrabold text-amber-950">Honest Technical Limitations</div>
+          <p>
+            Static codes compiled here cannot be edited after printing unless pointed to a URL you control, and browser-local generation includes no server-side scan tracking dashboard. Always print a 100%-scale paper proof and test-scan on multiple devices before mass production.
+          </p>
         </div>
       </section>
 

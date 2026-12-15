@@ -1,0 +1,111 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/sitemap.xml"
+  [headers.values]
+    Cache-Control = "no-cache, must-revalidate"
+
+[[headers]]
+  for = "/robots.txt"
+  [headers.values]
+    Cache-Control = "no-cache, must-revalidate"
+
+[[headers]]
+  for = "/llms.txt"
+  [headers.values]
+    Cache-Control = "no-cache, must-revalidate"
+
+# Canonical vanity path redirects matching Apache .htaccess
+[[redirects]]
+  from = "/blog"
+  to = "/?view=blog"
+  status = 301
+
+[[redirects]]
+  from = "/batch"
+  to = "/?view=batch"
+  status = 301
+
+[[redirects]]
+  from = "/customizer"
+  to = "/?view=customizer"
+  status = 301
+
+[[redirects]]
+  from = "/converter"
+  to = "/?view=converter"
+  status = 301
+
+[[redirects]]
+  from = "/agent"
+  to = "/?view=agent"
+  status = 301
+
+[[redirects]]
+  from = "/about"
+  to = "/?view=about"
+  status = 301
+
+[[redirects]]
+  from = "/faqs"
+  to = "/?view=faqs"
+  status = 301
+
+[[redirects]]
+  from = "/reviews"
+  to = "/?view=reviews"
+  status = 301
+
+[[redirects]]
+  from = "/contact"
+  to = "/?view=contact"
+  status = 301
+
+[[redirects]]
+  from = "/privacy"
+  to = "/?view=privacy"
+  status = 301
+
+[[redirects]]
+  from = "/cookies"
+  to = "/?view=cookies"
+  status = 301
+
+[[redirects]]
+  from = "/terms"
+  to = "/?view=terms"
+  status = 301
+
+[[redirects]]
+  from = "/video"
+  to = "/?view=video"
+  status = 301
+
+[[redirects]]
+  from = "/tools/:tool"
+  to = "/?tool=:tool"
+  status = 301
+
+[[redirects]]
+  from = "/tool/:tool"
+  to = "/?tool=:tool"
+  status = 301
+
+# Serve real HTTP 404 for unknown routes instead of soft-404 index.html
+[[redirects]]
+  from = "/*"
+  to = "/404.html"
+  status = 404

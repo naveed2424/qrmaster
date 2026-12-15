@@ -10,6 +10,8 @@
     <meta id="robots-meta" name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
     <meta name="theme-color" content="#F7E7CE" />
     <link id="canonical-link" rel="canonical" href="https://2qrcode.com/" />
+    <link id="hreflang-en" rel="alternate" hreflang="en" href="https://2qrcode.com/" />
+    <link id="hreflang-xdefault" rel="alternate" hreflang="x-default" href="https://2qrcode.com/" />
     <link rel="sitemap" type="application/xml" title="Sitemap" href="https://2qrcode.com/sitemap.xml" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -85,6 +87,8 @@
           var pathname = loc.pathname || '/';
           var params = new URLSearchParams(loc.search || '');
           var canonEl = document.getElementById('canonical-link');
+          var hrefEnEl = document.getElementById('hreflang-en');
+          var hrefXDefEl = document.getElementById('hreflang-xdefault');
           var ogUrlEl = document.getElementById('og-url-meta');
           var robotsEl = document.getElementById('robots-meta');
 
@@ -254,7 +258,17 @@
             'post-146': 'weatherproof-delivery-bag-pix-payment-and-whatsapp-reorder-qr-sticker',
             'post-147': 'modular-craft-booth-and-bridal-expo-social-qr-tiles-pinterest-facebook-twitch',
             'post-148': 'matter-smart-home-guest-and-electrician-panel-qr-binder-without-cloud-app',
-            'post-149': 'auto-repair-bay-inspection-video-and-facetime-approval-qr-tag-no-monthly-fee'
+            'post-149': 'auto-repair-bay-inspection-video-and-facetime-approval-qr-tag-no-monthly-fee',
+            'post-150': 'what-is-a-qr-code-and-how-static-url-qr-codes-work',
+            'post-151': 'how-to-test-qr-code-before-printing-1000-copies-checklist',
+            'post-152': 'qr-code-security-risks-quishing-and-browser-local-privacy-guide',
+            'post-153': 'best-qr-code-format-for-app-downloads-multi-link-inserts-and-manuals',
+            'post-154': 'free-cafe-wifi-and-digital-menu-qr-codes-step-by-step-guide',
+            'post-155': 'feedback-survey-and-patient-intake-form-qr-codes-free-guide',
+            'post-156': 'whatsapp-chat-and-mailto-email-qr-codes-for-customer-support-packaging',
+            'post-157': 'trade-show-landing-page-multilink-and-portfolio-qr-badges-guide',
+            'post-158': 'instagram-short-link-and-mailer-box-qr-stickers-for-ecommerce',
+            'post-159': 'bookmark-handbook-gps-location-and-batch-csv-qr-operations-guide'
           };
           var SLUG_LOOKUP = {};
           for (var pk in POST_ID_SLUGS) SLUG_LOOKUP[POST_ID_SLUGS[pk]] = 1;
@@ -311,6 +325,8 @@
           }
 
           if (canonEl) canonEl.setAttribute('href', canonical);
+          if (hrefEnEl) hrefEnEl.setAttribute('href', canonical);
+          if (hrefXDefEl) hrefXDefEl.setAttribute('href', canonical);
           if (ogUrlEl) ogUrlEl.setAttribute('content', canonical);
           if (robotsEl) robotsEl.setAttribute('content', robotsContent);
         } catch (e) {}
@@ -379,13 +395,13 @@
           }
         },
         {
-          "@type": "WebApplication",
+          "@type": ["WebApplication", "SoftwareApplication"],
           "@id": "https://2qrcode.com/#webapp",
-          "name": "2qrcode.com",
+          "name": "2QRCode",
           "url": "https://2qrcode.com/",
-          "applicationCategory": "DesignApplication",
-          "operatingSystem": "All",
-          "dateModified": "2026-12-07",
+          "applicationCategory": "UtilitiesApplication",
+          "operatingSystem": "Web",
+          "dateModified": "2026-12-15",
           "description": "Free suite of 72 static QR code generators and Batch CSV QR tool with logo upload, custom frame design, 300 DPI SVG/PNG/JPG export, 10:1 print metric converter, and zero sign-up requirement.",
           "featureList": [
             "72 Static ISO/IEC 18004 QR Code Generators",
@@ -412,7 +428,7 @@
           "name": "Afzal Naveed",
           "jobTitle": "Founder & Senior QR Systems Architect",
           "url": "https://2qrcode.com/?view=about",
-          "image": "https://2qrcode.com/assets/aistudio/Portrait_professionnel_dans_un_bureau_moderne_7ddf5c42.png",
+          "image": "https://2qrcode.com/assets/aistudio/Portrait_professionnel_au_bureau_parisien_2e8850fa.png",
           "knowsAbout": [
             "ISO/IEC 18004 QR Codes",
             "GS1 Digital Link 2D Barcodes",
@@ -434,7 +450,7 @@
           "headline": "2qrcode.com Technical Reference: Free Permanent Static QR Code Generation & 2026 Print Benchmarks",
           "description": "Engineering benchmarks comparing pure static ISO/IEC 18004 QR codes against dynamic redirect trackers, plus 10:1 physical print sizing math and error correction specs.",
           "datePublished": "2026-11-19",
-          "dateModified": "2026-12-07",
+          "dateModified": "2026-12-15",
           "author": {
             "@id": "https://2qrcode.com/#founder"
           },
@@ -495,7 +511,7 @@
               <a href="/?view=customizer" class="hover:text-amber-900">Customizer</a>
               <a href="/?view=batch" class="hover:text-amber-900">Batch CSV</a>
               <a href="/?view=converter" class="hover:text-amber-900">Metric Converter</a>
-              <a href="/?view=blog" class="hover:text-amber-900">149 Guides</a>
+              <a href="/?view=blog" class="hover:text-amber-900">159 Guides</a>
               <a href="/?view=agent" class="hover:text-amber-900">Tool Finder</a>
             </nav>
           </div>
@@ -586,13 +602,16 @@
           </section>
 
           <section aria-label="Studio Workspaces & Engineering Guides" class="bg-[#FFFDF9]/90 border border-[#DFC7A0] rounded-2xl p-6 space-y-3 text-xs">
-            <h2 class="text-base font-extrabold text-stone-900">Featured Studio Workspaces &amp; 149 Technical Guides</h2>
+            <h2 class="text-base font-extrabold text-stone-900">Featured Studio Workspaces &amp; 159 Technical Guides</h2>
             <div class="flex flex-wrap gap-3 font-semibold text-stone-800">
               <a href="/?view=customizer">QR Customizer Studio</a>
               <a href="/?view=batch">Bulk CSV QR Generator</a>
               <a href="/?view=converter">10:1 Print Size Metric Converter</a>
               <a href="/?view=agent">Semantic Long-Tail QR Tool Finder</a>
               <a href="/?view=video">Vertical QR Promo Video Studio</a>
+              <a href="/?view=blog&amp;post=what-is-a-qr-code-and-how-static-url-qr-codes-work">What Is a QR Code &amp; How URLs Work</a>
+              <a href="/?view=blog&amp;post=how-to-test-qr-code-before-printing-1000-copies-checklist">Test QR Before Mass Printing</a>
+              <a href="/?view=blog&amp;post=qr-code-security-risks-quishing-and-browser-local-privacy-guide">QR Security &amp; Browser-Local Privacy</a>
               <a href="/?view=blog&amp;post=dynamic-vs-static-qr-codes-small-businesses">Static vs Dynamic QR Codes</a>
               <a href="/?view=blog&amp;post=gs1-sunrise-2027-digital-link-2d-qr-codes-retail-barcodes">GS1 Sunrise 2027 2D Barcodes</a>
               <a href="/?view=blog&amp;post=quishing-qr-code-phishing-scams-parking-meter-security-guide">Quishing Security Guide</a>
@@ -613,7 +632,7 @@
           </section>
 
           <section aria-label="Direct Answer FAQ & First-Party Engineering Benchmarks" class="bg-[#FFFDF9]/90 border border-[#DFC7A0] rounded-2xl p-6 space-y-4 text-xs">
-            <p class="font-bold text-amber-900">Reviewed by Afzal Naveed (Founder &amp; ISO/IEC 18004 Architect) &middot; Updated December 7, 2026</p>
+            <p class="font-bold text-amber-900">Reviewed by Afzal Naveed (Founder &amp; ISO/IEC 18004 Architect) &middot; Updated December 15, 2026</p>
             <h2 class="text-lg font-extrabold text-stone-900">How does 2qrcode.com compare with paid dynamic QR platforms?</h2>
             <p class="text-stone-700">A static QR code generated on 2qrcode.com embeds your exact payload straight into ISO/IEC 18004 modules locally in your browser—delivering unlimited lifetime scans at $0/month with zero third-party redirect dependencies.</p>
             <table class="w-full text-left border-collapse">
@@ -640,7 +659,7 @@
               <a href="/?view=about" class="hover:text-amber-900">About Us</a>
               <a href="/?view=reviews" class="hover:text-amber-900">Reviews</a>
               <a href="/?view=faqs" class="hover:text-amber-900">FAQs</a>
-              <a href="/?view=blog" class="hover:text-amber-900">149 Guides</a>
+              <a href="/?view=blog" class="hover:text-amber-900">159 Guides</a>
               <a href="/?view=agent" class="hover:text-amber-900">Tool Finder</a>
               <a href="/?view=privacy" class="hover:text-amber-900">Privacy Policy</a>
               <a href="/?view=cookies" class="hover:text-amber-900">Cookie &amp; Ad Policy</a>

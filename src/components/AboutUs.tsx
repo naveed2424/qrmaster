@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { Shield, Heart, Zap, Globe, Cpu, CheckCircle, Code2, Server, Search, Lock, Printer, Mail, Calendar, ExternalLink } from 'lucide-react';
 import fallbackPortrait from '../assets/images/founder_portrait_polished_1794521132031.jpg';
 
-const FOUNDER_PORTRAIT = '/assets/aistudio/Portrait_professionnel_dans_un_bureau_moderne_7ddf5c42.png';
+const FOUNDER_PORTRAIT = '/assets/aistudio/Portrait_professionnel_au_bureau_parisien_2e8850fa.png';
 
 export default function AboutUs() {
   useEffect(() => {
@@ -12,7 +12,7 @@ export default function AboutUs() {
         name: 'About Afzal Naveed & 2qrcode.com Free Static QR Code Studio',
         url: 'https://2qrcode.com/?view=about',
         datePublished: '2025-10-01',
-        dateModified: '2026-12-02',
+        dateModified: '2026-12-15',
         mainEntity: {
           '@type': 'Person',
           name: 'Afzal Naveed',
@@ -29,7 +29,7 @@ export default function AboutUs() {
         headline: 'Why 2qrcode.com Builds 72 Client-Side ISO/IEC 18004:2024 QR Tools Free Forever',
         description: 'Architectural overview, first-party performance benchmarks, and developer CV of Afzal Naveed, creator of 2qrcode.com.',
         datePublished: '2025-10-01',
-        dateModified: '2026-12-02',
+        dateModified: '2026-12-15',
         author: {
           '@type': 'Person',
           name: 'Afzal Naveed',
@@ -199,7 +199,7 @@ export default function AboutUs() {
           <span aria-hidden="true">&middot;</span>
           <span className="inline-flex items-center gap-1 font-medium">
             <Calendar className="w-3.5 h-3.5 text-amber-800" aria-hidden="true" />
-            Last Updated: December 2, 2026
+            Last Updated: December 15, 2026
           </span>
         </div>
       </div>
@@ -449,6 +449,48 @@ export default function AboutUs() {
           <a href="https://datatracker.ietf.org/doc/html/rfc3986" target="_blank" rel="noopener noreferrer" className="text-amber-800 hover:text-amber-950 underline inline-flex items-center gap-1">
             IETF RFC 3986 <ExternalLink className="w-3 h-3" aria-hidden="true" />
           </a>
+        </div>
+      </section>
+
+      {/* How 2QRCode Works & QR Code Safety Guide */}
+      <section className="cv-section p-8 bg-[#FFFDF9]/98 md:bg-[#FFFDF9]/92 md:backdrop-blur-md border border-[#DFC7A0] rounded-3xl space-y-5 shadow-[0_8px_24px_-10px_rgba(120,82,25,0.12)]">
+        <div className="space-y-1.5">
+          <div className="text-xs font-bold text-amber-800 uppercase tracking-wider">
+            Transparent Architecture &amp; User Safety
+          </div>
+          <h2 className="text-xl font-extrabold text-stone-900">
+            How 2QRCode Works &amp; QR Code Safety Guide
+          </h2>
+          <p className="text-xs sm:text-sm text-stone-700 leading-relaxed">
+            <strong>Direct Answer:</strong> Every QR matrix on 2qrcode.com compiles inside your own browser RAM into ISO/IEC 18004 symbols without creating user accounts, redirect wrappers, or server-side payload databases.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-stone-700">
+          <div className="p-4 rounded-2xl bg-[#FBF2E3] border border-[#E2CAA4] space-y-1.5">
+            <h3 className="font-bold text-stone-900 text-sm">1. Browser-Local Matrix Compilation</h3>
+            <p className="leading-relaxed">
+              Your inputs (URLs, Wi-Fi WPA/WPA2 strings, vCard 3.0 fields, 2FA seeds, and Batch CSV rows) stay in local browser memory while HTML5 Canvas and SVG generators render downloads directly to your device.
+            </p>
+          </div>
+          <div className="p-4 rounded-2xl bg-[#FBF2E3] border border-[#E2CAA4] space-y-1.5">
+            <h3 className="font-bold text-stone-900 text-sm">2. Static Code Limitations &amp; Transparency</h3>
+            <p className="leading-relaxed">
+              Static QR codes cannot be edited once printed unless they point to a URL you control on your own domain. Optional UI language switching translates only interface labels—never your entered QR data—while Google AdSense supports free access.
+            </p>
+          </div>
+          <div className="p-4 rounded-2xl bg-[#FBF2E3] border border-[#E2CAA4] space-y-1.5">
+            <h3 className="font-bold text-stone-900 text-sm">3. Safe Scanning &amp; Anti-Quishing Habits</h3>
+            <p className="leading-relaxed">
+              Always inspect the domain displayed in your smartphone camera banner before tapping, print your readable domain name beneath public signs, and place storefront or payment codes behind glass or in tamper-evident holders.
+            </p>
+          </div>
+          <div className="p-4 rounded-2xl bg-[#FBF2E3] border border-[#E2CAA4] space-y-1.5">
+            <h3 className="font-bold text-stone-900 text-sm">4. Pre-Press Verification Before Printing</h3>
+            <p className="leading-relaxed">
+              Print a 100%-scale paper proof on final stock, verify a 4-module blank Quiet Zone and &ge; 4:1 color contrast, and test-scan on both iOS and Android devices in expected lighting before ordering bulk prints.
+            </p>
+          </div>
         </div>
       </section>
 

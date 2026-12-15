@@ -30,7 +30,7 @@ import AdSenseUnit from './AdSenseUnit';
 import SubscribeAIInsightsCTA from './SubscribeAIInsightsCTA';
 import fallbackPortrait from '../assets/images/founder_portrait_polished_1794521132031.jpg';
 
-const FOUNDER_PORTRAIT = '/assets/aistudio/Portrait_professionnel_dans_un_bureau_moderne_7ddf5c42.png';
+const FOUNDER_PORTRAIT = '/assets/aistudio/Portrait_professionnel_au_bureau_parisien_2e8850fa.png';
 
 const HIGH_TRAFFIC_TOPIC_CHIPS = [
   'GS1 2027',
@@ -68,6 +68,19 @@ function upsertCanonical(href: string) {
     document.head.appendChild(el);
   }
   el.setAttribute('href', href);
+
+  (['en', 'x-default'] as const).forEach((langCode) => {
+    const id = langCode === 'en' ? 'hreflang-en' : 'hreflang-xdefault';
+    let alt = document.getElementById(id) as HTMLLinkElement | null;
+    if (!alt) {
+      alt = document.createElement('link');
+      alt.id = id;
+      alt.setAttribute('rel', 'alternate');
+      alt.setAttribute('hreflang', langCode);
+      document.head.appendChild(alt);
+    }
+    alt.setAttribute('href', href);
+  });
 }
 
 interface BlogSectionProps {
@@ -221,7 +234,7 @@ export default function BlogSection({
           description: metaDesc,
           image: [imageAbs],
           datePublished: isoDate,
-          dateModified: '2026-12-07',
+          dateModified: '2026-12-15',
           wordCount: articleWordCount,
           keywords: keywordsList,
           articleSection: selectedPost.category,
@@ -310,7 +323,7 @@ export default function BlogSection({
         existingScript.remove();
       }
       const notFoundTitle = 'Article Not Found (404) | 2qrcode.com';
-      const notFoundDesc = 'The requested guide could not be found. Browse all 149 QR engineering guides on 2qrcode.com.';
+      const notFoundDesc = `The requested guide could not be found. Browse all ${BLOG_POSTS.length} QR engineering guides on 2qrcode.com.`;
       const selfUrl = `https://2qrcode.com/?view=blog&post=${encodeURIComponent(missingPostParam)}`;
       document.title = notFoundTitle;
       upsertMetaTag('name', 'robots', 'noindex, follow');

@@ -26,23 +26,11 @@ Allow: /
 User-agent: DuckDuckBot
 Allow: /
 
-User-agent: YandexBot
-Allow: /
-
-User-agent: Baiduspider
-Allow: /
-
 User-agent: Applebot
 Allow: /
 
-# LLM Search & AI Answer Engine Crawlers (ChatGPT, Perplexity, Claude, Gemini, Meta, Cohere)
-User-agent: Google-Extended
-Allow: /
-
+# Live AI Search & Answer Engine Retrieval Bots (Allowed)
 User-agent: OAI-SearchBot
-Allow: /
-
-User-agent: GPTBot
 Allow: /
 
 User-agent: ChatGPT-User
@@ -54,34 +42,7 @@ Allow: /
 User-agent: Perplexity-User
 Allow: /
 
-User-agent: ClaudeBot
-Allow: /
-
-User-agent: Claude-Web
-Allow: /
-
-User-agent: anthropic-ai
-Allow: /
-
-User-agent: Applebot-Extended
-Allow: /
-
 User-agent: DuckAssistBot
-Allow: /
-
-User-agent: CCBot
-Allow: /
-
-User-agent: cohere-ai
-Allow: /
-
-User-agent: YouBot
-Allow: /
-
-User-agent: Meta-ExternalAgent
-Allow: /
-
-User-agent: Amazonbot
 Allow: /
 
 # Social Previews
@@ -93,6 +54,22 @@ Allow: /
 
 User-agent: LinkedInBot
 Allow: /
+
+# Model-Training Crawlers (Disallowed unless explicitly opted in)
+User-agent: GPTBot
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
+User-agent: Meta-ExternalAgent
+Disallow: /
 
 Sitemap: https://2qrcode.com/sitemap.xml
 # AI Context Summary: https://2qrcode.com/llms.txt

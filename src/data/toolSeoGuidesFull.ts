@@ -37,8 +37,8 @@ function extractSecondImage(post: BlogPost | undefined, tool: QRGeneratorTool): 
     }
   }
   return {
-    src: '/assets/aistudio/Portrait_professionnel_dans_un_bureau_moderne_7ddf5c42.png',
-    alt: `${tool.name} QR code architecture by 2qrcode.com`,
+    src: '/assets/aistudio/Portrait_professionnel_au_bureau_parisien_2e8850fa.png',
+    alt: `${tool.name} QR code architecture by 2qrcode.com founder Afzal Naveed`,
     caption: `ISO/IEC 18004 static payload blueprint for ${tool.name} QR codes.`,
   };
 }

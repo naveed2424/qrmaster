@@ -8,7 +8,7 @@ ErrorDocument 404 /404.html
 
   # Always allow SSL/ACME verification and critical static, AdSense & SEO root files directly
   RewriteRule ^\.well-known/ - [L]
-  RewriteRule ^(ads\.txt|robots\.txt|sitemap\.xml|llms\.txt|favicon\.ico|favicon\.svg|video\.html|404\.html)$ - [L]
+  RewriteRule ^(ads\.txt|robots\.txt|sitemap\.xml|llms\.txt|a9f4c2e8b1d073654e8a9c2f8b1d0736\.txt|favicon\.ico|favicon\.svg|video\.html|404\.html)$ - [L]
 
   # Canonicalize www subdomain to apex https://2qrcode.com cleanly
   RewriteCond %{HTTP_HOST} ^www\.2qrcode\.com$ [NC]
@@ -70,7 +70,7 @@ ErrorDocument 404 /404.html
   Header set Referrer-Policy "strict-origin-when-cross-origin"
 
   # Keep HTML entrypoints and AdSense/SEO files fresh
-  <FilesMatch "^(index\.html|video\.html|404\.html|ads\.txt|robots\.txt|sitemap\.xml|llms\.txt)$">
+  <FilesMatch "^(index\.html|video\.html|404\.html|ads\.txt|robots\.txt|sitemap\.xml|llms\.txt|a9f4c2e8b1d073654e8a9c2f8b1d0736\.txt)$">
     Header set Cache-Control "no-cache, must-revalidate"
   </FilesMatch>
 
