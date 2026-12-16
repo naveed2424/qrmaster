@@ -221,14 +221,14 @@ export default function GeneratorsDirectory({
           </h1>
 
           <p className="text-sm sm:text-lg text-stone-700 max-w-2xl mx-auto leading-relaxed">
-            Choose from 70+ specialized generators: Wi-Fi, vCard business cards, social media, crypto payments, menus, and files. Add your logo, radiant golden colors, high-res frames, and download vector SVG/PNG without an account.
+            Choose from {generators.length} specialized generators: Wi-Fi, vCard business cards, social media, crypto payments, menus, and files. Add your logo, radiant golden colors, high-res frames, and download vector SVG/PNG without an account.
           </p>
 
           <div className="max-w-2xl mx-auto p-3.5 rounded-2xl bg-[#FFFDF9]/95 border-l-4 border-amber-700 text-left text-xs text-stone-800 leading-relaxed shadow-xs">
             <strong className="text-amber-950">Direct Answer:</strong>{' '}
             <strong>2qrcode.com</strong> compiles 72 permanent <strong>ISO/IEC 18004:2024</strong> static QR code types locally in your browser in under 12 ms—with $0/month pricing forever, zero expiration redirects, and a 99.4% first-frame focus lock at 20 mm (Error Correction Level H) across <strong>Apple iOS 18 Camera</strong> and <strong>Android 15 Google Lens</strong>.{' '}
             <span className="text-stone-600 font-medium">
-              Verified by Afzal Naveed &middot; Updated Dec 2, 2026
+              Verified by Afzal Naveed &middot; Updated Dec 16, 2026
             </span>
           </div>
 
@@ -269,6 +269,14 @@ export default function GeneratorsDirectory({
             </button>
             <button
               type="button"
+              onClick={() => onSelectTool('scanner')}
+              className="px-4 py-2 rounded-xl bg-[#FFFDF9]/95 hover:bg-[#FBF2E3] border border-[#DFC7A0] hover:border-amber-700/45 text-amber-900 font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors whitespace-nowrap shadow-xs"
+            >
+              <span>Open QR Scanner &amp; iCal Decoder</span>
+              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
               onClick={() => onSelectTool('agent')}
               className="px-4 py-2 rounded-xl bg-[#FFFDF9]/95 hover:bg-[#FBF2E3] border border-[#DFC7A0] hover:border-amber-700/45 text-stone-900 font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors whitespace-nowrap shadow-xs"
             >
@@ -294,13 +302,13 @@ export default function GeneratorsDirectory({
           {/* Search Box */}
           <div className="relative w-full md:w-80">
             <Search className="w-4 h-4 absolute left-3.5 top-3.5 text-amber-800" aria-hidden="true" />
-            <label htmlFor={searchInputId} className="sr-only">Search 70+ QR generators</label>
+            <label htmlFor={searchInputId} className="sr-only">Search {generators.length} QR generators</label>
             <input
               id={searchInputId}
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search 70+ generators (e.g., Wi-Fi, vCard)..."
+              placeholder={`Search ${generators.length} generators (e.g., Wi-Fi, vCard)...`}
               className="w-full pl-10 pr-4 py-2.5 text-xs font-semibold rounded-xl border border-[#D4B483] bg-white text-stone-900 placeholder:text-stone-500 focus:outline-hidden focus:border-amber-700 focus:ring-1 focus:ring-amber-700 transition-colors shadow-xs"
             />
           </div>
@@ -331,7 +339,7 @@ export default function GeneratorsDirectory({
           {filteredGenerators.map((gen) => (
             <a
               key={gen.id}
-              href={`?tool=${gen.id}`}
+              href={`/?tool=${gen.id}`}
               onClick={(e) => {
                 e.preventDefault();
                 onSelectTool(gen.id);
@@ -360,11 +368,10 @@ export default function GeneratorsDirectory({
               </div>
 
               <div className="mt-4 pt-3 border-t border-[#E6D0AC] flex items-center justify-between text-xs relative z-10">
-                <div className="flex items-center gap-1 text-amber-900 font-mono text-[11px]">
-                  <Star className="w-3.5 h-3.5 fill-amber-500 text-amber-700" aria-hidden="true" />
-                  <span className="font-bold text-stone-900">{gen.rating.toFixed(1)}</span>
-                  <span className="text-stone-700">({gen.ratingCount})</span>
-                </div>
+                <span className="inline-flex items-center gap-1 font-mono text-[11px] font-bold text-emerald-900">
+                  <ShieldCheck className="w-3.5 h-3.5 text-emerald-700" aria-hidden="true" />
+                  <span>Static &middot; $0</span>
+                </span>
                 <span className="text-xs font-bold text-amber-900 group-hover:text-amber-950 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
                   Open Tool <ArrowRight className="w-3 h-3" aria-hidden="true" />
                 </span>
@@ -535,7 +542,7 @@ export default function GeneratorsDirectory({
                 </span>
                 <span className="flex items-center gap-1 text-stone-700 font-semibold">
                   <Calendar className="w-3.5 h-3.5 text-amber-800" aria-hidden="true" />
-                  <span>Last Updated: December 2, 2026</span>
+                  <span>Last Updated: December 16, 2026</span>
                 </span>
               </div>
               <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-stone-900">
@@ -544,7 +551,7 @@ export default function GeneratorsDirectory({
             </div>
 
             <a
-              href="?view=about"
+              href="/?view=about"
               className="flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-[#FBF2E3] border border-[#E2CAA4] hover:border-amber-700/45 transition-colors shrink-0"
             >
               <img

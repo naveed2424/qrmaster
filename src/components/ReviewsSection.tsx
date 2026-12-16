@@ -93,7 +93,7 @@ export default function ReviewsSection() {
     const newRev: UserReview = {
       id: `rev-${Date.now()}`,
       author: authorName.trim(),
-      role: role.trim() || 'Verified User',
+      role: role.trim() || 'Community Contributor',
       rating,
       date: 'Just now',
       toolUsed,

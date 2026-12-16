@@ -81,7 +81,7 @@ export default function LegalPages({ page, onNavigate }: LegalPagesProps) {
           <section className="space-y-2">
             <h2 className="text-lg font-bold text-amber-900">2. Google AdSense &amp; Third-Party Advertising Cookies</h2>
             <p>
-              2qrcode.com uses <strong>Google AdSense</strong> (Publisher ID: <code className="px-1.5 py-0.5 bg-[#FBF2E3] rounded border border-[#E2CAA4] text-amber-900 font-mono text-xs">ca-pub-8358033803354457</code>) to serve advertisements and keep our 70+ QR generation tools and batch spreadsheet utilities 100% free without subscription fees.
+              2qrcode.com uses <strong>Google AdSense</strong> (Publisher ID: <code className="px-1.5 py-0.5 bg-[#FBF2E3] rounded border border-[#E2CAA4] text-amber-900 font-mono text-xs">ca-pub-8358033803354457</code>) to serve advertisements and keep our 72 QR generation tools and batch spreadsheet utilities 100% free without subscription fees.
             </p>
             <ul className="list-disc pl-5 space-y-1.5 text-stone-700">
               <li>

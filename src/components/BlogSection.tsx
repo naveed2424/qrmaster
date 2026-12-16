@@ -1401,7 +1401,7 @@ export default function BlogSection({
                 <ul className="list-disc pl-5 space-y-1 text-stone-700">
                   <li><strong>Experience:</strong> Every guide includes practical measurements, physical testing rules, and concrete real-world numbers.</li>
                   <li><strong>Expertise:</strong> All technical explanations adhere to ISO/IEC 18004 QR standards and Reed-Solomon algorithmic proofs.</li>
-                  <li><strong>Authoritativeness:</strong> Deep topical authority with 70+ specialized generators directly linked from articles.</li>
+                  <li><strong>Authoritativeness:</strong> Deep topical authority with 72 specialized generators directly linked from articles.</li>
                   <li><strong>Trust:</strong> Transparent author identity, zero sponsored spam, zero deceptive paywalls, 100% free lifetime access.</li>
                 </ul>
               </div>

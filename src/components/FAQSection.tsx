@@ -114,7 +114,7 @@ export default function FAQSection() {
         '@type': ['Article', 'TechArticle'],
         headline: 'Frequently Asked Questions About Free Static QR Code Generation & Printing',
         datePublished: '2026-11-19',
-        dateModified: '2026-12-02',
+        dateModified: '2026-12-15',
         author: {
           '@type': 'Person',
           name: 'Afzal Naveed',
@@ -166,7 +166,7 @@ export default function FAQSection() {
           <span aria-hidden="true">&middot;</span>
           <span className="inline-flex items-center gap-1 font-medium">
             <Calendar className="w-3.5 h-3.5 text-amber-800" aria-hidden="true" />
-            Last Updated: December 2, 2026
+            Last Updated: December 15, 2026
           </span>
         </div>
       </div>
@@ -259,7 +259,7 @@ export default function FAQSection() {
         </div>
         <p className="text-xs text-stone-600 pt-1">
           Authored &amp; technically verified by{' '}
-          <a href="?view=about" className="font-bold text-amber-800 underline underline-offset-2 hover:text-amber-950">
+          <a href="/?view=about" className="font-bold text-amber-800 underline underline-offset-2 hover:text-amber-950">
             Afzal Naveed
           </a>{' '}
           (Founder &amp; Senior Systems Architect, 2qrcode.com) &middot; ISO/IEC 18004:2024 Specification.

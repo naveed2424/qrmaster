@@ -83,6 +83,7 @@ export const SEMANTIC_DOMAIN_SYNONYMS: Record<string, string[]> = {
   linkedin: ['networking', 'conference', 'recruiter', 'speaker'],
   business: ['storefront hours', 'google business', 'shop info'],
   airbnb_nfc: ['tap or scan', 'nfc alternative', 'smart stand'],
+  scanner: ['scan qr', 'decode qr', 'qr reader', 'qr decoder', 'ical', 'vcalendar', 'vevent', 'ics', 'quishing', 'read qr image', 'webcam qr'],
 };
 
 export const SEMANTIC_KEYWORD_CLUSTERS: SemanticKeywordCluster[] = [
@@ -1101,6 +1102,23 @@ export const SEMANTIC_KEYWORD_CLUSTERS: SemanticKeywordCluster[] = [
       'gps coordinates geo qr code for warehouse loading dock delivery',
       'browser bookmark qr code for employee sop handbook and onboarding',
       'bulk generate 500 inventory sku qr labels from csv into zip offline',
+    ],
+  },
+  {
+    id: 'kw-qr-scanner-ical-decoder',
+    query: 'how to scan decode qr code image or icalendar vevent online safely without upload',
+    intent: 'privacy-offline',
+    targetType: 'view',
+    targetId: 'scanner',
+    targetLabel: 'Client-Side QR Scanner & iCalendar Decoder',
+    category: 'studio',
+    recommendedPostId: 'post-160',
+    answerHook:
+      'Upload, paste, or webcam-scan any QR code strictly in browser memory to parse BEGIN:VCALENDAR VEVENT .ics downloads, Wi-Fi passwords, vCards, and inspect URLs for quishing threats before clicking.',
+    relatedLongTails: [
+      'decode qr code from screenshot online without uploading',
+      'extract ics file from icalendar qr code vcalendar vevent',
+      'check if printed qr code link is phishing scam before opening',
     ],
   },
 ];

@@ -36,24 +36,24 @@ const LANGUAGE_CODES: SupportedLanguage[] = [
 
 const NAV_LINK_LABELS: Record<
   SupportedLanguage,
-  { directory: string; batch: string; customizer: string; converter: string; blog: string; about: string; faqs: string }
+  { directory: string; batch: string; customizer: string; converter: string; scanner: string; blog: string; about: string; faqs: string }
 > = {
-  en: { directory: 'Generators', batch: 'Batch CSV', customizer: 'Studio', converter: 'Print Math', blog: 'Blog', about: 'About', faqs: 'FAQs' },
-  es: { directory: 'Generadores', batch: 'CSV Lote', customizer: 'Estudio', converter: 'Métricas', blog: 'Blog', about: 'Acerca de', faqs: 'FAQ' },
-  fr: { directory: 'Générateurs', batch: 'CSV Lot', customizer: 'Studio', converter: 'Calculateur', blog: 'Blog', about: 'À Propos', faqs: 'FAQ' },
-  de: { directory: 'Generatoren', batch: 'CSV Stapel', customizer: 'Studio', converter: 'Druckmaß', blog: 'Blog', about: 'Über uns', faqs: 'FAQ' },
-  pt: { directory: 'Geradores', batch: 'CSV Lote', customizer: 'Estúdio', converter: 'Métricas', blog: 'Blog', about: 'Sobre', faqs: 'FAQ' },
-  it: { directory: 'Generatori', batch: 'CSV Multiplo', customizer: 'Studio', converter: 'Calcolatore', blog: 'Blog', about: 'Chi siamo', faqs: 'FAQ' },
-  ja: { directory: '生成ツール', batch: 'CSV一括', customizer: 'スタジオ', converter: '印刷計算', blog: 'ブログ', about: '運営者', faqs: 'FAQ' },
-  ar: { directory: 'المولدات', batch: 'CSV دفعة', customizer: 'الاستوديو', converter: 'حاسبة الطباعة', blog: 'المدونة', about: 'من نحن', faqs: 'الأسئلة' },
-  zh: { directory: '生成器', batch: '批量CSV', customizer: '工作室', converter: '印刷尺寸', blog: '博客', about: '关于', faqs: '常见问题' },
-  hi: { directory: 'जनरेटर', batch: 'बैच CSV', customizer: 'स्टूडियो', converter: 'प्रिंट माप', blog: 'ब्लॉग', about: 'परिचय', faqs: 'सवाल-जवाब' },
-  ru: { directory: 'Генераторы', batch: 'Пакет CSV', customizer: 'Студия', converter: 'Печать', blog: 'Блог', about: 'О нас', faqs: 'FAQ' },
-  ko: { directory: '생성기', batch: '일괄 CSV', customizer: '스튜디오', converter: '인쇄 계산', blog: '블로그', about: '소개', faqs: 'FAQ' },
-  tr: { directory: 'Oluşturucular', batch: 'Toplu CSV', customizer: 'Stüdyo', converter: 'Baskı Hesap', blog: 'Blog', about: 'Hakkında', faqs: 'SSS' },
-  id: { directory: 'Generator', batch: 'CSV Massal', customizer: 'Studio', converter: 'Ukur Cetak', blog: 'Blog', about: 'Tentang', faqs: 'FAQ' },
-  nl: { directory: 'Generatoren', batch: 'Batch CSV', customizer: 'Studio', converter: 'Printmaat', blog: 'Blog', about: 'Over ons', faqs: 'FAQ' },
-  pl: { directory: 'Generatory', batch: 'CSV Masowo', customizer: 'Studio', converter: 'Wydruk', blog: 'Blog', about: 'O nas', faqs: 'FAQ' },
+  en: { directory: 'Generators', batch: 'Batch CSV', customizer: 'Studio', converter: 'Print Math', scanner: 'Scanner', blog: 'Blog', about: 'About', faqs: 'FAQs' },
+  es: { directory: 'Generadores', batch: 'CSV Lote', customizer: 'Estudio', converter: 'Métricas', scanner: 'Escáner', blog: 'Blog', about: 'Acerca de', faqs: 'FAQ' },
+  fr: { directory: 'Générateurs', batch: 'CSV Lot', customizer: 'Studio', converter: 'Calculateur', scanner: 'Scanner', blog: 'Blog', about: 'À Propos', faqs: 'FAQ' },
+  de: { directory: 'Generatoren', batch: 'CSV Stapel', customizer: 'Studio', converter: 'Druckmaß', scanner: 'Scanner', blog: 'Blog', about: 'Über uns', faqs: 'FAQ' },
+  pt: { directory: 'Geradores', batch: 'CSV Lote', customizer: 'Estúdio', converter: 'Métricas', scanner: 'Leitor', blog: 'Blog', about: 'Sobre', faqs: 'FAQ' },
+  it: { directory: 'Generatori', batch: 'CSV Multiplo', customizer: 'Studio', converter: 'Calcolatore', scanner: 'Scanner', blog: 'Blog', about: 'Chi siamo', faqs: 'FAQ' },
+  ja: { directory: '生成ツール', batch: 'CSV一括', customizer: 'スタジオ', converter: '印刷計算', scanner: 'スキャン', blog: 'ブログ', about: '運営者', faqs: 'FAQ' },
+  ar: { directory: 'المولدات', batch: 'CSV دفعة', customizer: 'الاستوديو', converter: 'حاسبة الطباعة', scanner: 'الماسح', blog: 'المدونة', about: 'من نحن', faqs: 'الأسئلة' },
+  zh: { directory: '生成器', batch: '批量CSV', customizer: '工作室', converter: '印刷尺寸', scanner: '扫码解码', blog: '博客', about: '关于', faqs: '常见问题' },
+  hi: { directory: 'जनरेटर', batch: 'बैच CSV', customizer: 'स्टूडियो', converter: 'प्रिंट माप', scanner: 'स्कैनर', blog: 'ब्लॉग', about: 'परिचय', faqs: 'सवाल-जवाब' },
+  ru: { directory: 'Генераторы', batch: 'Пакет CSV', customizer: 'Студия', converter: 'Печать', scanner: 'Сканер', blog: 'Блог', about: 'О нас', faqs: 'FAQ' },
+  ko: { directory: '생성기', batch: '일괄 CSV', customizer: '스튜디오', converter: '인쇄 계산', scanner: '스캐너', blog: '블로그', about: '소개', faqs: 'FAQ' },
+  tr: { directory: 'Oluşturucular', batch: 'Toplu CSV', customizer: 'Stüdyo', converter: 'Baskı Hesap', scanner: 'Tarayıcı', blog: 'Blog', about: 'Hakkında', faqs: 'SSS' },
+  id: { directory: 'Generator', batch: 'CSV Massal', customizer: 'Studio', converter: 'Ukur Cetak', scanner: 'Pemindai', blog: 'Blog', about: 'Tentang', faqs: 'FAQ' },
+  nl: { directory: 'Generatoren', batch: 'Batch CSV', customizer: 'Studio', converter: 'Printmaat', scanner: 'Scanner', blog: 'Blog', about: 'Over ons', faqs: 'FAQ' },
+  pl: { directory: 'Generatory', batch: 'CSV Masowo', customizer: 'Studio', converter: 'Wydruk', scanner: 'Skaner', blog: 'Blog', about: 'O nas', faqs: 'FAQ' },
 };
 
 export default function Navbar({
@@ -75,6 +75,7 @@ export default function Navbar({
     { id: 'batch', label: nl.batch },
     { id: 'customizer', label: nl.customizer },
     { id: 'converter', label: nl.converter },
+    { id: 'scanner', label: nl.scanner },
     { id: 'blog', label: nl.blog },
     { id: 'about', label: nl.about },
     { id: 'faqs', label: nl.faqs },
@@ -82,7 +83,7 @@ export default function Navbar({
 
   return (
     <header className="sticky top-0 z-50 bg-[#FBF4E7]/98 md:bg-[#FBF4E7]/95 md:backdrop-blur-md border-b border-[#DFC69C] transition-all shadow-[0_6px_28px_rgba(120,82,25,0.10)]">
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-4 lg:gap-8 h-18 sm:h-20">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-4 lg:gap-6 h-18 sm:h-20">
         {/* Zone 1: Brand Logo */}
         <a
           href="/"
@@ -97,10 +98,10 @@ export default function Navbar({
         </a>
 
         {/* Zone 2: Desktop Nav */}
-        <nav aria-label="Primary Navigation" data-no-translate="true" className="hidden lg:flex items-center gap-5 xl:gap-7 text-xs font-bold tracking-wide uppercase">
+        <nav aria-label="Primary Navigation" data-no-translate="true" className="hidden lg:flex items-center gap-4 xl:gap-6 text-xs font-bold tracking-wide uppercase">
           {navLinks.map((link) => {
             const isActive = activeView === link.id;
-            const href = link.id === 'directory' ? '/' : `?view=${link.id}`;
+            const href = link.id === 'directory' ? '/' : `/?view=${link.id}`;
             return (
               <a
                 key={link.id}
@@ -246,7 +247,7 @@ export default function Navbar({
           <nav aria-label="Mobile Navigation" data-no-translate="true" className="grid grid-cols-2 gap-1.5">
             {navLinks.map((link) => {
               const isActive = activeView === link.id;
-              const href = link.id === 'directory' ? '/' : `?view=${link.id}`;
+              const href = link.id === 'directory' ? '/' : `/?view=${link.id}`;
               return (
                 <a
                   key={link.id}

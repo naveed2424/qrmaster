@@ -74,7 +74,7 @@ export default function MetricConverter({ currentLang }: MetricConverterProps) {
           <span aria-hidden="true">&middot;</span>
           <span className="inline-flex items-center gap-1 font-medium">
             <Calendar className="w-3.5 h-3.5 text-amber-800" aria-hidden="true" />
-            Last Updated: December 2, 2026
+            Last Updated: December 15, 2026
           </span>
         </div>
       </div>

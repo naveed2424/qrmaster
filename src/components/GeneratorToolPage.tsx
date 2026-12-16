@@ -36,11 +36,13 @@ import ToolReviewsPanel from './ToolReviewsPanel';
 import { TRANSLATIONS } from '../data/translations';
 import { getToolTechnicalProfile } from '../data/toolExtendedProfiles';
 import { resolveCanonicalPostSlug } from '../data/postSlugMap';
+import { TOTAL_TOOLS_COUNT } from '../data/siteMetadata';
 import {
   buildToolSharePermalink,
   copyPermalinkText,
   parseToolShareConfig,
 } from '../utils/sharePermalink';
+import { trackQrEvent } from '../utils/analytics';
 import fallbackPortrait from '../assets/images/founder_portrait_polished_1794521132031.jpg';
 
 const FOUNDER_PORTRAIT = '/assets/aistudio/Portrait_professionnel_au_bureau_parisien_2e8850fa.png';
@@ -107,6 +109,7 @@ export default function GeneratorToolPage({
     setExpandedFaqIndex(0);
     setHasRated(localStorage.getItem(`rated_${tool.id}`) === 'true');
     setUserRating(0);
+    trackQrEvent('qr_tool_opened', { tool_id: tool.id });
   }, [tool]);
 
   const techProfile = useMemo(() => getToolTechnicalProfile(tool), [tool]);
@@ -335,6 +338,7 @@ export default function GeneratorToolPage({
       // Ignore URL update error in restricted contexts
     }
     if (copied) {
+      trackQrEvent('permalink_shared', { tool_id: tool.id });
       setShareCopied(true);
       window.setTimeout(() => setShareCopied(false), 2600);
     }
@@ -480,12 +484,12 @@ export default function GeneratorToolPage({
               The free <strong>{tool.name} QR Generator</strong> encodes standard{' '}
               <code className="font-mono text-amber-900">{techProfile.protocolStandard}</code> data directly inside permanent ISO/IEC 18004 modules in your browser (&lt; 12 ms compile time, $0/month forever, zero expiration).{' '}
               <span className="text-stone-600 font-medium">
-                Verified by Afzal Naveed &middot; Updated Dec 7, 2026
+                Verified by Afzal Naveed &middot; Updated Dec 15, 2026
               </span>
             </div>
           </div>
 
-          {/* Share Permalink Button + Individual Rating Badge & Stars */}
+          {/* Share Permalink Button + Honest Static Engineering Spec Badge */}
           <div className="flex flex-wrap items-center gap-3 shrink-0">
             <button
               type="button"
@@ -507,18 +511,15 @@ export default function GeneratorToolPage({
             </button>
 
             <div className="p-4 bg-[#FFFDF9]/95 border border-[#DFC7A0] rounded-2xl shadow-[0_10px_28px_-10px_rgba(120,82,25,0.14)] flex items-center gap-3">
-              <div className="flex items-center text-amber-600">
-                <Star className="w-7 h-7 fill-amber-500 text-amber-600" />
+              <div className="flex items-center text-emerald-700">
+                <ShieldCheck className="w-7 h-7" aria-hidden="true" />
               </div>
               <div>
-                <div className="flex items-baseline gap-1.5 font-mono">
-                  <span className="text-xl font-extrabold text-stone-900">
-                    {tool.rating.toFixed(1)}
-                  </span>
-                  <span className="text-xs text-stone-600">/ 5.0</span>
+                <div className="font-mono text-sm font-extrabold text-stone-900">
+                  ISO/IEC 18004
                 </div>
                 <div className="text-[11px] text-stone-600 font-medium">
-                  {(tool.ratingCount + (hasRated ? 1 : 0)).toLocaleString()} verified ratings
+                  Static &middot; Browser-Local &middot; $0
                 </div>
               </div>
             </div>
@@ -949,7 +950,7 @@ export default function GeneratorToolPage({
             {/* Clickable Author E-E-A-T Byline */}
             <div className="flex items-center gap-3 pt-1">
               <a
-                href="?view=about"
+                href="/?view=about"
                 onClick={(e) => {
                   e.preventDefault();
                   navigateTarget('view', 'about');
@@ -1204,10 +1205,10 @@ export default function GeneratorToolPage({
                 const href = isExt
                   ? linkItem.target
                   : linkItem.targetType === 'view'
-                  ? `?view=${resolvedTarget}`
+                  ? `/?view=${resolvedTarget}`
                   : linkItem.targetType === 'post'
-                  ? `?view=blog&post=${resolvedTarget}`
-                  : `?tool=${resolvedTarget}`;
+                  ? `/?view=blog&post=${resolvedTarget}`
+                  : `/?tool=${resolvedTarget}`;
 
                 return (
                   <a
@@ -1259,7 +1260,7 @@ export default function GeneratorToolPage({
                 Afzal Naveed is the founder and systems architect of 2qrcode.com, specializing in ISO/IEC 18004 QR algorithms, client-side Canvas rendering, GS1 Digital Link standards, and zero-tracking print workflows.
               </p>
               <a
-                href="?view=about"
+                href="/?view=about"
                 onClick={(e) => {
                   e.preventDefault();
                   navigateTarget('view', 'about');
@@ -1315,7 +1316,7 @@ export default function GeneratorToolPage({
         </div>
       </div>
 
-      {/* Dedicated Verified User Reviews & Review Form for this Tool */}
+      {/* Illustrative Workflow Notes & Local Feedback Form for this Tool */}
       <div className="cv-section">
         <ToolReviewsPanel
           toolId={tool.id}
@@ -1342,7 +1343,7 @@ export default function GeneratorToolPage({
               }}
               className="text-xs font-bold text-amber-900 hover:text-amber-950 cursor-pointer"
             >
-              View All 70+ Tools &rarr;
+              View All {TOTAL_TOOLS_COUNT} Tools &rarr;
             </a>
           </div>
 
@@ -1350,7 +1351,7 @@ export default function GeneratorToolPage({
             {relatedTools.slice(0, 4).map((rel) => (
               <a
                 key={rel.id}
-                href={`?tool=${rel.id}`}
+                href={`/?tool=${rel.id}`}
                 onClick={(e) => {
                   e.preventDefault();
                   onSelectTool(rel.id);
@@ -1362,10 +1363,9 @@ export default function GeneratorToolPage({
                   <span className="text-xs font-bold text-stone-900 group-hover:text-amber-900">
                     {rel.name}
                   </span>
-                  <div className="flex items-center text-[11px] text-amber-900 font-mono">
-                    <Star className="w-3 h-3 fill-amber-500 text-amber-700" aria-hidden="true" />
-                    <span>{rel.rating}</span>
-                  </div>
+                  <span className="text-[11px] text-amber-900 font-mono font-bold">
+                    Static · $0
+                  </span>
                 </div>
                 <p className="text-xs text-stone-700 line-clamp-2 leading-relaxed">
                   {rel.shortDescription}

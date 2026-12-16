@@ -2737,6 +2737,43 @@ export const WORKSPACE_PROFILES: Record<string, ToolTechnicalProfile> = {
       },
     ],
   },
+  scanner: {
+    toolId: 'scanner',
+    protocolStandard: 'ISO/IEC 18004 + RFC 5545 iCalendar + RFC 6350 vCard + Anti-Quishing Audit',
+    encodingMode: 'Client-Side Image / Camera Decoding (PNG, JPG, WebP, SVG, Live Video)',
+    recommendedEc: 'Inspects All QR Error Correction Levels (L, M, Q, H)',
+    minPrintSize: 'Validates uploaded screenshots, print proofs & webcam frames locally',
+    offlineCapable: true,
+    offlineNote: '100% browser-local image/camera pixel decoding—zero server uploads.',
+    supportedApps: 'iCalendar (.ics), Apple/Google Calendar, Contacts (.vcf), Wi-Fi, TOTP, SEPA, UPI',
+    seoTitle: 'Free Online QR Code Scanner & iCalendar Decoder — Private, No Upload | 2qrcode.com',
+    metaDescription:
+      'Scan and decode any QR code from an image upload, pasted screenshot, or webcam locally in your browser. Extracts VCALENDAR/VEVENT (.ics), Wi-Fi, vCard, and flags phishing URLs.',
+    technicalOverview:
+      'Decodes QR matrices directly inside browser memory via HTML5 Canvas & jsQR without uploading sensitive screenshots, extracts structured RFC 5545 iCalendar events into downloadable .ics files, formats Wi-Fi and vCard records, and runs anti-quishing safety inspections before opening links.',
+    extraFaqs: [
+      {
+        question: 'Does uploading a QR code screenshot or using the webcam send images to a server?',
+        answer:
+          'Never. Pixel sampling and QR matrix decoding execute strictly in browser memory via Canvas 2D and JavaScript—zero image frames or decoded passwords leave your device.',
+      },
+      {
+        question: 'Can this decoder parse iCalendar BEGIN:VCALENDAR and BEGIN:VEVENT QR codes into .ics files?',
+        answer:
+          'Yes. When an iCalendar QR code is decoded, the tool parses SUMMARY, DTSTART, DTEND, LOCATION, DESCRIPTION, and ORGANIZER fields and offers a one-click Download .ics file button.',
+      },
+      {
+        question: 'How does the Anti-Quishing security check protect me before clicking a scanned URL?',
+        answer:
+          'Every decoded URL stays un-clicked until you review it. Dangerous schemes (javascript:, data:, vbscript:) are blocked, and unencrypted HTTP links, raw IP hosts, punycode (xn--), @ credentials, and opaque URL shorteners trigger clear warnings.',
+      },
+      {
+        question: 'Can I test-scan my exported QR code before printing 1,000 copies?',
+        answer:
+          'Yes—upload or paste your exported PNG, JPG, or SVG directly into the scanner to verify the exact decoded payload and field formatting prior to commercial print production.',
+      },
+    ],
+  },
 };
 
 export function getToolTechnicalProfile(tool: QRGeneratorTool): ToolTechnicalProfile {
@@ -2782,6 +2819,8 @@ export function getToolTechnicalProfile(tool: QRGeneratorTool): ToolTechnicalPro
   };
 }
 
-export function getWorkspaceProfile(workspaceId: 'customizer' | 'batch' | 'converter'): ToolTechnicalProfile {
+export function getWorkspaceProfile(
+  workspaceId: 'customizer' | 'batch' | 'converter' | 'scanner'
+): ToolTechnicalProfile {
   return WORKSPACE_PROFILES[workspaceId];
 }

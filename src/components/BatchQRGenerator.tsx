@@ -40,6 +40,8 @@ import {
   downloadCanvasAsSvg,
   PRESET_LOGOS,
 } from '../utils/qrCanvas';
+import { evaluateQrScannability, validateAndReadLogoFile } from '../utils/qrSafety';
+import { trackQrEvent } from '../utils/analytics';
 
 interface BatchQRGeneratorProps {
   currentLang: SupportedLanguage;
@@ -100,6 +102,7 @@ export default function BatchQRGenerator({
   const [inputMode, setInputMode] = useState<'upload' | 'paste'>('upload');
   const [isDragging, setIsDragging] = useState(false);
   const [parseError, setParseError] = useState<string | null>(null);
+  const [logoError, setLogoError] = useState<string | null>(null);
 
   const parsed = useMemo(() => {
     try {
@@ -120,16 +123,23 @@ export default function BatchQRGenerator({
   );
 
   // Sync customRows and inferred mapping whenever CSV source text changes
+  const MAX_BATCH_ROWS = 1500;
   const applyCsvSource = (text: string, filename: string) => {
     const result = parseCsv(text);
+    let limitedRows = result.rows;
     if (result.headers.length === 0 || result.rows.length === 0) {
       setParseError('No valid data rows found in CSV. Ensure row 1 contains headers and rows below contain data.');
+    } else if (result.rows.length > MAX_BATCH_ROWS) {
+      limitedRows = result.rows.slice(0, MAX_BATCH_ROWS);
+      setParseError(
+        `CSV contains ${result.rows.length} rows and was capped at ${MAX_BATCH_ROWS} rows to protect browser memory. Split larger batches into separate uploads.`
+      );
     } else {
       setParseError(null);
     }
     setRawCsvText(text);
     setSourceFilename(filename);
-    setCustomRows(result.rows);
+    setCustomRows(limitedRows);
     setMapping(inferColumnMapping(result.headers));
     setCurrentPage(1);
   };
@@ -157,8 +167,13 @@ export default function BatchQRGenerator({
     onCustomizationChange({ ...customization, ...patch });
   };
 
+  const MAX_CSV_BYTES = 5 * 1024 * 1024; // 5 MB
   const handleFileUpload = (file: File) => {
     if (!file) return;
+    if (file.size > MAX_CSV_BYTES) {
+      setParseError('CSV file exceeds the 5 MB browser limit. Split your spreadsheet into smaller chunks before uploading.');
+      return;
+    }
     const reader = new FileReader();
     reader.onload = (ev) => {
       const content = String(ev.target?.result || '');
@@ -189,18 +204,21 @@ export default function BatchQRGenerator({
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
 
-  const handleLogoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleLogoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
+    e.target.value = '';
     if (!file) return;
-    const reader = new FileReader();
-    reader.onload = (ev) => {
-      updateStyle({
-        customLogoUrl: String(ev.target?.result || ''),
-        logoPreset: null,
-        errorCorrection: 'H',
-      });
-    };
-    reader.readAsDataURL(file);
+    setLogoError(null);
+    const res = await validateAndReadLogoFile(file);
+    if (!res.ok) {
+      setLogoError(res.error);
+      return;
+    }
+    updateStyle({
+      customLogoUrl: res.dataUrl,
+      logoPreset: null,
+      errorCorrection: 'H',
+    });
   };
 
   // Build standardized items from rows + mapping + unified customization
@@ -229,6 +247,8 @@ export default function BatchQRGenerator({
   }, [customRows, mapping, customization, useCsvCtaColumn]);
 
   const validItems = useMemo(() => batchItems.filter((item) => item.isValid), [batchItems]);
+  const skippedCount = batchItems.length - validItems.length;
+  const scannability = useMemo(() => evaluateQrScannability(customization), [customization]);
 
   const filteredItems = useMemo(() => {
     const q = filterQuery.toLowerCase().trim();
@@ -327,6 +347,10 @@ export default function BatchQRGenerator({
       setTimeout(() => URL.revokeObjectURL(url), 2000);
 
       setExportMessage(`Exported ${validItems.length} ${exportFormat.toUpperCase()} QR codes in ZIP.`);
+      trackQrEvent('batch_zip_exported', {
+        format: exportFormat,
+        batch_count: validItems.length,
+      });
 
       try {
         confetti({
@@ -827,10 +851,30 @@ export default function BatchQRGenerator({
                   {referenceItem.payload}
                 </div>
                 <div className="text-[11px] text-stone-600 font-mono tabular-nums pt-1">
-                  {customization.dotStyle} · ECC {customization.errorCorrection} · {customization.size}px
+                  {customization.dotStyle} · ECC {customization.errorCorrection} · {customization.size}px · {scannability.minContrastRatio}:1
                 </div>
               </div>
             </div>
+
+            {scannability.warnings.length > 0 && (
+              <div className="p-3 rounded-xl bg-amber-100/80 border border-amber-400 text-amber-950 text-[11px] space-y-1">
+                <div className="font-bold flex items-center justify-between gap-2">
+                  <span>Batch Scannability Check ({scannability.minContrastRatio}:1)</span>
+                  {scannability.hasLogoEcRisk && (
+                    <button
+                      type="button"
+                      onClick={() => updateStyle({ errorCorrection: 'H' })}
+                      className="px-2 py-0.5 rounded bg-amber-400 text-stone-950 font-extrabold cursor-pointer"
+                    >
+                      Fix EC → H
+                    </button>
+                  )}
+                </div>
+                {scannability.warnings.map((w, idx) => (
+                  <div key={idx}>&bull; {w}</div>
+                ))}
+              </div>
+            )}
 
             {/* Compact Style Tabs */}
             <div className="flex items-center gap-1 p-1 bg-[#FBF2E3] border border-[#E2CAA4] rounded-xl">
@@ -1005,7 +1049,10 @@ export default function BatchQRGenerator({
                   </button>
                   {(customization.customLogoUrl || customization.logoPreset) && (
                     <button
-                      onClick={() => updateStyle({ customLogoUrl: null, logoPreset: null })}
+                      onClick={() => {
+                        setLogoError(null);
+                        updateStyle({ customLogoUrl: null, logoPreset: null });
+                      }}
                       className="py-2.5 px-3 bg-white border border-[#D4B483] text-stone-700 hover:text-stone-900 text-xs font-bold rounded-xl cursor-pointer flex items-center gap-1"
                     >
                       <X className="w-3.5 h-3.5" />
@@ -1013,6 +1060,11 @@ export default function BatchQRGenerator({
                     </button>
                   )}
                 </div>
+                {logoError && (
+                  <div className="p-2.5 rounded-xl bg-rose-50 border border-rose-300 text-rose-800 text-xs font-semibold">
+                    {logoError}
+                  </div>
+                )}
 
                 <div className="grid grid-cols-4 gap-2">
                   {Object.entries(PRESET_LOGOS).slice(0, 8).map(([key, item]) => {
@@ -1214,6 +1266,15 @@ export default function BatchQRGenerator({
               </button>
             </div>
           </div>
+
+          {skippedCount > 0 && (
+            <div className="p-3 bg-amber-100/80 border border-amber-400 rounded-xl flex items-center gap-2 text-xs text-amber-950 font-semibold">
+              <AlertCircle className="w-4 h-4 shrink-0 text-amber-800" />
+              <span>
+                {skippedCount} {skippedCount === 1 ? 'row has' : 'rows have'} empty payloads under the selected column mapping and will be skipped during ZIP export.
+              </span>
+            </div>
+          )}
 
           {exportMessage && (
             <div className="p-3 bg-emerald-50 border border-emerald-300 rounded-xl flex items-center gap-2 text-xs text-emerald-800 font-medium">

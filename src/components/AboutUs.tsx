@@ -122,7 +122,7 @@ export default function AboutUs() {
           </div>
 
           <h2>Executive Profile</h2>
-          <p style="font-size:13px;">Senior Software &amp; Cloud Security Architect specializing in HTML5, JavaScript/TypeScript, Java enterprise systems, Technical SEO, and zero-trust cloud infrastructure. Creator of <strong>2qrcode.com</strong>, a privacy-first suite of 70+ static QR utilities and CSV batch generation pipelines.</p>
+          <p style="font-size:13px;">Senior Software &amp; Cloud Security Architect specializing in HTML5, JavaScript/TypeScript, Java enterprise systems, Technical SEO, and zero-trust cloud infrastructure. Creator of <strong>2qrcode.com</strong>, a privacy-first suite of 72 static QR utilities and CSV batch generation pipelines.</p>
 
           <h2>Core Technical Expertise</h2>
           <div class="skills">
@@ -134,7 +134,7 @@ export default function AboutUs() {
 
           <h2>Selected Engineering Experience</h2>
           <ul>
-            <li><strong>Founder &amp; Lead Systems Architect — 2qrcode.com (2025–Present):</strong> Engineered 70+ client-side ISO/IEC 18004 QR generators and an in-browser Batch CSV-to-ZIP compiler with Canvas 2D, Reed-Solomon Error Correction, and full multilingual localization.</li>
+            <li><strong>Founder &amp; Lead Systems Architect — 2qrcode.com (2025–Present):</strong> Engineered 72 client-side ISO/IEC 18004 QR generators and an in-browser Batch CSV-to-ZIP compiler with Canvas 2D, Reed-Solomon Error Correction, and full multilingual localization.</li>
             <li><strong>Full-Stack Java &amp; JavaScript Engineer:</strong> Designed scalable web platforms combining enterprise Java backend services with high-speed HTML5/JavaScript interfaces, automated batch tooling, and strict security validation.</li>
             <li><strong>Technical SEO &amp; Cloud Security Specialist:</strong> Audited and hardened cloud web deployments, implemented CSP/HTTPS defenses, structured semantic JSON-LD graphs, and built compliant digital publishing architectures.</li>
           </ul>
@@ -307,7 +307,7 @@ export default function AboutUs() {
                   <span className="font-mono font-bold text-amber-800 shrink-0">2025 – Present</span>
                 </div>
                 <p className="text-stone-700 leading-relaxed">
-                  Architected a zero-server client-side QR platform featuring 70+ specialized formats, Batch CSV-to-ZIP generation, 300 DPI print sizing math, 16-language localization, and full AdSense/E-E-A-T compliance.
+                  Architected a zero-server client-side QR platform featuring 72 specialized formats, Batch CSV-to-ZIP generation, 300 DPI print sizing math, 16-language localization, and full AdSense/E-E-A-T compliance.
                 </p>
               </div>
 

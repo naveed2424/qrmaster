@@ -28,7 +28,52 @@
   [headers.values]
     Cache-Control = "no-cache, must-revalidate"
 
-# Canonical vanity path redirects matching Apache .htaccess
+# Canonical /en/ and vanity path redirects matching Apache .htaccess
+[[redirects]]
+  from = "/en"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/en/blog"
+  to = "/?view=blog"
+  status = 301
+
+[[redirects]]
+  from = "/en/blog/:post"
+  to = "/?view=blog&post=:post"
+  status = 301
+
+[[redirects]]
+  from = "/en/about"
+  to = "/?view=about"
+  status = 301
+
+[[redirects]]
+  from = "/en/faqs"
+  to = "/?view=faqs"
+  status = 301
+
+[[redirects]]
+  from = "/en/scanner"
+  to = "/?view=scanner"
+  status = 301
+
+[[redirects]]
+  from = "/en/decoder"
+  to = "/?view=scanner"
+  status = 301
+
+[[redirects]]
+  from = "/en/tools/:tool"
+  to = "/?tool=:tool"
+  status = 301
+
+[[redirects]]
+  from = "/blog/:post"
+  to = "/?view=blog&post=:post"
+  status = 301
+
 [[redirects]]
   from = "/blog"
   to = "/?view=blog"
@@ -50,6 +95,16 @@
   status = 301
 
 [[redirects]]
+  from = "/scanner"
+  to = "/?view=scanner"
+  status = 301
+
+[[redirects]]
+  from = "/decoder"
+  to = "/?view=scanner"
+  status = 301
+
+[[redirects]]
   from = "/agent"
   to = "/?view=agent"
   status = 301
@@ -57,6 +112,11 @@
 [[redirects]]
   from = "/about"
   to = "/?view=about"
+  status = 301
+
+[[redirects]]
+  from = "/faq"
+  to = "/?view=faqs"
   status = 301
 
 [[redirects]]
@@ -91,6 +151,42 @@
 
 [[redirects]]
   from = "/video"
+  to = "/?view=video"
+  status = 301
+
+# Workspace view redirects MUST precede generic /tools/:tool
+[[redirects]]
+  from = "/tools/batch"
+  to = "/?view=batch"
+  status = 301
+
+[[redirects]]
+  from = "/tools/customizer"
+  to = "/?view=customizer"
+  status = 301
+
+[[redirects]]
+  from = "/tools/converter"
+  to = "/?view=converter"
+  status = 301
+
+[[redirects]]
+  from = "/tools/scanner"
+  to = "/?view=scanner"
+  status = 301
+
+[[redirects]]
+  from = "/tools/decoder"
+  to = "/?view=scanner"
+  status = 301
+
+[[redirects]]
+  from = "/tools/agent"
+  to = "/?view=agent"
+  status = 301
+
+[[redirects]]
+  from = "/tools/video"
   to = "/?view=video"
   status = 301
 

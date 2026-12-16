@@ -455,7 +455,7 @@ export function submitToolPageReview(
   const newReview: UserReview = {
     id: `tr-user-${toolId}-${Date.now()}`,
     author: entry.author.trim(),
-    role: entry.role.trim() || 'Verified User',
+    role: entry.role.trim() || 'Community Contributor',
     rating: Math.min(5, Math.max(1, entry.rating)),
     date: 'Just now',
     toolUsed: toolName,

@@ -15,8 +15,8 @@ interface ToolReviewsPanelProps {
 export default function ToolReviewsPanel({
   toolId,
   toolName,
-  baseRating,
-  baseRatingCount,
+  baseRating: _baseRating,
+  baseRatingCount: _baseRatingCount,
   whereToUse,
   whoCanProfitRoles,
 }: ToolReviewsPanelProps) {
@@ -62,7 +62,7 @@ export default function ToolReviewsPanel({
 
   return (
     <section
-      aria-label={`Verified User Reviews for ${toolName}`}
+      aria-label={`Workflow Feedback & Examples for ${toolName}`}
       className="cv-section bg-[#FFFDF9]/98 md:bg-[#FFFDF9]/92 md:backdrop-blur-md border border-[#DFC7A0] rounded-3xl p-6 sm:p-8 shadow-[0_12px_36px_-12px_rgba(120,82,25,0.14)] space-y-6"
     >
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[#E6D0AC]">
@@ -82,14 +82,13 @@ export default function ToolReviewsPanel({
         </div>
 
         <div className="flex items-center gap-3 bg-[#FBF2E3] border border-[#E2CAA4] px-4 py-3 rounded-2xl shrink-0">
-          <Star className="w-6 h-6 fill-amber-500 text-amber-600" aria-hidden="true" />
+          <MessageSquarePlus className="w-6 h-6 text-amber-700" aria-hidden="true" />
           <div>
-            <div className="flex items-baseline gap-1 font-mono">
-              <span className="text-lg font-extrabold text-stone-900">{baseRating.toFixed(1)}</span>
-              <span className="text-xs text-stone-600">/ 5.0</span>
+            <div className="font-mono text-sm font-extrabold text-stone-900">
+              {reviews.length} {reviews.length === 1 ? 'Note' : 'Notes'}
             </div>
             <div className="text-[11px] font-medium text-stone-700">
-              {reviews.length} displayed {userAddedCount > 0 ? `(${userAddedCount} local)` : 'examples'}
+              {userAddedCount > 0 ? `${userAddedCount} saved locally` : 'Illustrative examples'}
             </div>
           </div>
         </div>
@@ -110,7 +109,7 @@ export default function ToolReviewsPanel({
                     {rev.verified && (
                       <span className="inline-flex items-center gap-1 text-[11px] font-bold text-amber-900">
                         <CheckCircle className="w-3 h-3 text-amber-700" aria-hidden="true" />
-                        Verified User
+                        {rev.id.startsWith(`tr-user-${toolId}-`) ? 'Saved Locally' : 'Example Case'}
                       </span>
                     )}
                   </div>

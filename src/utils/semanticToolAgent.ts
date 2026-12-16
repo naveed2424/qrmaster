@@ -8,7 +8,7 @@ import {
 } from '../data/semanticKeywordIndex';
 
 export interface StudioToolSummary {
-  id: 'batch' | 'customizer' | 'converter' | 'video';
+  id: 'batch' | 'customizer' | 'converter' | 'scanner' | 'video';
   name: string;
   category: string;
   shortDescription: string;
@@ -36,6 +36,13 @@ export const CORE_STUDIO_SUMMARIES: StudioToolSummary[] = [
     category: 'studio',
     shortDescription: 'Calculate minimum millimeter, inch, and 300 DPI pixel print sizes using the 10:1 scanning distance ratio.',
     canonicalUrl: 'https://2qrcode.com/?view=converter',
+  },
+  {
+    id: 'scanner',
+    name: 'QR Scanner & Structured Decoder (iCalendar, Wi-Fi, Anti-Quishing)',
+    category: 'studio',
+    shortDescription: 'Decode QR screenshots, uploads, or live webcam frames locally in browser RAM—extracts iCalendar .ics events, Wi-Fi, vCard, and flags phishing URLs.',
+    canonicalUrl: 'https://2qrcode.com/?view=scanner',
   },
   {
     id: 'video',

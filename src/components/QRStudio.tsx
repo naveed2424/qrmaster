@@ -7,9 +7,8 @@ import {
   Sparkles,
   Upload,
   X,
-  Palette,
-  Layers,
   ShieldCheck,
+  AlertTriangle,
   Check,
 } from 'lucide-react';
 import { QRCustomization, SupportedLanguage } from '../types/qr';
@@ -20,6 +19,8 @@ import {
   copyCanvasToClipboard,
   PRESET_LOGOS,
 } from '../utils/qrCanvas';
+import { evaluateQrScannability, validateAndReadLogoFile } from '../utils/qrSafety';
+import { trackQrEvent } from '../utils/analytics';
 import { TRANSLATIONS } from '../data/translations';
 
 interface QRStudioProps {
@@ -41,7 +42,9 @@ export default function QRStudio({
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [copied, setCopied] = useState(false);
+  const [logoError, setLogoError] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<'design' | 'logo' | 'frame'>('design');
+  const scannability = evaluateQrScannability(customization);
 
   // Deferred values for ultra-fluid 60fps rendering without UI thread blocking
   const deferredPayload = useDeferredValue(payload);
@@ -76,15 +79,17 @@ export default function QRStudio({
     onCustomizationChange({ ...customization, ...patch });
   };
 
-  const handleCustomLogoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleCustomLogoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
+    e.target.value = '';
     if (!file) return;
-    const reader = new FileReader();
-    reader.onload = (event) => {
-      const url = event.target?.result as string;
-      update({ customLogoUrl: url, logoPreset: null, errorCorrection: 'H' });
-    };
-    reader.readAsDataURL(file);
+    setLogoError(null);
+    const result = await validateAndReadLogoFile(file);
+    if (!result.ok) {
+      setLogoError(result.error);
+      return;
+    }
+    update({ customLogoUrl: result.dataUrl, logoPreset: null, errorCorrection: 'H' });
   };
 
   const handleDownload = async (type: 'png' | 'jpg' | 'svg') => {
@@ -94,6 +99,10 @@ export default function QRStudio({
     } else {
       await exportHighResCanvas(payload, customization, type, filename);
     }
+    trackQrEvent('qr_downloaded', {
+      tool_id: (toolName || 'custom').toLowerCase().replace(/\s+/g, '-'),
+      format: type,
+    });
     // Launch festive gold confetti celebration
     try {
       confetti({
@@ -111,6 +120,9 @@ export default function QRStudio({
     if (!canvasRef.current) return;
     const success = await copyCanvasToClipboard(canvasRef.current);
     if (success) {
+      trackQrEvent('qr_copied', {
+        tool_id: (toolName || 'custom').toLowerCase().replace(/\s+/g, '-'),
+      });
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     }
@@ -128,31 +140,33 @@ export default function QRStudio({
     iframe.style.border = '0';
     document.body.appendChild(iframe);
     const doc = iframe.contentWindow?.document;
-    if (!doc) return;
-    doc.open();
-    doc.write(`
-      <!DOCTYPE html>
-      <html>
-        <head>
-          <title>Print QR Code - 2qrcode.com</title>
-          <style>
-            body { font-family: sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 90vh; margin: 0; background: white; }
-            img { max-width: 320px; height: auto; border: 1px solid #ddd; padding: 12px; }
-            p { color: #666; font-size: 13px; margin-top: 16px; }
-          </style>
-        </head>
-        <body>
-          <img src="${dataUrl}" alt="QR Code" />
-          <p>Generated with 2qrcode.com · Ready for scanning</p>
-        </body>
-      </html>
-    `);
-    doc.close();
-    iframe.onload = () => {
+    if (!doc) {
+      iframe.remove();
+      return;
+    }
+
+    doc.title = 'Print QR Code - 2qrcode.com';
+    const styleEl = doc.createElement('style');
+    styleEl.textContent =
+      'body{font-family:sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:90vh;margin:0;background:#fff}img{max-width:320px;height:auto;border:1px solid #ddd;padding:12px}p{color:#666;font-size:13px;margin-top:16px}';
+    doc.head.replaceChildren(styleEl);
+
+    const imgEl = doc.createElement('img');
+    imgEl.src = dataUrl;
+    imgEl.alt = 'QR Code';
+    const captionEl = doc.createElement('p');
+    captionEl.textContent = 'Generated with 2qrcode.com · Ready for scanning';
+    doc.body.replaceChildren(imgEl, captionEl);
+
+    trackQrEvent('qr_printed', {
+      tool_id: (toolName || 'custom').toLowerCase().replace(/\s+/g, '-'),
+    });
+
+    window.setTimeout(() => {
       iframe.contentWindow?.focus();
       iframe.contentWindow?.print();
-      setTimeout(() => iframe.remove(), 1000);
-    };
+      window.setTimeout(() => iframe.remove(), 1200);
+    }, 100);
   };
 
   return (
@@ -484,7 +498,10 @@ export default function QRStudio({
                   </button>
                   {(customization.customLogoUrl || customization.logoPreset) && (
                     <button
-                      onClick={() => update({ customLogoUrl: null, logoPreset: null })}
+                      onClick={() => {
+                        setLogoError(null);
+                        update({ customLogoUrl: null, logoPreset: null });
+                      }}
                       className="px-3.5 py-2.5 bg-white hover:bg-[#F4E3C8] border border-[#D4B483] text-stone-800 rounded-xl text-xs font-bold transition-colors flex items-center gap-1.5 cursor-pointer"
                     >
                       <X className="w-3.5 h-3.5" />
@@ -492,6 +509,12 @@ export default function QRStudio({
                     </button>
                   )}
                 </div>
+
+                {logoError && (
+                  <div className="p-2.5 rounded-xl bg-rose-50 border border-rose-300 text-rose-800 text-xs font-semibold">
+                    {logoError}
+                  </div>
+                )}
               </div>
 
               {/* Preset Brand Logos */}
@@ -670,6 +693,54 @@ export default function QRStudio({
               aria-label={`Generated ${toolName || 'custom'} QR code preview`}
               className="max-w-[280px] sm:max-w-[320px] h-auto object-contain transition-transform duration-200 hover:scale-[1.01]"
             />
+          </div>
+
+          {/* Live Scannability & WCAG Contrast Check */}
+          <div
+            className={`w-full p-3 rounded-xl border text-xs space-y-1.5 ${
+              scannability.status === 'optimal'
+                ? 'bg-emerald-50/90 border-emerald-300 text-emerald-950'
+                : scannability.status === 'caution'
+                ? 'bg-amber-100/80 border-amber-400 text-amber-950'
+                : 'bg-rose-50 border-rose-300 text-rose-950'
+            }`}
+          >
+            <div className="flex items-center justify-between gap-2 font-bold">
+              <span className="flex items-center gap-1.5">
+                {scannability.status === 'optimal' ? (
+                  <ShieldCheck className="w-4 h-4 text-emerald-700 shrink-0" aria-hidden="true" />
+                ) : (
+                  <AlertTriangle className="w-4 h-4 text-amber-800 shrink-0" aria-hidden="true" />
+                )}
+                <span>
+                  Scannability:{' '}
+                  {scannability.status === 'optimal'
+                    ? 'Print-Ready'
+                    : scannability.status === 'caution'
+                    ? 'Check Lighting'
+                    : 'Scan Risk'}
+                </span>
+              </span>
+              <span className="font-mono text-[11px]">
+                {scannability.minContrastRatio}:1 · ECC {customization.errorCorrection}
+              </span>
+            </div>
+            {scannability.warnings.length > 0 && (
+              <ul className="space-y-1 text-[11px] leading-snug">
+                {scannability.warnings.map((w, idx) => (
+                  <li key={idx}>&bull; {w}</li>
+                ))}
+              </ul>
+            )}
+            {scannability.hasLogoEcRisk && (
+              <button
+                type="button"
+                onClick={() => update({ errorCorrection: 'H' })}
+                className="px-2.5 py-1 rounded-lg bg-amber-400 text-stone-950 font-extrabold text-[11px] cursor-pointer"
+              >
+                Fix Error Correction to Level H
+              </button>
+            )}
           </div>
 
           {/* Size / Resolution selector */}

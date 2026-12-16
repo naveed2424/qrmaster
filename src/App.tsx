@@ -6,6 +6,11 @@ import AnimatedQRBackground from './components/AnimatedQRBackground';
 import CookieConsentBanner from './components/CookieConsentBanner';
 import { QR_GENERATORS } from './data/generators';
 import { resolveCanonicalPostSlug } from './data/postSlugMap';
+import {
+  VIEW_SEO_META,
+  TOTAL_TOOLS_COUNT,
+  TOTAL_GUIDES_COUNT,
+} from './data/siteMetadata';
 import { QRCustomization, SupportedLanguage, QRGeneratorTool } from './types/qr';
 import { GlobalDomTranslator, translateDocumentMeta } from './utils/pageTranslator';
 import { parseToolShareConfig } from './utils/sharePermalink';
@@ -15,6 +20,7 @@ const VALID_VIEWS = new Set([
   'customizer',
   'batch',
   'converter',
+  'scanner',
   'blog',
   'reviews',
   'about',
@@ -36,6 +42,7 @@ const AboutUs = lazy(() => import('./components/AboutUs'));
 const FAQSection = lazy(() => import('./components/FAQSection'));
 const UGCVideoView = lazy(() => import('./components/UGCVideoView'));
 const BatchQRGenerator = lazy(() => import('./components/BatchQRGenerator'));
+const QRScannerDecoder = lazy(() => import('./components/QRScannerDecoder'));
 const LegalPages = lazy(() => import('./components/LegalPages'));
 const SemanticKeywordAgent = lazy(() => import('./components/SemanticKeywordAgent'));
 const WorkspaceToolDetails = lazy(() => import('./components/WorkspaceToolDetails'));
@@ -108,9 +115,48 @@ export default function App() {
       const viewParam = params.get('view');
       const queryParam = params.get('q');
 
-      const toolPathMatch = pathname.match(/^\/tools?\/([a-z0-9-]+)\/?$/i);
+      // Clean /en/* prefix handling & vanity /blog/<slug> resolution
+      const normalizedPath = pathname.replace(/^\/en(\/|$)/i, '/');
+      if (normalizedPath !== pathname) {
+        const cleanRest = normalizedPath.replace(/^\/+|\/+$/g, '').toLowerCase();
+        if (!cleanRest) {
+          setIsNotFound(false);
+          setActiveView('directory');
+          window.history.replaceState(null, '', `/${window.location.search}`);
+          return;
+        }
+        if (cleanRest === 'decoder') {
+          setIsNotFound(false);
+          setActiveView('scanner');
+          window.history.replaceState(null, '', '/?view=scanner');
+          return;
+        }
+        if (VALID_VIEWS.has(cleanRest) && cleanRest !== 'directory') {
+          setIsNotFound(false);
+          setActiveView(cleanRest);
+          window.history.replaceState(null, '', `/?view=${cleanRest}`);
+          return;
+        }
+      }
+
+      const blogPathMatch = normalizedPath.match(/^\/blog\/([a-z0-9-]+)\/?$/i);
+      if (blogPathMatch) {
+        const canonicalSlug = resolveCanonicalPostSlug(blogPathMatch[1]);
+        setIsNotFound(false);
+        setActiveView('blog');
+        window.history.replaceState(null, '', `/?view=blog&post=${canonicalSlug}`);
+        return;
+      }
+
+      const toolPathMatch = normalizedPath.match(/^\/tools?\/([a-z0-9-]+)\/?$/i);
       if (toolPathMatch) {
         const candidateId = toolPathMatch[1].toLowerCase();
+        if (candidateId === 'decoder') {
+          setIsNotFound(false);
+          setActiveView('scanner');
+          window.history.replaceState(null, '', '/?view=scanner');
+          return;
+        }
         if (VALID_VIEWS.has(candidateId) && candidateId !== 'directory') {
           setIsNotFound(false);
           setActiveView(candidateId);
@@ -134,12 +180,12 @@ export default function App() {
         return;
       }
 
-      if (pathname !== '/' && pathname !== '/index.html' && pathname !== '/video.html') {
+      if (normalizedPath !== '/' && normalizedPath !== '/index.html' && normalizedPath !== '/video.html') {
         setIsNotFound(true);
         return;
       }
 
-      if (pathname === '/video.html') {
+      if (normalizedPath === '/video.html') {
         setIsNotFound(false);
         setActiveView('video');
         return;
@@ -151,6 +197,10 @@ export default function App() {
           setIsNotFound(false);
           setActiveView('directory');
           window.history.replaceState(null, '', '/');
+        } else if (normalizedView === 'decoder') {
+          setIsNotFound(false);
+          setActiveView('scanner');
+          window.history.replaceState(null, '', '/?view=scanner');
         } else if (VALID_VIEWS.has(normalizedView)) {
           setIsNotFound(false);
           setActiveView(normalizedView);
@@ -228,7 +278,7 @@ export default function App() {
     if (toolId === 'overview') {
       setActiveView('directory');
       window.history.pushState(null, '', '/');
-    } else if (toolId === 'batch' || toolId === 'customizer' || toolId === 'converter' || toolId === 'agent' || toolId === 'video') {
+    } else if (toolId === 'batch' || toolId === 'customizer' || toolId === 'converter' || toolId === 'scanner' || toolId === 'agent' || toolId === 'video') {
       setActiveView(toolId);
       window.history.pushState(null, '', `/?view=${toolId}`);
     } else {
@@ -302,7 +352,7 @@ export default function App() {
     const robotsEl = document.querySelector('meta[name="robots"]');
     if (isNotFound) {
       const notFoundTitle = 'Page Not Found (404) | 2qrcode.com';
-      const notFoundDesc = 'The requested page could not be found. Browse 72 free QR code generators and 159 guides on 2qrcode.com.';
+      const notFoundDesc = `The requested page could not be found. Browse ${TOTAL_TOOLS_COUNT} free QR code generators and ${TOTAL_GUIDES_COUNT} guides on 2qrcode.com.`;
       const selfUrl = `https://2qrcode.com${window.location.pathname}${window.location.search}`;
       document.title = notFoundTitle;
       if (robotsEl) robotsEl.setAttribute('content', 'noindex, follow');
@@ -372,93 +422,13 @@ export default function App() {
       });
     };
 
-    const viewMeta: Record<string, { title: string; description: string; canonical: string }> = {
-      directory: {
-        title: 'Create Free Static QR Codes Online — Never Expires, No Signup | 2qrcode.com',
-        description:
-          'Create permanent static QR codes locally in your browser — 100% free, zero signup, never expires. Generate 72 tools (Wi-Fi, vCard, Menu, PDF, Batch CSV) with SVG/PNG export.',
-        canonical: 'https://2qrcode.com/',
-      },
-      tool: {
-        title: `Create Free ${currentTool.name} QR Code — No Signup, Never Expires | 2qrcode.com`,
-        description: `${currentTool.detailedDescription} Runs locally in your browser with vector SVG/300 DPI PNG export and zero monthly fees.`,
-        canonical: `https://2qrcode.com/?tool=${currentTool.id}`,
-      },
-      customizer: {
-        title: 'Design Custom QR Code With Logo & Frame — Free, Browser-Local | 2qrcode.com',
-        description:
-          'Customize QR dot patterns, corner eyes, centered logos, and high-converting CTA frames locally in your browser with live contrast checks and SVG export.',
-        canonical: 'https://2qrcode.com/?view=customizer',
-      },
-      batch: {
-        title: 'Bulk CSV to ZIP QR Code Generator — Free, No Row Limit | 2qrcode.com',
-        description:
-          'Upload any CSV spreadsheet and generate hundreds of branded static QR codes into one offline ZIP archive directly in browser memory—zero signup required.',
-        canonical: 'https://2qrcode.com/?view=batch',
-      },
-      converter: {
-        title: 'Calculate Exact QR Code Print Size (10:1 Rule & 300 DPI) — Free | 2qrcode.com',
-        description:
-          'Convert scanning distance into exact QR width in millimeters, inches, and 300 DPI pixels using the ISO/IEC 18004 10:1 print ratio.',
-        canonical: 'https://2qrcode.com/?view=converter',
-      },
-      blog: {
-        title: '159 Free QR Troubleshooting, Print & Privacy Guides | 2qrcode.com',
-        description:
-          '159 step-by-step guides on fixing broken QR scans, offline Wi-Fi/2FA/SEPA setups, PDF QR hosting without monthly fees, and 300 DPI print math.',
-        canonical: 'https://2qrcode.com/?view=blog',
-      },
-      reviews: {
-        title: 'Verified User Reviews & Trust Ratings | 2qrcode.com',
-        description: 'Read verified reviews and real-world case ratings from businesses using 2qrcode.com free static QR tools.',
-        canonical: 'https://2qrcode.com/?view=reviews',
-      },
-      about: {
-        title: 'About 2qrcode.com & Founder Afzal Naveed',
-        description:
-          'Meet Afzal Naveed, Founder & Senior QR Systems Architect of 2qrcode.com—learn our zero-tracking, never-expiring QR engineering standards.',
-        canonical: 'https://2qrcode.com/?view=about',
-      },
-      faqs: {
-        title: 'Frequently Asked Questions (FAQs) | 2qrcode.com',
-        description:
-          'Answers on static vs dynamic QR expiration, Reed-Solomon Error Correction, SVG vs PNG print export, and commercial usage rights.',
-        canonical: 'https://2qrcode.com/?view=faqs',
-      },
-      privacy: {
-        title: 'Privacy Policy | 2qrcode.com',
-        description: 'Read 2qrcode.com client-side privacy architecture and zero-storage QR code generation policy.',
-        canonical: 'https://2qrcode.com/?view=privacy',
-      },
-      cookies: {
-        title: 'Cookie & Advertising Policy | 2qrcode.com',
-        description: 'Cookie preferences and transparent AdSense disclosure for 2qrcode.com.',
-        canonical: 'https://2qrcode.com/?view=cookies',
-      },
-      terms: {
-        title: 'Terms of Service & Disclaimer | 2qrcode.com',
-        description: 'Terms of service and commercial usage license for 2qrcode.com QR code tools.',
-        canonical: 'https://2qrcode.com/?view=terms',
-      },
-      contact: {
-        title: 'Contact Us | 2qrcode.com',
-        description: 'Contact founder Afzal Naveed and editorial support at 2qrcode.com.',
-        canonical: 'https://2qrcode.com/?view=contact',
-      },
-      video: {
-        title: 'Create Vertical QR Promo Videos for TikTok & Reels — Free | 2qrcode.com',
-        description: 'Build ready-to-share vertical QR promo videos directly in your browser for storefronts, TikTok, and Instagram Reels.',
-        canonical: 'https://2qrcode.com/?view=video',
-      },
-      agent: {
-        title: 'Find the Right Free QR Tool for Any Problem — Semantic Finder | 2qrcode.com',
-        description:
-          'Match any business problem or long-tail query across 72 free browser-local QR generators, 4 studio workspaces, and 159 workflow guides.',
-        canonical: 'https://2qrcode.com/?view=agent',
-      },
+    const toolMeta = {
+      title: `Create Free ${currentTool.name} QR Code — No Signup, Never Expires | 2qrcode.com`,
+      description: `${currentTool.detailedDescription} Runs locally in your browser with vector SVG/300 DPI PNG export and zero monthly fees.`,
+      canonical: `https://2qrcode.com/?tool=${currentTool.id}`,
     };
 
-    const meta = viewMeta[activeView] || viewMeta.directory;
+    const meta = activeView === 'tool' ? toolMeta : VIEW_SEO_META[activeView] || VIEW_SEO_META.directory;
     applyDocumentMeta(meta.title, meta.description, meta.canonical);
 
     if (activeView === 'tool') {
@@ -510,7 +480,7 @@ export default function App() {
                 This QR page does not exist
               </h1>
               <p className="text-sm text-stone-700 max-w-xl mx-auto leading-relaxed">
-                The requested URL could not be found on 2qrcode.com. Explore our 72 free static QR code generators, batch CSV studio, or 159 technical guides below.
+                The requested URL could not be found on 2qrcode.com. Explore our {TOTAL_TOOLS_COUNT} free static QR code generators, batch CSV studio, or {TOTAL_GUIDES_COUNT} technical guides below.
               </p>
               <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
                 <button
@@ -518,14 +488,14 @@ export default function App() {
                   onClick={() => handleNavigate('directory')}
                   className="px-5 py-2.5 bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 text-stone-950 border border-amber-700/25 font-extrabold rounded-xl text-xs cursor-pointer shadow-sm"
                 >
-                  Explore 72 Free QR Tools
+                  Explore {TOTAL_TOOLS_COUNT} Free QR Tools
                 </button>
                 <button
                   type="button"
                   onClick={() => handleNavigate('blog')}
                   className="px-5 py-2.5 bg-[#FBF2E3] hover:bg-[#F4E3C8] text-stone-900 border border-[#DFC7A0] font-bold rounded-xl text-xs cursor-pointer"
                 >
-                  Read All 159 Guides
+                  Read All {TOTAL_GUIDES_COUNT} Guides
                 </button>
               </div>
             </div>
@@ -595,6 +565,10 @@ export default function App() {
 
           {activeView === 'converter' && (
             <MetricConverter currentLang={currentLang} />
+          )}
+
+          {activeView === 'scanner' && (
+            <QRScannerDecoder onSelectTool={handleSelectTool} />
           )}
 
           {activeView === 'blog' && (

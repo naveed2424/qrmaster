@@ -1,5 +1,5 @@
-// Canonical slug lookup and legacy slug aliasing for all 159 blog posts.
-// Kept lightweight (~4 KB) so App.tsx, GeneratorToolPage.tsx, and BlogSection.tsx
+// Canonical slug lookup and legacy slug aliasing for all 169 blog posts.
+// Kept lightweight (~5 KB) so App.tsx, GeneratorToolPage.tsx, and BlogSection.tsx
 // can normalize URLs and <a href> links without pulling the full article corpus into main chunks.
 
 export const LEGACY_POST_SLUG_MAP: Record<string, string> = {
@@ -178,6 +178,16 @@ export const POST_ID_TO_SLUG: Record<string, string> = {
   'post-157': 'trade-show-landing-page-multilink-and-portfolio-qr-badges-guide',
   'post-158': 'instagram-short-link-and-mailer-box-qr-stickers-for-ecommerce',
   'post-159': 'bookmark-handbook-gps-location-and-batch-csv-qr-operations-guide',
+  'post-160': 'icalendar-qr-code-decoder-and-generator-rfc-5545-guide',
+  'post-161': 'how-to-scan-and-decode-qr-code-from-image-or-camera-safely',
+  'post-162': 'qr-code-with-center-logo-error-correction-h-and-svg-export-guide',
+  'post-163': 'free-qr-code-generator-no-signup-no-expiration-explained',
+  'post-164': 'svg-vs-png-vs-jpg-qr-code-export-guide-for-designers-and-printers',
+  'post-165': 'bulk-csv-qr-code-workflow-name-badges-table-tents-warehouses',
+  'post-166': 'qr-code-color-contrast-wcag-luminance-and-dark-background-rules',
+  'post-167': 'restaurant-cafe-free-qr-suite-menu-wifi-google-reviews-no-fees',
+  'post-168': 'gps-geo-coordinates-vs-google-maps-link-qr-code-for-venues',
+  'post-169': 'pre-press-qr-quality-audit-quiet-zone-density-camera-focus',
 };
 
 export function resolveCanonicalPostSlug(slugOrId: string): string {

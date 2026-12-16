@@ -93,7 +93,7 @@
           var robotsEl = document.getElementById('robots-meta');
 
           var VALID_VIEWS = {
-            customizer: 1, batch: 1, converter: 1, blog: 1, reviews: 1,
+            customizer: 1, batch: 1, converter: 1, scanner: 1, blog: 1, reviews: 1,
             about: 1, faqs: 1, privacy: 1, cookies: 1, terms: 1, contact: 1, video: 1, agent: 1
           };
           var VALID_TOOLS = 'url,multilink,landing,appstore,bookmark,shortlink,form,portfolio,instagram,whatsapp,facebook,youtube,tiktok,twitter,linkedin,telegram,discord,spotify,threads,vcard,menu,coupon,business,reviews,sku,realestate,booking,job,email,sms,phone,facetime,skype,viber,mecard,pdf,mp3,video,images,presentation,ebook,event,zoom,meet,geo,boardingpass,hotel,wedding,wifi,2fa,plaintext,clipboard,github,ssh,wireguard,bitcoin,ethereum,solana,paypal,upi,venmo,cashapp,sepa,pix,podcast,twitch,pinterest,calendly,airbnb,matter,docker,rss'.split(',');
@@ -268,7 +268,17 @@
             'post-156': 'whatsapp-chat-and-mailto-email-qr-codes-for-customer-support-packaging',
             'post-157': 'trade-show-landing-page-multilink-and-portfolio-qr-badges-guide',
             'post-158': 'instagram-short-link-and-mailer-box-qr-stickers-for-ecommerce',
-            'post-159': 'bookmark-handbook-gps-location-and-batch-csv-qr-operations-guide'
+            'post-159': 'bookmark-handbook-gps-location-and-batch-csv-qr-operations-guide',
+            'post-160': 'icalendar-qr-code-decoder-and-generator-rfc-5545-guide',
+            'post-161': 'how-to-scan-and-decode-qr-code-from-image-or-camera-safely',
+            'post-162': 'qr-code-with-center-logo-error-correction-h-and-svg-export-guide',
+            'post-163': 'free-qr-code-generator-no-signup-no-expiration-explained',
+            'post-164': 'svg-vs-png-vs-jpg-qr-code-export-guide-for-designers-and-printers',
+            'post-165': 'bulk-csv-qr-code-workflow-name-badges-table-tents-warehouses',
+            'post-166': 'qr-code-color-contrast-wcag-luminance-and-dark-background-rules',
+            'post-167': 'restaurant-cafe-free-qr-suite-menu-wifi-google-reviews-no-fees',
+            'post-168': 'gps-geo-coordinates-vs-google-maps-link-qr-code-for-venues',
+            'post-169': 'pre-press-qr-quality-audit-quiet-zone-density-camera-focus'
           };
           var SLUG_LOOKUP = {};
           for (var pk in POST_ID_SLUGS) SLUG_LOOKUP[POST_ID_SLUGS[pk]] = 1;
@@ -283,7 +293,8 @@
             canonical = 'https://2qrcode.com' + pathname + (loc.search || '');
             robotsContent = 'noindex, follow';
           } else {
-            var view = (params.get('view') || '').toLowerCase();
+            var rawView = (params.get('view') || '').toLowerCase();
+            var view = rawView === 'decoder' ? 'scanner' : rawView;
             var post = (params.get('post') || '').trim();
             var tool = (params.get('tool') || '').toLowerCase();
             var q = params.get('q');
@@ -401,10 +412,11 @@
           "url": "https://2qrcode.com/",
           "applicationCategory": "UtilitiesApplication",
           "operatingSystem": "Web",
-          "dateModified": "2026-12-15",
-          "description": "Free suite of 72 static QR code generators and Batch CSV QR tool with logo upload, custom frame design, 300 DPI SVG/PNG/JPG export, 10:1 print metric converter, and zero sign-up requirement.",
+          "dateModified": "2026-12-16",
+          "description": "Free suite of 72 static QR code generators, Client-Side QR Scanner & iCalendar Decoder, and Batch CSV QR tool with logo upload, custom frame design, 300 DPI SVG/PNG/JPG export, 10:1 print metric converter, and zero sign-up requirement.",
           "featureList": [
             "72 Static ISO/IEC 18004 QR Code Generators",
+            "Client-Side QR Scanner & iCalendar VEVENT (.ics) Decoder",
             "100% Client-Side Canvas 2D & Vector SVG Export",
             "Batch CSV-to-ZIP Bulk QR Generator",
             "10:1 Distance Ratio & 300 DPI Print Converter",
@@ -450,7 +462,7 @@
           "headline": "2qrcode.com Technical Reference: Free Permanent Static QR Code Generation & 2026 Print Benchmarks",
           "description": "Engineering benchmarks comparing pure static ISO/IEC 18004 QR codes against dynamic redirect trackers, plus 10:1 physical print sizing math and error correction specs.",
           "datePublished": "2026-11-19",
-          "dateModified": "2026-12-15",
+          "dateModified": "2026-12-16",
           "author": {
             "@id": "https://2qrcode.com/#founder"
           },
@@ -511,7 +523,8 @@
               <a href="/?view=customizer" class="hover:text-amber-900">Customizer</a>
               <a href="/?view=batch" class="hover:text-amber-900">Batch CSV</a>
               <a href="/?view=converter" class="hover:text-amber-900">Metric Converter</a>
-              <a href="/?view=blog" class="hover:text-amber-900">159 Guides</a>
+              <a href="/?view=scanner" class="hover:text-amber-900">QR Scanner</a>
+              <a href="/?view=blog" class="hover:text-amber-900">169 Guides</a>
               <a href="/?view=agent" class="hover:text-amber-900">Tool Finder</a>
             </nav>
           </div>
@@ -602,13 +615,17 @@
           </section>
 
           <section aria-label="Studio Workspaces & Engineering Guides" class="bg-[#FFFDF9]/90 border border-[#DFC7A0] rounded-2xl p-6 space-y-3 text-xs">
-            <h2 class="text-base font-extrabold text-stone-900">Featured Studio Workspaces &amp; 159 Technical Guides</h2>
+            <h2 class="text-base font-extrabold text-stone-900">Featured Studio Workspaces &amp; 169 Technical Guides</h2>
             <div class="flex flex-wrap gap-3 font-semibold text-stone-800">
               <a href="/?view=customizer">QR Customizer Studio</a>
               <a href="/?view=batch">Bulk CSV QR Generator</a>
               <a href="/?view=converter">10:1 Print Size Metric Converter</a>
+              <a href="/?view=scanner">QR Scanner &amp; iCalendar Decoder</a>
               <a href="/?view=agent">Semantic Long-Tail QR Tool Finder</a>
               <a href="/?view=video">Vertical QR Promo Video Studio</a>
+              <a href="/?view=blog&amp;post=icalendar-qr-code-decoder-and-generator-rfc-5545-guide">iCalendar QR Decoder &amp; RFC 5545 Guide</a>
+              <a href="/?view=blog&amp;post=how-to-scan-and-decode-qr-code-from-image-or-camera-safely">Safe QR Image &amp; Camera Decoder</a>
+              <a href="/?view=blog&amp;post=qr-code-with-center-logo-error-correction-h-and-svg-export-guide">Center Logo &amp; SVG Export Guide</a>
               <a href="/?view=blog&amp;post=what-is-a-qr-code-and-how-static-url-qr-codes-work">What Is a QR Code &amp; How URLs Work</a>
               <a href="/?view=blog&amp;post=how-to-test-qr-code-before-printing-1000-copies-checklist">Test QR Before Mass Printing</a>
               <a href="/?view=blog&amp;post=qr-code-security-risks-quishing-and-browser-local-privacy-guide">QR Security &amp; Browser-Local Privacy</a>
@@ -632,7 +649,7 @@
           </section>
 
           <section aria-label="Direct Answer FAQ & First-Party Engineering Benchmarks" class="bg-[#FFFDF9]/90 border border-[#DFC7A0] rounded-2xl p-6 space-y-4 text-xs">
-            <p class="font-bold text-amber-900">Reviewed by Afzal Naveed (Founder &amp; ISO/IEC 18004 Architect) &middot; Updated December 15, 2026</p>
+            <p class="font-bold text-amber-900">Reviewed by Afzal Naveed (Founder &amp; ISO/IEC 18004 Architect) &middot; Updated December 16, 2026</p>
             <h2 class="text-lg font-extrabold text-stone-900">How does 2qrcode.com compare with paid dynamic QR platforms?</h2>
             <p class="text-stone-700">A static QR code generated on 2qrcode.com embeds your exact payload straight into ISO/IEC 18004 modules locally in your browser—delivering unlimited lifetime scans at $0/month with zero third-party redirect dependencies.</p>
             <table class="w-full text-left border-collapse">
@@ -659,7 +676,7 @@
               <a href="/?view=about" class="hover:text-amber-900">About Us</a>
               <a href="/?view=reviews" class="hover:text-amber-900">Reviews</a>
               <a href="/?view=faqs" class="hover:text-amber-900">FAQs</a>
-              <a href="/?view=blog" class="hover:text-amber-900">159 Guides</a>
+              <a href="/?view=blog" class="hover:text-amber-900">169 Guides</a>
               <a href="/?view=agent" class="hover:text-amber-900">Tool Finder</a>
               <a href="/?view=privacy" class="hover:text-amber-900">Privacy Policy</a>
               <a href="/?view=cookies" class="hover:text-amber-900">Cookie &amp; Ad Policy</a>
