@@ -1,4 +1,4 @@
-// Canonical slug lookup and legacy slug aliasing for all 169 blog posts.
+// Canonical slug lookup and legacy slug aliasing for all 179 blog posts.
 // Kept lightweight (~5 KB) so App.tsx, GeneratorToolPage.tsx, and BlogSection.tsx
 // can normalize URLs and <a href> links without pulling the full article corpus into main chunks.
 
@@ -188,6 +188,16 @@ export const POST_ID_TO_SLUG: Record<string, string> = {
   'post-167': 'restaurant-cafe-free-qr-suite-menu-wifi-google-reviews-no-fees',
   'post-168': 'gps-geo-coordinates-vs-google-maps-link-qr-code-for-venues',
   'post-169': 'pre-press-qr-quality-audit-quiet-zone-density-camera-focus',
+  'post-170': 'podcast-audiobook-mp3-qr-codes-authors-museums-retail',
+  'post-171': 'freelancer-payment-qr-kit-paypal-venmo-cashapp-sepa-invoices',
+  'post-172': 'airbnb-vacation-rental-welcome-kit-wifi-hotel-guide-booking-qr',
+  'post-173': 'hybrid-event-zoom-google-meet-slides-calendly-qr-playbook',
+  'post-174': 'ecommerce-unboxing-experience-coupon-video-warranty-email-qr',
+  'post-175': 'devops-selfhosted-ssh-docker-wireguard-2fa-totp-offline-qr-cards',
+  'post-176': 'crypto-wallet-payment-qr-bitcoin-bip21-ethereum-wei-solana-safety',
+  'post-177': 'creative-portfolio-job-poster-linkedin-vcard-qr-networking-kit',
+  'post-178': 'offline-industrial-asset-tagging-plaintext-sku-clipboard-sms-qr',
+  'post-179': 'community-creator-cross-channel-qr-discord-telegram-twitch-youtube',
 };
 
 export function resolveCanonicalPostSlug(slugOrId: string): string {

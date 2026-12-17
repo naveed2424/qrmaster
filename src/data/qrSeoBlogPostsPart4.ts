@@ -121,7 +121,7 @@ You do not need an enterprise SAP ERP rewrite to start capturing the marketing a
 
 ![Four-step brand rollout roadmap auditing GTINs, configuring clean routes, generating bulk SVG batches, and dual-marking packaging](/images/blog/post25-migration-steps.svg)
 
-1. **Verify Authorized GTIN Numbers First:** Confirm every retail product carries genuine registered barcodes (via GS1 member portals) and list SKU data cleanly inside a master spreadsheet alongside target landing slugs. You can also test quick label mockups straight inside our [Product Inventory QR Tool](tool:product) and [Barcode & SKU Generator](tool:barcode).
+1. **Verify Authorized GTIN Numbers First:** Confirm every retail product carries genuine registered barcodes (via GS1 member portals) and list SKU data cleanly inside a master spreadsheet alongside target landing slugs. You can also test quick label mockups straight inside our [Product Inventory QR Tool](tool:sku) and [Batch CSV QR Generator](view:batch).
 2. **Stand Up Clean Server Routing on Your Domain:** Configure your website router (Shopify, WordPress, CloudFront, or \`.htaccess\`) to recognize \`/01/<gtin>\` cleanly and serve lightning-fast mobile product specs, assembly videos, or allergen tables.
 3. **Dual-Mark Side-by-Side Throughout 2026–2027:** Place the crisp 2D QR code beside your traditional 1D barcode during label refreshes. Neighborhood corner stores with older 1D laser readers scan the stripes instantly; flagship supermarkets and every customer phone lock onto the 2D matrix seamlessly.
 4. **Never Route Packaging Through Third-Party Trial Shortlinks:** Packaging lasts years on pantry shelves. If a third-party "free dynamic QR" company expires your link after two weeks, every printed carton turns dead. Learn how to avoid vendor ransom traps in [Exposing the Expiring QR Code Scam](post:post-8).
@@ -361,7 +361,7 @@ Reviews do far more than flatter visitors browsing your listing—they serve as 
 | Customer Touchpoint | Why Placement Converts | Pair With Companion Free QR |
 | :--- | :--- | :--- |
 | **Checkout Reception Counter** | Peak relief & smiles right after service completion | Pair alongside [One-Tap Guest Wi-Fi QR](tool:wifi) |
-| **Paper Receipt / Job Invoice** | Homeowner reviews kitchen/HVAC quote after work finishes | Add [Store Directions GPS Map QR](tool:location) |
+| **Paper Receipt / Job Invoice** | Homeowner reviews kitchen/HVAC quote after work finishes | Add [Store Directions GPS Map QR](tool:geo) |
 | **Retail Packaging Thank-You Insert** | E-commerce unboxings generate organic photo reviews | Bundle with [Digital Menu / Catalog QR](tool:menu) |
 | **Technician Clipboard / Uniform Tag** | Personal accountability (*"Ask for Marco!"*) triples notes | Sync team badges via [Batch CSV QR Studio](view:batch) |
 

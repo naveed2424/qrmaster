@@ -477,7 +477,7 @@ https://us02web.zoom.us/j/84920491028?pwd=encryptedTokenHere
 | Hybrid Collaboration Setting | Best Zoom URL Architecture | Security Safeguard | Recommended Companion QR |
 | :--- | :--- | :--- | :--- |
 | **Glass Boardroom Acrylic Tent** | Recurring Huddle Bridge URL | Waiting Room ON + Host Admit | [Guest Wi-Fi Onboarding](tool:wifi) |
-| **University Lecture Lectern Card** | Semester Course Live Stream URL | University SSO Auth Required | [Calendar Semester Sync](tool:calendar) |
+| **University Lecture Lectern Card** | Semester Course Live Stream URL | University SSO Auth Required | [Calendar Semester Sync](tool:event) |
 | **Printed Workshop / Webinar Booklet** | Interactive Breakout Q&A URL | Passcode Token Embedded | [Presentation PDF Slides](tool:pdf) |
 | **Executive 1-on-1 Consultation Room** | Dedicated Room Bridge Link | Lobby Lock Between Calls | [Calendly Follow-Up Booking](tool:booking) |
 

@@ -99,6 +99,21 @@
           var VALID_TOOLS = 'url,multilink,landing,appstore,bookmark,shortlink,form,portfolio,instagram,whatsapp,facebook,youtube,tiktok,twitter,linkedin,telegram,discord,spotify,threads,vcard,menu,coupon,business,reviews,sku,realestate,booking,job,email,sms,phone,facetime,skype,viber,mecard,pdf,mp3,video,images,presentation,ebook,event,zoom,meet,geo,boardingpass,hotel,wedding,wifi,2fa,plaintext,clipboard,github,ssh,wireguard,bitcoin,ethereum,solana,paypal,upi,venmo,cashapp,sepa,pix,podcast,twitch,pinterest,calendly,airbnb,matter,docker,rss'.split(',');
           var TOOL_LOOKUP = {};
           for (var ti = 0; ti < VALID_TOOLS.length; ti++) TOOL_LOOKUP[VALID_TOOLS[ti]] = VALID_TOOLS[ti];
+          var TOOL_ALIASES = {
+            'google-review': 'reviews',
+            calendar: 'event',
+            barcode: 'sku',
+            product: 'sku',
+            location: 'geo'
+          };
+          var WORKSPACE_TOOL_VIEWS = {
+            batch: 'batch',
+            customizer: 'customizer',
+            converter: 'converter',
+            scanner: 'scanner',
+            decoder: 'scanner',
+            agent: 'agent'
+          };
 
           var LEGACY_SLUGS = {
             'quishing-qr-code-phishing-scams-protection-guide-2026': 'quishing-qr-code-phishing-scams-parking-meter-security-guide',
@@ -278,7 +293,17 @@
             'post-166': 'qr-code-color-contrast-wcag-luminance-and-dark-background-rules',
             'post-167': 'restaurant-cafe-free-qr-suite-menu-wifi-google-reviews-no-fees',
             'post-168': 'gps-geo-coordinates-vs-google-maps-link-qr-code-for-venues',
-            'post-169': 'pre-press-qr-quality-audit-quiet-zone-density-camera-focus'
+            'post-169': 'pre-press-qr-quality-audit-quiet-zone-density-camera-focus',
+            'post-170': 'podcast-audiobook-mp3-qr-codes-authors-museums-retail',
+            'post-171': 'freelancer-payment-qr-kit-paypal-venmo-cashapp-sepa-invoices',
+            'post-172': 'airbnb-vacation-rental-welcome-kit-wifi-hotel-guide-booking-qr',
+            'post-173': 'hybrid-event-zoom-google-meet-slides-calendly-qr-playbook',
+            'post-174': 'ecommerce-unboxing-experience-coupon-video-warranty-email-qr',
+            'post-175': 'devops-selfhosted-ssh-docker-wireguard-2fa-totp-offline-qr-cards',
+            'post-176': 'crypto-wallet-payment-qr-bitcoin-bip21-ethereum-wei-solana-safety',
+            'post-177': 'creative-portfolio-job-poster-linkedin-vcard-qr-networking-kit',
+            'post-178': 'offline-industrial-asset-tagging-plaintext-sku-clipboard-sms-qr',
+            'post-179': 'community-creator-cross-channel-qr-discord-telegram-twitch-youtube'
           };
           var SLUG_LOOKUP = {};
           for (var pk in POST_ID_SLUGS) SLUG_LOOKUP[POST_ID_SLUGS[pk]] = 1;
@@ -322,12 +347,17 @@
                 robotsContent = 'noindex, follow';
               }
             } else if (tool) {
-              if (TOOL_LOOKUP[tool]) {
-                canonical = 'https://2qrcode.com/?tool=' + TOOL_LOOKUP[tool];
-                if (params.get('cfg')) robotsContent = 'noindex, follow';
+              if (WORKSPACE_TOOL_VIEWS[tool]) {
+                canonical = 'https://2qrcode.com/?view=' + WORKSPACE_TOOL_VIEWS[tool];
               } else {
-                canonical = 'https://2qrcode.com/?tool=' + encodeURIComponent(tool);
-                robotsContent = 'noindex, follow';
+                var resolvedTool = TOOL_ALIASES[tool] || tool;
+                if (TOOL_LOOKUP[resolvedTool]) {
+                  canonical = 'https://2qrcode.com/?tool=' + TOOL_LOOKUP[resolvedTool];
+                  if (params.get('cfg')) robotsContent = 'noindex, follow';
+                } else {
+                  canonical = 'https://2qrcode.com/?tool=' + encodeURIComponent(tool);
+                  robotsContent = 'noindex, follow';
+                }
               }
             } else if (q) {
               canonical = 'https://2qrcode.com/?view=blog';
@@ -412,7 +442,7 @@
           "url": "https://2qrcode.com/",
           "applicationCategory": "UtilitiesApplication",
           "operatingSystem": "Web",
-          "dateModified": "2026-12-16",
+          "dateModified": "2026-12-17",
           "description": "Free suite of 72 static QR code generators, Client-Side QR Scanner & iCalendar Decoder, and Batch CSV QR tool with logo upload, custom frame design, 300 DPI SVG/PNG/JPG export, 10:1 print metric converter, and zero sign-up requirement.",
           "featureList": [
             "72 Static ISO/IEC 18004 QR Code Generators",
@@ -462,7 +492,7 @@
           "headline": "2qrcode.com Technical Reference: Free Permanent Static QR Code Generation & 2026 Print Benchmarks",
           "description": "Engineering benchmarks comparing pure static ISO/IEC 18004 QR codes against dynamic redirect trackers, plus 10:1 physical print sizing math and error correction specs.",
           "datePublished": "2026-11-19",
-          "dateModified": "2026-12-16",
+          "dateModified": "2026-12-17",
           "author": {
             "@id": "https://2qrcode.com/#founder"
           },
@@ -524,7 +554,7 @@
               <a href="/?view=batch" class="hover:text-amber-900">Batch CSV</a>
               <a href="/?view=converter" class="hover:text-amber-900">Metric Converter</a>
               <a href="/?view=scanner" class="hover:text-amber-900">QR Scanner</a>
-              <a href="/?view=blog" class="hover:text-amber-900">169 Guides</a>
+              <a href="/?view=blog" class="hover:text-amber-900">179 Guides</a>
               <a href="/?view=agent" class="hover:text-amber-900">Tool Finder</a>
             </nav>
           </div>
@@ -615,7 +645,7 @@
           </section>
 
           <section aria-label="Studio Workspaces & Engineering Guides" class="bg-[#FFFDF9]/90 border border-[#DFC7A0] rounded-2xl p-6 space-y-3 text-xs">
-            <h2 class="text-base font-extrabold text-stone-900">Featured Studio Workspaces &amp; 169 Technical Guides</h2>
+            <h2 class="text-base font-extrabold text-stone-900">Featured Studio Workspaces &amp; 179 Technical Guides</h2>
             <div class="flex flex-wrap gap-3 font-semibold text-stone-800">
               <a href="/?view=customizer">QR Customizer Studio</a>
               <a href="/?view=batch">Bulk CSV QR Generator</a>
@@ -649,7 +679,7 @@
           </section>
 
           <section aria-label="Direct Answer FAQ & First-Party Engineering Benchmarks" class="bg-[#FFFDF9]/90 border border-[#DFC7A0] rounded-2xl p-6 space-y-4 text-xs">
-            <p class="font-bold text-amber-900">Reviewed by Afzal Naveed (Founder &amp; ISO/IEC 18004 Architect) &middot; Updated December 16, 2026</p>
+            <p class="font-bold text-amber-900">Reviewed by Afzal Naveed (Founder &amp; ISO/IEC 18004 Architect) &middot; Updated December 17, 2026</p>
             <h2 class="text-lg font-extrabold text-stone-900">How does 2qrcode.com compare with paid dynamic QR platforms?</h2>
             <p class="text-stone-700">A static QR code generated on 2qrcode.com embeds your exact payload straight into ISO/IEC 18004 modules locally in your browser—delivering unlimited lifetime scans at $0/month with zero third-party redirect dependencies.</p>
             <table class="w-full text-left border-collapse">
@@ -676,7 +706,7 @@
               <a href="/?view=about" class="hover:text-amber-900">About Us</a>
               <a href="/?view=reviews" class="hover:text-amber-900">Reviews</a>
               <a href="/?view=faqs" class="hover:text-amber-900">FAQs</a>
-              <a href="/?view=blog" class="hover:text-amber-900">169 Guides</a>
+              <a href="/?view=blog" class="hover:text-amber-900">179 Guides</a>
               <a href="/?view=agent" class="hover:text-amber-900">Tool Finder</a>
               <a href="/?view=privacy" class="hover:text-amber-900">Privacy Policy</a>
               <a href="/?view=cookies" class="hover:text-amber-900">Cookie &amp; Ad Policy</a>

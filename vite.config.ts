@@ -8,20 +8,27 @@ import { defineConfig, type Plugin } from 'vite';
 const rootDir = path.dirname(fileURLToPath(import.meta.url));
 
 function servePublicHtmlZipPlugin(): Plugin {
+  const zipRoutes: Record<string, string> = {
+    '/download/2qrcode-public_html.zip': '2qrcode-public_html.zip',
+    '/download/2qrcode-complete-project.zip': '2qrcode-complete-project.zip',
+  };
+
   return {
     name: 'serve-public-html-zip',
     configureServer(server) {
-      server.middlewares.use('/download/2qrcode-public_html.zip', (_req, res, next) => {
-        const zipPath = path.resolve(rootDir, '2qrcode-public_html.zip');
-        if (!fs.existsSync(zipPath)) {
-          return next();
-        }
-        const stat = fs.statSync(zipPath);
-        res.setHeader('Content-Type', 'application/zip');
-        res.setHeader('Content-Length', String(stat.size));
-        res.setHeader('Content-Disposition', 'attachment; filename="2qrcode-public_html.zip"');
-        fs.createReadStream(zipPath).pipe(res);
-      });
+      for (const [routePath, fileName] of Object.entries(zipRoutes)) {
+        server.middlewares.use(routePath, (_req, res, next) => {
+          const zipPath = path.resolve(rootDir, fileName);
+          if (!fs.existsSync(zipPath)) {
+            return next();
+          }
+          const stat = fs.statSync(zipPath);
+          res.setHeader('Content-Type', 'application/zip');
+          res.setHeader('Content-Length', String(stat.size));
+          res.setHeader('Content-Disposition', `attachment; filename="${fileName}"`);
+          fs.createReadStream(zipPath).pipe(res);
+        });
+      }
     },
   };
 }

@@ -186,8 +186,38 @@
   status = 301
 
 [[redirects]]
-  from = "/tools/video"
-  to = "/?view=video"
+  from = "/qr-generator"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/qr-code-generator"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/tools/google-review"
+  to = "/?tool=reviews"
+  status = 301
+
+[[redirects]]
+  from = "/tools/calendar"
+  to = "/?tool=event"
+  status = 301
+
+[[redirects]]
+  from = "/tools/barcode"
+  to = "/?tool=sku"
+  status = 301
+
+[[redirects]]
+  from = "/tools/product"
+  to = "/?tool=sku"
+  status = 301
+
+[[redirects]]
+  from = "/tools/location"
+  to = "/?tool=geo"
   status = 301
 
 [[redirects]]
@@ -197,6 +227,16 @@
 
 [[redirects]]
   from = "/tool/:tool"
+  to = "/?tool=:tool"
+  status = 301
+
+[[redirects]]
+  from = "/qr/:tool"
+  to = "/?tool=:tool"
+  status = 301
+
+[[redirects]]
+  from = "/generator/:tool"
   to = "/?tool=:tool"
   status = 301
 

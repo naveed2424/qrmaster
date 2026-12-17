@@ -3,7 +3,7 @@
   <!-- Core Application & Flagship Tools -->
   <url>
     <loc>https://2qrcode.com/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
@@ -33,13 +33,13 @@
   </url>
   <url>
     <loc>https://2qrcode.com/?view=blog</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
     <loc>https://2qrcode.com/?view=reviews</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
@@ -416,6 +416,58 @@
     <loc>https://2qrcode.com/?tool=mecard</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.8</priority>
+  </url>
+
+  <!-- 10 Playbook & Workflow Guides: Audio, Payments, Hospitality, Events, DevOps & Creators (Dec 17, 2026) -->
+  <url>
+    <loc>https://2qrcode.com/?view=blog&amp;post=podcast-audiobook-mp3-qr-codes-authors-museums-retail</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://2qrcode.com/?view=blog&amp;post=freelancer-payment-qr-kit-paypal-venmo-cashapp-sepa-invoices</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://2qrcode.com/?view=blog&amp;post=airbnb-vacation-rental-welcome-kit-wifi-hotel-guide-booking-qr</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://2qrcode.com/?view=blog&amp;post=hybrid-event-zoom-google-meet-slides-calendly-qr-playbook</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://2qrcode.com/?view=blog&amp;post=ecommerce-unboxing-experience-coupon-video-warranty-email-qr</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://2qrcode.com/?view=blog&amp;post=devops-selfhosted-ssh-docker-wireguard-2fa-totp-offline-qr-cards</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://2qrcode.com/?view=blog&amp;post=crypto-wallet-payment-qr-bitcoin-bip21-ethereum-wei-solana-safety</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://2qrcode.com/?view=blog&amp;post=creative-portfolio-job-poster-linkedin-vcard-qr-networking-kit</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://2qrcode.com/?view=blog&amp;post=offline-industrial-asset-tagging-plaintext-sku-clipboard-sms-qr</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://2qrcode.com/?view=blog&amp;post=community-creator-cross-channel-qr-discord-telegram-twitch-youtube</loc>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.95</priority>
   </url>
 
   <!-- 10 Engineering, Scanner & Pre-Press QR Guides (Dec 16, 2026) -->
@@ -1302,32 +1354,32 @@
   <!-- Company, Trust & Compliance Pages -->
   <url>
     <loc>https://2qrcode.com/?view=about</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://2qrcode.com/?view=faqs</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://2qrcode.com/?view=privacy</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://2qrcode.com/?view=cookies</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://2qrcode.com/?view=terms</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://2qrcode.com/?view=contact</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <priority>0.5</priority>
   </url>
 </urlset>

@@ -15,43 +15,86 @@ ErrorDocument 404 /404.html
   RewriteCond %{HTTP_HOST} ^www\.2qrcode\.com$ [NC]
   RewriteRule ^(.*)$ https://2qrcode.com/$1 [R=301,L]
 
-  # Canonicalize external /index.html requests to / (preserves query strings like ?tool= or ?view=)
-  RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}[[:space:]]/+index\.html([[:space:]]|\?) [NC]
-  RewriteRule ^index\.html$ / [R=301,L]
+  # Canonicalize external /index.html, /index.php, and /home requests to /
+  RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}[[:space:]]/+index\.(html|php)([[:space:]]|\?) [NC]
+  RewriteRule ^index\.(html|php)$ / [R=301,L]
+  RewriteRule ^home(\.html)?/?$ / [R=301,L,NC,QSA]
 
-  # 301 Redirect /en/ language-prefixed routes cleanly to canonical root URLs
-  RewriteRule ^en/?$ / [R=301,L,NC,QSA]
-  RewriteRule ^en/faq/?$ /?view=faqs [R=301,L,NC,QSA]
-  RewriteRule ^en/decoder/?$ /?view=scanner [R=301,L,NC,QSA]
-  RewriteRule ^en/(blog|batch|customizer|converter|scanner|agent|about|faqs|reviews|contact|privacy|cookies|terms|video)/?$ /?view=$1 [R=301,L,NC,QSA]
-  RewriteRule ^en/tools?/decoder/?$ /?view=scanner [R=301,L,NC,QSA]
-  RewriteRule ^en/tools?/(batch|customizer|converter|scanner|agent|video)/?$ /?view=$1 [R=301,L,NC,QSA]
-  RewriteRule ^en/tools?/([a-z0-9-]+)/?$ /?tool=$1 [R=301,L,NC,QSA]
-  RewriteRule ^en/blog/([a-z0-9-]+)/?$ /?view=blog&post=$1 [R=301,L,NC,QSA]
+  # 301 Canonicalize query-parameter aliases (?view=decoder, ?tool=batch, ?tool=calendar, legacy post slugs)
+  RewriteCond %{QUERY_STRING} (^|&)view=decoder(&|$) [NC]
+  RewriteRule ^$ /?view=scanner [R=301,L]
+
+  RewriteCond %{QUERY_STRING} (^|&)tool=(batch|customizer|converter|scanner|agent)(&|$) [NC]
+  RewriteRule ^$ /?view=%2 [R=301,L]
+
+  RewriteCond %{QUERY_STRING} (^|&)tool=decoder(&|$) [NC]
+  RewriteRule ^$ /?view=scanner [R=301,L]
+
+  RewriteCond %{QUERY_STRING} (^|&)tool=google-review(&|$) [NC]
+  RewriteRule ^$ /?tool=reviews [R=301,L]
+
+  RewriteCond %{QUERY_STRING} (^|&)tool=calendar(&|$) [NC]
+  RewriteRule ^$ /?tool=event [R=301,L]
+
+  RewriteCond %{QUERY_STRING} (^|&)tool=(barcode|product)(&|$) [NC]
+  RewriteRule ^$ /?tool=sku [R=301,L]
+
+  RewriteCond %{QUERY_STRING} (^|&)tool=location(&|$) [NC]
+  RewriteRule ^$ /?tool=geo [R=301,L]
+
+  RewriteCond %{QUERY_STRING} (^|&)post=quishing-qr-code-phishing-scams-protection-guide-2026(&|$) [NC]
+  RewriteRule ^$ /?view=blog&post=quishing-qr-code-phishing-scams-parking-meter-security-guide [R=301,L]
+
+  RewriteCond %{QUERY_STRING} (^|&)post=google-review-qr-code-get-more-5-star-reviews-2026(&|$) [NC]
+  RewriteRule ^$ /?view=blog&post=google-review-qr-code-triple-5-star-ratings-local-seo-2026 [R=301,L]
+
+  RewriteCond %{QUERY_STRING} (^|&)post=offline-qr-codes-wifi-vcard-ical-plaintext-without-internet(&|$) [NC]
+  RewriteRule ^$ /?view=blog&post=offline-zero-signal-qr-codes-wifi-vcard-ical-no-internet [R=301,L]
+
+  RewriteCond %{QUERY_STRING} (^|&)post=why-printed-qr-code-wont-scan-fix-12-print-ink-mistakes(&|$) [NC]
+  RewriteRule ^$ /?view=blog&post=why-qr-code-wont-scan-print-ink-contrast-troubleshooting [R=301,L]
+
+  RewriteCond %{QUERY_STRING} (^|&)post=free-qr-code-expired-deactivated-scam-rescue-permanent-static-qr(&|$) [NC]
+  RewriteRule ^$ /?view=blog&post=free-qr-code-expired-how-to-decode-rescue-rebuild-forever [R=301,L]
+
+  # 301 Redirect language-prefixed routes (/en/, /es/, /fr/, /de/, etc.) to canonical root URLs
+  RewriteRule ^(en|es|fr|de|pt|it|ja|zh|hi|ru|ko|tr|id|nl|pl|ar)(/index\.html)?/?$ / [R=301,L,NC,QSA]
+  RewriteRule ^(en|es|fr|de|pt|it|ja|zh|hi|ru|ko|tr|id|nl|pl|ar)/faqs?(\.html)?/?$ /?view=faqs [R=301,L,NC,QSA]
+  RewriteRule ^(en|es|fr|de|pt|it|ja|zh|hi|ru|ko|tr|id|nl|pl|ar)/(scanner|decoder|qr-code-scanner|qr-code-decoder)(\.html)?/?$ /?view=scanner [R=301,L,NC,QSA]
+  RewriteRule ^(en|es|fr|de|pt|it|ja|zh|hi|ru|ko|tr|id|nl|pl|ar)/(blog|batch|customizer|converter|scanner|agent|about|faqs|reviews|contact|privacy|cookies|terms|video)(\.html)?/?$ /?view=$2 [R=301,L,NC,QSA]
+  RewriteRule ^(en|es|fr|de|pt|it|ja|zh|hi|ru|ko|tr|id|nl|pl|ar)/tools?/decoder(\.html)?/?$ /?view=scanner [R=301,L,NC,QSA]
+  RewriteRule ^(en|es|fr|de|pt|it|ja|zh|hi|ru|ko|tr|id|nl|pl|ar)/tools?/(batch|customizer|converter|scanner|agent)(\.html)?/?$ /?view=$2 [R=301,L,NC,QSA]
+  RewriteRule ^(en|es|fr|de|pt|it|ja|zh|hi|ru|ko|tr|id|nl|pl|ar)/tools?/([a-z0-9-]+)(\.html)?/?$ /?tool=$2 [R=301,L,NC,QSA]
+  RewriteRule ^(en|es|fr|de|pt|it|ja|zh|hi|ru|ko|tr|id|nl|pl|ar)/blog/([a-z0-9-]+)(\.html)?/?$ /?view=blog&post=$2 [R=301,L,NC,QSA]
 
   # 301 Redirect /blog/<slug> vanity paths to canonical guide URL
-  RewriteRule ^blog/([a-z0-9-]+)/?$ /?view=blog&post=$1 [R=301,L,NC,QSA]
+  RewriteRule ^blog/([a-z0-9-]+)(\.html)?/?$ /?view=blog&post=$1 [R=301,L,NC,QSA]
 
-  # 301 Redirect clean vanity paths to canonical query routes
-  RewriteRule ^blog/?$ /?view=blog [R=301,L,NC,QSA]
-  RewriteRule ^batch/?$ /?view=batch [R=301,L,NC,QSA]
-  RewriteRule ^customizer/?$ /?view=customizer [R=301,L,NC,QSA]
-  RewriteRule ^converter/?$ /?view=converter [R=301,L,NC,QSA]
-  RewriteRule ^(scanner|decoder|qr-code-scanner|qr-code-decoder)/?$ /?view=scanner [R=301,L,NC,QSA]
-  RewriteRule ^agent/?$ /?view=agent [R=301,L,NC,QSA]
-  RewriteRule ^about/?$ /?view=about [R=301,L,NC,QSA]
-  RewriteRule ^faqs?/?$ /?view=faqs [R=301,L,NC,QSA]
-  RewriteRule ^reviews/?$ /?view=reviews [R=301,L,NC,QSA]
-  RewriteRule ^contact/?$ /?view=contact [R=301,L,NC,QSA]
-  RewriteRule ^privacy(-policy)?/?$ /?view=privacy [R=301,L,NC,QSA]
-  RewriteRule ^cookies(-policy)?/?$ /?view=cookies [R=301,L,NC,QSA]
-  RewriteRule ^terms(-of-service)?/?$ /?view=terms [R=301,L,NC,QSA]
+  # 301 Redirect clean vanity paths & legacy .html extensions to canonical query routes
+  RewriteRule ^(qr-generator|qr-code-generator|generators|tools)(\.html)?/?$ / [R=301,L,NC,QSA]
+  RewriteRule ^blog(\.html)?/?$ /?view=blog [R=301,L,NC,QSA]
+  RewriteRule ^batch(\.html)?/?$ /?view=batch [R=301,L,NC,QSA]
+  RewriteRule ^customizer(\.html)?/?$ /?view=customizer [R=301,L,NC,QSA]
+  RewriteRule ^converter(\.html)?/?$ /?view=converter [R=301,L,NC,QSA]
+  RewriteRule ^(scanner|decoder|qr-code-scanner|qr-code-decoder)(\.html)?/?$ /?view=scanner [R=301,L,NC,QSA]
+  RewriteRule ^agent(\.html)?/?$ /?view=agent [R=301,L,NC,QSA]
+  RewriteRule ^about(-us)?(\.html)?/?$ /?view=about [R=301,L,NC,QSA]
+  RewriteRule ^faqs?(\.html)?/?$ /?view=faqs [R=301,L,NC,QSA]
+  RewriteRule ^reviews(\.html)?/?$ /?view=reviews [R=301,L,NC,QSA]
+  RewriteRule ^contact(-us)?(\.html)?/?$ /?view=contact [R=301,L,NC,QSA]
+  RewriteRule ^privacy(-policy)?(\.html)?/?$ /?view=privacy [R=301,L,NC,QSA]
+  RewriteRule ^cookies(-policy)?(\.html)?/?$ /?view=cookies [R=301,L,NC,QSA]
+  RewriteRule ^terms(-of-service)?(\.html)?/?$ /?view=terms [R=301,L,NC,QSA]
   RewriteRule ^video/?$ /?view=video [R=301,L,NC,QSA]
 
-  # 301 Redirect clean /tools/<id> or /tool/<id> vanity URLs to canonical tool/workspace pages
-  RewriteRule ^tools?/decoder/?$ /?view=scanner [R=301,L,NC,QSA]
-  RewriteRule ^tools?/(batch|customizer|converter|scanner|agent|video)/?$ /?view=$1 [R=301,L,NC,QSA]
-  RewriteRule ^tools?/(url|multilink|landing|appstore|bookmark|shortlink|form|portfolio|instagram|whatsapp|facebook|youtube|tiktok|twitter|linkedin|telegram|discord|spotify|threads|vcard|menu|coupon|business|reviews|sku|realestate|booking|job|email|sms|phone|facetime|skype|viber|mecard|pdf|mp3|video|images|presentation|ebook|event|zoom|meet|geo|boardingpass|hotel|wedding|wifi|2fa|plaintext|clipboard|github|ssh|wireguard|bitcoin|ethereum|solana|paypal|upi|venmo|cashapp|sepa|pix|podcast|twitch|pinterest|calendly|airbnb|matter|docker|rss)/?$ /?tool=$1 [R=301,L,NC,QSA]
+  # 301 Redirect legacy /tools/*, /tool/*, /qr/*, and /generator/* aliases
+  RewriteRule ^(tools?|qr|generator)/decoder(\.html)?/?$ /?view=scanner [R=301,L,NC,QSA]
+  RewriteRule ^(tools?|qr|generator)/(batch|customizer|converter|scanner|agent)(\.html)?/?$ /?view=$2 [R=301,L,NC,QSA]
+  RewriteRule ^(tools?|qr|generator)/google-review(\.html)?/?$ /?tool=reviews [R=301,L,NC,QSA]
+  RewriteRule ^(tools?|qr|generator)/calendar(\.html)?/?$ /?tool=event [R=301,L,NC,QSA]
+  RewriteRule ^(tools?|qr|generator)/(barcode|product)(\.html)?/?$ /?tool=sku [R=301,L,NC,QSA]
+  RewriteRule ^(tools?|qr|generator)/location(\.html)?/?$ /?tool=geo [R=301,L,NC,QSA]
+  RewriteRule ^(tools?|qr|generator)/(url|multilink|landing|appstore|bookmark|shortlink|form|portfolio|instagram|whatsapp|facebook|youtube|tiktok|twitter|linkedin|telegram|discord|spotify|threads|vcard|menu|coupon|business|reviews|sku|realestate|booking|job|email|sms|phone|facetime|skype|viber|mecard|pdf|mp3|video|images|presentation|ebook|event|zoom|meet|geo|boardingpass|hotel|wedding|wifi|2fa|plaintext|clipboard|github|ssh|wireguard|bitcoin|ethereum|solana|paypal|upi|venmo|cashapp|sepa|pix|podcast|twitch|pinterest|calendly|airbnb|matter|docker|rss)(\.html)?/?$ /?tool=$2 [R=301,L,NC,QSA]
 
   # Internally serve pre-rendered static HTML for non-JS crawlers on canonical query routes (HTTP 200, no redirect)
   RewriteCond %{QUERY_STRING} (^|&)view=blog(&|$) [NC]

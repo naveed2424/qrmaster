@@ -37,7 +37,7 @@ const manifest = fs.existsSync(manifestPath)
   ? JSON.parse(fs.readFileSync(manifestPath, 'utf-8'))
   : {
       totalToolsCount: 72,
-      totalGuidesCount: 169,
+      totalGuidesCount: 179,
       viewMeta: {},
       tools: {},
       postsBySlug: {},
@@ -156,6 +156,14 @@ function renderHtmlWithMeta(meta) {
   return html;
 }
 
+const TOOL_ALIAS_MAP = {
+  'google-review': 'reviews',
+  calendar: 'event',
+  barcode: 'sku',
+  product: 'sku',
+  location: 'geo',
+};
+
 function resolveRoute(query) {
   const rawView = typeof query.view === 'string' ? query.view.toLowerCase().trim() : '';
   const view = rawView === 'decoder' ? 'scanner' : rawView;
@@ -163,6 +171,10 @@ function resolveRoute(query) {
   const toolRaw = typeof query.tool === 'string' ? query.tool.toLowerCase().trim() : '';
   const hasQuerySearch = typeof query.q === 'string' && query.q.trim().length > 0;
   const hasSharedCfg = typeof query.cfg === 'string' && query.cfg.trim().length > 0;
+
+  if (rawView === 'decoder') {
+    return { status: 301, redirectTo: '/?view=scanner' };
+  }
 
   if (view) {
     if (view === 'directory') {
@@ -178,6 +190,12 @@ function resolveRoute(query) {
         const canonicalSlug = LEGACY_SLUGS[postRaw] || POST_ID_SLUGS[postRaw] || postRaw;
         const postMeta = POSTS_BY_SLUG[canonicalSlug];
         if (postMeta) {
+          if (canonicalSlug !== postRaw) {
+            return {
+              status: 301,
+              redirectTo: `/?view=blog&post=${encodeURIComponent(canonicalSlug)}`,
+            };
+          }
           const prerendered = readPrerenderedFile(path.join('blog', `${canonicalSlug}.html`));
           return {
             status: 200,
@@ -244,6 +262,14 @@ function resolveRoute(query) {
   }
 
   if (toolRaw) {
+    if (toolRaw === 'decoder') {
+      return { status: 301, redirectTo: '/?view=scanner' };
+    }
+    const aliasedTool = TOOL_ALIAS_MAP[toolRaw];
+    if (aliasedTool && TOOLS_META[aliasedTool]) {
+      const cfgSuffix = hasSharedCfg ? `&cfg=${encodeURIComponent(String(query.cfg))}` : '';
+      return { status: 301, redirectTo: `/?tool=${aliasedTool}${cfgSuffix}` };
+    }
     const toolMeta = TOOLS_META[toolRaw];
     if (toolMeta) {
       const prerendered = !hasSharedCfg ? readPrerenderedFile(path.join('tool', `${toolRaw}.html`)) : null;
@@ -258,6 +284,9 @@ function resolveRoute(query) {
             robots: hasSharedCfg ? 'noindex, follow' : INDEX_ROBOTS,
           }),
       };
+    }
+    if (VIEW_META[toolRaw] && toolRaw !== 'directory') {
+      return { status: 301, redirectTo: `/?view=${toolRaw}` };
     }
 
     return {
@@ -325,19 +354,25 @@ const vanityRedirects = {
 
 app.use((req, res, next) => {
   const rawClean = req.path.length > 1 && req.path.endsWith('/') ? req.path.slice(0, -1) : req.path;
-  const lowerRaw = rawClean.toLowerCase();
+  const lowerRaw = rawClean.toLowerCase().replace(/\.html$/, '');
 
-  // Strip optional /en prefix with clean 301 redirect
-  if (lowerRaw === '/en') {
+  // Strip optional /en, /es, /fr, etc. language prefix with clean 301 redirect
+  const langMatch = lowerRaw.match(/^\/(en|es|fr|de|pt|it|ja|zh|hi|ru|ko|tr|id|nl|pl|ar)(\/.*)?$/);
+  if (langMatch && !langMatch[2]) {
     const qs = req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : '';
     res.redirect(301, `/${qs}`);
     return;
   }
-  const lowerPath = lowerRaw.startsWith('/en/') ? lowerRaw.slice(3) : lowerRaw;
+  const lowerPath = langMatch && langMatch[2] ? langMatch[2] : lowerRaw;
 
   const target = vanityRedirects[lowerPath];
   if (target) {
     res.redirect(301, target);
+    return;
+  }
+
+  if (lowerPath === '/qr-generator' || lowerPath === '/qr-code-generator' || lowerPath === '/home' || lowerPath === '/tools') {
+    res.redirect(301, '/');
     return;
   }
 
@@ -351,9 +386,14 @@ app.use((req, res, next) => {
     }
   }
 
-  const toolMatch = lowerPath.match(/^\/tools?\/([a-z0-9-]+)$/);
+  const toolMatch = lowerPath.match(/^\/(?:tools?|qr|generator)\/([a-z0-9-]+)$/);
   if (toolMatch) {
-    const id = toolMatch[1];
+    const rawId = toolMatch[1];
+    const id = TOOL_ALIAS_MAP[rawId] || rawId;
+    if (id === 'decoder') {
+      res.redirect(301, '/?view=scanner');
+      return;
+    }
     if (TOOLS_META[id]) {
       const qs = req.url.includes('?') ? '&' + req.url.slice(req.url.indexOf('?') + 1) : '';
       res.redirect(301, `/?tool=${id}${qs}`);
@@ -365,8 +405,8 @@ app.use((req, res, next) => {
     }
   }
 
-  // If request had /en/ prefix and mapped cleanly above, we already returned; otherwise let 404 or further handlers handle it.
-  if (lowerRaw.startsWith('/en/') && !/\.(js|css|map|png|jpg|jpeg|webp|svg|ico|woff2|mp4|mp3)$/i.test(req.path)) {
+  // If request had /<lang>/ prefix and mapped nowhere valid, return real HTTP 404
+  if (langMatch && !/\.(js|css|map|png|jpg|jpeg|webp|svg|ico|woff2|mp4|mp3)$/i.test(req.path)) {
     const notFoundPage = path.join(distDir, '404.html');
     res.status(404);
     res.setHeader('Cache-Control', 'no-cache, must-revalidate');
@@ -417,7 +457,12 @@ app.get('/video.html', (_req, res) => {
 
 // Root SPA entry serving full route-specific prerendered HTML & metadata for all search/AI crawlers
 app.get('/', (req, res) => {
-  const { status, html } = resolveRoute(req.query);
+  const result = resolveRoute(req.query);
+  if (result.redirectTo) {
+    res.redirect(result.status || 301, result.redirectTo);
+    return;
+  }
+  const { status, html } = result;
   res.status(status);
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
   res.setHeader('Cache-Control', 'no-cache, must-revalidate');

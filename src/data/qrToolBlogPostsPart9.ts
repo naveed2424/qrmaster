@@ -270,7 +270,7 @@ Because helpdesks like Zendesk, Freshdesk, HubSpot, and Microsoft 365 filter inb
 | **Equipment Support Plaque** | \`Support - Model Linea PB\` | Side stainless chassis panel | [24/7 Dispatch Phone QR](tool:phone) |
 | **Wholesale Print Catalog** | \`Trade Quote Request - 2026\` | Back cover / price sheet | [vCard Sales Director](tool:vcard) |
 | **Printed Invoice & Packing Slip** | \`Order # Inquiry / Return\` | Receipt header corner | [WhatsApp Quick Chat](tool:whatsapp) |
-| **Wedding / VIP Event RSVP** | \`RSVP Confirmation - Table\` | Formal response enclosure card | [Calendar iCal Invite](tool:calendar) |
+| **Wedding / VIP Event RSVP** | \`RSVP Confirmation - Table\` | Formal response enclosure card | [Calendar iCal Invite](tool:event) |
 
 ---
 

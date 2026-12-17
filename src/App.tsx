@@ -115,11 +115,21 @@ export default function App() {
       const viewParam = params.get('view');
       const queryParam = params.get('q');
 
-      // Clean /en/* prefix handling & vanity /blog/<slug> resolution
-      const normalizedPath = pathname.replace(/^\/en(\/|$)/i, '/');
+      const toolAliasMap: Record<string, string> = {
+        'google-review': 'reviews',
+        calendar: 'event',
+        barcode: 'sku',
+        product: 'sku',
+        location: 'geo',
+      };
+
+      // Clean /en/*, /es/*, /fr/* etc. prefix handling & vanity /blog/<slug> resolution
+      const normalizedPath = pathname
+        .replace(/^\/(?:en|es|fr|de|pt|it|ja|zh|hi|ru|ko|tr|id|nl|pl|ar)(\/|$)/i, '/')
+        .replace(/\.html$/i, '') || '/';
       if (normalizedPath !== pathname) {
         const cleanRest = normalizedPath.replace(/^\/+|\/+$/g, '').toLowerCase();
-        if (!cleanRest) {
+        if (!cleanRest || cleanRest === 'index' || cleanRest === 'home') {
           setIsNotFound(false);
           setActiveView('directory');
           window.history.replaceState(null, '', `/${window.location.search}`);
@@ -148,19 +158,14 @@ export default function App() {
         return;
       }
 
-      const toolPathMatch = normalizedPath.match(/^\/tools?\/([a-z0-9-]+)\/?$/i);
+      const toolPathMatch = normalizedPath.match(/^\/(?:tools?|qr|generator)\/([a-z0-9-]+)\/?$/i);
       if (toolPathMatch) {
-        const candidateId = toolPathMatch[1].toLowerCase();
+        const rawCandidate = toolPathMatch[1].toLowerCase();
+        const candidateId = toolAliasMap[rawCandidate] || rawCandidate;
         if (candidateId === 'decoder') {
           setIsNotFound(false);
           setActiveView('scanner');
           window.history.replaceState(null, '', '/?view=scanner');
-          return;
-        }
-        if (VALID_VIEWS.has(candidateId) && candidateId !== 'directory') {
-          setIsNotFound(false);
-          setActiveView(candidateId);
-          window.history.replaceState(null, '', `/?view=${candidateId}`);
           return;
         }
         const toolMatch = QR_GENERATORS.find((g) => g.id.toLowerCase() === candidateId);
@@ -174,6 +179,12 @@ export default function App() {
             '',
             cfgParam ? `/?tool=${toolMatch.id}&cfg=${encodeURIComponent(cfgParam)}` : `/?tool=${toolMatch.id}`
           );
+          return;
+        }
+        if (VALID_VIEWS.has(candidateId) && candidateId !== 'directory') {
+          setIsNotFound(false);
+          setActiveView(candidateId);
+          window.history.replaceState(null, '', `/?view=${candidateId}`);
           return;
         }
         setIsNotFound(true);
@@ -213,8 +224,16 @@ export default function App() {
           setIsNotFound(true);
         }
       } else if (explicitToolParam) {
+        const rawToolLower = explicitToolParam.toLowerCase();
+        const mappedToolLower = toolAliasMap[rawToolLower] || rawToolLower;
+        if (mappedToolLower === 'decoder') {
+          setIsNotFound(false);
+          setActiveView('scanner');
+          window.history.replaceState(null, '', '/?view=scanner');
+          return;
+        }
         const match = QR_GENERATORS.find(
-          (g) => g.id.toLowerCase() === explicitToolParam.toLowerCase()
+          (g) => g.id.toLowerCase() === mappedToolLower
         );
         if (match) {
           setIsNotFound(false);
@@ -235,6 +254,10 @@ export default function App() {
             nextParams.set('tool', match.id);
             window.history.replaceState(null, '', `/?${nextParams.toString()}`);
           }
+        } else if (VALID_VIEWS.has(mappedToolLower) && mappedToolLower !== 'directory') {
+          setIsNotFound(false);
+          setActiveView(mappedToolLower);
+          window.history.replaceState(null, '', `/?view=${mappedToolLower}`);
         } else {
           setIsNotFound(true);
         }
