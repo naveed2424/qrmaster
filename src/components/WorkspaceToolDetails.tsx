@@ -63,7 +63,7 @@ export default function WorkspaceToolDetails({
         headline: `${toolName}: Protocol Specifications, Print Architecture & Direct Guide`,
         description: profile.metaDescription,
         datePublished: '2026-11-19',
-        dateModified: '2026-12-17',
+        dateModified: '2026-12-18',
         author: {
           '@type': 'Person',
           name: 'Afzal Naveed',
@@ -113,7 +113,7 @@ export default function WorkspaceToolDetails({
               What technical protocol and print size does {toolName} use?
             </h2>
             <p className="text-xs text-stone-600 mt-1">
-              Reviewed by <strong>Afzal Naveed</strong> (Founder &amp; ISO/IEC 18004 Architect) &middot; Updated December 17, 2026
+              Reviewed by <strong>Afzal Naveed</strong> (Founder &amp; ISO/IEC 18004 Architect) &middot; Updated December 18, 2026
             </p>
           </div>
           <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FBF2E3] border border-[#E2CAA4] font-mono text-[11px] font-bold text-amber-900">

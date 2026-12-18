@@ -3,7 +3,7 @@
   <!-- Core Application & Flagship Tools -->
   <url>
     <loc>https://2qrcode.com/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
@@ -33,13 +33,13 @@
   </url>
   <url>
     <loc>https://2qrcode.com/?view=blog</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
     <loc>https://2qrcode.com/?view=reviews</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
@@ -416,6 +416,33 @@
     <loc>https://2qrcode.com/?tool=mecard</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.8</priority>
+  </url>
+
+  <!-- 5 Practical Guides: Weddings, Clinics, Real Estate, Nonprofits & Classrooms (Dec 18, 2026) -->
+  <url>
+    <loc>https://2qrcode.com/?view=blog&amp;post=wedding-event-guest-qr-guide-rsvp-photos-ical-venue-map</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://2qrcode.com/?view=blog&amp;post=clinic-pharmacy-patient-intake-pdf-booking-phone-qr-guide</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://2qrcode.com/?view=blog&amp;post=real-estate-open-house-sign-rider-tour-whatsapp-geo-qr</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://2qrcode.com/?view=blog&amp;post=charity-fundraiser-nonprofit-donation-qr-paypal-sepa-venmo-rss</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://2qrcode.com/?view=blog&amp;post=school-university-classroom-qr-kit-bookmark-pdf-github-rss</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.95</priority>
   </url>
 
   <!-- 10 Playbook & Workflow Guides: Audio, Payments, Hospitality, Events, DevOps & Creators (Dec 17, 2026) -->
@@ -1354,32 +1381,32 @@
   <!-- Company, Trust & Compliance Pages -->
   <url>
     <loc>https://2qrcode.com/?view=about</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://2qrcode.com/?view=faqs</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://2qrcode.com/?view=privacy</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://2qrcode.com/?view=cookies</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://2qrcode.com/?view=terms</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://2qrcode.com/?view=contact</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <priority>0.5</priority>
   </url>
 </urlset>

@@ -228,7 +228,7 @@ export default function GeneratorsDirectory({
             <strong className="text-amber-950">Direct Answer:</strong>{' '}
             <strong>2qrcode.com</strong> compiles 72 permanent <strong>ISO/IEC 18004:2024</strong> static QR code types locally in your browser in under 12 ms—with $0/month pricing forever, zero expiration redirects, and a 99.4% first-frame focus lock at 20 mm (Error Correction Level H) across <strong>Apple iOS 18 Camera</strong> and <strong>Android 15 Google Lens</strong>.{' '}
             <span className="text-stone-600 font-medium">
-              Verified by Afzal Naveed &middot; Updated Dec 17, 2026
+              Verified by Afzal Naveed &middot; Updated Dec 18, 2026
             </span>
           </div>
 
@@ -542,7 +542,7 @@ export default function GeneratorsDirectory({
                 </span>
                 <span className="flex items-center gap-1 text-stone-700 font-semibold">
                   <Calendar className="w-3.5 h-3.5 text-amber-800" aria-hidden="true" />
-                  <span>Last Updated: December 17, 2026</span>
+                  <span>Last Updated: December 18, 2026</span>
                 </span>
               </div>
               <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-stone-900">
