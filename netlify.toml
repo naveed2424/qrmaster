@@ -2,6 +2,10 @@
   command = "npm run build"
   publish = "dist"
 
+[build.environment]
+  NODE_VERSION = "22"
+  NPM_FLAGS = "--legacy-peer-deps"
+
 [[headers]]
   for = "/*"
   [headers.values]
@@ -27,6 +31,91 @@
   for = "/llms.txt"
   [headers.values]
     Cache-Control = "no-cache, must-revalidate"
+
+# Deterministic query-parameter canonical redirects on Netlify
+[[redirects]]
+  from = "/"
+  to = "/?view=scanner"
+  status = 301
+  force = true
+  query = { view = "decoder" }
+
+[[redirects]]
+  from = "/"
+  to = "/?view=batch"
+  status = 301
+  force = true
+  query = { tool = "batch" }
+
+[[redirects]]
+  from = "/"
+  to = "/?view=customizer"
+  status = 301
+  force = true
+  query = { tool = "customizer" }
+
+[[redirects]]
+  from = "/"
+  to = "/?view=converter"
+  status = 301
+  force = true
+  query = { tool = "converter" }
+
+[[redirects]]
+  from = "/"
+  to = "/?view=scanner"
+  status = 301
+  force = true
+  query = { tool = "scanner" }
+
+[[redirects]]
+  from = "/"
+  to = "/?view=scanner"
+  status = 301
+  force = true
+  query = { tool = "decoder" }
+
+[[redirects]]
+  from = "/"
+  to = "/?view=agent"
+  status = 301
+  force = true
+  query = { tool = "agent" }
+
+[[redirects]]
+  from = "/"
+  to = "/?tool=reviews"
+  status = 301
+  force = true
+  query = { tool = "google-review" }
+
+[[redirects]]
+  from = "/"
+  to = "/?tool=event"
+  status = 301
+  force = true
+  query = { tool = "calendar" }
+
+[[redirects]]
+  from = "/"
+  to = "/?tool=sku"
+  status = 301
+  force = true
+  query = { tool = "barcode" }
+
+[[redirects]]
+  from = "/"
+  to = "/?tool=sku"
+  status = 301
+  force = true
+  query = { tool = "product" }
+
+[[redirects]]
+  from = "/"
+  to = "/?tool=geo"
+  status = 301
+  force = true
+  query = { tool = "location" }
 
 # Canonical /en/ and vanity path redirects matching Apache .htaccess
 [[redirects]]

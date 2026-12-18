@@ -25,8 +25,38 @@ jobs:
       - name: Build production bundle
         run: npm run build
 
+      - name: Verify FTP configuration & port 21 reachability
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          if [ -z "$FTP_SERVER" ]; then
+            echo "::error::Missing GitHub Repository Secret: FTP_SERVER is empty. Add it under Settings -> Secrets and variables -> Actions -> Repository secrets."
+            exit 1
+          fi
+          if [ -z "$FTP_USERNAME" ]; then
+            echo "::error::Missing GitHub Repository Secret: FTP_USERNAME is empty. Add it under Settings -> Secrets and variables -> Actions -> Repository secrets."
+            exit 1
+          fi
+          if [ -z "$FTP_PASSWORD" ]; then
+            echo "::error::Missing GitHub Repository Secret: FTP_PASSWORD is empty. Add it under Settings -> Secrets and variables -> Actions -> Repository secrets."
+            exit 1
+          fi
+          case "$FTP_SERVER" in
+            ftp://*|ftps://*|http://*|https://* )
+              echo "::error::FTP_SERVER must be a hostname only (for example ftp.2qrcode.com), without ftp:// or https://."
+              exit 1
+              ;;
+          esac
+          if ! nc -zw8 "$FTP_SERVER" 21; then
+            echo "::error::Could not connect to $FTP_SERVER on port 21. Verify the hosting.com FTP hostname (bypass Cloudflare proxy if enabled)."
+            exit 1
+          fi
+          echo "FTP secrets are populated and port 21 is reachable."
+
       - name: Deploy dist via FTP
-        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
@@ -35,6 +65,7 @@ jobs:
           port: 21
           security: loose
           timeout: 60000
+          log-level: standard
           local-dir: ./dist/
           server-dir: ${{ vars.FTP_SERVER_DIR || './' }}
           exclude: |
