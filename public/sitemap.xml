@@ -3,7 +3,7 @@
   <!-- Core Application & Flagship Tools -->
   <url>
     <loc>https://2qrcode.com/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
@@ -33,13 +33,13 @@
   </url>
   <url>
     <loc>https://2qrcode.com/?view=blog</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
     <loc>https://2qrcode.com/?view=reviews</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
@@ -416,6 +416,38 @@
     <loc>https://2qrcode.com/?tool=mecard</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.8</priority>
+  </url>
+
+  <!-- 6 Search Query CTR Guides: GPS, 2QR, Video QR, QRCode2, Google Maps & TOTP 2FA (Dec 19, 2026) -->
+  <url>
+    <loc>https://2qrcode.com/?view=blog&amp;post=gps-qr-code-generator-exact-coordinates-offline</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://2qrcode.com/?view=blog&amp;post=2qr-free-qr-code-generator-no-signup-never-expires</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://2qrcode.com/?view=blog&amp;post=video-qr-code-generator-free-online-no-expiry</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://2qrcode.com/?view=blog&amp;post=qrcode2-model-2-static-qr-code-generator-guide</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://2qrcode.com/?view=blog&amp;post=google-maps-location-qr-code-generator-exact-pin</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://2qrcode.com/?view=blog&amp;post=totp-qr-code-generator-offline-2fa-authenticator-setup</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.95</priority>
   </url>
 
   <!-- 5 Practical Guides: Weddings, Clinics, Real Estate, Nonprofits & Classrooms (Dec 18, 2026) -->
@@ -1381,32 +1413,32 @@
   <!-- Company, Trust & Compliance Pages -->
   <url>
     <loc>https://2qrcode.com/?view=about</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://2qrcode.com/?view=faqs</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://2qrcode.com/?view=privacy</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://2qrcode.com/?view=cookies</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://2qrcode.com/?view=terms</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://2qrcode.com/?view=contact</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <priority>0.5</priority>
   </url>
 </urlset>

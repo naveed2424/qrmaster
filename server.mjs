@@ -37,7 +37,7 @@ const manifest = fs.existsSync(manifestPath)
   ? JSON.parse(fs.readFileSync(manifestPath, 'utf-8'))
   : {
       totalToolsCount: 72,
-      totalGuidesCount: 184,
+      totalGuidesCount: 190,
       viewMeta: {},
       tools: {},
       postsBySlug: {},
