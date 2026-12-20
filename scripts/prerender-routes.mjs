@@ -139,7 +139,7 @@ function buildShellHtml(mainContentHtml, { totalTools, totalGuides, lastUpdatedH
   return `<div class="min-h-screen flex flex-col bg-[#F7E7CE] text-stone-900">
         <header class="border-b border-[#DFC7A0] bg-[#FFFDF9]/90 px-4 py-3">
           <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
-            <a href="/" class="text-lg font-extrabold tracking-tight text-stone-900 no-underline">2qrcode.com</a>
+            <a href="/" class="inline-flex items-center gap-2 text-lg font-extrabold tracking-tight text-stone-900 no-underline"><img src="/favicon.svg" alt="2qrcode.com Free Static QR Code Generator logo" width="28" height="28" class="w-7 h-7 rounded-lg" /><span>2qrcode.com</span></a>
             <nav aria-label="Primary Navigation" class="flex flex-wrap items-center gap-4 text-xs font-bold text-stone-700">
               <a href="/" class="hover:text-amber-900">${totalTools} Generators</a>
               <a href="/?view=batch" class="hover:text-amber-900">Batch CSV</a>
