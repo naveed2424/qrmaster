@@ -69,7 +69,7 @@ export default function MetricConverter({ currentLang }: MetricConverterProps) {
         <div className="flex flex-wrap items-center gap-3 text-xs text-stone-600">
           <span className="inline-flex items-center gap-1 font-semibold text-emerald-900">
             <ShieldCheck className="w-3.5 h-3.5 text-emerald-700" aria-hidden="true" />
-            Verified by Afzal Naveed
+            Verified by Naveed Afzal
           </span>
           <span aria-hidden="true">&middot;</span>
           <span className="inline-flex items-center gap-1 font-medium">

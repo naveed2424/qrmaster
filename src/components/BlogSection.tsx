@@ -211,7 +211,7 @@ export default function BlogSection({
       upsertMetaTag('name', 'description', metaDesc);
       void translateDocumentMeta(pageTitle, metaDesc, currentLang);
       if (keywordsList) upsertMetaTag('name', 'keywords', keywordsList);
-      upsertMetaTag('name', 'author', selectedPost.author || 'Afzal Naveed');
+      upsertMetaTag('name', 'author', selectedPost.author || 'Naveed Afzal');
       upsertMetaTag('property', 'og:type', 'article');
       upsertMetaTag('property', 'og:title', pageTitle);
       upsertMetaTag('property', 'og:description', metaDesc);
@@ -241,7 +241,7 @@ export default function BlogSection({
           inLanguage: 'en',
           author: {
             '@type': 'Person',
-            name: selectedPost.author || 'Afzal Naveed',
+            name: selectedPost.author || 'Naveed Afzal',
             jobTitle: selectedPost.authorRole || 'Founder & Senior QR Systems Architect',
             url: 'https://2qrcode.com/?view=about',
             image: `https://2qrcode.com${FOUNDER_PORTRAIT}`,
@@ -616,7 +616,7 @@ export default function BlogSection({
               onClick={() => onNavigate?.('directory')}
               className="px-5 py-2.5 bg-[#FBF2E3] hover:bg-[#F4E3C8] text-stone-900 border border-[#DFC7A0] font-bold rounded-xl text-xs cursor-pointer"
             >
-              Explore 72 Free QR Tools
+              Explore 82 Free QR Tools
             </button>
           </div>
         </div>
@@ -693,7 +693,7 @@ export default function BlogSection({
                   onError={(e) => {
                     e.currentTarget.src = fallbackPortrait;
                   }}
-                  alt="Afzal Naveed — Founder & Senior QR Systems Architect"
+                  alt="Naveed Afzal — Founder & Senior QR Systems Architect"
                   width={40}
                   height={40}
                   referrerPolicy="no-referrer"
@@ -1015,7 +1015,7 @@ export default function BlogSection({
               onError={(e) => {
                 e.currentTarget.src = fallbackPortrait;
               }}
-              alt="Afzal Naveed — Founder & Senior QR Systems Architect"
+              alt="Naveed Afzal — Founder & Senior QR Systems Architect"
               width={64}
               height={64}
               referrerPolicy="no-referrer"
@@ -1027,7 +1027,7 @@ export default function BlogSection({
                 <Award className="w-3.5 h-3.5 text-amber-800" aria-hidden="true" />
               </div>
               <p className="text-xs text-stone-700 leading-relaxed">
-                Afzal Naveed is the founder and lead systems architect of 2qrcode.com, specializing in HTML5, JavaScript, Java enterprise systems, Technical SEO, cloud security, and ISO/IEC 18004 QR workflows.
+                Naveed Afzal is the founder and lead systems architect of 2qrcode.com, specializing in HTML5, JavaScript, Java enterprise systems, Technical SEO, cloud security, and ISO/IEC 18004 QR workflows.
               </p>
               <button
                 type="button"
@@ -1115,7 +1115,7 @@ export default function BlogSection({
         <div className="max-w-2xl mx-auto p-3.5 rounded-2xl bg-[#FFFDF9]/98 border-l-4 border-amber-700 text-left text-xs text-stone-800 leading-relaxed shadow-xs">
           <strong className="text-amber-950">Direct Answer:</strong>{' '}
           Every 2qrcode.com guide opens with a self-contained answer, pairs ISO/IEC 18004 print benchmarks (99.4% first-frame scan lock at 20 mm, Level H) with structured HTML data tables, and links straight to free client-side tools with zero paywalls.{' '}
-          <span className="text-stone-600 font-medium">Author: Afzal Naveed &middot; Updated Dec 19, 2026</span>
+          <span className="text-stone-600 font-medium">Author: Naveed Afzal &middot; Updated Dec 19, 2026</span>
         </div>
 
         {/* Master Prompt Guidelines Registry & Semantic Tool Finder Buttons */}
@@ -1188,7 +1188,7 @@ export default function BlogSection({
         </div>
 
         {/* 6 Category Filter Tabs */}
-        <div className="flex items-center justify-center gap-2 overflow-x-auto pb-2 scrollbar-none">
+        <div className="flex items-center justify-start md:justify-center gap-2 overflow-x-auto pb-2 scrollbar-none max-w-full">
           <button
             onClick={() => setActiveCategory('All')}
             className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${
@@ -1429,7 +1429,7 @@ export default function BlogSection({
                 <ul className="list-disc pl-5 space-y-1 text-stone-700">
                   <li><strong>Experience:</strong> Every guide includes practical measurements, physical testing rules, and concrete real-world numbers.</li>
                   <li><strong>Expertise:</strong> All technical explanations adhere to ISO/IEC 18004 QR standards and Reed-Solomon algorithmic proofs.</li>
-                  <li><strong>Authoritativeness:</strong> Deep topical authority with 72 specialized generators directly linked from articles.</li>
+                  <li><strong>Authoritativeness:</strong> Deep topical authority with 82 specialized generators directly linked from articles.</li>
                   <li><strong>Trust:</strong> Transparent author identity, zero sponsored spam, zero deceptive paywalls, 100% free lifetime access.</li>
                 </ul>
               </div>

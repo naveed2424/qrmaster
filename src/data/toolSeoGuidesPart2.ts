@@ -29,7 +29,7 @@ export const TOOL_SEO_GUIDES_PART2: Record<string, QRToolSEOArticle> = {
       'custom domain 301 redirect qr code for product packaging',
     ],
     lastUpdated: '2026-12-01',
-    author: 'Afzal Naveed',
+    author: 'Naveed Afzal',
     authorRole: 'Founder & ISO/IEC 18004 Systems Architect',
     headline: 'Short Link & Compact Redirect QR Codes: Print Larger, Faster-Scanning Dots on Miniature Surfaces',
     executiveSummary:
@@ -170,7 +170,7 @@ Before approving final Pantone or digital flexographic proofs on compact merchan
       'pos receipt customer survey qr code with branch tag',
     ],
     lastUpdated: '2026-12-01',
-    author: 'Afzal Naveed',
+    author: 'Naveed Afzal',
     authorRole: 'Founder & ISO/IEC 18004 Systems Architect',
     headline: 'Capture Honest Customer Feedback On-Site With Instant Survey & Form QR Codes',
     executiveSummary:
@@ -307,7 +307,7 @@ Because respondents complete printed surveys standing at counters or lounging ac
       'update online work showcase without reprinting business cards',
     ],
     lastUpdated: '2026-12-01',
-    author: 'Afzal Naveed',
+    author: 'Naveed Afzal',
     authorRole: 'Founder & ISO/IEC 18004 Systems Architect',
     headline: 'Bridge Printed Resumes & Live Digital Work With Permanent Portfolio QR Codes',
     executiveSummary:
@@ -448,7 +448,7 @@ To ensure every printed portfolio handout makes a sharp first impression across 
       'high contrast custom instagram qr code without app pastel borders',
     ],
     lastUpdated: '2026-12-01',
-    author: 'Afzal Naveed',
+    author: 'Naveed Afzal',
     authorRole: 'Founder & ISO/IEC 18004 Systems Architect',
     headline: 'Custom Branded Instagram Profile QR Codes: Elevate Retail Counters & Packaging Beyond Generic App Screenshots',
     executiveSummary:
@@ -585,7 +585,7 @@ Following [Meta Instagram Brand Resources](https://about.meta.com/brand/resource
       'how to track ad campaigns using custom whatsapp prefilled text',
     ],
     lastUpdated: '2026-12-01',
-    author: 'Afzal Naveed',
+    author: 'Naveed Afzal',
     authorRole: 'Founder & ISO/IEC 18004 Systems Architect',
     headline: 'Convert Foot Traffic & Unboxing Buyers Into Live Leads With Prefilled WhatsApp Direct Chat QR Codes',
     executiveSummary:

@@ -38,7 +38,7 @@ function extractSecondImage(post: BlogPost | undefined, tool: QRGeneratorTool): 
   }
   return {
     src: '/assets/aistudio/Portrait_professionnel_au_bureau_parisien_2e8850fa.png',
-    alt: `${tool.name} QR code architecture by 2qrcode.com founder Afzal Naveed`,
+    alt: `${tool.name} QR code architecture by 2qrcode.com founder Naveed Afzal`,
     caption: `ISO/IEC 18004 static payload blueprint for ${tool.name} QR codes.`,
   };
 }
@@ -232,7 +232,7 @@ function buildSynthesizedToolGuide(
     primaryKeyword,
     longTailKeywords,
     lastUpdated: '2026-12-02',
-    author: post?.author || 'Afzal Naveed',
+    author: post?.author || 'Naveed Afzal',
     authorRole: post?.authorRole || 'Founder & ISO/IEC 18004 Systems Architect',
     headline: `How to Use the ${tool.name} QR Code Generator: Problems Solved, Placements & Specs`,
     executiveSummary: `${tool.detailedDescription} Built on ${techProfile.protocolStandard} (${techProfile.encodingMode}), this free static generator creates lifetime-valid QR matrices inside your browser with zero account sign-ups, zero tracking proxies, and crisp SVG/PNG export.`,

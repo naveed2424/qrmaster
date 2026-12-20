@@ -110,7 +110,7 @@ export default function Footer({ onNavigate, onSelectTool }: FooterProps) {
             <ul className="space-y-2.5 text-xs text-stone-700">
               <li>
                 <a href="/?view=about" onClick={(e) => { e.preventDefault(); onNavigate('about'); }} className="hover:text-amber-900 transition-colors cursor-pointer">
-                  About 2qrcode.com (Afzal Naveed)
+                  About 2qrcode.com (Naveed Afzal)
                 </a>
               </li>
               <li>
@@ -156,6 +156,27 @@ export default function Footer({ onNavigate, onSelectTool }: FooterProps) {
               <p className="text-[11px] text-stone-600 leading-relaxed">
                 Your static QR codes never expire. Print on packaging, menus, or cards with 100% confidence.
               </p>
+              <div className="pt-2 border-t border-[#E6D0AC] space-y-1.5">
+                <p className="text-[10px] font-extrabold uppercase tracking-wider text-amber-900">Sister Tools</p>
+                <div className="flex flex-col gap-1 text-[11px] font-semibold">
+                  <a
+                    href="https://naviseo.org/"
+                    target="_blank"
+                    rel="noopener"
+                    className="text-amber-900 hover:underline"
+                  >
+                    NAVISEO &mdash; Technical SEO Audits &rarr;
+                  </a>
+                  <a
+                    href="https://fixpdf.org/"
+                    target="_blank"
+                    rel="noopener"
+                    className="text-amber-900 hover:underline"
+                  >
+                    FixPDF &mdash; PDF Repair &amp; Compress &rarr;
+                  </a>
+                </div>
+              </div>
               <div className="pt-1 flex items-center gap-1.5 text-[11px] text-amber-800 font-semibold">
                 <Heart className="w-3.5 h-3.5 text-rose-600 fill-rose-600" aria-hidden="true" />
                 <span>Crafted by 2qrcode.com</span>
@@ -165,11 +186,11 @@ export default function Footer({ onNavigate, onSelectTool }: FooterProps) {
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-8 border-t border-[#D6B889] flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-stone-700">
+        <div className="pt-8 border-t border-[#D6B889] flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-stone-700 text-center sm:text-left">
           <div>
-            © 2026 2qrcode.com · Built by Afzal Naveed. All rights reserved.
+            © 2026 2qrcode.com · Built by Naveed Afzal. All rights reserved.
           </div>
-          <div className="flex flex-wrap items-center gap-4">
+          <div className="flex flex-wrap items-center justify-center sm:justify-end gap-x-4 gap-y-2">
             <a href="/?view=privacy" onClick={(e) => { e.preventDefault(); onNavigate('privacy'); }} className="hover:text-amber-900 cursor-pointer">Privacy</a>
             <a href="/?view=cookies" onClick={(e) => { e.preventDefault(); onNavigate('cookies'); }} className="hover:text-amber-900 cursor-pointer">Cookies</a>
             <button type="button" onClick={() => window.dispatchEvent(new Event('2qrcode-open-cookie-settings'))} className="hover:text-amber-900 cursor-pointer">Cookie Settings</button>

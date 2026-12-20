@@ -83,7 +83,7 @@ export default function Navbar({
 
   return (
     <header className="sticky top-0 z-50 bg-[#FBF4E7]/98 md:bg-[#FBF4E7]/95 md:backdrop-blur-md border-b border-[#DFC69C] transition-all shadow-[0_6px_28px_rgba(120,82,25,0.10)]">
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-4 lg:gap-6 h-18 sm:h-20">
+      <div className="max-w-7xl mx-auto px-2.5 sm:px-6 flex items-center justify-between gap-1.5 sm:gap-4 lg:gap-6 h-16 sm:h-20">
         {/* Zone 1: Brand Logo */}
         <a
           href="/"
@@ -124,11 +124,11 @@ export default function Navbar({
         </nav>
 
         {/* Zone 3: Champagne Tone Toggle + High-Contrast Language Switcher + CTA + Mobile Menu */}
-        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+        <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
           {/* Champagne Silk / Pearl Tone Toggle */}
           <button
             onClick={onToggleTheme}
-            className="p-2 sm:p-2.5 rounded-xl border border-[#D9BE91] bg-[#FFFDF8] text-amber-800 hover:border-amber-600 hover:bg-[#FAF0DE] transition-all cursor-pointer shadow-xs"
+            className="p-1.5 sm:p-2.5 rounded-xl border border-[#D9BE91] bg-[#FFFDF8] text-amber-800 hover:border-amber-600 hover:bg-[#FAF0DE] transition-all cursor-pointer shadow-xs"
             title={isDark ? 'Switch to Warm Silk Champagne' : 'Switch to Pearl Champagne'}
             aria-label="Switch Champagne Background Tone"
           >
@@ -144,12 +144,12 @@ export default function Navbar({
               }}
               aria-expanded={langDropdownOpen}
               aria-label="Select Language"
-              className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl border border-[#CFA96D] bg-[#FFFDF8] hover:bg-white text-stone-900 text-xs font-extrabold transition-all cursor-pointer shadow-xs"
+              className="flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1.5 sm:py-2 rounded-xl border border-[#CFA96D] bg-[#FFFDF8] hover:bg-white text-stone-900 text-xs font-extrabold transition-all cursor-pointer shadow-xs"
               title={`Language: ${LANGUAGE_META[currentLang].label}`}
             >
-              <CountryFlag lang={currentLang} className="w-5 h-3.5" />
-              <span data-no-translate="true" className="uppercase font-mono text-[11px] font-black">{currentLang}</span>
-              <ChevronDown className="w-3.5 h-3.5 text-stone-700" aria-hidden="true" />
+              <CountryFlag lang={currentLang} className="w-4 h-3 sm:w-5 sm:h-3.5" />
+              <span data-no-translate="true" className="uppercase font-mono text-[10px] sm:text-[11px] font-black">{currentLang}</span>
+              <ChevronDown className="hidden sm:inline w-3.5 h-3.5 text-stone-700" aria-hidden="true" />
             </button>
 
             {langDropdownOpen && (
@@ -220,7 +220,7 @@ export default function Navbar({
           <button
             onClick={onQuickCreate}
             data-no-translate="true"
-            className="px-3 sm:px-5 py-2 sm:py-2.5 bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-stone-950 border border-amber-700/25 rounded-xl text-[11px] sm:text-xs font-extrabold tracking-wider uppercase whitespace-nowrap transition-all shadow-[0_4px_16px_rgba(180,115,20,0.22)] cursor-pointer"
+            className="px-2.5 sm:px-5 py-1.5 sm:py-2.5 bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-stone-950 border border-amber-700/25 rounded-xl text-[11px] sm:text-xs font-extrabold tracking-wider uppercase whitespace-nowrap transition-all shadow-[0_4px_16px_rgba(180,115,20,0.22)] cursor-pointer"
           >
             <span className="sm:hidden">+ QR</span>
             <span className="hidden sm:inline">{t.quickCreate}</span>

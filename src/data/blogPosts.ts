@@ -1,4 +1,6 @@
 import { BlogPost } from '../types/qr';
+import { QR_TOOL_BLOG_POSTS_PART31 } from './qrToolBlogPostsPart31';
+import { QR_TOOL_BLOG_POSTS_PART30 } from './qrToolBlogPostsPart30';
 import { QR_TOOL_BLOG_POSTS_PART29 } from './qrToolBlogPostsPart29';
 import { QR_TOOL_BLOG_POSTS_PART28 } from './qrToolBlogPostsPart28';
 import { QR_TOOL_BLOG_POSTS_PART27 } from './qrToolBlogPostsPart27';
@@ -30,6 +32,8 @@ import { AI_TREND_BLOG_POSTS_PART2 } from './aiTrendBlogPostsPart2';
 import { AI_TREND_BLOG_POSTS_PART3 } from './aiTrendBlogPostsPart3';
 
 export const BLOG_POSTS: BlogPost[] = [
+  ...QR_TOOL_BLOG_POSTS_PART31,
+  ...QR_TOOL_BLOG_POSTS_PART30,
   ...QR_TOOL_BLOG_POSTS_PART29,
   ...QR_TOOL_BLOG_POSTS_PART28,
   ...QR_TOOL_BLOG_POSTS_PART27,
@@ -71,7 +75,7 @@ export const BLOG_POSTS: BlogPost[] = [
     excerpt: 'A bare QR code is scanned 47% less often than one with an explicit Call To Action (CTA). Learn how modern frames with "Scan Me", "View Menu", or "Join Wi-Fi" boost physical engagement.',
     readTime: '7 min read',
     date: 'March 28, 2026',
-    author: 'Afzal Naveed',
+    author: 'Naveed Afzal',
     authorRole: 'Founder & Senior QR Systems Architect',
     tags: ['Design', 'Conversion Rate', 'Print Marketing', 'Customization'],
     relatedToolIds: ['wifi', 'vcard', 'google-review', 'menu'],
@@ -153,7 +157,7 @@ When sending your design to a commercial print shop, always export in vector SVG
     excerpt: 'Want your brand mark or social icon right in the center of your QR code? Learn how Reed-Solomon Error Correction (L, M, Q, H) allows up to 30% of the code to be safely covered.',
     readTime: '8 min read',
     date: 'April 4, 2026',
-    author: 'Afzal Naveed',
+    author: 'Naveed Afzal',
     authorRole: 'Founder & Senior QR Systems Architect',
     tags: ['Technical', 'Branding', 'Reed-Solomon', 'Error Correction'],
     relatedToolIds: ['customizer', 'url', 'instagram', 'youtube'],
@@ -230,7 +234,7 @@ If both scan in under 0.5 seconds, your logo design is certified production-read
     excerpt: 'Tired of monthly subscription paywalls that disable your QR codes after 14 days? Understand the real difference between static and dynamic codes, and when 100% free static codes are the superior choice.',
     readTime: '9 min read',
     date: 'April 14, 2026',
-    author: 'Afzal Naveed',
+    author: 'Naveed Afzal',
     authorRole: 'Founder & Senior QR Systems Architect',
     tags: ['Privacy', 'Cost Savings', 'Static vs Dynamic', 'Guide'],
     relatedToolIds: ['url', 'wifi', 'vcard', 'converter'],
@@ -303,7 +307,7 @@ You can get the flexibility of dynamic redirection without paying any monthly fe
     excerpt: 'From contactless Wi-Fi onboarding to real estate Matterport 3D tours and crypto tips: discover the complete playbook of how 60 specialized QR formats drive revenue and customer loyalty.',
     readTime: '11 min read',
     date: 'April 22, 2026',
-    author: 'Afzal Naveed',
+    author: 'Naveed Afzal',
     authorRole: 'Founder & Senior QR Systems Architect',
     tags: ['Marketing Strategy', 'ROI', 'Inspiration', 'Business Growth'],
     relatedToolIds: ['wifi', 'vcard', 'google-review', 'menu', 'calendar'],
@@ -382,7 +386,7 @@ Every business owner deserves accessible tools that don't eat into their margins
     excerpt: 'Printing a blurry or undersized QR code ruins thousands of dollars in print runs. Master the 10:1 optical viewing ratio, 300 DPI pixel math, and substrate glare calibration.',
     readTime: '12 min read',
     date: 'May 2, 2026',
-    author: 'Afzal Naveed',
+    author: 'Naveed Afzal',
     authorRole: 'Founder & Senior QR Systems Architect',
     tags: ['Print Engineering', '10:1 Rule', 'DPI Mathematics', 'Substrates'],
     relatedToolIds: ['converter', 'url', 'menu'],
@@ -489,7 +493,7 @@ Use our free [Metric Print Calculator](view:converter) tool on 2qrcode.com befor
     excerpt: 'Paper menu reprints cost the average independent restaurant between $2,400 and $4,500 every year. Discover how smart hospitality operators use free static QR codes to cut costs and boost tips.',
     readTime: '10 min read',
     date: 'May 5, 2026',
-    author: 'Afzal Naveed',
+    author: 'Naveed Afzal',
     authorRole: 'Founder & Senior QR Systems Architect',
     tags: ['Hospitality', 'Cost Reduction', 'Restaurant Marketing', 'Wi-Fi'],
     relatedToolIds: ['menu', 'wifi', 'google-review', 'paypal'],
@@ -582,7 +586,7 @@ By affixing a laminated counter tent with **PayPal, Venmo, or Cash App QR Codes*
     excerpt: '88% of paper business cards handed out at conferences are thrown away within 7 days. Master the vCard 3.0 QR standard to write complete contact cards straight to iOS and Android contacts.',
     readTime: '10 min read',
     date: 'May 6, 2026',
-    author: 'Afzal Naveed',
+    author: 'Naveed Afzal',
     authorRole: 'Founder & Senior QR Systems Architect',
     tags: ['Networking', 'vCard', 'Lead Generation', 'Business Cards'],
     relatedToolIds: ['vcard', 'linkedin', 'phone', 'whatsapp'],
@@ -630,7 +634,7 @@ When you generate a digital business card on 2qrcode.com's [vCard 3.0 Digital Bu
 BEGIN:VCARD
 VERSION:3.0
 N:Naveed;Afzal;;;
-FN:Afzal Naveed
+FN:Naveed Afzal
 ORG:2qrcode.com
 TITLE:Lead Systems Architect
 TEL;TYPE=WORK,VOICE:+1-415-555-0199
@@ -683,7 +687,7 @@ Unlike proprietary digital card apps that require a cellular data connection to 
     excerpt: 'Over 90% of top-ranking "free" QR code generators in Google search results are predatory subscription traps that disable printed codes after 14 days. Learn how the scam works and how to protect your brand.',
     readTime: '13 min read',
     date: 'May 7, 2026',
-    author: 'Afzal Naveed',
+    author: 'Naveed Afzal',
     authorRole: 'Founder & Senior QR Systems Architect',
     tags: ['Consumer Alert', 'Scam Expose', 'Small Business Protection', 'Transparency'],
     relatedToolIds: ['url', 'wifi', 'vcard', 'converter'],
@@ -776,7 +780,7 @@ Bookmark **2qrcode.com** today and share this guide with small business colleagu
     excerpt: 'Creating 200 table tents, conference staff badges, or warehouse inventory labels one by one wastes hours. Master bulk CSV QR code generation with unified brand styles and instant ZIP export.',
     readTime: '9 min read',
     date: 'November 12, 2026',
-    author: 'Afzal Naveed',
+    author: 'Naveed Afzal',
     authorRole: 'Founder & Senior QR Systems Architect',
     tags: ['Batch CSV', 'Automation', 'Inventory SKU', 'Bulk Export'],
     relatedToolIds: ['batch', 'sku', 'vcard', 'wifi', 'converter'],
@@ -844,7 +848,7 @@ Multi-floor venues use batch spreadsheets to embed table query parameters (\`?ta
     excerpt: 'Cashless buyers abandon purchases when forced to type 42-character wallet hashes or search for handles. Deploy standardized PayPal, UPI, Venmo, Cash App, and Crypto QR codes with zero platform markup.',
     readTime: '10 min read',
     date: 'November 12, 2026',
-    author: 'Afzal Naveed',
+    author: 'Naveed Afzal',
     authorRole: 'Founder & Senior QR Systems Architect',
     tags: ['Payments', 'FinTech', 'Crypto', 'Freelancers', 'Point of Sale'],
     relatedToolIds: ['paypal', 'upi', 'bitcoin', 'ethereum', 'solana', 'venmo', 'cashapp'],
@@ -912,7 +916,7 @@ Cross-border freelancers and hardware merchants save 3% in credit card interchan
     excerpt: 'QR codes are far more than website URLs. Explore how operational teams use pre-filled WhatsApp support chats, native iCal calendar invites, turn-by-turn GPS pins, and offline 2FA TOTP matrices.',
     readTime: '11 min read',
     date: 'November 12, 2026',
-    author: 'Afzal Naveed',
+    author: 'Naveed Afzal',
     authorRole: 'Founder & Senior QR Systems Architect',
     tags: ['Operations', 'WhatsApp', 'Security', '2FA', 'Events'],
     relatedToolIds: ['whatsapp', 'event', 'geo', '2fa', 'wireguard', 'email'],
@@ -985,7 +989,7 @@ Open any of these tools directly from the links above to build, style, and expor
     excerpt: 'Asking an offline customer to search your exact social handle causes a 65% drop-off. Turn merch hangtags, checkout counters, and event posters into 1-scan follower funnels across Instagram, TikTok, YouTube, and Discord.',
     readTime: '9 min read',
     date: 'November 14, 2026',
-    author: 'Afzal Naveed',
+    author: 'Naveed Afzal',
     authorRole: 'Founder & Senior QR Systems Architect',
     tags: ['Social Media', 'Creators', 'Instagram', 'TikTok', 'Multi-Link'],
     relatedToolIds: ['instagram', 'tiktok', 'youtube', 'multilink', 'discord', 'telegram', 'spotify', 'customizer'],
@@ -1055,7 +1059,7 @@ Open our [QR Customizer Studio](view:customizer) anytime to match dot geometry, 
     excerpt: 'When prospects stand outside a listed home after hours or patients finish a salon visit, a clear QR code converts waiting time into bookings, digital tours, and verified 5-star reviews.',
     readTime: '10 min read',
     date: 'November 14, 2026',
-    author: 'Afzal Naveed',
+    author: 'Naveed Afzal',
     authorRole: 'Founder & Senior QR Systems Architect',
     tags: ['Real Estate', 'Hospitality', 'Reviews', 'Bookings', 'Small Business'],
     relatedToolIds: ['reviews', 'realestate', 'booking', 'hotel', 'coupon', 'wedding', 'converter'],
@@ -1126,7 +1130,7 @@ Boutique hotels, vacation rental hosts, and event coordinators answer the same f
     excerpt: 'Verbose tracking URLs cram thousands of tiny dots into business cards and conference slides, causing camera focus failures. Learn how to deploy clean PDF, Pitch Deck, GitHub, Resume, and Meeting QR codes that scan instantly.',
     readTime: '10 min read',
     date: 'November 14, 2026',
-    author: 'Afzal Naveed',
+    author: 'Naveed Afzal',
     authorRole: 'Founder & Senior QR Systems Architect',
     tags: ['Print Engineering', 'PDF', 'Developers', 'Presentations', 'Resumes'],
     relatedToolIds: ['pdf', 'presentation', 'portfolio', 'github', 'zoom', 'meet', 'appstore', 'batch'],

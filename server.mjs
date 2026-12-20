@@ -36,8 +36,8 @@ if (!fs.existsSync(distIndex) || !fs.existsSync(manifestPath)) {
 const manifest = fs.existsSync(manifestPath)
   ? JSON.parse(fs.readFileSync(manifestPath, 'utf-8'))
   : {
-      totalToolsCount: 72,
-      totalGuidesCount: 190,
+      totalToolsCount: 82,
+      totalGuidesCount: 210,
       viewMeta: {},
       tools: {},
       postsBySlug: {},
@@ -178,11 +178,7 @@ function resolveRoute(query) {
 
   if (view) {
     if (view === 'directory') {
-      const m = VIEW_META.directory;
-      return {
-        status: 200,
-        html: renderHtmlWithMeta({ ...m, robots: INDEX_ROBOTS }),
-      };
+      return { status: 301, redirectTo: '/' };
     }
 
     if (view === 'blog') {

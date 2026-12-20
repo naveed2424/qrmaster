@@ -74,7 +74,7 @@ export default function ToolReviewsPanel({
             Practical feedback on <span className="text-gold-gradient">{toolName}</span>
           </h2>
           <p className="text-xs text-stone-600 mt-1">
-            Curated by <strong>Afzal Naveed</strong> &middot; Updated Dec 15, 2026
+            Curated by <strong>Naveed Afzal</strong> &middot; Updated Dec 15, 2026
           </p>
           <p className="text-xs sm:text-sm text-stone-700 mt-2 leading-relaxed max-w-2xl">
             <strong>Direct Answer:</strong> Example small-business use notes and local browser feedback for the {toolName} static generator, stored purely in your browser without third-party review brokers.

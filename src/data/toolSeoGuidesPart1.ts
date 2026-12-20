@@ -29,7 +29,7 @@ export const TOOL_SEO_GUIDES_PART1: Record<string, QRToolSEOArticle> = {
       'high contrast retail packaging qr code 300 dpi',
     ],
     lastUpdated: '2026-12-01',
-    author: 'Afzal Naveed',
+    author: 'Naveed Afzal',
     authorRole: 'Founder & ISO/IEC 18004 Systems Architect',
     headline: 'How to Engineer Permanent Website URL QR Codes That Never Expire or Hijack Traffic',
     executiveSummary:
@@ -163,7 +163,7 @@ Creating an attractive golden or charcoal code in our browser canvas takes secon
       'update bio links without reprinting static qr code',
     ],
     lastUpdated: '2026-12-01',
-    author: 'Afzal Naveed',
+    author: 'Naveed Afzal',
     authorRole: 'Founder & ISO/IEC 18004 Systems Architect',
     headline: 'Consolidate Your Entire Digital Ecosystem Into One Permanent Multi-Link Bio QR Code',
     executiveSummary:
@@ -309,7 +309,7 @@ Scanning the QR is only half the conversion; what happens on the visitor's scree
       'high converting cta frame scan for vip offer qr',
     ],
     lastUpdated: '2026-12-01',
-    author: 'Afzal Naveed',
+    author: 'Naveed Afzal',
     authorRole: 'Founder & ISO/IEC 18004 Systems Architect',
     headline: 'Turn Offline Mailers, Posters & Trade Banners Into Trackable Landing Page Funnels',
     executiveSummary:
@@ -455,7 +455,7 @@ Before approving final plates for magazine inserts, storefront window posters, o
       'no expiration mobile app install qr generator free',
     ],
     lastUpdated: '2026-12-01',
-    author: 'Afzal Naveed',
+    author: 'Naveed Afzal',
     authorRole: 'Founder & ISO/IEC 18004 Systems Architect',
     headline: 'Convert Unboxing Boxes, Manuals & Transit Posters Into 1-Scan Mobile App Installs',
     executiveSummary:
@@ -592,7 +592,7 @@ Physical contexts for App Store QR codes span extreme physical extremes—from 1
       'save reference guide permanent static qr without login',
     ],
     lastUpdated: '2026-12-01',
-    author: 'Afzal Naveed',
+    author: 'Naveed Afzal',
     authorRole: 'Founder & ISO/IEC 18004 Systems Architect',
     headline: 'Make Complex Docs, Syllabi & Handbooks Instantly Bookmarkable From Slides or Paper',
     executiveSummary:

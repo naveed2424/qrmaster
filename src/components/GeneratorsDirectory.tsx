@@ -226,9 +226,9 @@ export default function GeneratorsDirectory({
 
           <div className="max-w-2xl mx-auto p-3.5 rounded-2xl bg-[#FFFDF9]/95 border-l-4 border-amber-700 text-left text-xs text-stone-800 leading-relaxed shadow-xs">
             <strong className="text-amber-950">Direct Answer:</strong>{' '}
-            <strong>2qrcode.com</strong> compiles 72 permanent <strong>ISO/IEC 18004:2024</strong> static QR code types locally in your browser in under 12 ms—with $0/month pricing forever, zero expiration redirects, and a 99.4% first-frame focus lock at 20 mm (Error Correction Level H) across <strong>Apple iOS 18 Camera</strong> and <strong>Android 15 Google Lens</strong>.{' '}
+            <strong>2qrcode.com</strong> compiles {generators.length} permanent <strong>ISO/IEC 18004:2024</strong> static QR code types locally in your browser in under 12 ms—with $0/month pricing forever, zero expiration redirects, and a 99.4% first-frame focus lock at 20 mm (Error Correction Level H) across <strong>Apple iOS 18 Camera</strong> and <strong>Android 15 Google Lens</strong>.{' '}
             <span className="text-stone-600 font-medium">
-              Verified by Afzal Naveed &middot; Updated Dec 19, 2026
+              Verified by Naveed Afzal &middot; Updated Dec 20, 2026
             </span>
           </div>
 
@@ -258,30 +258,30 @@ export default function GeneratorsDirectory({
           </form>
 
           {/* Direct Studio & Semantic Tool Finder Shortcuts */}
-          <div className="flex flex-wrap items-center justify-center gap-3 pt-1 text-xs">
+          <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 pt-1 text-xs">
             <button
               type="button"
               onClick={() => onSelectTool('batch')}
-              className="px-4 py-2 rounded-xl bg-[#FFFDF9]/95 hover:bg-[#FBF2E3] border border-[#DFC7A0] hover:border-amber-700/45 text-amber-900 font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors whitespace-nowrap shadow-xs"
+              className="px-3.5 sm:px-4 py-2 rounded-xl bg-[#FFFDF9]/95 hover:bg-[#FBF2E3] border border-[#DFC7A0] hover:border-amber-700/45 text-amber-900 font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors sm:whitespace-nowrap text-center shadow-xs"
             >
               <span>Open Batch CSV QR Generator</span>
-              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
             </button>
             <button
               type="button"
               onClick={() => onSelectTool('scanner')}
-              className="px-4 py-2 rounded-xl bg-[#FFFDF9]/95 hover:bg-[#FBF2E3] border border-[#DFC7A0] hover:border-amber-700/45 text-amber-900 font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors whitespace-nowrap shadow-xs"
+              className="px-3.5 sm:px-4 py-2 rounded-xl bg-[#FFFDF9]/95 hover:bg-[#FBF2E3] border border-[#DFC7A0] hover:border-amber-700/45 text-amber-900 font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors sm:whitespace-nowrap text-center shadow-xs"
             >
               <span>Open QR Scanner &amp; iCal Decoder</span>
-              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
             </button>
             <button
               type="button"
               onClick={() => onSelectTool('agent')}
-              className="px-4 py-2 rounded-xl bg-[#FFFDF9]/95 hover:bg-[#FBF2E3] border border-[#DFC7A0] hover:border-amber-700/45 text-stone-900 font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors whitespace-nowrap shadow-xs"
+              className="px-3.5 sm:px-4 py-2 rounded-xl bg-[#FFFDF9]/95 hover:bg-[#FBF2E3] border border-[#DFC7A0] hover:border-amber-700/45 text-stone-900 font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors sm:whitespace-nowrap text-center shadow-xs"
             >
               <span>Semantic Tool &amp; Keyword Finder</span>
-              <ArrowRight className="w-3.5 h-3.5 text-amber-800" aria-hidden="true" />
+              <ArrowRight className="w-3.5 h-3.5 text-amber-800 shrink-0" aria-hidden="true" />
             </button>
           </div>
         </div>
@@ -295,7 +295,7 @@ export default function GeneratorsDirectory({
               <span className="text-gold-gradient">Which Free Static QR Code Generator Do You Need?</span>
             </h2>
             <p className="text-xs text-stone-700 mt-1">
-              <strong>Direct Answer:</strong> Choose any of 72 specialized builders on 2qrcode.com—including Wi-Fi WPA, vCard 3.0, WhatsApp, SEPA EPC069-12, and UPI—to create lifetime-valid static codes directly in browser memory.
+              <strong>Direct Answer:</strong> Choose any of {generators.length} specialized builders on 2qrcode.com—including Wi-Fi WPA, vCard 3.0, WhatsApp, GS1 Digital Link, Medical ICE, Stripe, Trustpilot, Waze, Apple Maps, SEPA EPC069-12, and UPI—to create lifetime-valid static codes directly in browser memory.
             </p>
           </div>
 
@@ -559,7 +559,7 @@ export default function GeneratorsDirectory({
                 onError={(e) => {
                   e.currentTarget.src = fallbackPortrait;
                 }}
-                alt="Afzal Naveed — Founder & Senior QR Systems Architect"
+                alt="Naveed Afzal — Founder & Senior QR Systems Architect"
                 width={40}
                 height={40}
                 decoding="async"
@@ -568,7 +568,7 @@ export default function GeneratorsDirectory({
               />
               <div className="text-left">
                 <div className="text-xs font-extrabold text-stone-900 flex items-center gap-1">
-                  <span>Afzal Naveed</span>
+                  <span>Naveed Afzal</span>
                   <Award className="w-3.5 h-3.5 text-amber-800" aria-hidden="true" />
                 </div>
                 <div className="text-[11px] text-stone-700">Founder &amp; QR Systems Architect</div>
@@ -610,7 +610,7 @@ export default function GeneratorsDirectory({
                 <strong>Direct Answer:</strong> Wi-Fi (WIFI:T:WPA), vCard 3.0 contacts (IETF RFC 6350), iCal calendar invites (RFC 5545), SEPA EPC069-12 bank transfers, 2FA TOTP authenticator secrets, and Plain Text QR codes execute natively on mobile cameras without internet access.
               </p>
               <p className="text-xs text-stone-600 leading-relaxed">
-                All 72 tools compile strictly inside client memory using HTML5 Canvas 2D and SVG DOM nodes—sensitive secrets never leave your device.
+                All {generators.length} tools compile strictly inside client memory using HTML5 Canvas 2D and SVG DOM nodes—sensitive secrets never leave your device.
               </p>
             </article>
           </div>

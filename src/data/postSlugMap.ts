@@ -1,4 +1,4 @@
-// Canonical slug lookup and legacy slug aliasing for all 190 blog posts.
+// Canonical slug lookup and legacy slug aliasing for all 210 blog posts.
 // Kept lightweight (~5 KB) so App.tsx, GeneratorToolPage.tsx, and BlogSection.tsx
 // can normalize URLs and <a href> links without pulling the full article corpus into main chunks.
 
@@ -11,8 +11,6 @@ export const LEGACY_POST_SLUG_MAP: Record<string, string> = {
   'offline-qr-codes-wifi-vcard-ical-plaintext-without-internet':
     'offline-zero-signal-qr-codes-wifi-vcard-ical-no-internet',
   'why-printed-qr-code-wont-scan-fix-12-print-ink-mistakes':
-    'why-qr-code-wont-scan-print-ink-contrast-troubleshooting',
-  'why-qr-code-wont-scan-fix-12-print-ink-mistakes':
     'why-qr-code-wont-scan-print-ink-contrast-troubleshooting',
   'free-qr-code-expired-deactivated-scam-rescue-permanent-static-qr':
     'free-qr-code-expired-how-to-decode-rescue-rebuild-forever',
@@ -209,6 +207,26 @@ export const POST_ID_TO_SLUG: Record<string, string> = {
   'post-188': 'qrcode2-model-2-static-qr-code-generator-guide',
   'post-189': 'google-maps-location-qr-code-generator-exact-pin',
   'post-190': 'totp-qr-code-generator-offline-2fa-authenticator-setup',
+  'post-191': 'charter-bus-shuttle-boarding-pass-qr-code-offline-guide',
+  'post-192': 'facebook-page-group-qr-code-generator-local-community',
+  'post-193': 'x-twitter-profile-prefilled-post-qr-code-generator-events',
+  'post-194': 'now-hiring-apply-now-window-qr-code-generator-free',
+  'post-195': 'apple-facetime-call-qr-code-generator-seniors-concierge',
+  'post-196': 'viber-contact-support-qr-code-generator-couriers-hotels',
+  'post-197': 'pix-br-code-qr-generator-brazil-instant-payment-stands',
+  'post-198': 'pinterest-qr-code-swatch-tags-interior-design-bridal-diy',
+  'post-199': 'matter-smart-home-setup-qr-backup-offline-guide',
+  'post-200': 'app-store-google-play-single-qr-code-no-monthly-fee',
+  'post-201': 'gs1-digital-link-qr-code-generator-sunrise-2027-gtin-guide',
+  'post-202': 'medical-alert-ice-emergency-qr-code-generator-offline',
+  'post-203': 'lost-pet-id-collar-tag-qr-code-generator-waterproof-free',
+  'post-204': 'microsoft-teams-meeting-room-qr-code-generator-free',
+  'post-205': 'trustpilot-review-qr-code-generator-receipts-packaging',
+  'post-206': 'apple-maps-directions-qr-code-generator-iphone-invites',
+  'post-207': 'waze-navigation-qr-code-generator-event-parking-docks',
+  'post-208': 'stripe-payment-link-qr-code-generator-invoices-counters',
+  'post-209': 'snapchat-add-friend-profile-qr-code-generator-free',
+  'post-210': 'bluesky-profile-starter-pack-qr-code-generator-free',
 };
 
 export function resolveCanonicalPostSlug(slugOrId: string): string {

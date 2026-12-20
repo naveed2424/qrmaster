@@ -14,17 +14,37 @@
   html {
     touch-action: manipulation;
     -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+    overflow-x: clip;
+    max-width: 100%;
+    scroll-padding-top: 84px;
   }
 
   body {
     font-family: var(--font-sans);
     background-color: var(--champagne-base);
     color: #1c1917;
-    overflow-x: hidden;
+    overflow-x: clip;
+    max-width: 100%;
+    width: 100%;
+    margin: 0;
+  }
+
+  main {
+    overflow-wrap: break-word;
+    word-break: break-word;
+  }
+
+  img, svg, canvas, video {
+    max-width: 100%;
+  }
+
+  pre, code {
+    overflow-wrap: anywhere;
   }
 }
 
-/* Mobile-friendly offscreen layout/paint skipping while preserving full DOM for SEO & search */
+/* Desktop offscreen paint optimization (disabled on phones to eliminate iOS/Android scroll jumps & clipping) */
 .cv-auto {
   content-visibility: auto;
   contain-intrinsic-size: auto 220px;
@@ -33,6 +53,22 @@
 .cv-section {
   content-visibility: auto;
   contain-intrinsic-size: auto 640px;
+}
+
+@media (max-width: 767px) {
+  .cv-auto,
+  .cv-section {
+    content-visibility: visible !important;
+    contain-intrinsic-size: none !important;
+  }
+}
+
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
 }
 
 /* Burnished Gold Text Gradient for Champagne Surfaces (WCAG AA High-Contrast) */

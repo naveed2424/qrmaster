@@ -2608,6 +2608,366 @@ const TOOL_SPECS_MAP: Record<string, Omit<ToolTechnicalProfile, 'toolId'>> = {
       },
     ],
   },
+  gs1: {
+    protocolStandard: 'GS1 Digital Link v1.2 URI Syntax (Sunrise 2027 2D Ready)',
+    encodingMode: 'Alphanumeric / Byte HTTPS Path (/01/GTIN/10/Batch/21/Serial)',
+    recommendedEc: 'Level M (15%) or Q (25%) for Retail Packaging Contrast',
+    minPrintSize: '18 mm – 28 mm (GS1 minimum X-dimension ≥ 0.40 mm for POS imagers)',
+    offlineCapable: false,
+    offlineNote: 'Synthesized 100% locally in browser; POS scanners read GTIN locally while shoppers load resolver web pages.',
+    supportedApps: 'Retail 2D POS Scanners, iOS Camera, Android Camera, GS1 Resolver Apps',
+    seoTitle: 'Free GS1 Digital Link QR Code Generator (Sunrise 2027 GTIN-14) | 2qrcode.com',
+    metaDescription:
+      'Generate Sunrise 2027-ready GS1 Digital Link QR codes encoding GTIN-14, EAN-13, batch lot (AI 10), expiry (AI 17), and serial numbers (AI 21) in vector SVG.',
+    technicalOverview:
+      'Constructs compliant GS1 Digital Link URI paths for consumer packaged goods, enabling one 2D matrix on retail packaging to replace legacy linear barcodes while routing shoppers to nutrition, warranty, and recycling pages.',
+    extraFaqs: [
+      {
+        question: 'Will UPC-A and EAN-13 codes work automatically?',
+        answer:
+          'Yes—inputs under 14 digits are automatically zero-padded to GTIN-14 format inside the /01/ URI segment.',
+      },
+      {
+        question: 'Does this generator support batch lot (AI 10) and expiry date (AI 17)?',
+        answer:
+          'Yes—optional batch, serial (AI 21), and YYMMDD expiry query parameters append automatically.',
+      },
+      {
+        question: 'Can I point to my own brand resolver domain?',
+        answer:
+          'Yes—replace id.gs1.org with any HTTPS resolver domain under your brand control.',
+      },
+      {
+        question: 'Why export GS1 codes as vector SVG instead of compressed JPG?',
+        answer:
+          'Linear and 2D retail printers require razor-sharp module edges so POS laser/imaging scanners decode in under 100 ms.',
+      },
+    ],
+  },
+  emergency: {
+    protocolStandard: 'ISO/IEC 18004 Offline Plain-Text ICE Medical Alert Block',
+    encodingMode: 'UTF-8 Byte Mode (Zero Internet Dependency)',
+    recommendedEc: 'Level H (30%) for Helmet, Wallet & Outdoor Durability',
+    minPrintSize: '20 mm – 32 mm on Matte Scuff-Resistant Vinyl or Aluminum',
+    offlineCapable: true,
+    offlineNote: 'Decodes 100% offline inside any camera app—no cellular signal, account, or registry server required.',
+    supportedApps: 'iOS Camera, Google Lens, Android Camera, EMT Scanners',
+    seoTitle: 'Free Medical Alert & ICE Emergency QR Code Generator (Offline) | 2qrcode.com',
+    metaDescription:
+      'Create free offline medical alert ICE QR codes with blood type, allergies, medications, and emergency contact phones for helmets, wallets, and hiking tags.',
+    technicalOverview:
+      'Compiles structured In Case of Emergency notes directly into raw offline QR text modules inside browser memory—zero medical data ever leaves your device.',
+    extraFaqs: [
+      {
+        question: 'Do EMTs need a special app or internet connection to read an ICE QR?',
+        answer:
+          'No—standard phone cameras reveal the full plain-text medical alert immediately without network access.',
+      },
+      {
+        question: 'Does 2qrcode.com store my health or allergy details?',
+        answer:
+          'Never. Every byte is compiled strictly inside your local browser RAM and cleared when you close the tab.',
+      },
+      {
+        question: 'What Error Correction level should I choose for sports helmets?',
+        answer:
+          'Always use Level H (30%) so rain droplets, grit, or light scratches do not prevent scanning.',
+      },
+      {
+        question: 'What details should stay off an external emergency sticker?',
+        answer:
+          'Avoid printing home street addresses or government ID numbers; stick to allergies, medications, blood type, and an emergency phone.',
+      },
+    ],
+  },
+  pettag: {
+    protocolStandard: 'ISO/IEC 18004 Offline Plain-Text Pet Identification Payload',
+    encodingMode: 'UTF-8 Byte Mode (Zero Subscription / Zero Server)',
+    recommendedEc: 'Level H (30%) for Collar Scratch Resistance',
+    minPrintSize: '18 mm – 26 mm Engraved Anodized Tag or Laminated Patch',
+    offlineCapable: true,
+    offlineNote: 'No pet registry subscription—finders read phone numbers and notes straight from the tag offline.',
+    supportedApps: 'All iPhone & Android Native Camera Apps',
+    seoTitle: 'Free Lost Pet ID Collar Tag QR Code Generator (No Subscription) | 2qrcode.com',
+    metaDescription:
+      'Build permanent waterproof lost-pet collar QR tags encoding pet name, owner phones, vet info, and reward notes offline—zero apps or monthly fees.',
+    technicalOverview:
+      'Encodes direct pet reunification details as permanent static text instead of fragile third-party redirect links, ensuring collar tags remain readable for your pet’s entire life.',
+    extraFaqs: [
+      {
+        question: 'Why prefer offline text over a pet-tracker subscription link?',
+        answer:
+          'Subscription tags stop working if a startup folds or a card expires; static text QR codes never expire.',
+      },
+      {
+        question: 'Can laser engravers import the SVG download directly?',
+        answer:
+          'Yes—vector SVG output imports cleanly into LightBurn, EZCad, Illustrator, and metal tag engraving workflows.',
+      },
+      {
+        question: 'What surface contrast scans fastest on dog tags?',
+        answer:
+          'Matte black anodized metal with crisp silver/white etching or white waterproof vinyl with jet black ink.',
+      },
+      {
+        question: 'Should I include two phone numbers?',
+        answer:
+          'Yes—adding a backup number (spouse, neighbor, or vet) ensures fast contact if your primary phone is silent.',
+      },
+    ],
+  },
+  teams: {
+    protocolStandard: 'HTTPS Universal App Link (teams.microsoft.com)',
+    encodingMode: 'UTF-8 Byte Mode (URL)',
+    recommendedEc: 'Level M (15%) to Keep Long Invite Tokens Spacious',
+    minPrintSize: '30 mm – 45 mm for Conference Table Tents & Room Doors',
+    offlineCapable: false,
+    offlineNote: 'QR image compiles locally; opening the call requires internet access.',
+    supportedApps: 'Microsoft Teams iOS/Android, Edge, Chrome, Safari',
+    seoTitle: 'Free Microsoft Teams Meeting Room QR Code Generator | 2qrcode.com',
+    metaDescription:
+      'Turn Microsoft Teams meeting invite URLs into clean scannable QR codes for conference room signs, hybrid training handouts, and webinar decks.',
+    technicalOverview:
+      'Encodes official Microsoft Teams meetup-join URLs with balanced Error Correction so long enterprise tenant tokens stay crisp and rapidly scannable in dim boardrooms.',
+    extraFaqs: [
+      {
+        question: 'Why print long Teams links at 30 mm or larger?',
+        answer:
+          'Enterprise meeting tokens create denser QR matrices, so larger print widths help phone cameras focus rapidly.',
+      },
+      {
+        question: 'Does scanning open the Microsoft Teams mobile app directly?',
+        answer:
+          'Yes—iOS and Android devices with Teams installed route straight into the meeting lobby.',
+      },
+      {
+        question: 'Can I reuse one room QR across multiple recurring meetings?',
+        answer:
+          'Yes—recurring Microsoft Teams channel or meeting links keep the same join URL indefinitely.',
+      },
+      {
+        question: 'Are generated Teams QR codes private?',
+        answer:
+          'Yes—URLs stay inside your browser memory and are never logged on external servers.',
+      },
+    ],
+  },
+  trustpilot: {
+    protocolStandard: 'Trustpilot Direct Evaluation URI (https://www.trustpilot.com/evaluate/{domain})',
+    encodingMode: 'Alphanumeric / Byte Mode (Compact Short URL)',
+    recommendedEc: 'Level H (30%) — Ideal for Adding Center Brand Logo',
+    minPrintSize: '20 mm – 28 mm on Unboxing Cards, Receipts & Invoices',
+    offlineCapable: false,
+    offlineNote: 'Generates locally; shoppers need mobile data to submit their review.',
+    supportedApps: 'iOS Camera, Android Camera, All Mobile Browsers',
+    seoTitle: 'Free Trustpilot Review QR Code Generator for Receipts & Packaging | 2qrcode.com',
+    metaDescription:
+      'Create free custom Trustpilot review QR codes linking straight to your evaluate page for receipts, shipping inserts, invoices, and store counters.',
+    technicalOverview:
+      'Builds compact, low-density Trustpilot evaluation links that keep QR module counts low and highly tolerant of logos, kraft packaging ink, and small receipt footers.',
+    extraFaqs: [
+      {
+        question: 'Do I enter my full URL or just my business domain?',
+        answer:
+          'Enter just your domain (e.g., example.com)—the generator strips https:// and www. automatically.',
+      },
+      {
+        question: 'Can I print a Trustpilot QR code on thermal POS receipts?',
+        answer:
+          'Yes—use pure black-on-white at 24 mm or wider with Level M or Q error correction for sharp thermal dots.',
+      },
+      {
+        question: 'Does this link expire or limit review scans?',
+        answer:
+          'Never—direct static URLs stay permanently active with unlimited scans.',
+      },
+      {
+        question: 'What CTA caption lifts scan rate on unboxing cards?',
+        answer:
+          'Short outcome copy like "RATE YOUR ORDER" or "LEAVE A REVIEW" outperforms unlabeled squares.',
+      },
+    ],
+  },
+  applemaps: {
+    protocolStandard: 'Apple Maps Web & Universal Link (https://maps.apple.com/)',
+    encodingMode: 'UTF-8 Byte Mode (Address or GPS daddr Query)',
+    recommendedEc: 'Level Q (25%) for Flyers, Invites & Outdoor Signs',
+    minPrintSize: '22 mm – 32 mm on Event Invites & Valet Tags',
+    offlineCapable: false,
+    offlineNote: 'Compiled locally; route calculation loads live maps over mobile data.',
+    supportedApps: 'Apple Maps (iOS/macOS) & Modern Mobile Browsers',
+    seoTitle: 'Free Apple Maps Directions & Pin QR Code Generator | 2qrcode.com',
+    metaDescription:
+      'Generate free Apple Maps turn-by-turn direction QR codes using exact street addresses or GPS coordinates for wedding invites, clinics, and storefronts.',
+    technicalOverview:
+      'Produces clean maps.apple.com universal links supporting named labels alongside exact street addresses or decimal latitude/longitude pairs for precision drop-off routing.',
+    extraFaqs: [
+      {
+        question: 'Should I use GPS coordinates or a street address?',
+        answer:
+          'Use coordinates for large parks, campuses, farm venues, or rear entrances; street addresses work best for downtown storefronts.',
+      },
+      {
+        question: 'Does scanning launch Apple Maps immediately on iPhones?',
+        answer:
+          'Yes—iOS recognizes maps.apple.com links natively and opens turn-by-turn route preview in one tap.',
+      },
+      {
+        question: 'What about Android guests scanning the same invitation?',
+        answer:
+          'Add a companion Google Maps or universal geo: QR code on cross-platform event flyers if needed.',
+      },
+      {
+        question: 'Are generated Apple Maps QR codes free for commercial signage?',
+        answer:
+          'Yes—100% free with royalty-free commercial print rights and SVG vector export.',
+      },
+    ],
+  },
+  waze: {
+    protocolStandard: 'Waze Universal Deep Link (https://waze.com/ul?ll=lat,lng&navigate=yes)',
+    encodingMode: 'UTF-8 Byte Mode (Compact Coordinate Deep Link)',
+    recommendedEc: 'Level Q (25%) for Dashboard Passes & Parking Permits',
+    minPrintSize: '22 mm – 32 mm on Permits, Flyers & Gate Signs',
+    offlineCapable: false,
+    offlineNote: 'Generated locally; Waze uses live data for traffic routing.',
+    supportedApps: 'Waze Mobile App (iOS & Android) + Mobile Web Fallback',
+    seoTitle: 'Free Waze Navigation QR Code Generator for Event Parking & Docks | 2qrcode.com',
+    metaDescription:
+      'Create free Waze turn-by-turn navigation QR codes from exact GPS coordinates for festival parking gates, delivery docks, and rural venue invitations.',
+    technicalOverview:
+      'Formats official Waze deep links with navigate=yes and optional zoom parameters so incoming drivers bypass slow street-address searches and route directly to the exact drivable gate.',
+    extraFaqs: [
+      {
+        question: 'Where do I find decimal latitude and longitude for my parking gate?',
+        answer:
+          'Right-click or long-press the exact entrance pin on Google Maps or Apple Maps and copy the two decimal numbers.',
+      },
+      {
+        question: 'Does Waze work on both iPhone and Android?',
+        answer:
+          'Yes—the waze.com/ul universal link launches Waze on both platforms when installed.',
+      },
+      {
+        question: 'Is this code low-density enough for tiny delivery stickers?',
+        answer:
+          'Yes—coordinate Waze links are short (~50 chars), producing spacious, easy-to-scan squares even at 20 mm.',
+      },
+      {
+        question: 'Do Waze QR codes ever expire?',
+        answer:
+          'Never—static deep links remain permanently valid as long as your entrance coordinates stay unchanged.',
+      },
+    ],
+  },
+  stripe: {
+    protocolStandard: 'HTTPS Hosted Checkout Link (https://buy.stripe.com/...)',
+    encodingMode: 'UTF-8 Byte Mode (Direct Merchant Checkout URI)',
+    recommendedEc: 'Level H (30%) for Counter Plaques & Branded Logos',
+    minPrintSize: '26 mm – 38 mm Behind Acrylic Counter Stands',
+    offlineCapable: false,
+    offlineNote: 'Compiled 100% locally with zero transaction proxy; checkout runs directly on Stripe.',
+    supportedApps: 'Apple Pay, Google Pay, Safari, Chrome, All Mobile Cameras',
+    seoTitle: 'Free Stripe Payment Link QR Code Generator for Invoices & Counters | 2qrcode.com',
+    metaDescription:
+      'Turn any Stripe Payment Link (buy.stripe.com) into a permanent custom QR code for PDF invoices, market booths, and donations with zero extra fees.',
+    technicalOverview:
+      'Encodes official hosted Stripe Payment Links directly into crisp print-ready SVG/PNG squares so small merchants accept Apple Pay and card payments without extra hardware.',
+    extraFaqs: [
+      {
+        question: 'Does 2qrcode.com charge any fee or intercept Stripe payments?',
+        answer:
+          'No—the QR points straight to your own buy.stripe.com URL with zero middleware or commission.',
+      },
+      {
+        question: 'Should I mount a counter Stripe QR code behind acrylic?',
+        answer:
+          'Yes—placing your plaque inside sealed matte acrylic alongside your business name deters sticker swapping.',
+      },
+      {
+        question: 'Can clients pay using Apple Pay or Google Pay after scanning?',
+        answer:
+          'Yes—Stripe hosted Payment Links automatically surface mobile wallets supported by the buyer’s device.',
+      },
+      {
+        question: 'Is a Payment Link reusable across multiple invoices?',
+        answer:
+          'Yes—unless you restrict quantities inside Stripe, one static link handles unlimited checkouts.',
+      },
+    ],
+  },
+  snapchat: {
+    protocolStandard: 'Snapchat Universal Add-Friend Link (https://www.snapchat.com/add/{user})',
+    encodingMode: 'Alphanumeric / Byte Mode (Short Direct URI)',
+    recommendedEc: 'Level H (30%) — Great for Brand Logos & Mirrors',
+    minPrintSize: '20 mm – 30 mm on Hangtags, Packaging & Posters',
+    offlineCapable: false,
+    offlineNote: 'Generated locally; profile lookup uses mobile internet.',
+    supportedApps: 'Native iOS/Android Camera & Snapchat App',
+    seoTitle: 'Free Snapchat Add Friend Profile QR Code Generator (Vector SVG) | 2qrcode.com',
+    metaDescription:
+      'Create sharp vector SVG Snapchat add-friend QR codes that scan in any native phone camera for hangtags, campus booths, mirrors, and merch boxes.',
+    technicalOverview:
+      'Replaces blurry raster Snapcode screenshots with infinitely scalable ISO/IEC 18004 vector squares that open cleanly from default iPhone and Android cameras.',
+    extraFaqs: [
+      {
+        question: 'Can I paste my handle with or without the @ symbol?',
+        answer:
+          'Either works—the generator automatically removes any leading @ symbol.',
+      },
+      {
+        question: 'Does scanning work from the regular phone camera?',
+        answer:
+          'Yes—standard HTTPS add-friend URLs work everywhere, unlike proprietary Snapcodes that need the Snapchat camera.',
+      },
+      {
+        question: 'What color palette scans cleanly while matching Snapchat?',
+        answer:
+          'Use jet black dots (#111111) on light yellow (#FFF4B8) or crisp white (#FFFFFF) backgrounds.',
+      },
+      {
+        question: 'Do Snapchat profile QR codes expire?',
+        answer:
+          'Never—as long as your username stays unchanged, the printed code stays active permanently.',
+      },
+    ],
+  },
+  bluesky: {
+    protocolStandard: 'AT Protocol / Bluesky Web Link (https://bsky.app/profile/{handle})',
+    encodingMode: 'UTF-8 Byte Mode (Handle or Starter Pack URL)',
+    recommendedEc: 'Level Q (25%) or H (30%) for Conference Slides & Badges',
+    minPrintSize: '20 mm – 30 mm on Badges, Book Jackets & Print Zines',
+    offlineCapable: false,
+    offlineNote: 'Generated locally; Bluesky profile loading requires network access.',
+    supportedApps: 'Bluesky Mobile App, iOS Camera, Android Camera, All Browsers',
+    seoTitle: 'Free Bluesky Profile & Starter Pack QR Code Generator | 2qrcode.com',
+    metaDescription:
+      'Generate custom Bluesky profile and Starter Pack QR codes for .bsky.social or custom-domain handles on conference slides, books, and posters.',
+    technicalOverview:
+      'Accepts both standard AT Protocol handles, verified domain handles, and complete Starter Pack links to generate crisp vector squares for journalists, researchers, and creators.',
+    extraFaqs: [
+      {
+        question: 'Are custom-domain Bluesky handles supported?',
+        answer:
+          'Yes—enter your verified domain (e.g., yourname.org) without @ to produce a clean bsky.app profile URL.',
+      },
+      {
+        question: 'Can I generate a QR code for a Bluesky Starter Pack instead?',
+        answer:
+          'Yes—paste the full https://bsky.app/starter-pack/... link directly into the handle field.',
+      },
+      {
+        question: 'What frame text works best on presentation Q&A slides?',
+        answer:
+          'Short calls to action like "FOLLOW ON BLUESKY" drive quick mid-talk scans from back-row attendees.',
+      },
+      {
+        question: 'Is SVG download free for conference posters?',
+        answer:
+          'Yes—vector SVG downloads stay razor-sharp at billboard or backdrop scale with zero login required.',
+      },
+    ],
+  },
 };
 
 export const WORKSPACE_PROFILES: Record<string, ToolTechnicalProfile> = {

@@ -184,36 +184,36 @@ export default function QRStudio({
         </div>
 
         {/* Tab switchers */}
-        <div className="flex items-center gap-1.5 p-1 bg-[#FBF2E3] border border-[#E2CAA4] rounded-xl shrink-0">
+        <div className="flex items-center gap-1 p-1 bg-[#FBF2E3] border border-[#E2CAA4] rounded-xl w-full sm:w-auto overflow-x-auto scrollbar-none max-w-full">
           <button
             onClick={() => setActiveTab('design')}
-            className={`px-3.5 py-1.5 text-xs font-bold rounded-lg transition-all whitespace-nowrap cursor-pointer ${
+            className={`flex-1 sm:flex-none px-2.5 sm:px-3.5 py-1.5 text-[11px] sm:text-xs font-bold rounded-lg transition-all whitespace-nowrap cursor-pointer ${
               activeTab === 'design'
                 ? 'bg-gradient-to-r from-amber-400 to-yellow-500 text-stone-950 shadow-sm font-extrabold'
                 : 'text-stone-700 hover:text-amber-900'
             }`}
           >
-            Design & Color
+            Design &amp; Color
           </button>
           <button
             onClick={() => setActiveTab('logo')}
-            className={`px-3.5 py-1.5 text-xs font-bold rounded-lg transition-all whitespace-nowrap cursor-pointer ${
+            className={`flex-1 sm:flex-none px-2.5 sm:px-3.5 py-1.5 text-[11px] sm:text-xs font-bold rounded-lg transition-all whitespace-nowrap cursor-pointer ${
               activeTab === 'logo'
                 ? 'bg-gradient-to-r from-amber-400 to-yellow-500 text-stone-950 shadow-sm font-extrabold'
                 : 'text-stone-700 hover:text-amber-900'
             }`}
           >
-            Logo & Brand
+            Logo &amp; Brand
           </button>
           <button
             onClick={() => setActiveTab('frame')}
-            className={`px-3.5 py-1.5 text-xs font-bold rounded-lg transition-all whitespace-nowrap cursor-pointer ${
+            className={`flex-1 sm:flex-none px-2.5 sm:px-3.5 py-1.5 text-[11px] sm:text-xs font-bold rounded-lg transition-all whitespace-nowrap cursor-pointer ${
               activeTab === 'frame'
                 ? 'bg-gradient-to-r from-amber-400 to-yellow-500 text-stone-950 shadow-sm font-extrabold'
                 : 'text-stone-700 hover:text-amber-900'
             }`}
           >
-            Frame & CTA
+            Frame &amp; CTA
           </button>
         </div>
       </div>
@@ -691,7 +691,7 @@ export default function QRStudio({
             <canvas
               ref={canvasRef}
               aria-label={`Generated ${toolName || 'custom'} QR code preview`}
-              className="max-w-[280px] sm:max-w-[320px] h-auto object-contain transition-transform duration-200 hover:scale-[1.01]"
+              className="w-full max-w-[260px] sm:max-w-[320px] h-auto object-contain transition-transform duration-200 hover:scale-[1.01]"
             />
           </div>
 
@@ -744,9 +744,9 @@ export default function QRStudio({
           </div>
 
           {/* Size / Resolution selector */}
-          <div className="w-full flex items-center justify-between gap-2 text-xs">
+          <div className="w-full flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-bold text-stone-800">Export Res:</span>
-            <div className="flex items-center gap-1.5">
+            <div className="flex flex-wrap items-center gap-1.5">
               {[
                 { label: '512px', size: 512 },
                 { label: '1024px', size: 1024 },
@@ -755,7 +755,7 @@ export default function QRStudio({
                 <button
                   key={res.size}
                   onClick={() => update({ size: res.size })}
-                  className={`px-3 py-1.5 text-xs font-mono font-bold rounded-lg transition-all cursor-pointer ${
+                  className={`px-2.5 sm:px-3 py-1.5 text-xs font-mono font-bold rounded-lg transition-all cursor-pointer ${
                     customization.size === res.size
                       ? 'bg-gradient-to-r from-amber-400 to-yellow-500 text-stone-950 border border-amber-700/25 shadow-xs'
                       : 'bg-white border border-[#DFC7A0] text-stone-700 hover:text-stone-950'

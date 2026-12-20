@@ -6,12 +6,16 @@ ErrorDocument 404 /404.html
   RewriteEngine On
   RewriteBase /
 
-  # Always allow SSL/ACME verification, prerendered HTML, and critical root files directly
+  # Always allow SSL/ACME verification and critical root files directly
   RewriteRule ^\.well-known/ - [L]
-  RewriteRule ^prerendered/ - [L]
   RewriteRule ^(ads\.txt|robots\.txt|sitemap\.xml|llms\.txt|a9f4c2e8b1d073654e8a9c2f8b1d0736\.txt|favicon\.ico|favicon\.svg|video\.html|404\.html)$ - [L]
 
-  # Canonicalize www subdomain to apex https://2qrcode.com cleanly
+  # Block direct external crawling of internal /prerendered/ directory (internal rewrites still work)
+  RewriteCond %{THE_REQUEST} \s/+prerendered/ [NC]
+  RewriteRule ^prerendered/ - [R=404,L]
+
+  # Enforce HTTPS and canonicalize www subdomain to apex https://2qrcode.com cleanly
+  RewriteCond %{HTTPS} !=on [OR]
   RewriteCond %{HTTP_HOST} ^www\.2qrcode\.com$ [NC]
   RewriteRule ^(.*)$ https://2qrcode.com/$1 [R=301,L]
 
@@ -20,7 +24,10 @@ ErrorDocument 404 /404.html
   RewriteRule ^index\.(html|php)$ / [R=301,L]
   RewriteRule ^home(\.html)?/?$ / [R=301,L,NC,QSA]
 
-  # 301 Canonicalize query-parameter aliases (?view=decoder, ?tool=batch, ?tool=calendar, legacy post slugs)
+  # 301 Canonicalize query-parameter aliases (?view=directory, ?view=decoder, ?tool=batch, ?tool=calendar, legacy post slugs)
+  RewriteCond %{QUERY_STRING} (^|&)view=directory(&|$) [NC]
+  RewriteRule ^$ / [R=301,L]
+
   RewriteCond %{QUERY_STRING} (^|&)view=decoder(&|$) [NC]
   RewriteRule ^$ /?view=scanner [R=301,L]
 
@@ -94,7 +101,7 @@ ErrorDocument 404 /404.html
   RewriteRule ^(tools?|qr|generator)/calendar(\.html)?/?$ /?tool=event [R=301,L,NC,QSA]
   RewriteRule ^(tools?|qr|generator)/(barcode|product)(\.html)?/?$ /?tool=sku [R=301,L,NC,QSA]
   RewriteRule ^(tools?|qr|generator)/location(\.html)?/?$ /?tool=geo [R=301,L,NC,QSA]
-  RewriteRule ^(tools?|qr|generator)/(url|multilink|landing|appstore|bookmark|shortlink|form|portfolio|instagram|whatsapp|facebook|youtube|tiktok|twitter|linkedin|telegram|discord|spotify|threads|vcard|menu|coupon|business|reviews|sku|realestate|booking|job|email|sms|phone|facetime|skype|viber|mecard|pdf|mp3|video|images|presentation|ebook|event|zoom|meet|geo|boardingpass|hotel|wedding|wifi|2fa|plaintext|clipboard|github|ssh|wireguard|bitcoin|ethereum|solana|paypal|upi|venmo|cashapp|sepa|pix|podcast|twitch|pinterest|calendly|airbnb|matter|docker|rss)(\.html)?/?$ /?tool=$2 [R=301,L,NC,QSA]
+  RewriteRule ^(tools?|qr|generator)/(url|multilink|landing|appstore|bookmark|shortlink|form|portfolio|instagram|whatsapp|facebook|youtube|tiktok|twitter|linkedin|telegram|discord|spotify|threads|vcard|menu|coupon|business|reviews|sku|realestate|booking|job|email|sms|phone|facetime|skype|viber|mecard|pdf|mp3|video|images|presentation|ebook|event|zoom|meet|geo|boardingpass|hotel|wedding|wifi|2fa|plaintext|clipboard|github|ssh|wireguard|bitcoin|ethereum|solana|paypal|upi|venmo|cashapp|sepa|pix|podcast|twitch|pinterest|calendly|airbnb|matter|docker|rss|gs1|emergency|pettag|teams|trustpilot|applemaps|waze|stripe|snapchat|bluesky)(\.html)?/?$ /?tool=$2 [R=301,L,NC,QSA]
 
   # Internally serve pre-rendered static HTML for non-JS crawlers on canonical query routes (HTTP 200, no redirect)
   RewriteCond %{QUERY_STRING} (^|&)view=blog(&|$) [NC]

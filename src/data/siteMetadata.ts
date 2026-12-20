@@ -3,11 +3,11 @@ import { QR_GENERATORS } from './generators';
 
 export const SITE_URL = 'https://2qrcode.com';
 export const BRAND_NAME = '2QRCode';
-export const FOUNDER_NAME = 'Afzal Naveed';
+export const FOUNDER_NAME = 'Naveed Afzal';
 export const FOUNDER_PORTRAIT = '/assets/aistudio/Portrait_professionnel_au_bureau_parisien_2e8850fa.png';
 export const CONTACT_EMAIL = 'contact@2qrcode.com';
-export const LAST_UPDATED_ISO = '2026-12-19';
-export const LAST_UPDATED_HUMAN = 'December 19, 2026';
+export const LAST_UPDATED_ISO = '2026-12-20';
+export const LAST_UPDATED_HUMAN = 'December 20, 2026';
 
 export const TOTAL_TOOLS_COUNT = QR_GENERATORS.length;
 export const TOTAL_GUIDES_COUNT = Object.keys(POST_ID_TO_SLUG).length;
@@ -68,11 +68,11 @@ export const VIEW_SEO_META: Record<string, RouteMetaEntry> = {
     h1: 'Small Business & Creator Workflow Feedback',
   },
   about: {
-    title: 'About 2qrcode.com & Founder Afzal Naveed',
+    title: 'About 2qrcode.com & Founder Naveed Afzal',
     description:
-      'Meet Afzal Naveed, Founder & Senior QR Systems Architect of 2qrcode.com—learn our zero-tracking, never-expiring QR engineering standards.',
+      'Meet Naveed Afzal, Founder & Senior QR Systems Architect of 2qrcode.com—learn our zero-tracking, never-expiring QR engineering standards.',
     canonical: `${SITE_URL}/?view=about`,
-    h1: 'About 2qrcode.com & Founder Afzal Naveed',
+    h1: 'About 2qrcode.com & Founder Naveed Afzal',
   },
   faqs: {
     title: 'Frequently Asked Questions (FAQs) | 2qrcode.com',
@@ -89,19 +89,22 @@ export const VIEW_SEO_META: Record<string, RouteMetaEntry> = {
   },
   cookies: {
     title: 'Cookie & Advertising Policy | 2qrcode.com',
-    description: 'Cookie preferences and transparent AdSense disclosure for 2qrcode.com.',
+    description:
+      'Review transparent cookie storage preferences, GDPR/EU consent controls, and Google AdSense disclosure for 2qrcode.com’s free client-side QR generator suite.',
     canonical: `${SITE_URL}/?view=cookies`,
     h1: 'Cookie & Advertising Policy',
   },
   terms: {
     title: 'Terms of Service & Disclaimer | 2qrcode.com',
-    description: 'Terms of service and perpetual commercial usage license for 2qrcode.com QR code tools.',
+    description:
+      'Read our terms of service, perpetual royalty-free commercial license for exported SVG/PNG/JPG QR codes, and pre-press verification disclaimer.',
     canonical: `${SITE_URL}/?view=terms`,
     h1: 'Terms of Service & Disclaimer',
   },
   contact: {
     title: 'Contact Us | 2qrcode.com',
-    description: 'Contact founder Afzal Naveed and editorial support at 2qrcode.com.',
+    description:
+      'Contact founder Naveed Afzal and technical editorial support at 2qrcode.com for bug reports, print-sizing help, GS1 questions, or feedback.',
     canonical: `${SITE_URL}/?view=contact`,
     h1: 'Contact 2qrcode.com',
   },

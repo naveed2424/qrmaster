@@ -8,12 +8,12 @@ interface BrandLogoProps {
 export default function BrandLogo({ className = '', size = 'md' }: BrandLogoProps) {
   const iconSizes = {
     sm: 'w-7 h-7',
-    md: 'w-9 h-9',
-    lg: 'w-11 h-11',
+    md: 'w-8 h-8 sm:w-9 sm:h-9',
+    lg: 'w-10 h-10 sm:w-11 sm:h-11',
   };
 
   return (
-    <div className={`flex items-center gap-3 select-none ${className}`}>
+    <div className={`flex items-center gap-2 sm:gap-3 select-none ${className}`}>
       {/* Reference Dual-Eye Scanner Mark from the PDF Screenshot */}
       <div
         className={`${iconSizes[size]} relative shrink-0 rounded-xl bg-gradient-to-br from-amber-500 via-yellow-500 to-amber-700 p-[1.5px] shadow-[0_4px_14px_rgba(146,94,24,0.22)]`}
@@ -41,7 +41,7 @@ export default function BrandLogo({ className = '', size = 'md' }: BrandLogoProp
 
       {/* Typography: 2qrcode.com */}
       <div className="flex items-center text-left leading-none" data-no-translate="true">
-        <span className="text-lg sm:text-xl font-extrabold tracking-tight text-stone-900 whitespace-nowrap shrink-0">
+        <span className="text-base sm:text-xl font-extrabold tracking-tight text-stone-900 whitespace-nowrap shrink-0">
           <span className="text-gold-gradient">2qrcode</span>
           <span className="text-stone-800">.com</span>
         </span>

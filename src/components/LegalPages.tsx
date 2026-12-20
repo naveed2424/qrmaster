@@ -67,7 +67,7 @@ export default function LegalPages({ page, onNavigate }: LegalPagesProps) {
             </div>
             <h1 className="text-3xl font-extrabold text-stone-900">Privacy Policy</h1>
             <p className="text-xs text-stone-600 font-mono">
-              Effective Date: December 15, 2026 · Publisher: Afzal Naveed · https://2qrcode.com
+              Effective Date: December 15, 2026 · Publisher: Naveed Afzal · https://2qrcode.com
             </p>
           </div>
 
@@ -81,7 +81,7 @@ export default function LegalPages({ page, onNavigate }: LegalPagesProps) {
           <section className="space-y-2">
             <h2 className="text-lg font-bold text-amber-900">2. Google AdSense &amp; Third-Party Advertising Cookies</h2>
             <p>
-              2qrcode.com uses <strong>Google AdSense</strong> (Publisher ID: <code className="px-1.5 py-0.5 bg-[#FBF2E3] rounded border border-[#E2CAA4] text-amber-900 font-mono text-xs">ca-pub-8358033803354457</code>) to serve advertisements and keep our 72 QR generation tools and batch spreadsheet utilities 100% free without subscription fees.
+              2qrcode.com uses <strong>Google AdSense</strong> (Publisher ID: <code className="px-1.5 py-0.5 bg-[#FBF2E3] rounded border border-[#E2CAA4] text-amber-900 font-mono text-xs">ca-pub-8358033803354457</code>) to serve advertisements and keep our 82 QR generation tools and batch spreadsheet utilities 100% free without subscription fees.
             </p>
             <ul className="list-disc pl-5 space-y-1.5 text-stone-700">
               <li>
@@ -234,7 +234,7 @@ export default function LegalPages({ page, onNavigate }: LegalPagesProps) {
             </div>
             <h1 className="text-3xl font-extrabold text-stone-900">Terms of Service &amp; Disclaimer</h1>
             <p className="text-xs text-stone-600 font-mono">
-              Last Updated: December 15, 2026 · Publisher: Afzal Naveed (2qrcode.com)
+              Last Updated: December 15, 2026 · Publisher: Naveed Afzal (2qrcode.com)
             </p>
           </div>
 
@@ -285,7 +285,7 @@ export default function LegalPages({ page, onNavigate }: LegalPagesProps) {
             <div className="md:col-span-5 space-y-4 text-xs text-stone-700">
               <div className="p-4 bg-[#FBF2E3] border border-[#E2CAA4] rounded-2xl space-y-1.5">
                 <div className="font-bold text-amber-900">Publisher &amp; Lead Architect</div>
-                <div className="text-stone-900 font-semibold">Afzal Naveed</div>
+                <div className="text-stone-900 font-semibold">Naveed Afzal</div>
                 <div className="text-stone-600">2qrcode.com Engineering &amp; Editorial</div>
               </div>
 

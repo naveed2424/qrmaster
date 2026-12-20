@@ -117,7 +117,7 @@ export default function FAQSection() {
         dateModified: '2026-12-15',
         author: {
           '@type': 'Person',
-          name: 'Afzal Naveed',
+          name: 'Naveed Afzal',
           url: 'https://2qrcode.com/?view=about',
         },
         publisher: {
@@ -161,7 +161,7 @@ export default function FAQSection() {
         <div className="flex flex-wrap items-center justify-center gap-3 text-xs text-stone-700 pt-1">
           <span className="inline-flex items-center gap-1 font-semibold text-emerald-900">
             <ShieldCheck className="w-3.5 h-3.5 text-emerald-700" aria-hidden="true" />
-            Verified by Afzal Naveed (Founder)
+            Verified by Naveed Afzal (Founder)
           </span>
           <span aria-hidden="true">&middot;</span>
           <span className="inline-flex items-center gap-1 font-medium">
@@ -260,7 +260,7 @@ export default function FAQSection() {
         <p className="text-xs text-stone-600 pt-1">
           Authored &amp; technically verified by{' '}
           <a href="/?view=about" className="font-bold text-amber-800 underline underline-offset-2 hover:text-amber-950">
-            Afzal Naveed
+            Naveed Afzal
           </a>{' '}
           (Founder &amp; Senior Systems Architect, 2qrcode.com) &middot; ISO/IEC 18004:2024 Specification.
         </p>

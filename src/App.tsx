@@ -315,7 +315,7 @@ export default function App() {
         }
       }
     }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
   };
 
   const handleNavigate = (view: string, postId?: string) => {
@@ -328,7 +328,7 @@ export default function App() {
     } else {
       window.history.pushState(null, '', `/?view=${view}`);
     }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
   };
 
   const currentTool: QRGeneratorTool =
@@ -476,7 +476,7 @@ export default function App() {
   }, [isNotFound, activeView, currentTool, currentLang]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F7E7CE] text-stone-900 relative selection:bg-amber-300/60 selection:text-stone-950">
+    <div className="min-h-[100dvh] w-full max-w-full overflow-x-clip flex flex-col bg-[#F7E7CE] text-stone-900 relative selection:bg-amber-300/60 selection:text-stone-950">
       {/* Global Animated Champagne Background */}
       <AnimatedQRBackground tone={isDark ? 'pearl' : 'champagne'} />
 
@@ -492,7 +492,7 @@ export default function App() {
       />
 
       {/* Main View Router */}
-      <main className="flex-1 relative z-10">
+      <main className="flex-1 w-full max-w-full overflow-x-clip relative z-10">
         {isNotFound ? (
           <div className="max-w-3xl mx-auto py-16 px-4">
             <div className="bg-[#FFFDF9]/95 border border-[#DFC7A0] rounded-3xl p-8 sm:p-12 text-center space-y-5 shadow-[0_14px_40px_-12px_rgba(120,82,25,0.16)]">

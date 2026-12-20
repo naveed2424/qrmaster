@@ -131,7 +131,7 @@ export default function ReviewsSection() {
         headline: 'Small Business & Creator Workflow Feedback for 2QRCode Static QR Generators',
         datePublished: '2026-11-19',
         dateModified: '2026-12-15',
-        author: { '@type': 'Person', name: 'Afzal Naveed', url: 'https://2qrcode.com/?view=about' },
+        author: { '@type': 'Person', name: 'Naveed Afzal', url: 'https://2qrcode.com/?view=about' },
         publisher: { '@type': 'Organization', name: '2QRCode', url: 'https://2qrcode.com/' },
       },
       {
@@ -176,7 +176,7 @@ export default function ReviewsSection() {
           <div className="flex flex-wrap items-center gap-3 text-xs text-stone-600 pt-1">
             <span className="inline-flex items-center gap-1 font-semibold text-emerald-900">
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-700" aria-hidden="true" />
-              Curated by Afzal Naveed
+              Curated by Naveed Afzal
             </span>
             <span aria-hidden="true">&middot;</span>
             <span className="inline-flex items-center gap-1 font-medium">

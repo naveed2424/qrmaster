@@ -1508,7 +1508,7 @@ export default function BatchQRGenerator({
           </div>
           <div className="text-xs text-gray-500 font-mono">https://2qrcode.com</div>
         </div>
-        <div className="grid grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-3 print:grid-cols-3 gap-4 sm:gap-6">
           {printItems.map((p, idx) => (
             <div
               key={idx}

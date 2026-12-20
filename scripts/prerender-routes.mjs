@@ -157,7 +157,7 @@ function buildShellHtml(mainContentHtml, { totalTools, totalGuides, lastUpdatedH
         </main>
         <footer class="border-t border-[#DFC7A0] bg-[#EFE0C4]/90 px-4 py-6 text-xs text-stone-700">
           <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
-            <span>&copy; 2026 2qrcode.com &middot; Founder: Afzal Naveed &middot; Updated ${escapeHtml(lastUpdatedHuman)}</span>
+            <span>&copy; 2026 2qrcode.com &middot; Founder: Naveed Afzal &middot; Updated ${escapeHtml(lastUpdatedHuman)}</span>
             <nav aria-label="Footer Navigation" class="flex flex-wrap items-center gap-4 font-semibold">
               <a href="/" class="hover:text-amber-900">All ${totalTools} Tools</a>
               <a href="/?view=about" class="hover:text-amber-900">About Us</a>
@@ -169,6 +169,8 @@ function buildShellHtml(mainContentHtml, { totalTools, totalGuides, lastUpdatedH
               <a href="/?view=cookies" class="hover:text-amber-900">Cookie Policy</a>
               <a href="/?view=terms" class="hover:text-amber-900">Terms</a>
               <a href="/?view=contact" class="hover:text-amber-900">Contact</a>
+              <a href="https://naviseo.org/" target="_blank" rel="noopener" class="hover:text-amber-900">NAVISEO</a>
+              <a href="https://fixpdf.org/" target="_blank" rel="noopener" class="hover:text-amber-900">FixPDF</a>
               <a href="/sitemap.xml" class="hover:text-amber-900">Sitemap</a>
             </nav>
           </div>
@@ -422,7 +424,7 @@ async function main() {
       reviews: () => `<article class="bg-[#FFFDF9]/95 border border-[#DFC7A0] rounded-3xl p-8 space-y-6">
         <p class="text-xs font-extrabold uppercase tracking-wider text-amber-900">Workflow Examples &amp; Local User Notes</p>
         <h1 class="text-3xl font-extrabold text-stone-900">${escapeHtml(VIEW_SEO_META.reviews.h1)}</h1>
-        <p class="text-sm text-stone-700 leading-relaxed"><strong>Direct Answer:</strong> ${escapeHtml(VIEW_SEO_META.reviews.description)} Teams use 2qrcode.com to print permanent static QR codes for restaurant table tents, Wi-Fi guest placards, conference name badges, product packaging inserts, and warehouse shelf labels with zero monthly fees.</p>
+        <p class="text-sm text-stone-700 leading-relaxed"><strong>Direct Answer:</strong> ${escapeHtml(VIEW_SEO_META.reviews.description)} Small businesses, cafes, clinics, freelancers, schools, and logistics teams rely on 2qrcode.com to print permanent static QR codes for table tents, guest Wi-Fi placards, conference name badges, product packaging inserts, and warehouse shelf labels with zero monthly fees and zero third-party redirect dependencies.</p>
         <section class="space-y-2">
           <h2>Most Popular Static QR Deployments</h2>
           <ul>
@@ -430,84 +432,115 @@ async function main() {
             <li><a href="/?tool=vcard">vCard 3.0 Business Card QR</a> &amp; <a href="/?view=batch">Batch CSV ZIP Generator</a> for trade shows and team badges.</li>
             <li><a href="/?view=customizer">QR Customizer Studio</a> &amp; <a href="/?view=converter">300 DPI Metric Print Calculator</a> for branded packaging SVG exports.</li>
             <li><a href="/?view=scanner">Client-Side QR Scanner &amp; iCalendar Decoder</a> for inspecting printed QR artwork and decoding calendar files locally.</li>
+            <li><a href="/?tool=reviews">Google Reviews Booster QR</a> &amp; <a href="/?tool=pix">Brazil PIX Instant Payment QR</a> for retail checkout counters.</li>
           </ul>
+        </section>
+        <section class="space-y-2">
+          <h2>Why Teams Switch From Paid Dynamic QR Subscriptions</h2>
+          <p class="text-sm text-stone-700 leading-relaxed">Traditional subscription QR platforms often wrap simple links behind proprietary short URLs that expire when a 14-day trial ends. Because every symbol exported on 2qrcode.com compiles strictly as static ISO/IEC 18004 Model 2 geometry inside browser RAM, printed menus, packaging boxes, and storefront decals remain scannable for decades with unlimited lifetime scans.</p>
+          <p class="text-sm text-stone-700 leading-relaxed">Explore step-by-step case studies in our <a href="/?view=blog">${TOTAL_GUIDES_COUNT} Engineering Guides</a> or test any existing printed graphic inside the <a href="/?view=scanner">Private Browser QR Scanner</a> before your next print run.</p>
         </section>
       </article>`,
       about: () => `<article class="bg-[#FFFDF9]/95 border border-[#DFC7A0] rounded-3xl p-8 space-y-6">
         <p class="text-xs font-extrabold uppercase tracking-wider text-amber-900">Publisher Profile &amp; E-E-A-T Credentials</p>
         <h1 class="text-3xl font-extrabold text-stone-900">${escapeHtml(VIEW_SEO_META.about.h1)}</h1>
-        <p class="text-sm text-stone-700 leading-relaxed"><strong>Afzal Naveed</strong> is the Founder &amp; Senior QR Systems Architect of <strong>2qrcode.com</strong>, a browser-local suite of ${TOTAL_TOOLS_COUNT} permanent ISO/IEC 18004 static QR code generators, Batch CSV-to-ZIP tools, Client-Side QR Scanner &amp; iCalendar Decoder, and ${TOTAL_GUIDES_COUNT} engineering guides.</p>
+        <p class="text-sm text-stone-700 leading-relaxed"><strong>Naveed Afzal</strong> is the Founder &amp; Senior QR Systems Architect of <strong>2qrcode.com</strong>, a browser-local suite of ${TOTAL_TOOLS_COUNT} permanent ISO/IEC 18004 static QR code generators, Batch CSV-to-ZIP tools, Client-Side QR Scanner &amp; iCalendar Decoder, and ${TOTAL_GUIDES_COUNT} engineering guides designed to give individuals and small businesses dependable print-ready codes with zero subscription traps.</p>
         <section class="space-y-2">
-          <h2>Core Technical Standards</h2>
+          <h2>Core Technical Standards &amp; Engineering Philosophy</h2>
           <ul>
-            <li>ISO/IEC 18004:2024 static QR matrix generation compiled locally in browser RAM without user accounts or redirect servers.</li>
-            <li>Zero server payload storage for sensitive inputs including Wi-Fi WPA passwords, vCard 3.0 contacts, 2FA TOTP secrets, WireGuard configs, and SEPA EPC069-12 invoices.</li>
-            <li>Print quality tooling enforcing 4:1+ WCAG contrast checks, Reed-Solomon Level H logo protection, and vector SVG fidelity.</li>
-            <li>Direct editorial support via <a href="mailto:${escapeHtml(CONTACT_EMAIL)}">${escapeHtml(CONTACT_EMAIL)}</a>.</li>
+            <li>ISO/IEC 18004:2024 static QR Model 2 generation compiled locally in browser RAM without user accounts or redirect servers.</li>
+            <li>Zero server payload storage for sensitive inputs including Wi-Fi WPA passwords, vCard 3.0 contacts, Medical Alert ICE tags, Lost Pet collar tags, 2FA TOTP secrets, WireGuard configs, Matter pairing tags, and SEPA EPC069-12 invoices.</li>
+            <li>Print quality tooling enforcing 4:1+ WCAG luminance contrast checks, Reed-Solomon Level H logo protection, 4-module blank Quiet Zones, and razor-sharp vector SVG fidelity.</li>
+            <li>Transparent honest limits: static matrices cannot be rewritten once printed unless pointing to a domain URL under your own control.</li>
           </ul>
+        </section>
+        <section class="space-y-2">
+          <h2>Other Free Platforms Built by Naveed Afzal</h2>
+          <ul>
+            <li><a href="https://naviseo.org/" target="_blank" rel="noopener">NAVISEO (naviseo.org)</a> &mdash; Technical SEO audits, crawlability &amp; indexing checks, H1/meta structure, and Core Web Vitals optimization.</li>
+            <li><a href="https://fixpdf.org/" target="_blank" rel="noopener">FixPDF (fixpdf.org)</a> &mdash; Free PDF repair, compression, optimization, and conversion tools to prepare lightweight mobile-ready documents for QR links.</li>
+          </ul>
+        </section>
+        <section class="space-y-2">
+          <h2>Editorial Review &amp; Direct Support</h2>
+          <p class="text-sm text-stone-700 leading-relaxed">Every protocol specification, sizing ratio, and troubleshooting article on 2qrcode.com is written and checked directly against real-world iOS Camera, Android Google Lens, and thermal label printer behavior. Reach out anytime at <a href="mailto:${escapeHtml(CONTACT_EMAIL)}">${escapeHtml(CONTACT_EMAIL)}</a>, browse all <a href="/">${TOTAL_TOOLS_COUNT} Free Static QR Generators</a>, or review our <a href="/?view=privacy">Privacy Policy</a> and <a href="/?view=faqs">FAQs</a>.</p>
         </section>
       </article>`,
       faqs: () => `<article class="bg-[#FFFDF9]/95 border border-[#DFC7A0] rounded-3xl p-8 space-y-6">
         <p class="text-xs font-extrabold uppercase tracking-wider text-amber-900">Documentation &amp; Help Center</p>
         <h1 class="text-3xl font-extrabold text-stone-900">${escapeHtml(VIEW_SEO_META.faqs.h1)}</h1>
-        <p class="text-sm text-stone-700 leading-relaxed">${escapeHtml(VIEW_SEO_META.faqs.description)}</p>
+        <p class="text-sm text-stone-700 leading-relaxed">${escapeHtml(VIEW_SEO_META.faqs.description)} Below are straightforward technical answers covering expiration, offline protocols, logo safety, print DPI, commercial licensing, and local browser privacy.</p>
         <section class="space-y-4">
-          <div><h2>Do static QR codes created on 2qrcode.com expire?</h2><p>No. Static QR payloads encode data directly into ISO/IEC 18004 geometric modules with zero intermediary redirect servers, so printed codes never expire.</p></div>
-          <div><h2>Which QR code formats work completely offline?</h2><p>Wi-Fi (WIFI:T:WPA), vCard 3.0 contacts, Calendar iCal events (RFC 5545), MeCard, SEPA GiroCode, 2FA TOTP, WireGuard, and Plain Text decode directly on smartphone cameras with zero internet required.</p></div>
-          <div><h2>What export format is recommended for printing?</h2><p>Use crisp vector SVG for commercial packaging, posters, and flyers, or 300 DPI PNG at a minimum 20 x 20 mm footprint with a 4-module blank Quiet Zone.</p></div>
-          <div><h2>Can I scan and verify a QR code before printing?</h2><p>Yes. Open the <a href="/?view=scanner">Browser-Local QR Scanner &amp; Decoder</a> to inspect PNG, JPG, SVG, or camera QR payloads locally before going to press.</p></div>
+          <div><h2>Do static QR codes created on 2qrcode.com expire?</h2><p>No. Static QR payloads encode data directly into ISO/IEC 18004 geometric modules with zero intermediary redirect servers, so printed codes never expire and carry zero scan caps.</p></div>
+          <div><h2>Which QR code formats work completely offline?</h2><p>Wi-Fi (WIFI:T:WPA), vCard 3.0 contacts, Calendar iCal events (RFC 5545), MeCard, SEPA GiroCode, PIX BR Code formatting, 2FA TOTP, WireGuard, Matter pairing strings, and Plain Text decode directly inside smartphone cameras or compatible apps without internet.</p></div>
+          <div><h2>What export format is recommended for printing?</h2><p>Use crisp vector SVG for commercial packaging, offset lithography, posters, and flyers, or 300 DPI PNG at a minimum 20 x 20 mm footprint with a 4-module blank Quiet Zone. Calculate exact dimensions using our <a href="/?view=converter">10:1 Metric Print Calculator</a>.</p></div>
+          <div><h2>How safely can I add a logo to the center of a QR code?</h2><p>Switch to Error Correction Level H (30% Reed-Solomon recovery) inside our <a href="/?view=customizer">QR Customizer Studio</a>, keep the centered emblem between 18% and 24% of total width with a solid backing mask, and never obstruct the three corner finder squares.</p></div>
+          <div><h2>Can I scan and verify a QR code before printing?</h2><p>Yes. Open the <a href="/?view=scanner">Browser-Local QR Scanner &amp; Decoder</a> to inspect PNG, JPG, SVG, or live webcam QR payloads locally in RAM before going to press.</p></div>
         </section>
       </article>`,
       privacy: () => `<article class="bg-[#FFFDF9]/95 border border-[#DFC7A0] rounded-3xl p-8 space-y-6">
         <h1 class="text-3xl font-extrabold text-stone-900">${escapeHtml(VIEW_SEO_META.privacy.h1)}</h1>
         <p class="text-xs text-stone-600">Effective Date: ${escapeHtml(LAST_UPDATED_HUMAN)} &middot; Publisher: ${escapeHtml(FOUNDER_NAME)}</p>
-        <p class="text-sm text-stone-700 leading-relaxed">All ${TOTAL_TOOLS_COUNT} QR generators, the Customizer Studio, the Batch CSV QR builder, and the Client-Side QR Scanner compile and decode matrices directly inside your browser using HTML5 Canvas and vector SVG. URLs, Wi-Fi passwords, vCards, 2FA secrets, WireGuard keys, and CSV spreadsheets are never uploaded to or stored on 2qrcode.com servers.</p>
+        <p class="text-sm text-stone-700 leading-relaxed">All ${TOTAL_TOOLS_COUNT} QR generators, the Customizer Studio, the Batch CSV QR builder, and the Client-Side QR Scanner compile and decode matrices directly inside your web browser using local JavaScript, HTML5 Canvas, and vector SVG. URLs, Wi-Fi passwords, vCards, 2FA TOTP secrets, WireGuard private keys, Matter pairing codes, and uploaded CSV spreadsheets are never transmitted to or stored on 2qrcode.com servers.</p>
         <section class="space-y-2">
           <h2>Key Privacy Safeguards</h2>
           <ul>
-            <li>Zero account registration and zero user payload databases.</li>
+            <li>Zero account registration, zero cloud credential vaults, and zero user payload databases.</li>
+            <li>Offline-capable workflows: load tools like <a href="/?tool=2fa">2FA TOTP</a>, <a href="/?tool=wifi">Wi-Fi QR</a>, or <a href="/?view=scanner">QR Scanner</a> and disconnect Wi-Fi before entering sensitive secrets.</li>
             <li>Browser-local 2 MB SVG sanitization stripping scripts and inline event handlers from uploaded brand emblems.</li>
-            <li>Privacy-minimal aggregate analytics with zero user payload strings logged or transmitted.</li>
-            <li>Contact <a href="mailto:${escapeHtml(CONTACT_EMAIL)}">${escapeHtml(CONTACT_EMAIL)}</a> with any privacy inquiries.</li>
+            <li>Privacy-minimal aggregate analytics and transparent advertising disclosure—see our <a href="/?view=cookies">Cookie &amp; Advertising Policy</a> for full GDPR/EU consent controls.</li>
           </ul>
+        </section>
+        <section class="space-y-2">
+          <h2>Your Questions &amp; Data Inquiries</h2>
+          <p class="text-sm text-stone-700 leading-relaxed">Because 2qrcode.com stores no user QR payloads on remote servers, there is no server-side profile to request or delete. Local interface preferences (language, tone, bookmarks) stay inside your browser storage and can be cleared anytime in browser settings. Contact <a href="mailto:${escapeHtml(CONTACT_EMAIL)}">${escapeHtml(CONTACT_EMAIL)}</a> or visit <a href="/?view=contact">Contact Support</a> for any privacy questions.</p>
         </section>
       </article>`,
       cookies: () => `<article class="bg-[#FFFDF9]/95 border border-[#DFC7A0] rounded-3xl p-8 space-y-6">
         <h1 class="text-3xl font-extrabold text-stone-900">${escapeHtml(VIEW_SEO_META.cookies.h1)}</h1>
         <p class="text-xs text-stone-600">Effective Date: ${escapeHtml(LAST_UPDATED_HUMAN)} &middot; Publisher: ${escapeHtml(FOUNDER_NAME)}</p>
-        <p class="text-sm text-stone-700 leading-relaxed">2qrcode.com uses browser local storage strictly for saving your interface language, theme tone, and optional personal tool notes, alongside Google AdSense (ca-pub-8358033803354457) with GDPR/EU consent controls so visitors can manage advertising and cookie preferences at any time.</p>
+        <p class="text-sm text-stone-700 leading-relaxed">2qrcode.com uses browser local storage strictly for saving your interface language, visual theme tone, and optional personal tool notes, alongside Google AdSense (ca-pub-8358033803354457) with GDPR/EU consent controls so visitors can manage advertising and cookie preferences at any time while keeping all ${TOTAL_TOOLS_COUNT} QR tools 100% free.</p>
         <section class="space-y-2">
-          <h2>How Storage &amp; Consent Controls Work</h2>
+          <h2>Categories of Browser Storage &amp; Cookies</h2>
           <ul>
-            <li>QR generation and scanning run 100% locally without tracking cookies.</li>
-            <li>Language preferences and local bookmarks stay solely inside your device browser.</li>
-            <li>Review our <a href="/?view=privacy">Privacy Policy</a> or <a href="/?view=contact">Contact Editorial Support</a> for details.</li>
+            <li><strong>Essential Local Preferences:</strong> Interface language, visual comfort settings, and optional local favorites stored solely on your device. These never hold QR payloads, passwords, or contact data.</li>
+            <li><strong>Zero QR Tracking Cookies:</strong> All static QR matrix generation, <a href="/?view=batch">Batch CSV exports</a>, and <a href="/?view=scanner">Scanner decoding</a> run purely in browser RAM with zero tracking cookies placed on exported graphics or scanned codes.</li>
+            <li><strong>Advertising &amp; Consent Choices:</strong> Google AdSense may serve contextual or personalized ads depending on your region and consent banner selection. You may opt out of personalized advertising or clear cookies directly inside your browser privacy settings.</li>
           </ul>
+        </section>
+        <section class="space-y-2">
+          <h2>Managing Preferences &amp; Further Documentation</h2>
+          <p class="text-sm text-stone-700 leading-relaxed">Read our complete <a href="/?view=privacy">Privacy Policy</a>, check our <a href="/?view=terms">Terms of Service</a>, or write to <a href="mailto:${escapeHtml(CONTACT_EMAIL)}">${escapeHtml(CONTACT_EMAIL)}</a> with any questions about cookie usage or GDPR compliance.</p>
         </section>
       </article>`,
       terms: () => `<article class="bg-[#FFFDF9]/95 border border-[#DFC7A0] rounded-3xl p-8 space-y-6">
         <h1 class="text-3xl font-extrabold text-stone-900">${escapeHtml(VIEW_SEO_META.terms.h1)}</h1>
         <p class="text-xs text-stone-600">Effective Date: ${escapeHtml(LAST_UPDATED_HUMAN)} &middot; Publisher: ${escapeHtml(FOUNDER_NAME)}</p>
-        <p class="text-sm text-stone-700 leading-relaxed">All static PNG, JPG, and SVG QR codes exported from 2qrcode.com carry a perpetual, royalty-free commercial and personal usage license with zero scan limits and zero recurring subscriptions. Static codes encode your literal text or URL directly in the graphic, so test printed proofs before commercial runs.</p>
+        <p class="text-sm text-stone-700 leading-relaxed">All static PNG, JPG, and SVG QR codes exported from 2qrcode.com carry a perpetual, royalty-free commercial and personal usage license with zero scan limits and zero recurring subscriptions. Whether printing 10 cafe table tents or 100,000 retail packaging sleeves, you retain full ownership and usage freedom over the generated graphic files.</p>
         <section class="space-y-2">
-          <h2>Commercial &amp; Pre-Press Guidelines</h2>
+          <h2>Commercial Usage &amp; Pre-Press Responsibility</h2>
           <ul>
-            <li>Unlimited lifetime scans across packaging, flyers, signage, menus, and digital assets.</li>
-            <li>Verify sizing and contrast via the <a href="/?view=converter">Metric Print Calculator</a> and <a href="/?view=scanner">QR Scanner</a> prior to mass printing.</li>
-            <li>Static codes cannot be edited post-print unless pointing to a destination URL under your domain control.</li>
+            <li>Unlimited lifetime scans across packaging, flyers, signage, restaurant menus, event badges, and digital assets at $0/month.</li>
+            <li>Static QR codes encode your literal text or URL directly in the matrix; always test printed proofs across iOS and Android cameras before commissioning commercial press runs.</li>
+            <li>Verify sizing, 4-module Quiet Zone clearance, and contrast via our <a href="/?view=converter">Metric Print Calculator</a> and <a href="/?view=scanner">Client-Side QR Scanner</a> prior to mass printing.</li>
+            <li>Users are solely responsible for the legality, safety, and destination accuracy of encoded URLs, payment addresses, and contact records.</li>
           </ul>
+        </section>
+        <section class="space-y-2">
+          <h2>No Warranty &amp; Contact Information</h2>
+          <p class="text-sm text-stone-700 leading-relaxed">Tools and engineering documentation are provided as-is without implied warranties for third-party destination uptime or print substrate durability. Review our <a href="/?view=privacy">Privacy Policy</a>, <a href="/?view=cookies">Cookie Policy</a>, or reach <a href="mailto:${escapeHtml(CONTACT_EMAIL)}">${escapeHtml(CONTACT_EMAIL)}</a> for legal and licensing questions.</p>
         </section>
       </article>`,
       contact: () => `<article class="bg-[#FFFDF9]/95 border border-[#DFC7A0] rounded-3xl p-8 space-y-6">
         <p class="text-xs font-extrabold uppercase tracking-wider text-amber-900">Direct Editorial &amp; Engineering Support</p>
         <h1 class="text-3xl font-extrabold text-stone-900">${escapeHtml(VIEW_SEO_META.contact.h1)}</h1>
-        <p class="text-sm text-stone-700 leading-relaxed">Reach founder <strong>${escapeHtml(FOUNDER_NAME)}</strong> and technical editorial support directly at <a href="mailto:${escapeHtml(CONTACT_EMAIL)}">${escapeHtml(CONTACT_EMAIL)}</a> for bug reports, ISO/IEC 18004 pre-press print engineering questions, GS1 Digital Link troubleshooting, accessibility feedback, or educational partnership inquiries.</p>
+        <p class="text-sm text-stone-700 leading-relaxed">Reach founder <strong>${escapeHtml(FOUNDER_NAME)}</strong> and technical editorial support directly at <a href="mailto:${escapeHtml(CONTACT_EMAIL)}">${escapeHtml(CONTACT_EMAIL)}</a> for bug reports, ISO/IEC 18004 pre-press print engineering questions, GS1 Digital Link troubleshooting, accessibility feedback, or educational partnership inquiries. We aim to review technical feedback and broken-scan examples thoroughly so our free tools stay reliable for everyone.</p>
         <section class="space-y-2">
           <h2>What We Can Help You With</h2>
           <ul>
-            <li><strong>Pre-Press &amp; Print Sizing Questions:</strong> Guidance on 203 DPI thermal labels, 300 DPI commercial flyers, quiet zone clearances, and center-logo Error Correction Level H recovery.</li>
-            <li><strong>Bug Reports &amp; Protocol Support:</strong> Reporting edge-case scanning issues across iOS Camera, Android Google Lens, Wi-Fi WPA/SAE routers, vCard 3.0, iCalendar RFC 5545, or SEPA GiroCode banking apps.</li>
-            <li><strong>Privacy &amp; Compliance Inquiries:</strong> Questions regarding client-side browser generation, GDPR/AdSense preferences, and commercial licensing rights.</li>
+            <li><strong>Pre-Press &amp; Print Sizing Questions:</strong> Guidance on 203 DPI thermal labels, 300 DPI commercial flyers, quiet zone clearances, substrate glare reduction, and center-logo Error Correction Level H recovery.</li>
+            <li><strong>Bug Reports &amp; Protocol Support:</strong> Reporting edge-case scanning issues across iOS Camera, Android Google Lens, Wi-Fi WPA/SAE routers, vCard 3.0, iCalendar RFC 5545, PIX BR Code, or SEPA GiroCode banking apps.</li>
+            <li><strong>Privacy &amp; Compliance Inquiries:</strong> Questions regarding client-side browser generation, GDPR/AdSense preferences, and perpetual commercial licensing rights.</li>
           </ul>
         </section>
         <section class="space-y-2">
@@ -515,6 +548,7 @@ async function main() {
           <ul>
             <li><a href="/">Browse all ${TOTAL_TOOLS_COUNT} Free Static QR Generators</a> (URL, Wi-Fi, vCard, Menu, PDF, SEPA, 2FA, Batch CSV).</li>
             <li><a href="/?view=scanner">Open Client-Side QR Scanner &amp; iCalendar Decoder</a> to inspect any printed or digital code locally in RAM.</li>
+            <li><a href="/?view=converter">Check the 10:1 Print Size Metric Converter</a> before ordering vinyl decals, yard signs, or retail packaging.</li>
             <li><a href="/?view=blog">Read ${TOTAL_GUIDES_COUNT} Step-by-Step QR Engineering Guides</a> or visit <a href="/?view=faqs">General FAQs</a> and <a href="/?view=about">About ${escapeHtml(FOUNDER_NAME)}</a>.</li>
           </ul>
         </section>
@@ -522,29 +556,37 @@ async function main() {
       video: () => `<article class="bg-[#FFFDF9]/95 border border-[#DFC7A0] rounded-3xl p-8 space-y-6">
         <p class="text-xs font-extrabold uppercase tracking-wider text-amber-900">Short-Form Video &amp; Countertop Promotion Studio</p>
         <h1 class="text-3xl font-extrabold text-stone-900">${escapeHtml(VIEW_SEO_META.video.h1)}</h1>
-        <p class="text-sm text-stone-700 leading-relaxed"><strong>Direct Answer:</strong> ${escapeHtml(VIEW_SEO_META.video.description)} Built for cafes, retail counters, product unboxings, YouTube Shorts, Reels, and TikTok creators pairing high-contrast scannable codes with clear visual CTAs.</p>
+        <p class="text-sm text-stone-700 leading-relaxed"><strong>Direct Answer:</strong> ${escapeHtml(VIEW_SEO_META.video.description)} Built for cafes, retail counters, product unboxings, YouTube Shorts, Instagram Reels, and TikTok creators pairing high-contrast scannable QR codes with animated vertical framing and clear visual calls to action—rendered right in your browser with no account required.</p>
         <section class="space-y-2">
           <h2>Ready-to-Use Video QR Pairing Tools</h2>
           <ul>
-            <li><a href="/?tool=youtube">YouTube Channel &amp; Video QR</a> and <a href="/?tool=video">Vimeo / Unboxing Video QR</a>.</li>
-            <li><a href="/?tool=tiktok">TikTok Profile &amp; Challenge QR</a> and <a href="/?tool=instagram">Instagram Profile QR</a>.</li>
-            <li><a href="/?view=customizer">Customize Frames &amp; Brand Logos in SVG/PNG</a> before embedding into video end-screens or retail displays.</li>
+            <li><a href="/?tool=youtube">YouTube Channel &amp; Video QR</a> and <a href="/?tool=video">Vimeo / Unboxing Video QR</a> for tutorials and demo loops.</li>
+            <li><a href="/?tool=tiktok">TikTok Profile &amp; Challenge QR</a> and <a href="/?tool=instagram">Instagram Profile QR</a> for cross-channel audience growth.</li>
+            <li><a href="/?view=customizer">Customize Frames &amp; Brand Logos in SVG/PNG</a> before embedding codes inside video end-screens or retail counter displays.</li>
+            <li><a href="/?view=blog&amp;post=video-qr-code-generator-free-online-no-expiry">Read our Free Online Video QR Guide</a> for hosting tips, frame copy ideas, and packaging sizing rules.</li>
           </ul>
+        </section>
+        <section class="space-y-2">
+          <h2>Screen Scannability Tips for Vertical Video</h2>
+          <p class="text-sm text-stone-700 leading-relaxed">Keep the QR frame parked steadily on screen for at least 5–8 seconds with a solid white background box and generous 4-module Quiet Zone padding so viewers watching on laptops or TVs can lift their smartphone and scan effortlessly before the clip loops.</p>
         </section>
       </article>`,
       agent: () => `<article class="bg-[#FFFDF9]/95 border border-[#DFC7A0] rounded-3xl p-8 space-y-6">
         <p class="text-xs font-extrabold uppercase tracking-wider text-amber-900">Deterministic Keyword &amp; Workflow Matcher</p>
         <h1 class="text-3xl font-extrabold text-stone-900">${escapeHtml(VIEW_SEO_META.agent.h1)}</h1>
-        <p class="text-sm text-stone-700 leading-relaxed"><strong>Direct Answer:</strong> ${escapeHtml(VIEW_SEO_META.agent.description)} Describe any real-world goal—such as restaurant table menus, guest Wi-Fi logins, warehouse SKU CSV batches, SEPA bank invoices, or offline iCalendar event invites—to jump straight to the matched generator and engineering guide.</p>
+        <p class="text-sm text-stone-700 leading-relaxed"><strong>Direct Answer:</strong> ${escapeHtml(VIEW_SEO_META.agent.description)} Describe any real-world goal—such as restaurant table menus, guest Wi-Fi logins, warehouse SKU CSV batches, SEPA or PIX bank invoices, offline Matter smart-home backups, or iCalendar event invites—to jump straight to the exact matched static generator and engineering guide.</p>
         <section class="space-y-2">
-          <h2>Direct Links to Core Workspaces</h2>
+          <h2>Popular Intent-to-Tool Shortcuts</h2>
           <ul>
-            <li><a href="/">All ${TOTAL_TOOLS_COUNT} Static QR Code Generators</a></li>
-            <li><a href="/?view=customizer">QR Customizer Studio (Logos, Gradients &amp; Vector SVG)</a></li>
-            <li><a href="/?view=batch">Bulk CSV-to-ZIP QR Generator</a></li>
-            <li><a href="/?view=scanner">Client-Side QR Scanner &amp; iCalendar Decoder</a></li>
-            <li><a href="/?view=blog">All ${TOTAL_GUIDES_COUNT} Troubleshooting &amp; Print Guides</a></li>
+            <li><strong>Hospitality &amp; Guest Access:</strong> <a href="/?tool=menu">Digital Menu</a>, <a href="/?tool=wifi">Guest Wi-Fi</a>, <a href="/?tool=airbnb">Airbnb Welcome</a>, and <a href="/?tool=reviews">Google Reviews Booster</a>.</li>
+            <li><strong>Contacts, Support &amp; Hiring:</strong> <a href="/?tool=vcard">vCard 3.0</a>, <a href="/?tool=whatsapp">WhatsApp Chat</a>, <a href="/?tool=viber">Viber Support</a>, <a href="/?tool=facetime">FaceTime Call</a>, and <a href="/?tool=job">Now Hiring Window QR</a>.</li>
+            <li><strong>Payments &amp; Logistics:</strong> <a href="/?tool=sepa">SEPA GiroCode</a>, <a href="/?tool=pix">Brazil PIX BR Code</a>, <a href="/?tool=upi">India UPI</a>, <a href="/?tool=boardingpass">Boarding Pass</a>, and <a href="/?tool=sku">GS1 SKU QR</a>.</li>
+            <li><strong>Privacy &amp; DevOps:</strong> <a href="/?tool=2fa">Offline 2FA TOTP</a>, <a href="/?tool=wireguard">WireGuard VPN</a>, <a href="/?tool=ssh">SSH Server</a>, and <a href="/?tool=matter">Matter Pairing Backup</a>.</li>
           </ul>
+        </section>
+        <section class="space-y-2">
+          <h2>Core Studio Workspaces</h2>
+          <p class="text-sm text-stone-700 leading-relaxed"><a href="/">All ${TOTAL_TOOLS_COUNT} Generators</a> &middot; <a href="/?view=customizer">Customizer Studio</a> &middot; <a href="/?view=batch">Batch CSV ZIP</a> &middot; <a href="/?view=converter">10:1 Print Converter</a> &middot; <a href="/?view=scanner">QR Scanner &amp; Decoder</a> &middot; <a href="/?view=blog">All ${TOTAL_GUIDES_COUNT} Guides</a></p>
         </section>
       </article>`,
     };

@@ -174,9 +174,9 @@ export const EXTRA_QR_GENERATORS: QRGeneratorTool[] = [
     rating: 4.9,
     ratingCount: 2890,
     fields: [
-      { id: 'bookingUrl', label: 'Scheduling Page URL', type: 'url', defaultValue: 'https://cal.com/afzal-naveed/30min', required: true },
+      { id: 'bookingUrl', label: 'Scheduling Page URL', type: 'url', defaultValue: 'https://cal.com/naveed-afzal/30min', required: true },
     ],
-    defaultValues: { bookingUrl: 'https://cal.com/afzal-naveed/30min' },
+    defaultValues: { bookingUrl: 'https://cal.com/naveed-afzal/30min' },
     defaultPayloadGenerator: (v) => {
       const u = String(v.bookingUrl || '').trim();
       return u.startsWith('http') ? u : `https://${u}`;
@@ -294,4 +294,386 @@ export const EXTRA_QR_GENERATORS: QRGeneratorTool[] = [
       faqs: [{ question: 'Should I use high or medium contrast for small zine corners?', answer: 'Use crisp dark-on-light foreground/background contrast (>= 4:1) and at least 22mm print width for fast focus lock.' }],
     },
   },
+  {
+    id: 'gs1',
+    name: 'GS1 Digital Link (Retail GTIN-14)',
+    category: 'business',
+    iconName: 'Barcode',
+    badge: 'Sunrise 2027',
+    shortDescription: 'Generate Sunrise 2027-ready GS1 Digital Link QR codes encoding GTIN, batch lot, expiry, and serial numbers.',
+    detailedDescription:
+      'Formats official GS1 Digital Link URI syntax (`https://id.gs1.org/01/{GTIN}/...`) so retail packaging labels serve both point-of-sale barcode scanners and consumer product pages from one scannable 2D square.',
+    rating: 4.9,
+    ratingCount: 1960,
+    fields: [
+      { id: 'resolverDomain', label: 'GS1 Resolver Domain', type: 'text', defaultValue: 'https://id.gs1.org', required: true, helperText: 'Use https://id.gs1.org or your own verified brand domain' },
+      { id: 'gtin', label: 'GTIN-14 / EAN-13 (Digits Only)', type: 'text', defaultValue: '09506000134352', required: true, helperText: '12, 13, or 14 numeric digits (auto zero-padded to GTIN-14)' },
+      { id: 'batch', label: 'Batch / Lot Number (AI 10, Optional)', type: 'text', defaultValue: 'LOT2027A' },
+      { id: 'expiry', label: 'Expiry Date YYMMDD (AI 17, Optional)', type: 'text', defaultValue: '271231', helperText: 'Format: YYMMDD (e.g. 271231)' },
+      { id: 'serial', label: 'Serial Number (AI 21, Optional)', type: 'text', defaultValue: 'SN40981' },
+    ],
+    defaultValues: {
+      resolverDomain: 'https://id.gs1.org',
+      gtin: '09506000134352',
+      batch: 'LOT2027A',
+      expiry: '271231',
+      serial: 'SN40981',
+    },
+    defaultPayloadGenerator: (v) => {
+      const base = String(v.resolverDomain || 'https://id.gs1.org').trim().replace(/\/+$/, '');
+      const rawBase = base.startsWith('http') ? base : `https://${base}`;
+      const digits = String(v.gtin || '').replace(/\D/g, '').padStart(14, '0').slice(-14);
+      const batch = String(v.batch || '').trim();
+      const serial = String(v.serial || '').trim();
+      const expiry = String(v.expiry || '').replace(/\D/g, '').slice(0, 6);
+      let path = `${rawBase}/01/${digits}`;
+      if (batch) path += `/10/${encodeURIComponent(batch)}`;
+      if (serial) path += `/21/${encodeURIComponent(serial)}`;
+      if (expiry.length === 6) path += `?17=${expiry}`;
+      return path;
+    },
+    guide: {
+      wayToUse: 'Replace cluttered dual EAN-13 + URL stickers on retail boxes with a single Sunrise 2027 GS1 Digital Link QR code that both shoppers and checkout imagers read cleanly.',
+      whereToUse: ['Retail CPG & beverage packaging', 'Cosmetic cartons & refill pouches', 'Food traceability & recall labels'],
+      howToUse: ['Enter your brand resolver domain and 12–14 digit GTIN', 'Optionally attach batch lot (AI 10), serial (AI 21), or expiry (AI 17)', 'Export crisp vector SVG at 100% scale with Error Correction M or Q'],
+      whoCanProfit: [{ role: 'CPG Brands & Packaging Engineers', benefit: 'Prepares packaging artwork for Sunrise 2027 retail readiness while linking shoppers straight to ingredients, manuals, and recycling rules.' }],
+      faqs: [
+        { question: 'Does a 12-digit UPC or 13-digit EAN work in the GTIN field?', answer: 'Yes—the generator automatically left-pads UPC-A and EAN-13 numbers with leading zeros to meet GS1 GTIN-14 URI path rules.' },
+        { question: 'Can I use my own company domain instead of id.gs1.org?', answer: 'Yes—replace the resolver domain with your own HTTPS domain (e.g., https://go.yourbrand.com) configured to route /01/ paths.' },
+      ],
+    },
+  },
+  {
+    id: 'emergency',
+    name: 'Medical Alert & Emergency ICE Contact',
+    category: 'communication',
+    iconName: 'Heart',
+    badge: 'Offline ICE',
+    shortDescription: 'Create offline-readable In Case of Emergency (ICE) medical alert QR codes with allergies, blood type, and emergency contacts.',
+    detailedDescription:
+      'Encodes critical emergency info as pure offline plain text directly inside the QR matrix so first responders, EMTs, and good Samaritans can read life-saving notes even without cellular signal.',
+    rating: 4.9,
+    ratingCount: 2140,
+    fields: [
+      { id: 'fullName', label: 'Full Name', type: 'text', defaultValue: 'Jordan Rivera', required: true },
+      { id: 'bloodType', label: 'Blood Type (Optional)', type: 'text', defaultValue: 'O+' },
+      { id: 'allergies', label: 'Allergies / Critical Conditions', type: 'textarea', defaultValue: 'Penicillin allergy; carries EpiPen', required: true },
+      { id: 'medications', label: 'Current Medications (Optional)', type: 'text', defaultValue: 'None listed' },
+      { id: 'iceName', label: 'Emergency Contact Name', type: 'text', defaultValue: 'Alex Rivera (Spouse)', required: true },
+      { id: 'icePhone', label: 'Emergency Contact Phone', type: 'tel', defaultValue: '+1-555-019-2834', required: true },
+    ],
+    defaultValues: {
+      fullName: 'Jordan Rivera',
+      bloodType: 'O+',
+      allergies: 'Penicillin allergy; carries EpiPen',
+      medications: 'None listed',
+      iceName: 'Alex Rivera (Spouse)',
+      icePhone: '+1-555-019-2834',
+    },
+    defaultPayloadGenerator: (v) => {
+      const lines = [
+        'ICE — EMERGENCY MEDICAL ALERT',
+        `Name: ${String(v.fullName || '').trim()}`,
+      ];
+      if (String(v.bloodType || '').trim()) lines.push(`Blood Type: ${String(v.bloodType).trim()}`);
+      if (String(v.allergies || '').trim()) lines.push(`Allergies/Conditions: ${String(v.allergies).trim()}`);
+      if (String(v.medications || '').trim()) lines.push(`Medications: ${String(v.medications).trim()}`);
+      if (String(v.iceName || '').trim() || String(v.icePhone || '').trim()) {
+        lines.push(`ICE Contact: ${String(v.iceName || '').trim()} ${String(v.icePhone || '').trim()}`.trim());
+      }
+      return lines.join('\n');
+    },
+    guide: {
+      wayToUse: 'Print small waterproof medical alert stickers for bike helmets, hiking backpacks, wallet cards, marathon bibs, or children’s camp lanyards so help arrives informed immediately.',
+      whereToUse: ['Cycling helmets & running shoe tags', 'Wallet ICE cards & travel luggage', 'Senior care lanyards & diabetic kits'],
+      howToUse: ['Fill only essential emergency details you want visible to first responders', 'Use Level H Error Correction so tags stay readable after scuffs', 'Export high-contrast black-on-white SVG for thermal or laser engraving'],
+      whoCanProfit: [{ role: 'Cyclists, Hikers & Caregivers', benefit: 'Communicates allergies and emergency phone numbers offline in seconds with zero app installs or monthly tag subscriptions.' }],
+      faqs: [
+        { question: 'Is my medical information uploaded to a server?', answer: 'Never—all text is encoded strictly inside your local browser RAM directly into the QR image squares.' },
+        { question: 'Should I put my full home address on a helmet ICE sticker?', answer: 'No—share only name, critical allergies/conditions, blood type, and an emergency contact phone number.' },
+      ],
+    },
+  },
+  {
+    id: 'pettag',
+    name: 'Lost Pet ID Collar Tag',
+    category: 'communication',
+    iconName: 'ShieldCheck',
+    badge: 'Offline Tag',
+    shortDescription: 'Generate free waterproof lost-pet collar QR tags containing pet name, owner phone, vet info, and reward note with no app or subscription.',
+    detailedDescription:
+      'Encodes pet reunification details directly as readable offline plain text so anyone who finds your dog or cat can immediately read your phone number without scanning a broken third-party pet registry URL.',
+    rating: 4.9,
+    ratingCount: 1875,
+    fields: [
+      { id: 'petName', label: 'Pet Name & Species/Breed', type: 'text', defaultValue: 'Milo (Golden Retriever)', required: true },
+      { id: 'ownerName', label: 'Owner Name', type: 'text', defaultValue: 'Samira Patel', required: true },
+      { id: 'phone', label: 'Primary Phone', type: 'tel', defaultValue: '+1-555-014-7721', required: true },
+      { id: 'altPhone', label: 'Backup Phone / Neighbor (Optional)', type: 'tel', defaultValue: '+1-555-018-9940' },
+      { id: 'notes', label: 'Medical / Temperament / Vet Note', type: 'textarea', defaultValue: 'Friendly, microchipped. Please call or text—reward offered.' },
+    ],
+    defaultValues: {
+      petName: 'Milo (Golden Retriever)',
+      ownerName: 'Samira Patel',
+      phone: '+1-555-014-7721',
+      altPhone: '+1-555-018-9940',
+      notes: 'Friendly, microchipped. Please call or text—reward offered.',
+    },
+    defaultPayloadGenerator: (v) => {
+      const lines = [
+        'LOST PET — PLEASE CALL OWNER',
+        `Pet: ${String(v.petName || '').trim()}`,
+        `Owner: ${String(v.ownerName || '').trim()}`,
+        `Call/Text: ${String(v.phone || '').trim()}`,
+      ];
+      if (String(v.altPhone || '').trim()) lines.push(`Backup: ${String(v.altPhone).trim()}`);
+      if (String(v.notes || '').trim()) lines.push(`Notes: ${String(v.notes).trim()}`);
+      return lines.join('\n');
+    },
+    guide: {
+      wayToUse: 'Laser-engrave onto anodized aluminum collar tags or laminate waterproof pouch labels for dogs, outdoor cats, and travel carriers.',
+      whereToUse: ['Dog & cat collar metal tags', 'Pet airline travel crates', 'Harness patches & hiking packs'],
+      howToUse: ['Enter pet name, primary & backup phone numbers, and care notes', 'Select Error Correction Level H (30%) to survive scratches and fur', 'Print or engrave at least 20 mm × 20 mm with a clean outer border'],
+      whoCanProfit: [{ role: 'Pet Owners, Shelters & Breeders', benefit: 'Eliminates $5–$10/month smart-collar subscriptions and stays readable permanently even in parks with zero cell service.' }],
+      faqs: [
+        { question: 'Why is an offline plain-text pet QR safer than a paid pet tracker URL?', answer: 'If a paid startup shuts down or you miss a renewal, URL collar tags go dead. Offline text QR tags work forever with zero servers.' },
+        { question: 'What metal color scans best for laser-engraved dog tags?', answer: 'High-contrast matte black anodized aluminum with bright white/silver laser etching or white acrylic with crisp black ink.' },
+      ],
+    },
+  },
+  {
+    id: 'teams',
+    name: 'Microsoft Teams Meeting Link',
+    category: 'events',
+    iconName: 'Video',
+    badge: 'Workplace',
+    shortDescription: 'Create instant-join Microsoft Teams meeting room QR codes for boardrooms, hybrid lectures, and office lobby signs.',
+    detailedDescription:
+      'Turns lengthy Microsoft Teams invite links into crisp scannable squares for conference table tents, training manuals, and webinar slides so attendees join directly from mobile without typing meeting IDs.',
+    rating: 4.8,
+    ratingCount: 1620,
+    fields: [
+      { id: 'meetingUrl', label: 'Microsoft Teams Join URL', type: 'url', defaultValue: 'https://teams.microsoft.com/l/meetup-join/19%3ameeting_example', required: true, helperText: 'Paste the full join link from your Teams or Outlook calendar invite' },
+      { id: 'roomLabel', label: 'Optional Room / Session Reference', type: 'text', defaultValue: 'Boardroom B — Weekly Sync' },
+    ],
+    defaultValues: {
+      meetingUrl: 'https://teams.microsoft.com/l/meetup-join/19%3ameeting_example',
+      roomLabel: 'Boardroom B — Weekly Sync',
+    },
+    defaultPayloadGenerator: (v) => {
+      const u = String(v.meetingUrl || '').trim();
+      return u.startsWith('http') ? u : `https://${u}`;
+    },
+    guide: {
+      wayToUse: 'Mount beside conference room monitors, hybrid training packets, and reception displays so visitors join the live Teams bridge in one glance.',
+      whereToUse: ['Corporate conference room doors', 'University hybrid lecture slides', 'IT helpdesk desk cards'],
+      howToUse: ['Copy the full Join link from Outlook or Microsoft Teams', 'Add a concise CTA frame such as "JOIN TEAMS CALL"', 'Export vector SVG for sharp printing on table tents or PDF slides'],
+      whoCanProfit: [{ role: 'Enterprise IT & Hybrid Event Teams', benefit: 'Cuts meeting start delays caused by guests fumbling with 12-digit Teams passcodes on laptops and phones.' }],
+      faqs: [
+        { question: 'Does scanning launch the Microsoft Teams mobile app automatically?', answer: 'Yes—on iOS and Android devices with Teams installed, official teams.microsoft.com HTTPS links prompt direct in-app join.' },
+        { question: 'Why is the QR matrix dense when I paste a long Teams URL?', answer: 'Teams invite URLs often include encoded tenant tokens. Print at 35 mm+ width or export SVG and use Error Correction M for cleaner modules.' },
+      ],
+    },
+  },
+  {
+    id: 'trustpilot',
+    name: 'Trustpilot Review Collector',
+    category: 'business',
+    iconName: 'Star',
+    badge: 'Reviews',
+    shortDescription: 'Link receipts, unboxing inserts, and service invoices directly to your Trustpilot evaluation page to gather verified customer reviews.',
+    detailedDescription:
+      'Formats the clean `https://www.trustpilot.com/evaluate/{domain}` deep link so satisfied customers leave a review in seconds without searching for your store name.',
+    rating: 4.9,
+    ratingCount: 2290,
+    fields: [
+      { id: 'domain', label: 'Your Business Domain (e.g., example.com)', type: 'text', defaultValue: '2qrcode.com', required: true, helperText: 'Enter domain only without https:// or www.' },
+    ],
+    defaultValues: { domain: '2qrcode.com' },
+    defaultPayloadGenerator: (v) => {
+      const clean = String(v.domain || '').trim().replace(/^https?:\/\//i, '').replace(/^www\./i, '').split('/')[0];
+      return `https://www.trustpilot.com/evaluate/${clean}`;
+    },
+    guide: {
+      wayToUse: 'Place inside e-commerce parcel thank-you cards, warranty slips, and service completion receipts to steadily grow public Trustpilot rating volume.',
+      whereToUse: ['E-commerce shipping inserts', 'Counter checkout acrylic stands', 'Digital & PDF invoice footers'],
+      howToUse: ['Enter your registered business domain name', 'Customize with a calm high-contrast palette and "REVIEW US" frame', 'Print at least 24 mm wide with a 4-module white Quiet Zone'],
+      whoCanProfit: [{ role: 'Online Stores & SaaS Teams', benefit: 'Captures genuine organic reviews from delighted buyers immediately after unboxing while sentiment is highest.' }],
+      faqs: [
+        { question: 'Is it allowed to link directly to Trustpilot evaluate pages from packaging?', answer: 'Yes—invite all customers fairly without incentivizing or filtering reviews to comply with Trustpilot guidelines.' },
+        { question: 'Can I pair Trustpilot QR codes with Google Reviews on one card?', answer: 'Yes—use our Multi-Link Bio QR tool if you want buyers to pick between Trustpilot and Google Reviews from one scan.' },
+      ],
+    },
+  },
+  {
+    id: 'applemaps',
+    name: 'Apple Maps Directions & Pin',
+    category: 'events',
+    iconName: 'MapPin',
+    badge: 'iOS Maps',
+    shortDescription: 'Create direct Apple Maps turn-by-turn direction QR codes for iPhone users visiting venues, pop-ups, clinics, or trailheads.',
+    detailedDescription:
+      'Builds official `https://maps.apple.com/` links supporting exact street addresses or GPS latitude/longitude coordinates for instant native iOS navigation.',
+    rating: 4.8,
+    ratingCount: 1490,
+    fields: [
+      { id: 'label', label: 'Location Name / Label', type: 'text', defaultValue: 'Central Design Pavilion', required: true },
+      { id: 'address', label: 'Street Address (Optional if using GPS)', type: 'text', defaultValue: '1600 Amphitheatre Pkwy, Mountain View, CA' },
+      { id: 'lat', label: 'Latitude (Optional)', type: 'text', defaultValue: '' },
+      { id: 'lng', label: 'Longitude (Optional)', type: 'text', defaultValue: '' },
+    ],
+    defaultValues: {
+      label: 'Central Design Pavilion',
+      address: '1600 Amphitheatre Pkwy, Mountain View, CA',
+      lat: '',
+      lng: '',
+    },
+    defaultPayloadGenerator: (v) => {
+      const q = encodeURIComponent(String(v.label || 'Destination').trim());
+      const lat = String(v.lat || '').trim();
+      const lng = String(v.lng || '').trim();
+      if (lat && lng) {
+        return `https://maps.apple.com/?daddr=${encodeURIComponent(`${lat},${lng}`)}&q=${q}`;
+      }
+      const addr = encodeURIComponent(String(v.address || '').trim());
+      return `https://maps.apple.com/?daddr=${addr}&q=${q}`;
+    },
+    guide: {
+      wayToUse: 'Print on wedding invitations, open-house flyers, clinic appointment cards, and valet tickets so iPhone guests launch Apple Maps routes with one tap.',
+      whereToUse: ['Printed event invitations & parking passes', 'Real estate sign riders', 'Boutique storefront & delivery dock signage'],
+      howToUse: ['Enter venue label plus street address OR exact latitude/longitude', 'Test scan on an iPhone camera to verify pin drop accuracy', 'Download vector SVG for clean flyer layouts'],
+      whoCanProfit: [{ role: 'Venues, Hosts & Local Retailers', benefit: 'Prevents guests from landing at the wrong rear entrance by deep-linking directly to the exact parking pin.' }],
+      faqs: [
+        { question: 'What happens when an Android user scans an Apple Maps QR code?', answer: 'Android browsers open Apple Maps on the web safely, or you can print a companion Google Maps / geo: code for cross-platform flyers.' },
+        { question: 'Are GPS coordinates better than street addresses for rural parks?', answer: 'Yes—enter exact decimal latitude and longitude for outdoor parks, beaches, and trailheads where street numbers do not exist.' },
+      ],
+    },
+  },
+  {
+    id: 'waze',
+    name: 'Waze Navigation Route Pin',
+    category: 'events',
+    iconName: 'Zap',
+    badge: 'Live Traffic',
+    shortDescription: 'Generate instant Waze turn-by-turn navigation QR codes using exact GPS coordinates for event parking lots, warehouses, and delivery docks.',
+    detailedDescription:
+      'Creates official Waze universal links (`https://waze.com/ul?ll={lat},{lng}&navigate=yes`) so drivers start traffic-aware routing immediately inside the Waze app.',
+    rating: 4.8,
+    ratingCount: 1540,
+    fields: [
+      { id: 'lat', label: 'Latitude (Decimal)', type: 'text', defaultValue: '40.7580', required: true },
+      { id: 'lng', label: 'Longitude (Decimal)', type: 'text', defaultValue: '-73.9855', required: true },
+      { id: 'zoom', label: 'Map Zoom (1–20, Optional)', type: 'text', defaultValue: '17' },
+    ],
+    defaultValues: {
+      lat: '40.7580',
+      lng: '-73.9855',
+      zoom: '17',
+    },
+    defaultPayloadGenerator: (v) => {
+      const lat = encodeURIComponent(String(v.lat || '').trim());
+      const lng = encodeURIComponent(String(v.lng || '').trim());
+      const z = String(v.zoom || '').replace(/\D/g, '');
+      return `https://waze.com/ul?ll=${lat},${lng}&navigate=yes${z ? `&z=${z}` : ''}`;
+    },
+    guide: {
+      wayToUse: 'Place on festival parking permits, contractor dispatch sheets, and commercial loading-dock directions so drivers route around congestion straight to Gate B.',
+      whereToUse: ['Stadium & festival parking passes', 'Courier & truck loading dock guides', 'Airbnb & rural wedding directions cards'],
+      howToUse: ['Copy exact decimal latitude/longitude of your gate or driveway entrance', 'Generate clean low-density QR with a "NAVIGATE IN WAZE" frame', 'Verify pin lands on the drivable entrance before printing flyers'],
+      whoCanProfit: [{ role: 'Event Organizers & Fleet Dispatchers', benefit: 'Routes hundreds of incoming vehicles directly to overflow parking gates without street-address mix-ups.' }],
+      faqs: [
+        { question: 'Does navigate=yes start routing right away?', answer: 'Yes—when Waze is installed, scanning launches Waze directly with the destination queued for live traffic guidance.' },
+        { question: 'Why use latitude/longitude instead of a business name search?', answer: 'Coordinates guarantee every driver arrives at the exact loading dock, farm gate, or rear lot rather than a main mailing address.' },
+      ],
+    },
+  },
+  {
+    id: 'stripe',
+    name: 'Stripe Payment Link Checkout',
+    category: 'finance',
+    iconName: 'CreditCard',
+    badge: 'Checkout',
+    shortDescription: 'Turn any Stripe Payment Link (`buy.stripe.com`) into a branded counter plaque, invoice footer, or donation QR code with zero extra platform fees.',
+    detailedDescription:
+      'Encodes official hosted Stripe Payment Links directly into crisp static vector QR codes supporting Apple Pay, Google Pay, cards, and regional checkout methods.',
+    rating: 4.9,
+    ratingCount: 2430,
+    fields: [
+      { id: 'paymentUrl', label: 'Stripe Payment Link URL', type: 'url', defaultValue: 'https://buy.stripe.com/test_exampleCheckoutLink', required: true, helperText: 'Copy your hosted link starting with https://buy.stripe.com/' },
+    ],
+    defaultValues: { paymentUrl: 'https://buy.stripe.com/test_exampleCheckoutLink' },
+    defaultPayloadGenerator: (v) => {
+      const u = String(v.paymentUrl || '').trim();
+      return u.startsWith('http') ? u : `https://${u}`;
+    },
+    guide: {
+      wayToUse: 'Print onto freelancer PDF invoices, pop-up market signs, and nonprofit pledge cards so clients pay via Apple Pay or card in under 15 seconds.',
+      whereToUse: ['Freelancer & agency PDF invoices', 'Pop-up booths & workshop registration desks', 'Charity donation table displays'],
+      howToUse: ['Create a Payment Link in your official Stripe Dashboard', 'Paste the https://buy.stripe.com/... URL into this generator', 'Place behind clear acrylic with your business name printed underneath'],
+      whoCanProfit: [{ role: 'Freelancers, Coaches & Small Retailers', benefit: 'Accept card and mobile-wallet payments in person without purchasing extra POS card-reader hardware.' }],
+      faqs: [
+        { question: 'Does 2QRCode take a commission or touch my Stripe payments?', answer: 'Zero—2QRCode generates a static direct link to your own Stripe checkout URL in your browser and never sees transactions.' },
+        { question: 'How do I prevent sticker tampering on counter payment plaques?', answer: 'Print your business name and domain directly beneath the code, mount inside sealed acrylic behind the counter, and inspect daily.' },
+      ],
+    },
+  },
+  {
+    id: 'snapchat',
+    name: 'Snapchat Profile & Add Friend',
+    category: 'social',
+    iconName: 'MessageCircle',
+    badge: 'Social',
+    shortDescription: 'Generate crisp universal Snapchat add-friend QR codes that work on packaging, campus flyers, and retail mirrors without blurry Snapcode screenshots.',
+    detailedDescription:
+      'Encodes `https://www.snapchat.com/add/{username}` as a scalable ISO/IEC 18004 vector QR code so both native phone cameras and Snapchat scanners open your profile cleanly.',
+    rating: 4.8,
+    ratingCount: 1580,
+    fields: [
+      { id: 'username', label: 'Snapchat Username', type: 'text', defaultValue: 'studio_2qrcode', required: true, helperText: 'Enter username without @' },
+    ],
+    defaultValues: { username: 'studio_2qrcode' },
+    defaultPayloadGenerator: (v) => `https://www.snapchat.com/add/${String(v.username || '').trim().replace(/^@/, '')}`,
+    guide: {
+      wayToUse: 'Print onto streetwear hangtags, salon mirrors, campus club tables, and concert merch booths so fans add you in one native camera scan.',
+      whereToUse: ['Apparel hangtags & sneaker boxes', 'College club recruitment booths', 'Pop-up cafe mirrors & wristbands'],
+      howToUse: ['Type your public Snapchat username (without @)', 'Customize with bright high-contrast dark-on-yellow or classic black-on-white', 'Export vector SVG for razor-sharp large poster printing'],
+      whoCanProfit: [{ role: 'Gen Z Brands, Creators & Campus Groups', benefit: 'Eliminates fuzzy low-res Snapcode screenshots while scanning directly from the default iOS or Android camera.' }],
+      faqs: [
+        { question: 'Is a standard QR better than a PNG Snapcode screenshot on print?', answer: 'Yes—vector SVG QR codes scale infinitely for banners and work with default phone cameras even if visitors have not opened Snapchat first.' },
+        { question: 'What contrast works best for yellow Snapchat branding?', answer: 'Use jet black foreground modules (#111111) over pale yellow (#FFF4B8) or crisp white (#FFFFFF) for effortless focus lock.' },
+      ],
+    },
+  },
+  {
+    id: 'bluesky',
+    name: 'Bluesky Profile & Starter Pack',
+    category: 'social',
+    iconName: 'AtSign',
+    badge: 'AT Protocol',
+    shortDescription: 'Create clean Bluesky profile and Starter Pack QR codes (`bsky.app/profile/...`) for conference slides, print bios, and indie zines.',
+    detailedDescription:
+      'Turns Bluesky handles (including custom domain handles like `@name.com`) or full Starter Pack links into permanent scannable squares for speakers, journalists, and open-web communities.',
+    rating: 4.8,
+    ratingCount: 1360,
+    fields: [
+      { id: 'handle', label: 'Bluesky Handle or Full Profile URL', type: 'text', defaultValue: '2qrcode.com', required: true, helperText: 'e.g., alice.bsky.social, yourdomain.com, or full bsky.app URL' },
+    ],
+    defaultValues: { handle: '2qrcode.com' },
+    defaultPayloadGenerator: (v) => {
+      const raw = String(v.handle || '').trim();
+      if (/^https?:\/\//i.test(raw)) return raw;
+      return `https://bsky.app/profile/${raw.replace(/^@/, '')}`;
+    },
+    guide: {
+      wayToUse: 'Place on conference Q&A closing slides, podcast show cards, academic posters, and indie book jackets to grow direct AT Protocol followers.',
+      whereToUse: ['Tech & journalism conference slides', 'Podcast booth banners & merch', 'Author book jackets & research posters'],
+      howToUse: ['Enter your Bluesky handle (e.g., handle.bsky.social) or custom domain handle', 'Add a concise CTA frame such as "FOLLOW ON BLUESKY"', 'Download crisp vector SVG for decks and print badges'],
+      whoCanProfit: [{ role: 'Writers, Researchers & Open-Web Builders', benefit: 'Connects live conference rooms straight to your verified custom-domain Bluesky feed without manual spelling.' }],
+      faqs: [
+        { question: 'Does it support custom-domain Bluesky handles?', answer: 'Yes—enter your domain without @ (for example, yourname.org) and the link formats as https://bsky.app/profile/yourname.org.' },
+        { question: 'Can I encode a Bluesky Starter Pack URL instead of a profile?', answer: 'Yes—paste the complete https://bsky.app/starter-pack/... link directly into the field and it encodes untouched.' },
+      ],
+    },
+  },
 ];
+

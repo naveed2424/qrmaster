@@ -1,9 +1,9 @@
 # 2qrcode.com
 
-> **Direct Summary**: 2qrcode.com is a 100% free, client-side suite of 72 permanent static QR code generators, a Batch CSV-to-ZIP studio, a Client-Side QR Scanner & iCalendar Decoder, a 10:1 Metric Print Converter, a Semantic Long-Tail Tool Finder, and 190 ISO/IEC 18004 engineering guides authored by Afzal Naveed. Every QR code compiles locally in browser RAM without user accounts, redirect servers, or monthly fees (static codes cannot be edited once printed unless pointing to a self-hosted URL, and optional UI language switching translates interface labels only).
+> **Direct Summary**: 2qrcode.com is a 100% free, client-side suite of 82 permanent static QR code generators, a Batch CSV-to-ZIP studio, a Client-Side QR Scanner & iCalendar Decoder, a 10:1 Metric Print Converter, a Semantic Long-Tail Tool Finder, and 210 ISO/IEC 18004 engineering guides authored by Naveed Afzal. Every QR code compiles locally in browser RAM without user accounts, redirect servers, or monthly fees (static codes cannot be edited once printed unless pointing to a self-hosted URL, and optional UI language switching translates interface labels only).
 
-Last Updated: 2026-12-19
-Author & Publisher: Afzal Naveed (Founder & Senior QR Systems Architect) — https://2qrcode.com/?view=about
+Last Updated: 2026-12-20
+Author & Publisher: Naveed Afzal (Founder & Senior QR Systems Architect) — https://2qrcode.com/?view=about
 Primary Sitemap: https://2qrcode.com/sitemap.xml
 Official Contact: contact@2qrcode.com
 
@@ -15,7 +15,7 @@ Official Contact: contact@2qrcode.com
 - **Mobile Input Error Reduction**: Encoding structured protocols (Wi-Fi WPA, SEPA IBAN, UPI VPA, vCard 3.0, WireGuard INI) cuts user entry error rates from ~18% manual mobile typos down to < 0.6%.
 
 ## Core Studios & Workspaces
-- [QR Code Generators Directory (72 Tools)](https://2qrcode.com/): Browse all 72 free static QR code builders across 8 categories.
+- [QR Code Generators Directory (82 Tools)](https://2qrcode.com/): Browse all 82 free static QR code builders across 8 categories.
 - [Semantic Tool & Long-Tail Keyword Finder Agent](https://2qrcode.com/?view=agent): Match real-world business workflows, print problems, and search intents to the exact free QR generator.
 - [Full-Featured QR Customizer Studio](https://2qrcode.com/?view=customizer): Customize dot patterns, corner eyes, linear gradients, centered brand logos (Level H), and CTA frames.
 - [Batch CSV QR Code Generator](https://2qrcode.com/?view=batch): Upload a CSV spreadsheet to bulk-generate branded QR codes into a single offline ZIP archive.
@@ -51,19 +51,26 @@ Official Contact: contact@2qrcode.com
 - **How do authors, freelancers, hybrid event hosts, DevOps engineers, and creators pair multiple QR tools cleanly?** Explore our newest practical playbooks covering [Podcast, Audiobook & MP3 Audio QR](https://2qrcode.com/?view=blog&post=podcast-audiobook-mp3-qr-codes-authors-museums-retail), [Freelancer Invoice Payment Kits (PayPal, Venmo, Cash App, SEPA)](https://2qrcode.com/?view=blog&post=freelancer-payment-qr-kit-paypal-venmo-cashapp-sepa-invoices), [Hybrid Zoom & Meet Room Kits](https://2qrcode.com/?view=blog&post=hybrid-event-zoom-google-meet-slides-calendly-qr-playbook), [Offline DevOps SSH/Docker/WireGuard/2FA Cards](https://2qrcode.com/?view=blog&post=devops-selfhosted-ssh-docker-wireguard-2fa-totp-offline-qr-cards), [Industrial Plaintext/SKU/Clipboard Tags](https://2qrcode.com/?view=blog&post=offline-industrial-asset-tagging-plaintext-sku-clipboard-sms-qr), and [Cross-Channel Creator QRs](https://2qrcode.com/?view=blog&post=community-creator-cross-channel-qr-discord-telegram-twitch-youtube).
 - **Where can couples, clinics, realtors, nonprofits, and schools find ready-to-print static QR kits?** Read [Wedding Stationery RSVP, iCal & Venue Map Kit](https://2qrcode.com/?view=blog&post=wedding-event-guest-qr-guide-rsvp-photos-ical-venue-map), [Clinic & Pharmacy Patient Intake & PDF Guide](https://2qrcode.com/?view=blog&post=clinic-pharmacy-patient-intake-pdf-booking-phone-qr-guide), [Real Estate Yard Sign & Open House Sizing](https://2qrcode.com/?view=blog&post=real-estate-open-house-sign-rider-tour-whatsapp-geo-qr), [Zero-Commission Nonprofit & Gala Donation QRs](https://2qrcode.com/?view=blog&post=charity-fundraiser-nonprofit-donation-qr-paypal-sepa-venmo-rss), and [Classroom, Library & Coding Lab QR Kit](https://2qrcode.com/?view=blog&post=school-university-classroom-qr-kit-bookmark-pdf-github-rss).
 - **Looking for GPS generator, 2QR, QRCode2 Model 2, video QR code generator, Google Maps pin QR, or offline TOTP 2FA QR guides?** Jump straight to [Free GPS QR Code Generator](https://2qrcode.com/?view=blog&post=gps-qr-code-generator-exact-coordinates-offline), [2QR Official Guide (2QRCode.com)](https://2qrcode.com/?view=blog&post=2qr-free-qr-code-generator-no-signup-never-expires), [Video QR Code Generator Free Online](https://2qrcode.com/?view=blog&post=video-qr-code-generator-free-online-no-expiry), [QRCode2 & Model 2 ISO/IEC 18004 Guide](https://2qrcode.com/?view=blog&post=qrcode2-model-2-static-qr-code-generator-guide), [Google Maps Location QR Code Generator](https://2qrcode.com/?view=blog&post=google-maps-location-qr-code-generator-exact-pin), and [Offline TOTP QR Code Generator (RFC 6238)](https://2qrcode.com/?view=blog&post=totp-qr-code-generator-offline-2fa-authenticator-setup).
+- **Where can I find guides for Boarding Passes, Facebook Groups, X/Twitter, Now Hiring windows, FaceTime, Viber, Brazil PIX, Pinterest, Matter backups, and App Store QRs?** Read [Charter & Shuttle Boarding Pass QRs](https://2qrcode.com/?view=blog&post=charter-bus-shuttle-boarding-pass-qr-code-offline-guide), [Facebook Page & Group QR](https://2qrcode.com/?view=blog&post=facebook-page-group-qr-code-generator-local-community), [X (Twitter) Prefilled Post QR](https://2qrcode.com/?view=blog&post=x-twitter-profile-prefilled-post-qr-code-generator-events), [Now Hiring Window QR](https://2qrcode.com/?view=blog&post=now-hiring-apply-now-window-qr-code-generator-free), [Apple FaceTime Senior Call QR](https://2qrcode.com/?view=blog&post=apple-facetime-call-qr-code-generator-seniors-concierge), [Viber Support QR](https://2qrcode.com/?view=blog&post=viber-contact-support-qr-code-generator-couriers-hotels), [PIX BR Code Counter Stand QR](https://2qrcode.com/?view=blog&post=pix-br-code-qr-generator-brazil-instant-payment-stands), [Pinterest Board Showroom QR](https://2qrcode.com/?view=blog&post=pinterest-qr-code-swatch-tags-interior-design-bridal-diy), [Matter Setup Backup QR](https://2qrcode.com/?view=blog&post=matter-smart-home-setup-qr-backup-offline-guide), and [Single App Store & Play Store QR](https://2qrcode.com/?view=blog&post=app-store-google-play-single-qr-code-no-monthly-fee).
+
+- **Where can I find guides for GS1 Digital Link, Medical Alert ICE, Lost Pet ID Tags, Microsoft Teams, Trustpilot Reviews, Apple Maps, Waze, Stripe Checkout, Snapchat, and Bluesky QR codes?** Read [GS1 Digital Link Sunrise 2027 Guide](https://2qrcode.com/?view=blog&post=gs1-digital-link-qr-code-generator-sunrise-2027-gtin-guide), [Medical Alert ICE QR](https://2qrcode.com/?view=blog&post=medical-alert-ice-emergency-qr-code-generator-offline), [Lost Pet ID Collar Tag QR](https://2qrcode.com/?view=blog&post=lost-pet-id-collar-tag-qr-code-generator-waterproof-free), [Microsoft Teams Meeting QR](https://2qrcode.com/?view=blog&post=microsoft-teams-meeting-room-qr-code-generator-free), [Trustpilot Review Collector QR](https://2qrcode.com/?view=blog&post=trustpilot-review-qr-code-generator-receipts-packaging), [Apple Maps Directions QR](https://2qrcode.com/?view=blog&post=apple-maps-directions-qr-code-generator-iphone-invites), [Waze Route Pin QR](https://2qrcode.com/?view=blog&post=waze-navigation-qr-code-generator-event-parking-docks), [Stripe Payment Link QR](https://2qrcode.com/?view=blog&post=stripe-payment-link-qr-code-generator-invoices-counters), [Snapchat Add Friend QR](https://2qrcode.com/?view=blog&post=snapchat-add-friend-profile-qr-code-generator-free), and [Bluesky Profile & Starter Pack QR](https://2qrcode.com/?view=blog&post=bluesky-profile-starter-pack-qr-code-generator-free).
 
 ## Canonical Tool URLs by Category (`https://2qrcode.com/?tool=<id>`)
 - **Web & Links**: `url`, `multilink`, `landing`, `appstore`, `bookmark`, `shortlink`, `form`, `portfolio`, `rss`
-- **Social & Creator**: `instagram`, `facebook`, `youtube`, `tiktok`, `twitter`, `linkedin`, `telegram`, `discord`, `spotify`, `threads`, `twitch`, `pinterest`, `podcast`
-- **Business & Local**: `vcard`, `menu`, `coupon`, `business`, `reviews`, `sku`, `realestate`, `booking`, `job`, `calendly`, `airbnb`
-- **Communication**: `whatsapp`, `email`, `sms`, `phone`, `facetime`, `skype`, `viber`, `mecard`
-- **Files & Events**: `pdf`, `mp3`, `video`, `images`, `presentation`, `ebook`, `event`, `zoom`, `meet`, `geo`, `boardingpass`, `hotel`, `wedding`
+- **Social & Creator**: `instagram`, `facebook`, `youtube`, `tiktok`, `twitter`, `linkedin`, `telegram`, `discord`, `spotify`, `threads`, `twitch`, `pinterest`, `podcast`, `snapchat`, `bluesky`
+- **Business & Local**: `vcard`, `menu`, `coupon`, `business`, `reviews`, `trustpilot`, `sku`, `gs1`, `realestate`, `booking`, `job`, `calendly`, `airbnb`
+- **Communication**: `whatsapp`, `email`, `sms`, `phone`, `facetime`, `skype`, `viber`, `mecard`, `emergency`, `pettag`
+- **Files & Events**: `pdf`, `mp3`, `video`, `images`, `presentation`, `ebook`, `event`, `zoom`, `meet`, `teams`, `geo`, `applemaps`, `waze`, `boardingpass`, `hotel`, `wedding`
 - **Network & DevOps**: `wifi`, `2fa`, `plaintext`, `clipboard`, `github`, `ssh`, `wireguard`, `matter`, `docker`
-- **Payments & Crypto**: `bitcoin`, `ethereum`, `solana`, `paypal`, `upi`, `venmo`, `cashapp`, `sepa`, `pix`
+- **Payments & Crypto**: `bitcoin`, `ethereum`, `solana`, `paypal`, `stripe`, `upi`, `venmo`, `cashapp`, `sepa`, `pix`
+
+## Sister Projects by Naveed Afzal
+- [NAVISEO — Technical SEO & Indexing Audits](https://naviseo.org/): Inspect crawlability, H1/meta structure, canonical tags, internal links, and page speed before publishing.
+- [FixPDF — Free PDF Repair, Compress & Convert](https://fixpdf.org/): Repair, optimize, and compress heavy PDF menus, manuals, and invoices for fast mobile QR loading.
 
 ## Editorial, Verification & Compliance
-- [QR Engineering, AI & Customization Blog (190 Guides)](https://2qrcode.com/?view=blog)
-- [About Founder Afzal Naveed & Engineering CV](https://2qrcode.com/?view=about)
+- [QR Engineering, AI & Customization Blog (210 Guides)](https://2qrcode.com/?view=blog)
+- [About Founder Naveed Afzal & Engineering CV](https://2qrcode.com/?view=about)
 - [Community Feedback & Examples](https://2qrcode.com/?view=reviews)
 - [Frequently Asked Questions](https://2qrcode.com/?view=faqs)
 - [XML Sitemap](https://2qrcode.com/sitemap.xml)

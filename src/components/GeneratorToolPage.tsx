@@ -204,7 +204,7 @@ export default function GeneratorToolPage({
       : `${tool.name} qr code generator, ${techProfile.protocolStandard}, free static ${tool.id} qr code, 2qrcode.com`;
 
     upsertToolMeta('name', 'keywords', keywordsStr);
-    upsertToolMeta('name', 'author', seoGuide?.author || 'Afzal Naveed');
+    upsertToolMeta('name', 'author', seoGuide?.author || 'Naveed Afzal');
 
     const graph: Record<string, unknown>[] = [
       {
@@ -484,7 +484,7 @@ export default function GeneratorToolPage({
               The free <strong>{tool.name} QR Generator</strong> encodes standard{' '}
               <code className="font-mono text-amber-900">{techProfile.protocolStandard}</code> data directly inside permanent ISO/IEC 18004 modules in your browser (&lt; 12 ms compile time, $0/month forever, zero expiration).{' '}
               <span className="text-stone-600 font-medium">
-                Verified by Afzal Naveed &middot; Updated Dec 15, 2026
+                Verified by Naveed Afzal &middot; Updated Dec 15, 2026
               </span>
             </div>
           </div>
@@ -1244,7 +1244,7 @@ export default function GeneratorToolPage({
               onError={(e) => {
                 e.currentTarget.src = fallbackPortrait;
               }}
-              alt="Afzal Naveed — Founder & Senior QR Systems Architect"
+              alt="Naveed Afzal — Founder & Senior QR Systems Architect"
               width={64}
               height={64}
               decoding="async"
@@ -1257,7 +1257,7 @@ export default function GeneratorToolPage({
                 <Award className="w-3.5 h-3.5 text-amber-800" aria-hidden="true" />
               </div>
               <p className="text-xs text-stone-700 leading-relaxed">
-                Afzal Naveed is the founder and systems architect of 2qrcode.com, specializing in ISO/IEC 18004 QR algorithms, client-side Canvas rendering, GS1 Digital Link standards, and zero-tracking print workflows.
+                Naveed Afzal is the founder and systems architect of 2qrcode.com, specializing in ISO/IEC 18004 QR algorithms, client-side Canvas rendering, GS1 Digital Link standards, and zero-tracking print workflows.
               </p>
               <a
                 href="/?view=about"

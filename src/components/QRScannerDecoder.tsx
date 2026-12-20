@@ -56,7 +56,7 @@ const SAMPLE_QR_PAYLOADS: { label: string; payload: string }[] = [
     payload: [
       'BEGIN:VCARD',
       'VERSION:3.0',
-      'FN:Afzal Naveed',
+      'FN:Naveed Afzal',
       'ORG:2qrcode.com',
       'TITLE:Founder & QR Systems Architect',
       'EMAIL:contact@2qrcode.com',
