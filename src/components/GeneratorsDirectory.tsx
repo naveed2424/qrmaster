@@ -214,21 +214,21 @@ export default function GeneratorsDirectory({
           </div>
 
           <h1 className="text-3xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-stone-900 leading-[1.08]">
-            Easily create a QR code for <br />
+            Create, customize &amp; print <br />
             <span className="text-gold-gradient drop-shadow-[0_2px_16px_rgba(180,120,18,0.16)]">
-              any occasion in seconds!
+              QR codes for your business
             </span>
           </h1>
 
           <p className="text-sm sm:text-lg text-stone-700 max-w-2xl mx-auto leading-relaxed">
-            Choose from {generators.length} specialized generators: Wi-Fi, vCard business cards, social media, crypto payments, menus, and files. Add your logo, radiant golden colors, high-res frames, and download vector SVG/PNG without an account.
+            Generate permanent static QR codes free in seconds across {generators.length} ready-to-use generators: Wi-Fi, vCard business cards, restaurant menus, payments, GS1 labels, and bulk CSV exports. Brand with logos, frames, and crisp SVG/PNG downloads—no signup required.
           </p>
 
           <div className="max-w-2xl mx-auto p-3.5 rounded-2xl bg-[#FFFDF9]/95 border-l-4 border-amber-700 text-left text-xs text-stone-800 leading-relaxed shadow-xs">
             <strong className="text-amber-950">Direct Answer:</strong>{' '}
             <strong>2qrcode.com</strong> compiles {generators.length} permanent <strong>ISO/IEC 18004:2024</strong> static QR code types locally in your browser in under 12 ms—with $0/month pricing forever, zero expiration redirects, and a 99.4% first-frame focus lock at 20 mm (Error Correction Level H) across <strong>Apple iOS 18 Camera</strong> and <strong>Android 15 Google Lens</strong>.{' '}
             <span className="text-stone-600 font-medium">
-              Verified by Naveed Afzal &middot; Updated Dec 20, 2026
+              Verified by Naveed Afzal &middot; Updated Dec 21, 2026
             </span>
           </div>
 
@@ -253,7 +253,7 @@ export default function GeneratorsDirectory({
               type="submit"
               className="w-full sm:w-auto px-7 py-3.5 bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-stone-950 border border-amber-700/25 font-extrabold rounded-xl text-xs tracking-wider uppercase whitespace-nowrap transition-all shadow-[0_6px_18px_rgba(180,120,18,0.25)] hover:shadow-[0_8px_22px_rgba(180,120,18,0.35)] cursor-pointer"
             >
-              Download QR Code &rarr;
+              Create My Free QR Code &rarr;
             </button>
           </form>
 
@@ -411,7 +411,7 @@ export default function GeneratorsDirectory({
               How do you create a permanent QR code in <span className="text-gold-gradient">three simple steps</span>?
             </h2>
             <p className="text-sm text-stone-700 mt-2 max-w-2xl mx-auto">
-              <strong>Direct Answer:</strong> Select one of 72 protocol formats, brand your colors and center logo under Level H recovery, and export 300 DPI PNG or vector SVG in under 30 seconds with zero account login.
+              <strong>Direct Answer:</strong> Select one of {generators.length} protocol formats, brand your colors and center logo under Level H recovery, and export 300 DPI PNG or vector SVG in under 30 seconds with zero account login.
             </p>
           </div>
 
@@ -482,8 +482,8 @@ export default function GeneratorsDirectory({
               icon: TrendingUp,
             },
             {
-              title: 'Real-time analytics',
-              desc: 'Boost your marketing campaigns with access to UTM tags that show when, where, and how many times your codes were scanned.',
+              title: 'UTM-ready campaign links',
+              desc: 'Add standard UTM parameters to any URL so your own web analytics tracks print campaigns, locations, and conversions—with zero redirect middlemen.',
               icon: Layers,
             },
             {
@@ -542,7 +542,7 @@ export default function GeneratorsDirectory({
                 </span>
                 <span className="flex items-center gap-1 text-stone-700 font-semibold">
                   <Calendar className="w-3.5 h-3.5 text-amber-800" aria-hidden="true" />
-                  <span>Last Updated: December 19, 2026</span>
+                  <span>Last Updated: December 21, 2026</span>
                 </span>
               </div>
               <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-stone-900">
@@ -702,6 +702,144 @@ export default function GeneratorsDirectory({
               </a>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Practical Business Use Cases (Direct links to existing working tools) */}
+      <section aria-label="QR Code Use Cases by Industry" className="cv-section max-w-6xl mx-auto px-4 space-y-8">
+        <div className="text-center max-w-2xl mx-auto space-y-2">
+          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-stone-900">
+            Built for <span className="text-gold-gradient">real-world business workflows</span>
+          </h2>
+          <p className="text-xs sm:text-sm text-stone-700">
+            Jump straight into the exact static QR tools used by local shops, venues, marketers, and operations teams every day.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {[
+            {
+              title: 'Restaurants & Cafés',
+              desc: 'Replace worn paper menus, let guests join Wi-Fi in one scan, and collect more local reviews at every table.',
+              links: [
+                { label: 'Digital Menu QR', toolId: 'menu' },
+                { label: 'Guest Wi-Fi QR', toolId: 'wifi' },
+                { label: 'Google Reviews QR', toolId: 'reviews' },
+              ],
+              icon: Utensils,
+            },
+            {
+              title: 'Retail & Packaging',
+              desc: 'Connect unboxing inserts, shelf tags, and retail labels to specs, promo codes, and instant checkout links.',
+              links: [
+                { label: 'GS1 Digital Link', toolId: 'gs1' },
+                { label: 'Product SKU QR', toolId: 'sku' },
+                { label: 'Discount Coupon QR', toolId: 'coupon' },
+              ],
+              icon: Barcode,
+            },
+            {
+              title: 'Events & Venues',
+              desc: 'Share offline calendar invites, route directions, and print hundreds of attendee badge codes from one CSV file.',
+              links: [
+                { label: 'iCal Event QR', toolId: 'event' },
+                { label: 'Waze / Maps Route', toolId: 'waze' },
+                { label: 'Batch CSV to ZIP', toolId: 'batch' },
+              ],
+              icon: CalendarCheck,
+            },
+            {
+              title: 'Small Business & Agencies',
+              desc: 'Equip teams with scannable contact cards, direct payment links, and print-ready vector SVG branding.',
+              links: [
+                { label: 'vCard 3.0 Contact', toolId: 'vcard' },
+                { label: 'Stripe Payment QR', toolId: 'stripe' },
+                { label: 'QR Customizer Studio', toolId: 'customizer' },
+              ],
+              icon: Briefcase,
+            },
+          ].map((group) => (
+            <div
+              key={group.title}
+              className="p-6 bg-[#FFFDF9]/95 border border-[#DFC7A0] rounded-2xl shadow-[0_8px_24px_-10px_rgba(120,82,25,0.12)] flex flex-col justify-between gap-4"
+            >
+              <div className="space-y-3">
+                <div className="w-10 h-10 rounded-xl bg-amber-100 border border-amber-700/25 text-amber-800 flex items-center justify-center">
+                  <group.icon className="w-5 h-5" aria-hidden="true" />
+                </div>
+                <h3 className="text-base font-bold text-stone-900">{group.title}</h3>
+                <p className="text-xs text-stone-700 leading-relaxed">{group.desc}</p>
+              </div>
+              <div className="flex flex-col gap-1.5 pt-3 border-t border-[#E6D0AC] text-xs font-bold">
+                {group.links.map((lk) => {
+                  const isView = ['batch', 'customizer', 'converter', 'scanner', 'agent'].includes(lk.toolId);
+                  return (
+                    <a
+                      key={lk.toolId}
+                      href={isView ? `/?view=${lk.toolId}` : `/?tool=${lk.toolId}`}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onSelectTool(lk.toolId);
+                      }}
+                      className="text-amber-900 hover:text-amber-950 hover:underline inline-flex items-center gap-1"
+                    >
+                      <span>{lk.label}</span>
+                      <ArrowRight className="w-3 h-3 shrink-0" aria-hidden="true" />
+                    </a>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Honest Static vs Dynamic Explainer & Commercial FAQ */}
+      <section aria-label="Frequently Asked Questions" className="cv-section max-w-5xl mx-auto px-4 space-y-6">
+        <div className="text-center space-y-2">
+          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-stone-900">
+            Static vs. Dynamic QR &amp; <span className="text-gold-gradient">Common Questions</span>
+          </h2>
+          <p className="text-xs sm:text-sm text-stone-700 max-w-2xl mx-auto">
+            Transparent answers on what is free forever today, when to use static codes, and how commercial print licensing works.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {[
+            {
+              q: 'Are QR codes created on 2qrcode.com really free forever?',
+              a: 'Yes. All 82 static QR generators, logo/frame customization, Batch CSV-to-ZIP creation, and SVG/PNG/JPG exports cost $0 with no signup, no scan limits, and no trial expiration.',
+            },
+            {
+              q: 'What is the difference between static and dynamic QR codes?',
+              a: 'Static QR codes encode your exact URL, Wi-Fi login, or text directly inside the printed modules—they work forever offline and never break. Dynamic QR codes point to a hosted redirect server so you can swap destinations later and measure scan counts.',
+            },
+            {
+              q: 'Can I change the destination of a printed QR code later?',
+              a: 'For static QR codes, the encoded text itself cannot be altered after printing. Tip: point your static QR code to a clean link on your own website (like yourdomain.com/menu) so you can update what loads there anytime for free.',
+            },
+            {
+              q: 'Can I track scans without paying for a redirect tracker?',
+              a: '2qrcode.com runs 100% locally with zero tracking servers. To measure visits to a web URL, add standard UTM parameters (?utm_source=qr&utm_medium=print) before generating your static code and view traffic in your existing site analytics.',
+            },
+            {
+              q: 'Which file formats work best for commercial printing?',
+              a: 'Export vector SVG for packaging, flyers, banners, and offset presses so edges stay sharp at any size. Use 300 DPI PNG or JPG with a 4-module quiet zone for office printers and web displays.',
+            },
+            {
+              q: 'Can I use these QR codes for commercial products and clients?',
+              a: 'Yes. Every single and bulk CSV QR code exported from 2qrcode.com includes perpetual, royalty-free personal and commercial usage rights with zero attribution required.',
+            },
+          ].map((faq) => (
+            <article
+              key={faq.q}
+              className="p-5 rounded-2xl bg-[#FFFDF9]/95 border border-[#DFC7A0] space-y-2 shadow-xs"
+            >
+              <h3 className="text-sm font-extrabold text-stone-900 leading-snug">{faq.q}</h3>
+              <p className="text-xs text-stone-700 leading-relaxed">{faq.a}</p>
+            </article>
+          ))}
         </div>
       </section>
     </div>

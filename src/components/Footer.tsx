@@ -196,6 +196,8 @@ export default function Footer({ onNavigate, onSelectTool }: FooterProps) {
             <button type="button" onClick={() => window.dispatchEvent(new Event('2qrcode-open-cookie-settings'))} className="hover:text-amber-900 cursor-pointer">Cookie Settings</button>
             <a href="/?view=terms" onClick={(e) => { e.preventDefault(); onNavigate('terms'); }} className="hover:text-amber-900 cursor-pointer">Terms</a>
             <a href="/?view=contact" onClick={(e) => { e.preventDefault(); onNavigate('contact'); }} className="hover:text-amber-900 cursor-pointer">Contact</a>
+            <a href="/sitemap.html" className="hover:text-amber-900">HTML Sitemap</a>
+            <a href="/sitemap.xml" className="hover:text-amber-900">XML Sitemap</a>
             <span>&apos;QR Code&apos; is a registered trademark of DENSO WAVE INCORPORATED.</span>
           </div>
         </div>

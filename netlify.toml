@@ -154,8 +154,63 @@
   status = 301
 
 [[redirects]]
+  from = "/en/qr-generator"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/en/qr-code-generator"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/en/tools/google-review"
+  to = "/?tool=reviews"
+  status = 301
+
+[[redirects]]
+  from = "/en/tools/calendar"
+  to = "/?tool=event"
+  status = 301
+
+[[redirects]]
+  from = "/en/tools/barcode"
+  to = "/?tool=sku"
+  status = 301
+
+[[redirects]]
+  from = "/en/tools/product"
+  to = "/?tool=sku"
+  status = 301
+
+[[redirects]]
+  from = "/en/tools/location"
+  to = "/?tool=geo"
+  status = 301
+
+[[redirects]]
   from = "/en/tools/:tool"
   to = "/?tool=:tool"
+  status = 301
+
+[[redirects]]
+  from = "/sitemap"
+  to = "/sitemap.html"
+  status = 301
+
+[[redirects]]
+  from = "/pricing"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/features"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/use-cases"
+  to = "/"
   status = 301
 
 [[redirects]]

@@ -171,7 +171,8 @@ function buildShellHtml(mainContentHtml, { totalTools, totalGuides, lastUpdatedH
               <a href="/?view=contact" class="hover:text-amber-900">Contact</a>
               <a href="https://naviseo.org/" target="_blank" rel="noopener" class="hover:text-amber-900">NAVISEO</a>
               <a href="https://fixpdf.org/" target="_blank" rel="noopener" class="hover:text-amber-900">FixPDF</a>
-              <a href="/sitemap.xml" class="hover:text-amber-900">Sitemap</a>
+              <a href="/sitemap.html" class="hover:text-amber-900">HTML Sitemap</a>
+              <a href="/sitemap.xml" class="hover:text-amber-900">XML Sitemap</a>
             </nav>
           </div>
         </footer>
@@ -897,8 +898,95 @@ async function main() {
       'utf-8'
     );
 
+    // 5. Generate complete crawlable HTML Sitemap (dist/sitemap.html) with 1-click links to all 307 canonical URLs
+    const viewLinksHtml = Object.entries(VIEW_SEO_META)
+      .filter(([key]) => key !== 'directory')
+      .map(
+        ([, meta]) =>
+          `<li><a href="${escapeHtml(meta.canonical.replace(SITE_URL, ''))}">${escapeHtml(meta.h1)}</a></li>`
+      )
+      .join('\n          ');
+    const toolLinksHtml = QR_GENERATORS.map(
+      (tool) =>
+        `<li><a href="/?tool=${escapeHtml(tool.id)}">${escapeHtml(tool.name)} QR Generator</a></li>`
+    ).join('\n          ');
+    const blogLinksHtml = BLOG_POSTS.map(
+      (post) =>
+        `<li><a href="/?view=blog&amp;post=${escapeHtml(post.slug || post.id)}">${escapeHtml(post.title)}</a> <span class="text-xs text-stone-500">(${escapeHtml(post.category)})</span></li>`
+    ).join('\n          ');
+
+    const sitemapMainHtml = `<article class="bg-[#FFFDF9]/95 border border-[#DFC7A0] rounded-3xl p-6 sm:p-10 space-y-8">
+      <div class="space-y-2 border-b border-[#E6D0AC] pb-5">
+        <p class="text-xs font-extrabold uppercase tracking-wider text-amber-900">Complete Site Directory &middot; Updated ${escapeHtml(LAST_UPDATED_HUMAN)}</p>
+        <h1 class="text-3xl font-extrabold text-stone-900">2qrcode.com HTML Sitemap (${1 + viewCount + toolCount + postCount} Canonical Pages)</h1>
+        <p class="text-sm text-stone-700">Direct links to every working static QR generator, studio workspace, documentation page, and engineering guide on 2qrcode.com. For search engines, also see <a href="/sitemap.xml" class="font-bold text-amber-900 underline">sitemap.xml</a> and <a href="/llms.txt" class="font-bold text-amber-900 underline">llms.txt</a>.</p>
+      </div>
+      <section class="space-y-3">
+        <h2 class="text-xl font-extrabold text-stone-900">Core Pages &amp; Studio Workspaces (${1 + viewCount})</h2>
+        <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-sm text-amber-900 font-semibold list-disc pl-5">
+          <li><a href="/">Homepage &mdash; All ${TOTAL_TOOLS_COUNT} Free Static QR Generators</a></li>
+          ${viewLinksHtml}
+        </ul>
+      </section>
+      <section class="space-y-3">
+        <h2 class="text-xl font-extrabold text-stone-900">All ${toolCount} Free Static QR Code Generators</h2>
+        <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-sm text-stone-800 list-disc pl-5">
+          ${toolLinksHtml}
+        </ul>
+      </section>
+      <section class="space-y-3">
+        <h2 class="text-xl font-extrabold text-stone-900">All ${postCount} QR Engineering Guides &amp; Tutorials</h2>
+        <ul class="space-y-1.5 text-sm text-stone-800 list-disc pl-5">
+          ${blogLinksHtml}
+        </ul>
+      </section>
+    </article>`;
+
+    const sitemapPageHtml = injectRouteIntoTemplate(templateHtml, {
+      title: `HTML Sitemap - ${TOTAL_TOOLS_COUNT} Tools & ${TOTAL_GUIDES_COUNT} Guides | 2qrcode.com`,
+      description: `Browse every canonical page on 2qrcode.com: ${TOTAL_TOOLS_COUNT} free static QR generators, studio workspaces, legal pages, and ${TOTAL_GUIDES_COUNT} guides in one crawlable directory.`,
+      canonical: `${SITE_URL}/sitemap.html`,
+      schemaGraph: [
+        {
+          '@type': 'WebPage',
+          '@id': `${SITE_URL}/sitemap.html`,
+          url: `${SITE_URL}/sitemap.html`,
+          name: '2qrcode.com HTML Sitemap',
+          dateModified: LAST_UPDATED_ISO,
+          isPartOf: { '@id': `${SITE_URL}/#website` },
+          publisher: orgPublisher,
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+            { '@type': 'ListItem', position: 2, name: 'HTML Sitemap', item: `${SITE_URL}/sitemap.html` },
+          ],
+        },
+      ],
+      rootHtml: buildShellHtml(sitemapMainHtml, commonStats),
+    });
+    fs.writeFileSync(path.join(distDir, 'sitemap.html'), sitemapPageHtml, 'utf-8');
+
+    // 6. Inject auto-generated post-ID -> canonical slug 301 rules into dist/.htaccess for hosting.com Apache/LiteSpeed
+    const distHtaccessPath = path.join(distDir, '.htaccess');
+    if (fs.existsSync(distHtaccessPath)) {
+      const htContent = fs.readFileSync(distHtaccessPath, 'utf-8');
+      if (htContent.includes('# [AUTO-POST-ID-REDIRECTS]')) {
+        const postRedirectLines = Object.entries(POST_ID_TO_SLUG).map(
+          ([postId, slug]) =>
+            `  RewriteCond %{QUERY_STRING} (^|&)post=${postId}(&|$) [NC]\n  RewriteRule ^$ /?view=blog&post=${slug} [R=301,L]`
+        );
+        const updatedHt = htContent.replace(
+          '# [AUTO-POST-ID-REDIRECTS]',
+          `# Auto-generated legacy post-ID 301 redirects (${postRedirectLines.length} entries)\n${postRedirectLines.join('\n')}`
+        );
+        fs.writeFileSync(distHtaccessPath, updatedHt, 'utf-8');
+      }
+    }
+
     console.log(
-      `[prerender] Built ${viewCount} views + ${toolCount} tools + ${postCount} blog guides = ${viewCount + toolCount + postCount} static route HTML files.`
+      `[prerender] Built ${viewCount} views + ${toolCount} tools + ${postCount} blog guides + sitemap.html = ${viewCount + toolCount + postCount + 1} static route HTML files.`
     );
   } finally {
     fs.rmSync(tmpBundlePath, { force: true });

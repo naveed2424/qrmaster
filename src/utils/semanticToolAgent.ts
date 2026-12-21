@@ -170,7 +170,7 @@ export function runSemanticToolDiscovery(rawQuery: string, limit = 6): {
     if (longTail) entry.longTails.add(longTail);
   };
 
-  // 1. Score all 72 tools across metadata + guide FAQ + semantic synonyms
+  // 1. Score all 82 tools across metadata + guide FAQ + semantic synonyms
   for (const tool of QR_GENERATORS) {
     const idLower = tool.id.toLowerCase();
     const nameLower = tool.name.toLowerCase();

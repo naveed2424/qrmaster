@@ -367,7 +367,20 @@ app.use((req, res, next) => {
     return;
   }
 
-  if (lowerPath === '/qr-generator' || lowerPath === '/qr-code-generator' || lowerPath === '/home' || lowerPath === '/tools') {
+  if (lowerPath === '/sitemap') {
+    res.redirect(301, '/sitemap.html');
+    return;
+  }
+
+  if (
+    lowerPath === '/qr-generator' ||
+    lowerPath === '/qr-code-generator' ||
+    lowerPath === '/home' ||
+    lowerPath === '/tools' ||
+    lowerPath === '/pricing' ||
+    lowerPath === '/features' ||
+    lowerPath === '/use-cases'
+  ) {
     res.redirect(301, '/');
     return;
   }
