@@ -1,4 +1,4 @@
-// Canonical slug lookup and legacy slug aliasing for all 210 blog posts.
+// Canonical slug lookup and legacy slug aliasing for all 220 blog posts.
 // Kept lightweight (~5 KB) so App.tsx, GeneratorToolPage.tsx, and BlogSection.tsx
 // can normalize URLs and <a href> links without pulling the full article corpus into main chunks.
 
@@ -227,6 +227,16 @@ export const POST_ID_TO_SLUG: Record<string, string> = {
   'post-208': 'stripe-payment-link-qr-code-generator-invoices-counters',
   'post-209': 'snapchat-add-friend-profile-qr-code-generator-free',
   'post-210': 'bluesky-profile-starter-pack-qr-code-generator-free',
+  'post-211': 'restaurant-menu-qr-code-table-tent-sizing-print-guide',
+  'post-212': 'vcard-qr-code-vs-nfc-business-card-cost-comparison',
+  'post-213': 'compress-link-pdf-qr-code-permanent-no-expiry',
+  'post-214': 'bulk-csv-qr-code-printing-badges-warehouse-tags',
+  'post-215': 'whatsapp-business-qr-code-prefilled-message-templates',
+  'post-216': 'qr-code-contrast-quiet-zone-logo-size-print-checklist',
+  'post-217': 'track-static-qr-code-scans-utm-parameters-free',
+  'post-218': 'invoice-payment-qr-codes-sepa-stripe-paypal-pix-compared',
+  'post-219': 'airbnb-hotel-guest-qr-guide-wifi-rules-directions',
+  'post-220': 'salon-clinic-appointment-booking-review-qr-guide',
 };
 
 export function resolveCanonicalPostSlug(slugOrId: string): string {
