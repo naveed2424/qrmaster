@@ -198,6 +198,18 @@ export default function Footer({ onNavigate, onSelectTool }: FooterProps) {
             <a href="/?view=contact" onClick={(e) => { e.preventDefault(); onNavigate('contact'); }} className="hover:text-amber-900 cursor-pointer">Contact</a>
             <a href="/sitemap.html" className="hover:text-amber-900">HTML Sitemap</a>
             <a href="/sitemap.xml" className="hover:text-amber-900">XML Sitemap</a>
+            <a
+              href="/?view=growth"
+              rel="nofollow"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('growth');
+              }}
+              className="hover:text-amber-900 text-stone-500 cursor-pointer"
+              title="Private Owner Sign-In"
+            >
+              Owner
+            </a>
             <span>&apos;QR Code&apos; is a registered trademark of DENSO WAVE INCORPORATED.</span>
           </div>
         </div>

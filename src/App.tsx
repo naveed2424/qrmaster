@@ -14,6 +14,7 @@ import {
 import { QRCustomization, SupportedLanguage, QRGeneratorTool } from './types/qr';
 import { GlobalDomTranslator, translateDocumentMeta } from './utils/pageTranslator';
 import { parseToolShareConfig } from './utils/sharePermalink';
+import { recordTrafficEvent } from './lib/trafficTracker';
 
 const VALID_VIEWS = new Set([
   'directory',
@@ -31,6 +32,7 @@ const VALID_VIEWS = new Set([
   'contact',
   'video',
   'agent',
+  'growth',
 ]);
 
 const GeneratorToolPage = lazy(() => import('./components/GeneratorToolPage'));
@@ -46,6 +48,7 @@ const QRScannerDecoder = lazy(() => import('./components/QRScannerDecoder'));
 const LegalPages = lazy(() => import('./components/LegalPages'));
 const SemanticKeywordAgent = lazy(() => import('./components/SemanticKeywordAgent'));
 const WorkspaceToolDetails = lazy(() => import('./components/WorkspaceToolDetails'));
+const GrowthCenter = lazy(() => import('./components/growth/GrowthCenter'));
 
 function safeStorageGet(key: string): string | null {
   try {
@@ -399,14 +402,23 @@ export default function App() {
     }
 
     if (robotsEl) {
+      const isPrivateGrowth = activeView === 'growth';
       const isSearch = activeView === 'blog' && Boolean(params.get('q'));
       const hasSharedCfg = activeView === 'tool' && Boolean(params.get('cfg'));
       robotsEl.setAttribute(
         'content',
-        isSearch || hasSharedCfg
+        isPrivateGrowth
+          ? 'noindex, nofollow, noarchive'
+          : isSearch || hasSharedCfg
           ? 'noindex, follow'
           : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1'
       );
+    }
+
+    if (activeView !== 'growth' && !isNotFound) {
+      recordTrafficEvent('page_view', {
+        toolId: activeView === 'tool' ? selectedToolId : undefined,
+      });
     }
 
     let cancelled = false;
@@ -451,7 +463,18 @@ export default function App() {
       canonical: `https://2qrcode.com/?tool=${currentTool.id}`,
     };
 
-    const meta = activeView === 'tool' ? toolMeta : VIEW_SEO_META[activeView] || VIEW_SEO_META.directory;
+    const growthMeta = {
+      title: 'Owner Sign-In | 2QRCode',
+      description: 'Private owner-only workspace.',
+      canonical: 'https://2qrcode.com/?view=growth',
+    };
+
+    const meta =
+      activeView === 'growth'
+        ? growthMeta
+        : activeView === 'tool'
+        ? toolMeta
+        : VIEW_SEO_META[activeView] || VIEW_SEO_META.directory;
     applyDocumentMeta(meta.title, meta.description, meta.canonical);
 
     if (activeView === 'tool') {
@@ -628,6 +651,8 @@ export default function App() {
                   onNavigate={handleNavigate}
                 />
               )}
+
+              {activeView === 'growth' && <GrowthCenter />}
             </Suspense>
           </>
         )}

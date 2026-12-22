@@ -1,0 +1,431 @@
+{
+  "entities": {
+    "TrafficEvent": {
+      "title": "TrafficEvent",
+      "description": "Anonymized, non-PII visitor analytics event written by public visitors and readable strictly by the verified owner.",
+      "type": "object",
+      "properties": {
+        "eventType": {
+          "type": "string",
+          "enum": [
+            "page_view",
+            "tool_open",
+            "qr_downloaded",
+            "qr_copied",
+            "qr_printed",
+            "batch_zip_exported",
+            "qr_decoded",
+            "permalink_shared",
+            "scanner_opened"
+          ]
+        },
+        "pagePath": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "toolId": { "type": "string", "maxLength": 64 },
+        "referrerHost": { "type": "string", "maxLength": 120 },
+        "channel": {
+          "type": "string",
+          "enum": ["organic", "ai_search", "social", "referral", "direct", "campaign"]
+        },
+        "utmSource": { "type": "string", "maxLength": 64 },
+        "utmMedium": { "type": "string", "maxLength": 64 },
+        "utmCampaign": { "type": "string", "maxLength": 80 },
+        "deviceType": { "type": "string", "enum": ["mobile", "tablet", "desktop"] },
+        "browser": { "type": "string", "maxLength": 40 },
+        "os": { "type": "string", "maxLength": 40 },
+        "language": { "type": "string", "maxLength": 24 },
+        "timezone": { "type": "string", "maxLength": 64 },
+        "regionLabel": { "type": "string", "maxLength": 64 },
+        "sessionId": { "type": "string", "minLength": 8, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "isNewVisitor": { "type": "boolean" },
+        "dateKey": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "hour": { "type": "integer" },
+        "dayOfWeek": { "type": "integer" },
+        "format": { "type": "string", "maxLength": 16 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "eventType",
+        "pagePath",
+        "referrerHost",
+        "channel",
+        "deviceType",
+        "browser",
+        "os",
+        "language",
+        "timezone",
+        "regionLabel",
+        "sessionId",
+        "isNewVisitor",
+        "dateKey",
+        "hour",
+        "dayOfWeek",
+        "createdAt"
+      ]
+    },
+    "GrowthTask": {
+      "title": "GrowthTask",
+      "description": "AI or manual growth task managed by the owner.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "taskType": { "type": "string", "maxLength": 48 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "description": { "type": "string", "maxLength": 2000 },
+        "status": {
+          "type": "string",
+          "enum": ["queued", "running", "awaiting_approval", "completed", "failed", "cancelled"]
+        },
+        "priority": { "type": "string", "enum": ["critical", "high", "medium", "low"] },
+        "source": { "type": "string", "maxLength": 64 },
+        "outputSummary": { "type": "string", "maxLength": 4000 },
+        "estimatedCostUsd": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "taskType", "title", "status", "priority", "createdAt", "updatedAt"]
+    },
+    "GrowthRecommendation": {
+      "title": "GrowthRecommendation",
+      "description": "Prioritized SEO, content, or conversion recommendation.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "category": { "type": "string", "maxLength": 48 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "description": { "type": "string", "maxLength": 2000 },
+        "evidence": { "type": "string", "maxLength": 2000 },
+        "evidenceType": {
+          "type": "string",
+          "enum": ["confirmed_finding", "ai_suggestion", "estimate", "unverified"]
+        },
+        "suggestedAction": { "type": "string", "maxLength": 1200 },
+        "targetUrl": { "type": "string", "maxLength": 240 },
+        "priority": { "type": "string", "enum": ["critical", "high", "medium", "low"] },
+        "effort": { "type": "string", "enum": ["low", "medium", "high"] },
+        "impact": { "type": "string", "enum": ["low", "medium", "high"] },
+        "status": {
+          "type": "string",
+          "enum": ["open", "pending_approval", "approved", "rejected", "done"]
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "category",
+        "title",
+        "evidenceType",
+        "priority",
+        "effort",
+        "impact",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "GrowthApproval": {
+      "title": "GrowthApproval",
+      "description": "Supervised autonomy approval record tied to exact contentHash.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "actionType": { "type": "string", "maxLength": 64 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "explanation": { "type": "string", "maxLength": 2000 },
+        "targetUrl": { "type": "string", "maxLength": 240 },
+        "previewText": { "type": "string", "maxLength": 12000 },
+        "contentHash": { "type": "string", "minLength": 16, "maxLength": 128 },
+        "evidence": { "type": "string", "maxLength": 2000 },
+        "riskLevel": { "type": "string", "enum": ["low", "medium", "high"] },
+        "estimatedCostUsd": { "type": "number" },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "approved", "rejected", "changes_requested", "executed"]
+        },
+        "notes": { "type": "string", "maxLength": 1500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "actionType",
+        "title",
+        "contentHash",
+        "riskLevel",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "GrowthKeyword": {
+      "title": "GrowthKeyword",
+      "description": "Tracked keyword opportunity with honest source labeling.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "keyword": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "language": { "type": "string", "maxLength": 16 },
+        "country": { "type": "string", "maxLength": 16 },
+        "intent": {
+          "type": "string",
+          "enum": ["informational", "commercial", "transactional", "navigational"]
+        },
+        "topicCluster": { "type": "string", "maxLength": 80 },
+        "volumeLabel": { "type": "string", "maxLength": 64 },
+        "competitionLabel": { "type": "string", "maxLength": 64 },
+        "source": { "type": "string", "maxLength": 80 },
+        "targetUrl": { "type": "string", "maxLength": 240 },
+        "opportunityScore": { "type": "integer" },
+        "status": { "type": "string", "enum": ["idea", "targeting", "ranked", "archived"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "keyword",
+        "intent",
+        "topicCluster",
+        "source",
+        "opportunityScore",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "GrowthContent": {
+      "title": "GrowthContent",
+      "description": "Content Studio draft (blog, landing page, social post, outreach email).",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "contentType": {
+          "type": "string",
+          "enum": [
+            "blog_article",
+            "landing_page",
+            "generator_description",
+            "faq",
+            "social_linkedin",
+            "social_x",
+            "social_facebook",
+            "social_instagram",
+            "social_pinterest",
+            "outreach_email",
+            "announcement"
+          ]
+        },
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "slug": { "type": "string", "maxLength": 160 },
+        "metaTitle": { "type": "string", "maxLength": 120 },
+        "metaDescription": { "type": "string", "maxLength": 220 },
+        "mainKeyword": { "type": "string", "maxLength": 140 },
+        "secondaryKeywords": { "type": "string", "maxLength": 400 },
+        "searchIntent": { "type": "string", "maxLength": 64 },
+        "outline": { "type": "string", "maxLength": 4000 },
+        "body": { "type": "string", "maxLength": 20000 },
+        "internalLinks": { "type": "string", "maxLength": 1500 },
+        "imageBrief": { "type": "string", "maxLength": 1000 },
+        "targetUrl": { "type": "string", "maxLength": 240 },
+        "status": {
+          "type": "string",
+          "enum": [
+            "idea",
+            "research",
+            "outline",
+            "draft",
+            "review",
+            "approved",
+            "scheduled",
+            "published",
+            "updated",
+            "archived"
+          ]
+        },
+        "contentHash": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "contentType", "title", "status", "createdAt", "updatedAt"]
+    },
+    "GrowthCompetitor": {
+      "title": "GrowthCompetitor",
+      "description": "Tracked competitor entity.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "websiteUrl": { "type": "string", "maxLength": 240 },
+        "category": { "type": "string", "maxLength": 64 },
+        "notes": { "type": "string", "maxLength": 2000 },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "websiteUrl", "isActive", "createdAt", "updatedAt"]
+    },
+    "GrowthCompetitorObservation": {
+      "title": "GrowthCompetitorObservation",
+      "description": "Verified competitor observation.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "competitorId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "sourceUrl": { "type": "string", "maxLength": 240 },
+        "category": { "type": "string", "maxLength": 64 },
+        "observation": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "relevance": { "type": "string", "enum": ["low", "medium", "high"] },
+        "confidence": { "type": "string", "enum": ["confirmed", "likely", "unverified"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "competitorId",
+        "observation",
+        "relevance",
+        "confidence",
+        "createdAt"
+      ]
+    },
+    "GrowthOutreach": {
+      "title": "GrowthOutreach",
+      "description": "Partnership / outreach contact & draft tracker with suppression support.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "organization": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "contactCategory": { "type": "string", "maxLength": 64 },
+        "websiteUrl": { "type": "string", "maxLength": 240 },
+        "publicContact": { "type": "string", "maxLength": 160 },
+        "relevanceNote": { "type": "string", "maxLength": 1200 },
+        "draftMessage": { "type": "string", "maxLength": 4000 },
+        "status": {
+          "type": "string",
+          "enum": ["identified", "drafted", "pending_approval", "approved", "sent", "replied", "suppressed"]
+        },
+        "optedOut": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "organization", "status", "optedOut", "createdAt", "updatedAt"]
+    },
+    "GrowthCampaign": {
+      "title": "GrowthCampaign",
+      "description": "Marketing campaign record.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "objective": { "type": "string", "maxLength": 1200 },
+        "targetAudience": { "type": "string", "maxLength": 400 },
+        "targetKeywords": { "type": "string", "maxLength": 600 },
+        "targetPages": { "type": "string", "maxLength": 600 },
+        "status": { "type": "string", "enum": ["planned", "active", "paused", "completed"] },
+        "startDate": { "type": "string", "maxLength": 20 },
+        "endDate": { "type": "string", "maxLength": 20 },
+        "resultsNote": { "type": "string", "maxLength": 2000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "objective", "status", "createdAt", "updatedAt"]
+    },
+    "GrowthSettings": {
+      "title": "GrowthSettings",
+      "description": "Owner-only Growth Center settings & safety toggles (no API keys stored).",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "aiEnabled": { "type": "boolean" },
+        "dailyTaskLimit": { "type": "integer" },
+        "monthlyBudgetUsd": { "type": "number" },
+        "defaultLanguage": { "type": "string", "maxLength": 16 },
+        "dailyChecks": { "type": "boolean" },
+        "weeklyResearch": { "type": "boolean" },
+        "monthlyReports": { "type": "boolean" },
+        "requirePublishApproval": { "type": "boolean" },
+        "requireOutreachApproval": { "type": "boolean" },
+        "requireSocialApproval": { "type": "boolean" },
+        "requireProdChangeApproval": { "type": "boolean" },
+        "notifyCriticalSeo": { "type": "boolean" },
+        "notifyApprovals": { "type": "boolean" },
+        "notifyBudget": { "type": "boolean" },
+        "trackingEnabled": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "aiEnabled",
+        "dailyTaskLimit",
+        "monthlyBudgetUsd",
+        "requirePublishApproval",
+        "requireOutreachApproval",
+        "requireSocialApproval",
+        "requireProdChangeApproval",
+        "trackingEnabled",
+        "updatedAt"
+      ]
+    },
+    "GrowthActivityLog": {
+      "title": "GrowthActivityLog",
+      "description": "Immutable owner-only audit trail.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "actorType": { "type": "string", "enum": ["owner", "agent", "system"] },
+        "action": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "details": { "type": "string", "maxLength": 1200 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "actorType", "action", "details", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/traffic_events/{eventId}": {
+      "schema": { "$ref": "#/entities/TrafficEvent" },
+      "description": "Anonymous visitor events (public create-only, owner read/delete-only)."
+    },
+    "/growth_tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/GrowthTask" },
+      "description": "Owner-only Growth Agent tasks."
+    },
+    "/growth_recommendations/{recId}": {
+      "schema": { "$ref": "#/entities/GrowthRecommendation" },
+      "description": "Owner-only recommendations."
+    },
+    "/growth_approvals/{approvalId}": {
+      "schema": { "$ref": "#/entities/GrowthApproval" },
+      "description": "Owner-only supervised approval records."
+    },
+    "/growth_keywords/{keywordId}": {
+      "schema": { "$ref": "#/entities/GrowthKeyword" },
+      "description": "Owner-only keyword opportunity database."
+    },
+    "/growth_content/{contentId}": {
+      "schema": { "$ref": "#/entities/GrowthContent" },
+      "description": "Owner-only Content Studio drafts."
+    },
+    "/growth_competitors/{competitorId}": {
+      "schema": { "$ref": "#/entities/GrowthCompetitor" },
+      "description": "Owner-only competitors list."
+    },
+    "/growth_competitor_observations/{obsId}": {
+      "schema": { "$ref": "#/entities/GrowthCompetitorObservation" },
+      "description": "Owner-only competitor observations."
+    },
+    "/growth_outreach/{outreachId}": {
+      "schema": { "$ref": "#/entities/GrowthOutreach" },
+      "description": "Owner-only partnership outreach tracker."
+    },
+    "/growth_campaigns/{campaignId}": {
+      "schema": { "$ref": "#/entities/GrowthCampaign" },
+      "description": "Owner-only growth campaigns."
+    },
+    "/growth_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/GrowthSettings" },
+      "description": "Owner-only configuration document (no secrets)."
+    },
+    "/growth_activity_logs/{logId}": {
+      "schema": { "$ref": "#/entities/GrowthActivityLog" },
+      "description": "Owner-only immutable audit log."
+    }
+  }
+}

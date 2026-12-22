@@ -1,0 +1,546 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Default-deny catch-all safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 2. Global Security Primitives
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwnerAdmin() {
+      return isSignedIn()
+        && request.auth.token.email_verified == true
+        && request.auth.token.email is string
+        && request.auth.token.email.lower() == 'afzal460@gmail.com';
+    }
+
+    function isOptStr(data, field, maxLen) {
+      return !(field in data) || (data[field] is string && data[field].size() <= maxLen);
+    }
+
+    function isOptNum(data, field) {
+      return !(field in data) || (data[field] is number || data[field] is int);
+    }
+
+    // 3. Entity Validation Blueprints (no existing()/diff() inside helpers)
+    function isValidTrafficEvent(data) {
+      return data.keys().hasAll([
+          'eventType', 'pagePath', 'referrerHost', 'channel',
+          'deviceType', 'browser', 'os', 'language', 'timezone',
+          'regionLabel', 'sessionId', 'isNewVisitor', 'dateKey',
+          'hour', 'dayOfWeek', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'eventType', 'pagePath', 'toolId', 'referrerHost', 'channel',
+          'utmSource', 'utmMedium', 'utmCampaign',
+          'deviceType', 'browser', 'os', 'language', 'timezone',
+          'regionLabel', 'sessionId', 'isNewVisitor', 'dateKey',
+          'hour', 'dayOfWeek', 'format', 'createdAt'
+        ])
+        && data.eventType in [
+          'page_view', 'tool_open', 'qr_downloaded', 'qr_copied',
+          'qr_printed', 'batch_zip_exported', 'qr_decoded',
+          'permalink_shared', 'scanner_opened'
+        ]
+        && data.pagePath is string && data.pagePath.size() >= 1 && data.pagePath.size() <= 180
+        && isOptStr(data, 'toolId', 64)
+        && data.referrerHost is string && data.referrerHost.size() <= 120
+        && data.channel in ['organic', 'ai_search', 'social', 'referral', 'direct', 'campaign']
+        && isOptStr(data, 'utmSource', 64)
+        && isOptStr(data, 'utmMedium', 64)
+        && isOptStr(data, 'utmCampaign', 80)
+        && data.deviceType in ['mobile', 'tablet', 'desktop']
+        && data.browser is string && data.browser.size() <= 40
+        && data.os is string && data.os.size() <= 40
+        && data.language is string && data.language.size() <= 24
+        && data.timezone is string && data.timezone.size() <= 64
+        && data.regionLabel is string && data.regionLabel.size() <= 64
+        && data.sessionId is string && data.sessionId.size() >= 8 && data.sessionId.size() <= 64
+        && data.sessionId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.isNewVisitor is bool
+        && data.dateKey is string && data.dateKey.size() == 10
+        && data.dateKey.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && data.hour is int && data.hour >= 0 && data.hour <= 23
+        && data.dayOfWeek is int && data.dayOfWeek >= 0 && data.dayOfWeek <= 6
+        && isOptStr(data, 'format', 16)
+        && data.createdAt is timestamp;
+    }
+
+    function isValidGrowthTask(data) {
+      return data.keys().hasAll([
+          'ownerId', 'taskType', 'title', 'status', 'priority', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'taskType', 'title', 'description', 'status', 'priority',
+          'source', 'outputSummary', 'estimatedCostUsd', 'createdAt', 'updatedAt'
+        ])
+        && data.ownerId == request.auth.uid
+        && data.taskType is string && data.taskType.size() <= 48
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 160
+        && isOptStr(data, 'description', 2000)
+        && data.status in ['queued', 'running', 'awaiting_approval', 'completed', 'failed', 'cancelled']
+        && data.priority in ['critical', 'high', 'medium', 'low']
+        && isOptStr(data, 'source', 64)
+        && isOptStr(data, 'outputSummary', 4000)
+        && isOptNum(data, 'estimatedCostUsd')
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidGrowthRecommendation(data) {
+      return data.keys().hasAll([
+          'ownerId', 'category', 'title', 'evidenceType', 'priority',
+          'effort', 'impact', 'status', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'category', 'title', 'description', 'evidence',
+          'evidenceType', 'suggestedAction', 'targetUrl', 'priority',
+          'effort', 'impact', 'status', 'createdAt', 'updatedAt'
+        ])
+        && data.ownerId == request.auth.uid
+        && data.category is string && data.category.size() <= 48
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 180
+        && isOptStr(data, 'description', 2000)
+        && isOptStr(data, 'evidence', 2000)
+        && data.evidenceType in ['confirmed_finding', 'ai_suggestion', 'estimate', 'unverified']
+        && isOptStr(data, 'suggestedAction', 1200)
+        && isOptStr(data, 'targetUrl', 240)
+        && data.priority in ['critical', 'high', 'medium', 'low']
+        && data.effort in ['low', 'medium', 'high']
+        && data.impact in ['low', 'medium', 'high']
+        && data.status in ['open', 'pending_approval', 'approved', 'rejected', 'done']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidGrowthApproval(data) {
+      return data.keys().hasAll([
+          'ownerId', 'actionType', 'title', 'contentHash', 'riskLevel',
+          'status', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'actionType', 'title', 'explanation', 'targetUrl',
+          'previewText', 'contentHash', 'evidence', 'riskLevel',
+          'estimatedCostUsd', 'status', 'notes', 'createdAt', 'updatedAt'
+        ])
+        && data.ownerId == request.auth.uid
+        && data.actionType is string && data.actionType.size() <= 64
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 180
+        && isOptStr(data, 'explanation', 2000)
+        && isOptStr(data, 'targetUrl', 240)
+        && isOptStr(data, 'previewText', 12000)
+        && data.contentHash is string && data.contentHash.size() >= 16 && data.contentHash.size() <= 128
+        && isOptStr(data, 'evidence', 2000)
+        && data.riskLevel in ['low', 'medium', 'high']
+        && isOptNum(data, 'estimatedCostUsd')
+        && data.status in ['pending', 'approved', 'rejected', 'changes_requested', 'executed']
+        && isOptStr(data, 'notes', 1500)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidGrowthKeyword(data) {
+      return data.keys().hasAll([
+          'ownerId', 'keyword', 'intent', 'topicCluster', 'source',
+          'opportunityScore', 'status', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'keyword', 'language', 'country', 'intent', 'topicCluster',
+          'volumeLabel', 'competitionLabel', 'source', 'targetUrl',
+          'opportunityScore', 'status', 'createdAt', 'updatedAt'
+        ])
+        && data.ownerId == request.auth.uid
+        && data.keyword is string && data.keyword.size() >= 1 && data.keyword.size() <= 140
+        && isOptStr(data, 'language', 16)
+        && isOptStr(data, 'country', 16)
+        && data.intent in ['informational', 'commercial', 'transactional', 'navigational']
+        && data.topicCluster is string && data.topicCluster.size() <= 80
+        && isOptStr(data, 'volumeLabel', 64)
+        && isOptStr(data, 'competitionLabel', 64)
+        && data.source is string && data.source.size() <= 80
+        && isOptStr(data, 'targetUrl', 240)
+        && data.opportunityScore is int && data.opportunityScore >= 0 && data.opportunityScore <= 100
+        && data.status in ['idea', 'targeting', 'ranked', 'archived']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidGrowthContent(data) {
+      return data.keys().hasAll([
+          'ownerId', 'contentType', 'title', 'status', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'contentType', 'title', 'slug', 'metaTitle', 'metaDescription',
+          'mainKeyword', 'secondaryKeywords', 'searchIntent', 'outline', 'body',
+          'internalLinks', 'imageBrief', 'targetUrl', 'status', 'contentHash',
+          'createdAt', 'updatedAt'
+        ])
+        && data.ownerId == request.auth.uid
+        && data.contentType in [
+          'blog_article', 'landing_page', 'generator_description', 'faq',
+          'social_linkedin', 'social_x', 'social_facebook', 'social_instagram',
+          'social_pinterest', 'outreach_email', 'announcement'
+        ]
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 180
+        && isOptStr(data, 'slug', 160)
+        && isOptStr(data, 'metaTitle', 120)
+        && isOptStr(data, 'metaDescription', 220)
+        && isOptStr(data, 'mainKeyword', 140)
+        && isOptStr(data, 'secondaryKeywords', 400)
+        && isOptStr(data, 'searchIntent', 64)
+        && isOptStr(data, 'outline', 4000)
+        && isOptStr(data, 'body', 20000)
+        && isOptStr(data, 'internalLinks', 1500)
+        && isOptStr(data, 'imageBrief', 1000)
+        && isOptStr(data, 'targetUrl', 240)
+        && data.status in [
+          'idea', 'research', 'outline', 'draft', 'review',
+          'approved', 'scheduled', 'published', 'updated', 'archived'
+        ]
+        && isOptStr(data, 'contentHash', 128)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidGrowthCompetitor(data) {
+      return data.keys().hasAll(['ownerId', 'name', 'websiteUrl', 'isActive', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly([
+          'ownerId', 'name', 'websiteUrl', 'category', 'notes', 'isActive', 'createdAt', 'updatedAt'
+        ])
+        && data.ownerId == request.auth.uid
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 100
+        && data.websiteUrl is string && data.websiteUrl.size() <= 240
+        && isOptStr(data, 'category', 64)
+        && isOptStr(data, 'notes', 2000)
+        && data.isActive is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidGrowthCompetitorObservation(data) {
+      return data.keys().hasAll([
+          'ownerId', 'competitorId', 'observation', 'relevance', 'confidence', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'competitorId', 'sourceUrl', 'category', 'observation',
+          'relevance', 'confidence', 'createdAt'
+        ])
+        && data.ownerId == request.auth.uid
+        && data.competitorId is string && isValidId(data.competitorId)
+        && isOptStr(data, 'sourceUrl', 240)
+        && isOptStr(data, 'category', 64)
+        && data.observation is string && data.observation.size() >= 1 && data.observation.size() <= 2000
+        && data.relevance in ['low', 'medium', 'high']
+        && data.confidence in ['confirmed', 'likely', 'unverified']
+        && data.createdAt is timestamp;
+    }
+
+    function isValidGrowthOutreach(data) {
+      return data.keys().hasAll(['ownerId', 'organization', 'status', 'optedOut', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly([
+          'ownerId', 'organization', 'contactCategory', 'websiteUrl', 'publicContact',
+          'relevanceNote', 'draftMessage', 'status', 'optedOut', 'createdAt', 'updatedAt'
+        ])
+        && data.ownerId == request.auth.uid
+        && data.organization is string && data.organization.size() >= 1 && data.organization.size() <= 140
+        && isOptStr(data, 'contactCategory', 64)
+        && isOptStr(data, 'websiteUrl', 240)
+        && isOptStr(data, 'publicContact', 160)
+        && isOptStr(data, 'relevanceNote', 1200)
+        && isOptStr(data, 'draftMessage', 4000)
+        && data.status in ['identified', 'drafted', 'pending_approval', 'approved', 'sent', 'replied', 'suppressed']
+        && data.optedOut is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidGrowthCampaign(data) {
+      return data.keys().hasAll(['ownerId', 'name', 'objective', 'status', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly([
+          'ownerId', 'name', 'objective', 'targetAudience', 'targetKeywords',
+          'targetPages', 'status', 'startDate', 'endDate', 'resultsNote',
+          'createdAt', 'updatedAt'
+        ])
+        && data.ownerId == request.auth.uid
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 140
+        && data.objective is string && data.objective.size() <= 1200
+        && isOptStr(data, 'targetAudience', 400)
+        && isOptStr(data, 'targetKeywords', 600)
+        && isOptStr(data, 'targetPages', 600)
+        && data.status in ['planned', 'active', 'paused', 'completed']
+        && isOptStr(data, 'startDate', 20)
+        && isOptStr(data, 'endDate', 20)
+        && isOptStr(data, 'resultsNote', 2000)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidGrowthSettings(data) {
+      return data.keys().hasAll([
+          'ownerId', 'aiEnabled', 'dailyTaskLimit', 'monthlyBudgetUsd',
+          'requirePublishApproval', 'requireOutreachApproval',
+          'requireSocialApproval', 'requireProdChangeApproval',
+          'trackingEnabled', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'aiEnabled', 'dailyTaskLimit', 'monthlyBudgetUsd',
+          'defaultLanguage', 'dailyChecks', 'weeklyResearch', 'monthlyReports',
+          'requirePublishApproval', 'requireOutreachApproval',
+          'requireSocialApproval', 'requireProdChangeApproval',
+          'notifyCriticalSeo', 'notifyApprovals', 'notifyBudget',
+          'trackingEnabled', 'updatedAt'
+        ])
+        && data.ownerId == request.auth.uid
+        && data.aiEnabled is bool
+        && data.dailyTaskLimit is int && data.dailyTaskLimit >= 1 && data.dailyTaskLimit <= 500
+        && (data.monthlyBudgetUsd is number || data.monthlyBudgetUsd is int)
+        && data.monthlyBudgetUsd >= 0 && data.monthlyBudgetUsd <= 1000
+        && isOptStr(data, 'defaultLanguage', 16)
+        && (!('dailyChecks' in data) || data.dailyChecks is bool)
+        && (!('weeklyResearch' in data) || data.weeklyResearch is bool)
+        && (!('monthlyReports' in data) || data.monthlyReports is bool)
+        && data.requirePublishApproval is bool
+        && data.requireOutreachApproval is bool
+        && data.requireSocialApproval is bool
+        && data.requireProdChangeApproval is bool
+        && (!('notifyCriticalSeo' in data) || data.notifyCriticalSeo is bool)
+        && (!('notifyApprovals' in data) || data.notifyApprovals is bool)
+        && (!('notifyBudget' in data) || data.notifyBudget is bool)
+        && data.trackingEnabled is bool
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidGrowthActivityLog(data) {
+      return data.keys().hasAll(['ownerId', 'actorType', 'action', 'details', 'createdAt'])
+        && data.keys().hasOnly(['ownerId', 'actorType', 'action', 'details', 'createdAt'])
+        && data.ownerId == request.auth.uid
+        && data.actorType in ['owner', 'agent', 'system']
+        && data.action is string && data.action.size() >= 1 && data.action.size() <= 80
+        && data.details is string && data.details.size() <= 1200
+        && data.createdAt is timestamp;
+    }
+
+    // 4. Collection Rules
+    // Anonymized public telemetry (create-only for visitors; read/list/delete strictly owner)
+    match /traffic_events/{eventId} {
+      allow create: if isValidId(eventId)
+        && isValidTrafficEvent(incoming())
+        && incoming().createdAt == request.time;
+      allow get: if isOwnerAdmin() && isValidId(eventId);
+      allow list: if isOwnerAdmin() && resource.data.createdAt is timestamp;
+      allow update: if false;
+      allow delete: if isOwnerAdmin() && isValidId(eventId);
+    }
+
+    match /growth_tasks/{taskId} {
+      allow get: if isOwnerAdmin() && isValidId(taskId);
+      allow list: if isOwnerAdmin() && resource.data.ownerId == request.auth.uid;
+      allow create: if isOwnerAdmin() && isValidId(taskId)
+        && isValidGrowthTask(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isOwnerAdmin() && isValidId(taskId)
+        && isValidGrowthTask(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'description', 'status', 'priority', 'source', 'outputSummary', 'estimatedCostUsd', 'updatedAt'
+        ]);
+      allow delete: if isOwnerAdmin() && isValidId(taskId);
+    }
+
+    match /growth_recommendations/{recId} {
+      allow get: if isOwnerAdmin() && isValidId(recId);
+      allow list: if isOwnerAdmin() && resource.data.ownerId == request.auth.uid;
+      allow create: if isOwnerAdmin() && isValidId(recId)
+        && isValidGrowthRecommendation(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isOwnerAdmin() && isValidId(recId)
+        && isValidGrowthRecommendation(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'category', 'title', 'description', 'evidence', 'evidenceType',
+          'suggestedAction', 'targetUrl', 'priority', 'effort', 'impact', 'status', 'updatedAt'
+        ]);
+      allow delete: if isOwnerAdmin() && isValidId(recId);
+    }
+
+    match /growth_approvals/{approvalId} {
+      allow get: if isOwnerAdmin() && isValidId(approvalId);
+      allow list: if isOwnerAdmin() && resource.data.ownerId == request.auth.uid;
+      allow create: if isOwnerAdmin() && isValidId(approvalId)
+        && isValidGrowthApproval(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isOwnerAdmin() && isValidId(approvalId)
+        && isValidGrowthApproval(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'explanation', 'targetUrl', 'previewText', 'contentHash',
+          'evidence', 'riskLevel', 'estimatedCostUsd', 'status', 'notes', 'updatedAt'
+        ]);
+      allow delete: if isOwnerAdmin() && isValidId(approvalId);
+    }
+
+    match /growth_keywords/{keywordId} {
+      allow get: if isOwnerAdmin() && isValidId(keywordId);
+      allow list: if isOwnerAdmin() && resource.data.ownerId == request.auth.uid;
+      allow create: if isOwnerAdmin() && isValidId(keywordId)
+        && isValidGrowthKeyword(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isOwnerAdmin() && isValidId(keywordId)
+        && isValidGrowthKeyword(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'keyword', 'language', 'country', 'intent', 'topicCluster',
+          'volumeLabel', 'competitionLabel', 'source', 'targetUrl',
+          'opportunityScore', 'status', 'updatedAt'
+        ]);
+      allow delete: if isOwnerAdmin() && isValidId(keywordId);
+    }
+
+    match /growth_content/{contentId} {
+      allow get: if isOwnerAdmin() && isValidId(contentId);
+      allow list: if isOwnerAdmin() && resource.data.ownerId == request.auth.uid;
+      allow create: if isOwnerAdmin() && isValidId(contentId)
+        && isValidGrowthContent(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isOwnerAdmin() && isValidId(contentId)
+        && isValidGrowthContent(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'contentType', 'title', 'slug', 'metaTitle', 'metaDescription',
+          'mainKeyword', 'secondaryKeywords', 'searchIntent', 'outline', 'body',
+          'internalLinks', 'imageBrief', 'targetUrl', 'status', 'contentHash', 'updatedAt'
+        ]);
+      allow delete: if isOwnerAdmin() && isValidId(contentId);
+    }
+
+    match /growth_competitors/{competitorId} {
+      allow get: if isOwnerAdmin() && isValidId(competitorId);
+      allow list: if isOwnerAdmin() && resource.data.ownerId == request.auth.uid;
+      allow create: if isOwnerAdmin() && isValidId(competitorId)
+        && isValidGrowthCompetitor(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isOwnerAdmin() && isValidId(competitorId)
+        && isValidGrowthCompetitor(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'name', 'websiteUrl', 'category', 'notes', 'isActive', 'updatedAt'
+        ]);
+      allow delete: if isOwnerAdmin() && isValidId(competitorId);
+    }
+
+    match /growth_competitor_observations/{obsId} {
+      allow get: if isOwnerAdmin() && isValidId(obsId);
+      allow list: if isOwnerAdmin() && resource.data.ownerId == request.auth.uid;
+      allow create: if isOwnerAdmin() && isValidId(obsId)
+        && isValidGrowthCompetitorObservation(incoming())
+        && incoming().createdAt == request.time
+        && exists(/databases/$(database)/documents/growth_competitors/$(incoming().competitorId));
+      allow update: if false;
+      allow delete: if isOwnerAdmin() && isValidId(obsId);
+    }
+
+    match /growth_outreach/{outreachId} {
+      allow get: if isOwnerAdmin() && isValidId(outreachId);
+      allow list: if isOwnerAdmin() && resource.data.ownerId == request.auth.uid;
+      allow create: if isOwnerAdmin() && isValidId(outreachId)
+        && isValidGrowthOutreach(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isOwnerAdmin() && isValidId(outreachId)
+        && isValidGrowthOutreach(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'organization', 'contactCategory', 'websiteUrl', 'publicContact',
+          'relevanceNote', 'draftMessage', 'status', 'optedOut', 'updatedAt'
+        ]);
+      allow delete: if isOwnerAdmin() && isValidId(outreachId);
+    }
+
+    match /growth_campaigns/{campaignId} {
+      allow get: if isOwnerAdmin() && isValidId(campaignId);
+      allow list: if isOwnerAdmin() && resource.data.ownerId == request.auth.uid;
+      allow create: if isOwnerAdmin() && isValidId(campaignId)
+        && isValidGrowthCampaign(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isOwnerAdmin() && isValidId(campaignId)
+        && isValidGrowthCampaign(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'name', 'objective', 'targetAudience', 'targetKeywords',
+          'targetPages', 'status', 'startDate', 'endDate', 'resultsNote', 'updatedAt'
+        ]);
+      allow delete: if isOwnerAdmin() && isValidId(campaignId);
+    }
+
+    match /growth_settings/{settingId} {
+      allow get: if isOwnerAdmin() && isValidId(settingId);
+      allow list: if isOwnerAdmin() && resource.data.ownerId == request.auth.uid;
+      allow create: if isOwnerAdmin() && isValidId(settingId)
+        && isValidGrowthSettings(incoming())
+        && incoming().updatedAt == request.time;
+      allow update: if isOwnerAdmin() && isValidId(settingId)
+        && isValidGrowthSettings(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'aiEnabled', 'dailyTaskLimit', 'monthlyBudgetUsd',
+          'defaultLanguage', 'dailyChecks', 'weeklyResearch', 'monthlyReports',
+          'requirePublishApproval', 'requireOutreachApproval',
+          'requireSocialApproval', 'requireProdChangeApproval',
+          'notifyCriticalSeo', 'notifyApprovals', 'notifyBudget',
+          'trackingEnabled', 'updatedAt'
+        ]);
+      allow delete: if false;
+    }
+
+    match /growth_activity_logs/{logId} {
+      allow get: if isOwnerAdmin() && isValidId(logId);
+      allow list: if isOwnerAdmin() && resource.data.ownerId == request.auth.uid;
+      allow create: if isOwnerAdmin() && isValidId(logId)
+        && isValidGrowthActivityLog(incoming())
+        && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isOwnerAdmin() && isValidId(logId);
+    }
+  }
+}

@@ -6,6 +6,8 @@
  * and optionally emits a local DOM event for diagnostics.
  */
 
+import { recordTrafficEvent } from '../lib/trafficTracker';
+
 export type SafeAnalyticsEventName =
   | 'qr_tool_opened'
   | 'qr_downloaded'
@@ -37,6 +39,16 @@ export function trackQrEvent(
     }
   } catch {
     // Ignore third-party analytics errors
+  }
+
+  try {
+    const mapped = eventName === 'qr_tool_opened' ? 'tool_open' : eventName;
+    recordTrafficEvent(mapped, {
+      toolId: params.tool_id,
+      format: params.format,
+    });
+  } catch {
+    // Non-blocking
   }
 
   try {
