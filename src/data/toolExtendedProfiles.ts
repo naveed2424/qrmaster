@@ -1140,9 +1140,9 @@ const TOOL_SPECS_MAP: Record<string, Omit<ToolTechnicalProfile, 'toolId'>> = {
     offlineCapable: false,
     offlineNote: 'Initiates Apple FaceTime Video or Audio call across iPhone, iPad, and Mac.',
     supportedApps: 'Apple FaceTime (iOS, iPadOS, macOS)',
-    seoTitle: 'Apple FaceTime Video & Audio Call QR Code Generator | 2qrcode.com',
+    seoTitle: 'FaceTime Video & Audio Call QR Generator | 2qrcode.com',
     metaDescription:
-      'Create instant Apple FaceTime video or FaceTime Audio call QR codes using an Apple ID email or phone number.',
+      'Create free Apple FaceTime video or audio call QR codes from an Apple ID email or phone number with instant SVG export and zero signup.',
     technicalOverview:
       'Outputs native facetime: or facetime-audio: scheme links designed for concierge iPad kiosks, senior accessibility cards, and Apple ecosystem support desks.',
     extraFaqs: [
@@ -2965,6 +2965,198 @@ const TOOL_SPECS_MAP: Record<string, Omit<ToolTechnicalProfile, 'toolId'>> = {
         question: 'Is SVG download free for conference posters?',
         answer:
           'Yes—vector SVG downloads stay razor-sharp at billboard or backdrop scale with zero login required.',
+      },
+    ],
+  },
+  reddit: {
+    protocolStandard: 'HTTPS Reddit Subreddit / User / Post URI',
+    encodingMode: 'ISO/IEC 18004 8-Bit Byte Mode',
+    recommendedEc: 'Level M (15%) · Level H (30%) with Logo',
+    minPrintSize: '20 × 20 mm (0.8 in) at 300 DPI',
+    offlineCapable: false,
+    offlineNote: 'Generates locally offline; camera opens Reddit app or browser online.',
+    supportedApps: 'Reddit iOS & Android Apps, Mobile Safari, Chrome, All QR Scanners',
+    seoTitle: 'Free Reddit Subreddit & AMA QR Generator | 2qrcode.com',
+    metaDescription:
+      'Create permanent static Reddit QR codes for subreddits (r/), profiles (u/), and AMA threads free with vector SVG export and no signup.',
+    technicalOverview:
+      'Encodes direct Reddit HTTPS destinations without any paid redirect wrapper so offline product manuals, slides, and stickers open straight inside the Reddit app.',
+    extraFaqs: [
+      {
+        question: 'Can I link directly to a Reddit AMA post or comment thread?',
+        answer: 'Yes—paste the full reddit.com/r/.../comments/... URL and the QR encodes it verbatim.',
+      },
+      {
+        question: 'Does this Reddit QR code ever expire?',
+        answer: 'Never. Static ISO/IEC 18004 codes have zero redirect server dependencies and work forever at $0/year.',
+      },
+      {
+        question: 'Can I add our community emblem in the center?',
+        answer: 'Yes—switch Error Correction to Level H (30%) inside QR Customizer Studio and upload a clean square icon.',
+      },
+      {
+        question: 'What print size is recommended on meetup flyers?',
+        answer: 'Print at least 25 × 25 mm for handheld flyers and follow the 10:1 distance rule for stage slides and banners.',
+      },
+    ],
+  },
+  mastodon: {
+    protocolStandard: 'Fediverse / ActivityPub HTTPS Profile URI',
+    encodingMode: 'ISO/IEC 18004 8-Bit Byte Mode',
+    recommendedEc: 'Level M (15%) · Level H (30%) with Logo',
+    minPrintSize: '22 × 22 mm (0.9 in) at 300 DPI',
+    offlineCapable: false,
+    offlineNote: 'Compiles in browser RAM; opens your federated Mastodon server online.',
+    supportedApps: 'Mastodon, Ivory, Tusky, Ice Cubes, All Mobile Browsers',
+    seoTitle: 'Free Mastodon Fediverse QR Generator | 2qrcode.com',
+    metaDescription:
+      'Build permanent Mastodon profile QR codes for any server (@user@instance) free in your browser with vector SVG/PNG export and no signup.',
+    technicalOverview:
+      'Formats @username@instance.tld handles or custom university/self-hosted URLs into permanent static QR squares with zero tracking hops.',
+    extraFaqs: [
+      {
+        question: 'Does it work with custom self-hosted Mastodon servers?',
+        answer: 'Yes—enter @you@yourdomain.org or paste the full profile URL and it routes directly to your exact server.',
+      },
+      {
+        question: 'Are Mastodon QR codes safe for conference slides?',
+        answer: 'Yes—use vector SVG so edges stay sharp on large projection screens and keep a 4-module white Quiet Zone.',
+      },
+      {
+        question: 'Does 2qrcode.com track scans on my Mastodon QR?',
+        answer: 'No. Zero redirects, zero accounts, and zero analytics trackers are wrapped around your profile link.',
+      },
+      {
+        question: 'What error correction level should I use with a logo?',
+        answer: 'Always select Level H (30%) before placing an icon over the center of your QR code.',
+      },
+    ],
+  },
+  medium: {
+    protocolStandard: 'HTTPS Medium Handle / Custom Domain URI',
+    encodingMode: 'ISO/IEC 18004 8-Bit Byte Mode',
+    recommendedEc: 'Level M (15%) · Level H (30%) with Logo',
+    minPrintSize: '20 × 20 mm (0.8 in) at 300 DPI',
+    offlineCapable: false,
+    offlineNote: 'Generates locally offline; opens your Medium story or profile online.',
+    supportedApps: 'Medium App (iOS & Android), Mobile Safari, Chrome, All Scanners',
+    seoTitle: 'Free Medium Article & Profile QR Maker | 2qrcode.com',
+    metaDescription:
+      'Turn Medium @handles, publications, and flagship essays into permanent free QR codes with vector SVG/PNG downloads and zero signup.',
+    technicalOverview:
+      'Writes direct Medium profile or custom-domain publication links into clean ISO/IEC 18004 modules ideal for book sleeves, decks, and workshop handouts.',
+    extraFaqs: [
+      {
+        question: 'Can I encode a single Medium story link instead of my profile?',
+        answer: 'Yes—paste the complete https://medium.com/... article URL directly into the input box.',
+      },
+      {
+        question: 'Are custom-domain Medium publications supported?',
+        answer: 'Yes—paste your custom https://blog.yourdomain.com URL and it encodes untouched.',
+      },
+      {
+        question: 'Why export SVG instead of low-res PNG for books?',
+        answer: 'Vector SVG scales cleanly for offset printing with zero fuzzy edges around small QR dots.',
+      },
+      {
+        question: 'Is there a scan limit or subscription fee?',
+        answer: 'Never. Static codes stay scannable permanently with unlimited scans at $0/year.',
+      },
+    ],
+  },
+  substack: {
+    protocolStandard: 'HTTPS Substack Publication /subscribe URI',
+    encodingMode: 'ISO/IEC 18004 8-Bit Byte Mode',
+    recommendedEc: 'Level M (15%) · Level H (30%) with Logo',
+    minPrintSize: '22 × 22 mm (0.9 in) at 300 DPI',
+    offlineCapable: false,
+    offlineNote: 'Compiles offline; sends mobile readers straight to your subscribe page.',
+    supportedApps: 'Substack App, iOS Safari, Android Chrome, All Standard QR Scanners',
+    seoTitle: 'Free Substack Newsletter QR Generator | 2qrcode.com',
+    metaDescription:
+      'Create permanent Substack QR codes linking straight to /subscribe for books, talks, and flyers—free forever with SVG and PNG downloads.',
+    technicalOverview:
+      'Supports both name.substack.com subdomains and custom newsletter domains, with a one-click toggle to open /subscribe directly to lift email conversion.',
+    extraFaqs: [
+      {
+        question: 'Should I turn on the direct /subscribe toggle?',
+        answer: 'Yes for live talks and bookmarks—it removes homepage scrolling so visitors enter their email immediately.',
+      },
+      {
+        question: 'Does it work with custom Substack domains?',
+        answer: 'Yes—paste your full https://news.yourdomain.com URL and it preserves your domain cleanly.',
+      },
+      {
+        question: 'What size works on a keynote closing slide?',
+        answer: 'Display the QR at roughly 30% of slide height inside a solid white padded box for back-row scanning.',
+      },
+      {
+        question: 'Do printed Substack QR codes expire?',
+        answer: 'No. Static QR matrices work forever with zero monthly fees or redirect outages.',
+      },
+    ],
+  },
+  line: {
+    protocolStandard: 'LINE Official Account (line.me / lin.ee) URI',
+    encodingMode: 'ISO/IEC 18004 8-Bit Byte Mode',
+    recommendedEc: 'Level Q (25%) or Level H (30%)',
+    minPrintSize: '25 × 25 mm (1.0 in) on Counter Plaques',
+    offlineCapable: false,
+    offlineNote: 'Compiles locally offline; opens LINE add-friend prompt online.',
+    supportedApps: 'LINE App (iOS & Android), Native Phone Cameras across APAC',
+    seoTitle: 'Free LINE Official Account QR Generator | 2qrcode.com',
+    metaDescription:
+      'Build crisp vector LINE add-friend and Official Account QR codes (@id or lin.ee) for counters, receipts, and packaging with free SVG export.',
+    technicalOverview:
+      'Converts LINE Official Account handles or lin.ee invite URLs into razor-sharp ISO/IEC 18004 vectors with guaranteed luminance contrast for retail plaques.',
+    extraFaqs: [
+      {
+        question: 'Can I paste a short lin.ee link instead of an @ID?',
+        answer: 'Yes—paste any official https://lin.ee/... or https://line.me/... link directly into the field.',
+      },
+      {
+        question: 'What green color scans reliably on indoor counters?',
+        answer: 'Use deep green (#007834) or charcoal (#111111) over pure white (#FFFFFF) for strong 4:1+ contrast.',
+      },
+      {
+        question: 'Can I print multiple branch LINE QRs at once?',
+        answer: 'Yes—upload a CSV of branch invite links inside our Batch CSV-to-ZIP studio to export all files offline.',
+      },
+      {
+        question: 'Why use vector SVG instead of LINE app screenshots?',
+        answer: 'Vector SVG stays razor-sharp on glossy acrylic stands and large window decals with zero pixel blur.',
+      },
+    ],
+  },
+  signal: {
+    protocolStandard: 'Signal Direct (signal.me) & Group Invite URI',
+    encodingMode: 'ISO/IEC 18004 8-Bit Byte Mode',
+    recommendedEc: 'Level Q (25%) · Level H (30%) with Logo',
+    minPrintSize: '22 × 22 mm (0.9 in) at 300 DPI',
+    offlineCapable: true,
+    offlineNote: '100% browser-local compilation in RAM—works with Wi-Fi disconnected.',
+    supportedApps: 'Signal App (iOS, Android, Desktop), Native Camera Scanners',
+    seoTitle: 'Free Signal Chat & Group QR Generator | 2qrcode.com',
+    metaDescription:
+      'Create private Signal chat (signal.me) and group invite QR codes locally in your browser with zero uploads, zero logs, and free SVG export.',
+    technicalOverview:
+      'Compiles sensitive Signal phone numbers or group links purely inside client-side memory so journalists, teams, and privacy-first groups never leak invites to cloud servers.',
+    extraFaqs: [
+      {
+        question: 'Can I use this Signal QR tool with internet turned off?',
+        answer: 'Yes—once loaded, turn on airplane mode and generate/download your SVG or PNG completely offline.',
+      },
+      {
+        question: 'Are Signal group invite URLs supported?',
+        answer: 'Yes—paste the complete https://signal.group/... URL directly into the input field.',
+      },
+      {
+        question: 'Are my phone number or invite links ever logged?',
+        answer: 'No. Static QR generation runs entirely inside your browser with zero server uploads or tracking.',
+      },
+      {
+        question: 'Why avoid dynamic QR shorteners for Signal?',
+        answer: 'Dynamic shorteners log IP addresses, timestamps, and user agents—and break if the vendor shuts down.',
       },
     ],
   },

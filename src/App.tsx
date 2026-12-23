@@ -16,6 +16,7 @@ import { QRCustomization, SupportedLanguage, QRGeneratorTool } from './types/qr'
 import { GlobalDomTranslator, translateDocumentMeta } from './utils/pageTranslator';
 import { parseToolShareConfig } from './utils/sharePermalink';
 import { recordTrafficEvent } from './lib/trafficTracker';
+import { optimizeSeoTitle, optimizeMetaDescription } from './utils/seoMeta';
 
 const VALID_VIEWS = new Set([
   'directory',
@@ -444,18 +445,20 @@ export default function App() {
     let cancelled = false;
 
     const applyDocumentMeta = (title: string, description: string, canonical: string) => {
-      document.title = title;
+      const cleanTitle = optimizeSeoTitle(title, 60);
+      const cleanDesc = optimizeMetaDescription(description);
+      document.title = cleanTitle;
 
       const descEl = document.querySelector('meta[name="description"]');
-      if (descEl) descEl.setAttribute('content', description);
+      if (descEl) descEl.setAttribute('content', cleanDesc);
 
-      void translateDocumentMeta(title, description, currentLang);
+      void translateDocumentMeta(cleanTitle, cleanDesc, currentLang);
 
       const ogTitle = document.querySelector('meta[property="og:title"]');
-      if (ogTitle) ogTitle.setAttribute('content', title);
+      if (ogTitle) ogTitle.setAttribute('content', cleanTitle);
 
       const ogDesc = document.querySelector('meta[property="og:description"]');
-      if (ogDesc) ogDesc.setAttribute('content', description);
+      if (ogDesc) ogDesc.setAttribute('content', cleanDesc);
 
       const ogUrl = document.querySelector('meta[property="og:url"]');
       if (ogUrl) ogUrl.setAttribute('content', canonical);

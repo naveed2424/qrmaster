@@ -304,7 +304,7 @@ Stop squinting at tiny Sharpie handwriting along hot server rails during midnigh
     id: 'post-96',
     slug: 'docker-container-registry-qr-code-generator-workshops-devops',
     title: 'Docker & Container Image Registry QR Code Generator: Workshops, Laptops & Homelabs (2026)',
-    seoTitle: 'Docker & Container Image Registry QR Code Generator (DevOps & Workshop SVG) | 2qrcode.com',
+    seoTitle: 'Docker Registry QR Guide for Workshops | 2qrcode.com',
     metaDescription: 'Link DevOps workshop handouts, conference closing slides, and homelab server stickers straight to Docker Hub or GHCR container packages cleanly. Free SVG.',
     primaryKeyword: 'docker and container image registry qr code generator',
     secondaryKeywords: [

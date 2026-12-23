@@ -115,7 +115,7 @@ Every vinyl jacket, café espresso table, and merch stand holds untapped streami
     id: 'post-57',
     slug: 'discord-server-invite-qr-code-generator-esports-creators-hackathons',
     title: 'Discord Server Invite QR Code Generator: Esports Events, Creator Streams & Developer Communities (2026)',
-    seoTitle: 'Discord Server Invite QR Code Generator (Permanent Invite SVG) | 2qrcode.com',
+    seoTitle: 'Discord Invite QR Guide for Events | 2qrcode.com',
     metaDescription: 'Generate permanent Discord Server Invite QR codes for gaming tournament booths, Twitch stream overlays, campus club posters, and hackathon badges. Zero expiry.',
     primaryKeyword: 'discord server invite qr code generator',
     secondaryKeywords: [

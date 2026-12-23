@@ -312,7 +312,7 @@ Quit losing peak keynote applause and boardroom curiosity to messy URLs and forg
     id: 'post-74',
     slug: 'google-meet-direct-join-qr-code-generator-huddle-rooms-campus',
     title: 'Google Meet Direct Join QR Code Generator: Huddle Rooms, Hybrid Classrooms & Instant Team Syncs (2026)',
-    seoTitle: 'Google Meet Direct Join QR Code Generator (Workspace SVG) | 2qrcode.com',
+    seoTitle: 'Google Meet QR Guide for Huddle Rooms | 2qrcode.com',
     metaDescription: 'Eliminate painful 10-letter meet.google.com/xxx-yyyy-zzz code spelling in office huddle rooms and hybrid university seminars. Generate clean static Google Meet QR tents.',
     primaryKeyword: 'google meet direct join qr code generator',
     secondaryKeywords: [

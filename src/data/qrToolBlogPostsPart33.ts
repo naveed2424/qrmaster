@@ -38,7 +38,7 @@ export const QR_TOOL_BLOG_POSTS_PART33: BlogPost[] = [
     relatedToolIds: ['url', 'customizer', 'batch', 'scanner'],
     keyTakeaways: [
       'Paid dynamic platforms commonly charge $180 to $468 per year and deactivate printed shortlinks if billing stops.',
-      '2qrcode.com keeps all 82 static QR generators, logo customization, Batch CSV-to-ZIP, and SVG/PNG exports free at $0/year forever.',
+      '2qrcode.com keeps all 88 static QR generators, logo customization, Batch CSV-to-ZIP, and SVG/PNG exports free at $0/year forever.',
       'In 2qrcode.com\'s ISO/IEC 18004 Test Suite (n = 500 scans), static codes compile in under 12 ms with 99.4% first-frame focus lock at 20 mm Level H.',
       'Use static codes paired with your own stable domain URL (/menu, /promo) to update page content freely without paying middleman fees.',
     ],

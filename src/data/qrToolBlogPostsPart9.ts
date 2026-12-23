@@ -406,7 +406,7 @@ Stop losing high-intent local buyers the moment they step past your checkout doo
     id: 'post-55',
     slug: 'one-tap-phone-call-tel-qr-code-generator-emergency-service-clinics',
     title: 'One-Tap Phone Call (tel:) QR Code Generator: Zero-Error Emergency Dispatch, Fleet Vans & Clinic Reception (2026)',
-    seoTitle: 'One-Tap Phone Call (tel:) QR Code Generator for Fleet Vans & Clinics | 2qrcode.com',
+    seoTitle: 'Phone Call QR Guide: Fleets & Clinics | 2qrcode.com',
     metaDescription: 'Create instant tel: Phone Call QR codes that eliminate misdialed digits on HVAC fleet vans, tow trucks, dental reception stands, and hotel night desks. Free SVG.',
     primaryKeyword: 'one tap phone call tel qr code generator',
     secondaryKeywords: [

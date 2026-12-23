@@ -27,6 +27,7 @@ import { QR_GENERATORS } from '../data/generators';
 import { SISTER_SITES } from '../data/sisterSites';
 import { LEGACY_POST_SLUG_MAP, resolveCanonicalPostSlug } from '../data/postSlugMap';
 import { translateDocumentMeta } from '../utils/pageTranslator';
+import { optimizeSeoTitle, optimizeMetaDescription } from '../utils/seoMeta';
 import AdSenseUnit from './AdSenseUnit';
 import SubscribeAIInsightsCTA from './SubscribeAIInsightsCTA';
 import fallbackPortrait from '../assets/images/founder_portrait_polished_1794521132031.jpg';
@@ -193,8 +194,8 @@ export default function BlogSection({
     if (selectedPost) {
       const slugOrId = selectedPost.slug || selectedPost.id;
       const canonicalUrl = `https://2qrcode.com/?view=blog&post=${slugOrId}`;
-      const pageTitle = selectedPost.seoTitle || `${selectedPost.title} | 2qrcode.com`;
-      const metaDesc = selectedPost.metaDescription || selectedPost.excerpt;
+      const pageTitle = optimizeSeoTitle(selectedPost.seoTitle || `${selectedPost.title} | 2qrcode.com`, 60);
+      const metaDesc = optimizeMetaDescription(selectedPost.metaDescription || selectedPost.excerpt);
       const imageAbs = selectedPost.featuredImage
         ? `https://2qrcode.com${selectedPost.featuredImage}`
         : `https://2qrcode.com${FOUNDER_PORTRAIT}`;
@@ -235,7 +236,7 @@ export default function BlogSection({
           description: metaDesc,
           image: [imageAbs],
           datePublished: isoDate,
-          dateModified: '2026-12-19',
+          dateModified: '2026-12-23',
           wordCount: articleWordCount,
           keywords: keywordsList,
           articleSection: selectedPost.category,

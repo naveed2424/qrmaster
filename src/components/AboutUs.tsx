@@ -1,8 +1,9 @@
 import { useEffect } from 'react';
 import { Shield, Heart, Zap, Globe, Cpu, CheckCircle, Code2, Server, Search, Lock, Printer, Mail, Calendar, ExternalLink } from 'lucide-react';
 import fallbackPortrait from '../assets/images/founder_portrait_polished_1794521132031.jpg';
+import founderPortraitTeacup from '../assets/images/founder_portrait_teacup_1798065583968.jpg';
 
-const FOUNDER_PORTRAIT = '/assets/aistudio/Portrait_professionnel_au_bureau_parisien_2e8850fa.png';
+const FOUNDER_PORTRAIT = founderPortraitTeacup;
 
 export default function AboutUs() {
   useEffect(() => {
@@ -20,14 +21,14 @@ export default function AboutUs() {
           email: 'mailto:contact@2qrcode.com',
           url: 'https://2qrcode.com/?view=about',
           sameAs: ['https://naviseo.org/', 'https://fixpdf.org/'],
-          image: `https://2qrcode.com${FOUNDER_PORTRAIT}`,
+          image: FOUNDER_PORTRAIT.startsWith('http') ? FOUNDER_PORTRAIT : `https://2qrcode.com${FOUNDER_PORTRAIT.startsWith('/') ? '' : '/'}${FOUNDER_PORTRAIT}`,
           knowsAbout: ['ISO/IEC 18004:2024', 'HTML5 Canvas', 'TypeScript', 'Java', 'Technical SEO', 'Cloud Security'],
         },
       },
       {
         '@type': ['Article', 'TechArticle'],
         mainEntityOfPage: { '@type': 'WebPage', '@id': 'https://2qrcode.com/?view=about' },
-        headline: 'Why 2qrcode.com Builds 82 Client-Side ISO/IEC 18004:2024 QR Tools Free Forever',
+        headline: 'Why 2qrcode.com Builds 88 Client-Side ISO/IEC 18004:2024 QR Tools Free Forever',
         description: 'Architectural overview, first-party performance benchmarks, and developer CV of Naveed Afzal, creator of 2qrcode.com.',
         datePublished: '2025-10-01',
         dateModified: '2026-12-20',
@@ -55,7 +56,7 @@ export default function AboutUs() {
             name: 'Who built 2qrcode.com and why is it 100% free forever?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: '2qrcode.com was built by software and cloud security engineer Naveed Afzal to eliminate QR subscription traps. Because all 82 static QR generators compile matrices directly inside your browser in under 12 ms with zero redirect servers, there are no per-scan database costs.',
+              text: '2qrcode.com was built by software and cloud security engineer Naveed Afzal to eliminate QR subscription traps. Because all 88 static QR generators compile matrices directly inside your browser in under 12 ms with zero redirect servers, there are no per-scan database costs.',
             },
           },
           {
@@ -123,7 +124,7 @@ export default function AboutUs() {
           </div>
 
           <h2>Executive Profile</h2>
-          <p style="font-size:13px;">Senior Software &amp; Cloud Security Architect specializing in HTML5, JavaScript/TypeScript, Java enterprise systems, Technical SEO, and zero-trust cloud infrastructure. Creator of <strong>2qrcode.com</strong>, a privacy-first suite of 82 static QR utilities and CSV batch generation pipelines.</p>
+          <p style="font-size:13px;">Senior Software &amp; Cloud Security Architect specializing in HTML5, JavaScript/TypeScript, Java enterprise systems, Technical SEO, and zero-trust cloud infrastructure. Creator of <strong>2qrcode.com</strong>, a privacy-first suite of 88 static QR utilities and CSV batch generation pipelines.</p>
 
           <h2>Core Technical Expertise</h2>
           <div class="skills">
@@ -135,7 +136,7 @@ export default function AboutUs() {
 
           <h2>Selected Engineering Experience</h2>
           <ul>
-            <li><strong>Founder &amp; Lead Systems Architect — 2qrcode.com (2025–Present):</strong> Engineered 82 client-side ISO/IEC 18004 QR generators and an in-browser Batch CSV-to-ZIP compiler with Canvas 2D, Reed-Solomon Error Correction, and full multilingual localization.</li>
+            <li><strong>Founder &amp; Lead Systems Architect — 2qrcode.com (2025–Present):</strong> Engineered 88 client-side ISO/IEC 18004 QR generators and an in-browser Batch CSV-to-ZIP compiler with Canvas 2D, Reed-Solomon Error Correction, and full multilingual localization.</li>
             <li><strong>Full-Stack Java &amp; JavaScript Engineer:</strong> Designed scalable web platforms combining enterprise Java backend services with high-speed HTML5/JavaScript interfaces, automated batch tooling, and strict security validation.</li>
             <li><strong>Technical SEO &amp; Cloud Security Specialist:</strong> Audited and hardened cloud web deployments, implemented CSP/HTTPS defenses, structured semantic JSON-LD graphs, and built compliant digital publishing architectures.</li>
           </ul>
@@ -193,7 +194,7 @@ export default function AboutUs() {
           2qrcode.com was built to eliminate the &ldquo;subscription expiration trap&rdquo; that ruins small business menus and event flyers—combining pure client-side privacy, zero logins, and enterprise engineering.
         </p>
         <div className="text-left p-4 rounded-2xl bg-[#FFFDF9]/95 border border-[#DFC7A0] text-xs sm:text-sm text-stone-800 leading-relaxed shadow-xs">
-          <strong>Direct Answer:</strong> Founded by senior systems engineer <strong>Naveed Afzal</strong>, 2qrcode.com provides 82 ISO/IEC 18004:2024 static QR generators and a CSV batch ZIP studio that compile directly in your browser in under 12 ms at $0/month forever with zero redirect servers.
+          <strong>Direct Answer:</strong> Founded by senior systems engineer <strong>Naveed Afzal</strong>, 2qrcode.com provides 88 ISO/IEC 18004:2024 static QR generators and a CSV batch ZIP studio that compile directly in your browser in under 12 ms at $0/month forever with zero redirect servers.
         </div>
         <div className="flex flex-wrap items-center justify-center gap-3 text-xs text-stone-700">
           <span className="font-semibold text-emerald-900">Verified by Naveed Afzal</span>
@@ -207,19 +208,19 @@ export default function AboutUs() {
 
       {/* Creator Profile & Polished Portrait */}
       <div className="p-8 sm:p-10 bg-[#FFFDF9]/98 md:bg-[#FFFDF9]/92 md:backdrop-blur-md border border-[#DFC7A0] rounded-3xl shadow-[0_12px_36px_-12px_rgba(120,82,25,0.14)] grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-        <div className="md:col-span-4 flex flex-col items-center md:items-start text-center md:text-left space-y-4">
-          <div className="w-36 h-36 rounded-2xl p-[2px] bg-gradient-to-br from-amber-500 via-yellow-500 to-amber-700 shadow-[0_10px_28px_rgba(180,120,18,0.22)] overflow-hidden">
+        <div className="md:col-span-5 flex flex-col items-center md:items-start text-center md:text-left space-y-4">
+          <div className="w-full max-w-[360px] aspect-video rounded-2xl p-[2px] bg-gradient-to-br from-amber-500 via-yellow-500 to-amber-700 shadow-[0_10px_28px_rgba(180,120,18,0.22)] overflow-hidden">
             <img
               src={FOUNDER_PORTRAIT}
               onError={(e) => {
                 (e.currentTarget as HTMLImageElement).src = fallbackPortrait;
               }}
-              alt="Naveed Afzal — Creator & Lead Systems Architect of 2qrcode.com"
-              width={144}
-              height={144}
+              alt="Naveed Afzal at his desk with a ladybug ceramic tea cup — Creator & Lead Systems Architect of 2qrcode.com"
+              width={640}
+              height={360}
               decoding="async"
               referrerPolicy="no-referrer"
-              className="w-full h-full object-cover object-top rounded-[14px] bg-[#FBF2E3]"
+              className="w-full h-full object-cover object-center rounded-[14px] bg-[#FBF2E3]"
             />
           </div>
           <div className="space-y-1">
@@ -239,7 +240,7 @@ export default function AboutUs() {
           </div>
         </div>
 
-        <div className="md:col-span-8 space-y-4 text-sm text-stone-700 leading-relaxed border-t md:border-t-0 md:border-l border-[#E6D0AC] pt-6 md:pt-0 md:pl-8">
+        <div className="md:col-span-7 space-y-4 text-sm text-stone-700 leading-relaxed border-t md:border-t-0 md:border-l border-[#E6D0AC] pt-6 md:pt-0 md:pl-8">
           <h2 className="text-lg font-extrabold text-stone-900">
             <span className="text-gold-gradient">Why did Naveed Afzal build 2qrcode.com as a free static QR suite?</span>
           </h2>
@@ -250,7 +251,7 @@ export default function AboutUs() {
             Hello! I am <strong className="text-amber-900">Naveed Afzal</strong>, a software engineer and cloud security specialist with deep hands-on experience across <strong className="text-stone-900">HTML5, JavaScript, Java, Technical SEO, and Cloud Security</strong>. Like thousands of business owners and developers, I grew frustrated watching &ldquo;free&rdquo; QR platforms silently hijack printed menus and brochures behind $30/month paywalls after 14 days.
           </p>
           <p>
-            I engineered <strong className="text-amber-900">2qrcode.com</strong> as a permanent, transparent alternative: a suite of 82 specialized QR code generators plus an in-browser Batch CSV generator designed to stay 100% free forever with zero account logins and zero expiring links.
+            I engineered <strong className="text-amber-900">2qrcode.com</strong> as a permanent, transparent alternative: a suite of 88 specialized QR code generators plus an in-browser Batch CSV generator designed to stay 100% free forever with zero account logins and zero expiring links.
           </p>
           <p>
             Every QR matrix, SVG vector, and CSV batch ZIP file is compiled directly inside your browser using optimized HTML5 Canvas and client-side JavaScript—ensuring your Wi-Fi passwords, vCards, 2FA secrets, and business data never touch an external database.
@@ -308,7 +309,7 @@ export default function AboutUs() {
                   <span className="font-mono font-bold text-amber-800 shrink-0">2025 – Present</span>
                 </div>
                 <p className="text-stone-700 leading-relaxed">
-                  Architected a zero-server client-side QR platform featuring 82 specialized formats, Batch CSV-to-ZIP generation, 300 DPI print sizing math, 16-language localization, and full AdSense/E-E-A-T compliance.
+                  Architected a zero-server client-side QR platform featuring 88 specialized formats, Batch CSV-to-ZIP generation, 300 DPI print sizing math, 16-language localization, and full AdSense/E-E-A-T compliance.
                 </p>
               </div>
 
@@ -433,7 +434,7 @@ export default function AboutUs() {
               </tr>
               <tr>
                 <td className="py-2.5 px-3 font-bold text-stone-900">Lifetime Cost</td>
-                <td className="py-2.5 px-3 font-semibold text-emerald-900">$0/month forever · 82 tools</td>
+                <td className="py-2.5 px-3 font-semibold text-emerald-900">$0/month forever · 88 tools</td>
                 <td className="py-2.5 px-3">$15–$49/month ongoing</td>
               </tr>
             </tbody>

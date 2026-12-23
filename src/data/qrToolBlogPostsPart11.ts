@@ -16,7 +16,7 @@ export const QR_TOOL_BLOG_POSTS_PART11: BlogPost[] = [
     id: 'post-61',
     slug: 'feedback-survey-form-qr-code-generator-hotels-clinics-cafes',
     title: 'Feedback & Survey Form QR Code Generator: Google Forms, Typeform & Real-Time Guest Sentiment (2026)',
-    seoTitle: 'Feedback & Survey Form QR Code Generator (Google Forms & Typeform SVG) | 2qrcode.com',
+    seoTitle: 'Feedback Form QR Guide for Hotels | 2qrcode.com',
     metaDescription: 'Turn hotel nightstands, clinic checkout desks, and restaurant table tents into real-time feedback pipelines using permanent Google Forms and Typeform QR codes.',
     primaryKeyword: 'feedback and survey form qr code generator',
     secondaryKeywords: [

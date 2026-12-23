@@ -45,6 +45,15 @@ Allow: /
 User-agent: DuckAssistBot
 Allow: /
 
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
 # Social Previews
 User-agent: Twitterbot
 Allow: /

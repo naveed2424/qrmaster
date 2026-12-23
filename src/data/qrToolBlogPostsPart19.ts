@@ -386,7 +386,7 @@ Delight regional travelers and parcel recipients with one-scan direct Viber chat
     id: 'post-102',
     slug: 'mecard-compact-contact-qr-code-generator-tiny-badges-stamps',
     title: 'MeCard Compact Contact QR Code Generator: Tiny Badges, Stamps & Fast Scans (2026)',
-    seoTitle: 'MeCard Compact Contact QR Code Generator (Minimalist Low-Density SVG) | 2qrcode.com',
+    seoTitle: 'MeCard QR Guide for Tiny Badges & Stamps | 2qrcode.com',
     metaDescription: 'Create ultra-sparse, fast-scanning MeCard QR codes tailored for mini calling cards, rubber stamps, laser-etched metal cards, and expo badges. Free static SVG.',
     primaryKeyword: 'mecard compact contact qr code generator',
     secondaryKeywords: [

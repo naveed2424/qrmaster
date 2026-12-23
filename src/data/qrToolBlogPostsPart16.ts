@@ -109,7 +109,7 @@ Give readers, gallery patrons, and park explorers an unforgettable personal soun
     id: 'post-87',
     slug: 'plain-text-offline-note-qr-code-generator-machinery-archives',
     title: 'Plain Text & Offline Note QR Code Generator: Factory Control Panels, Safes & Archives (2026)',
-    seoTitle: 'Plain Text & Offline Note QR Code Generator (Air-Gapped Serial & Archive SVG) | 2qrcode.com',
+    seoTitle: 'Offline Text QR Guide for Panels & Safes | 2qrcode.com',
     metaDescription: 'Embed zero-internet emergency shutdown steps, calibration specs, safe recovery instructions, and asset serial records directly inside physical QR dots. Free static SVG.',
     primaryKeyword: 'plain text and offline note qr code generator',
     secondaryKeywords: [

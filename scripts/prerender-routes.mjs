@@ -179,10 +179,14 @@ function buildShellHtml(mainContentHtml, { totalTools, totalGuides, lastUpdatedH
       </div>`;
 }
 
-function injectRouteIntoTemplate(templateHtml, route) {
+function injectRouteIntoTemplate(templateHtml, route, optimizers) {
   let html = templateHtml;
-  const safeTitle = escapeHtml(route.title);
-  const safeDesc = escapeHtml(route.description);
+  const rawTitle = route.title;
+  const rawDesc = route.description;
+  const finalTitle = optimizers ? optimizers.optimizeSeoTitle(rawTitle, 60) : rawTitle;
+  const finalDesc = optimizers ? optimizers.optimizeMetaDescription(rawDesc) : rawDesc;
+  const safeTitle = escapeHtml(finalTitle);
+  const safeDesc = escapeHtml(finalDesc);
   const safeCanonical = escapeHtml(route.canonical);
   const safeOgImage = escapeHtml(route.ogImage || 'https://2qrcode.com/images/blog/post25-hero.svg');
   const safeOgType = escapeHtml(route.ogType || 'website');
@@ -296,6 +300,7 @@ async function main() {
         export { BLOG_POSTS } from './src/data/blogPosts.ts';
         export { SISTER_SITES } from './src/data/sisterSites.ts';
         export { POST_ID_TO_SLUG, LEGACY_POST_SLUG_MAP } from './src/data/postSlugMap.ts';
+        export { optimizeSeoTitle, optimizeMetaDescription } from './src/utils/seoMeta.ts';
         export {
           SITE_URL,
           BRAND_NAME,
@@ -330,6 +335,8 @@ async function main() {
       SISTER_SITES,
       POST_ID_TO_SLUG,
       LEGACY_POST_SLUG_MAP,
+      optimizeSeoTitle,
+      optimizeMetaDescription,
       SITE_URL,
       FOUNDER_NAME,
       FOUNDER_PORTRAIT,
@@ -340,6 +347,7 @@ async function main() {
       TOTAL_GUIDES_COUNT,
       VIEW_SEO_META,
     } = dataMod;
+    const seoOptimizers = { optimizeSeoTitle, optimizeMetaDescription };
 
     const templateHtml = fs.readFileSync(distIndexPath, 'utf-8');
 
@@ -497,6 +505,8 @@ async function main() {
         <section class="space-y-2">
           <h2>Your Questions &amp; Data Inquiries</h2>
           <p class="text-sm text-stone-700 leading-relaxed">Because 2qrcode.com stores no user QR payloads on remote servers, there is no server-side profile to request or delete. Local interface preferences (language, tone, bookmarks) stay inside your browser storage and can be cleared anytime in browser settings. Contact <a href="mailto:${escapeHtml(CONTACT_EMAIL)}">${escapeHtml(CONTACT_EMAIL)}</a> or visit <a href="/?view=contact">Contact Support</a> for any privacy questions.</p>
+          <h3>Does 2qrcode.com log Wi-Fi passwords, vCards, or 2FA secrets?</h3>
+          <p class="text-sm text-stone-700 leading-relaxed">No. All QR generation executes inside local browser RAM using client-side JavaScript and HTML5 Canvas/SVG. You can load sensitive tools such as Wi-Fi, 2FA TOTP, WireGuard, or Signal and turn off your internet connection before entering values.</p>
         </section>
       </article>`,
       cookies: () => `<article class="bg-[#FFFDF9]/95 border border-[#DFC7A0] rounded-3xl p-8 space-y-6">
@@ -514,6 +524,8 @@ async function main() {
         <section class="space-y-2">
           <h2>Managing Preferences &amp; Further Documentation</h2>
           <p class="text-sm text-stone-700 leading-relaxed">Read our complete <a href="/?view=privacy">Privacy Policy</a>, check our <a href="/?view=terms">Terms of Service</a>, or write to <a href="mailto:${escapeHtml(CONTACT_EMAIL)}">${escapeHtml(CONTACT_EMAIL)}</a> with any questions about cookie usage or GDPR compliance.</p>
+          <h3>How do I clear local storage preferences?</h3>
+          <p class="text-sm text-stone-700 leading-relaxed">Open your browser site settings for 2qrcode.com and clear cookies and local storage anytime. Clearing storage removes only your language choice, visual theme, and optional local favorites—it never affects printed QR codes, which remain permanently scannable.</p>
         </section>
       </article>`,
       terms: () => `<article class="bg-[#FFFDF9]/95 border border-[#DFC7A0] rounded-3xl p-8 space-y-6">
@@ -532,6 +544,8 @@ async function main() {
         <section class="space-y-2">
           <h2>No Warranty &amp; Contact Information</h2>
           <p class="text-sm text-stone-700 leading-relaxed">Tools and engineering documentation are provided as-is without implied warranties for third-party destination uptime or print substrate durability. Review our <a href="/?view=privacy">Privacy Policy</a>, <a href="/?view=cookies">Cookie Policy</a>, or reach <a href="mailto:${escapeHtml(CONTACT_EMAIL)}">${escapeHtml(CONTACT_EMAIL)}</a> for legal and licensing questions.</p>
+          <h3>Are commercial packaging and client resale runs allowed?</h3>
+          <p class="text-sm text-stone-700 leading-relaxed">Yes. Designers, print shops, agencies, and product brands may embed exported SVG, PNG, and JPG QR codes on retail boxes, billboards, menus, and client deliverables with zero royalties, zero watermarks, and zero attribution required.</p>
         </section>
       </article>`,
       contact: () => `<article class="bg-[#FFFDF9]/95 border border-[#DFC7A0] rounded-3xl p-8 space-y-6">
@@ -572,6 +586,12 @@ async function main() {
         <section class="space-y-2">
           <h2>Screen Scannability Tips for Vertical Video</h2>
           <p class="text-sm text-stone-700 leading-relaxed">Keep the QR frame parked steadily on screen for at least 5–8 seconds with a solid white background box and generous 4-module Quiet Zone padding so viewers watching on laptops or TVs can lift their smartphone and scan effortlessly before the clip loops.</p>
+          <h3>Recommended Export Settings for Reels, Shorts &amp; Counter Displays</h3>
+          <ul>
+            <li>Use high contrast dark modules on a solid pure white card so compression artifacts in H.264/MP4 uploads do not blur square edges.</li>
+            <li>Pair your end-screen with a short 3-word CTA banner such as &ldquo;SCAN FOR MENU&rdquo; or &ldquo;FOLLOW ON INSTAGRAM&rdquo;.</li>
+            <li>Test playback on a standard 1080p laptop screen from 1–1.5 meters away using both iOS Camera and Android Google Lens before publishing.</li>
+          </ul>
         </section>
       </article>`,
       agent: () => `<article class="bg-[#FFFDF9]/95 border border-[#DFC7A0] rounded-3xl p-8 space-y-6">
@@ -590,6 +610,8 @@ async function main() {
         <section class="space-y-2">
           <h2>Core Studio Workspaces</h2>
           <p class="text-sm text-stone-700 leading-relaxed"><a href="/">All ${TOTAL_TOOLS_COUNT} Generators</a> &middot; <a href="/?view=customizer">Customizer Studio</a> &middot; <a href="/?view=batch">Batch CSV ZIP</a> &middot; <a href="/?view=converter">10:1 Print Converter</a> &middot; <a href="/?view=scanner">QR Scanner &amp; Decoder</a> &middot; <a href="/?view=blog">All ${TOTAL_GUIDES_COUNT} Guides</a></p>
+          <h3>How does intent matching work without sending data to a server?</h3>
+          <p class="text-sm text-stone-700 leading-relaxed">All keyword scoring runs deterministically inside your browser over our structured library of ${TOTAL_TOOLS_COUNT} static generators, protocol specifications, FAQs, and ${TOTAL_GUIDES_COUNT} engineering guides. No search query is logged or sent to external tracking APIs, and every recommended tool stays 100% free with zero signup.</p>
         </section>
       </article>`,
     };
@@ -623,7 +645,7 @@ async function main() {
           },
         ],
         rootHtml: buildShellHtml(bodyHtml, commonStats),
-      });
+      }, seoOptimizers);
       fs.writeFileSync(path.join(viewOutDir, `${viewKey}.html`), pageHtml, 'utf-8');
       viewCount += 1;
     }
@@ -653,6 +675,12 @@ async function main() {
       const relatedHtml = related
         .map((r) => `<a href="/?tool=${escapeHtml(r.id)}">${escapeHtml(r.name)} QR</a>`)
         .join(' &middot; ');
+      const matchingGuides = BLOG_POSTS.filter((p) =>
+        (p.relatedToolIds || []).some((tid) => (TOOL_ALIAS_MAP[tid] || tid) === tool.id)
+      ).slice(0, 4);
+      const matchingGuidesHtml = matchingGuides
+        .map((g) => `<li><a href="/?view=blog&amp;post=${escapeHtml(g.slug || g.id)}">${escapeHtml(g.title)}</a></li>`)
+        .join('');
 
       const toolArticleHtml = `<article class="bg-[#FFFDF9]/95 border border-[#DFC7A0] rounded-3xl p-8 space-y-6">
         <nav aria-label="Breadcrumb" class="text-xs text-stone-600"><a href="/">Home</a> &rsaquo; <a href="/">All ${TOTAL_TOOLS_COUNT} Tools</a> &rsaquo; <span>${escapeHtml(tool.name)}</span></nav>
@@ -706,6 +734,7 @@ async function main() {
         </section>
 
         ${relatedHtml ? `<section class="space-y-2"><h2>Related Free QR Generators</h2><p>${relatedHtml}</p></section>` : ''}
+        ${matchingGuidesHtml ? `<section class="space-y-2"><h2>Step-by-Step Guides Using This Tool</h2><ul>${matchingGuidesHtml}</ul></section>` : ''}
       </article>`;
 
       const pageHtml = injectRouteIntoTemplate(templateHtml, {
@@ -761,13 +790,13 @@ async function main() {
           },
         ],
         rootHtml: buildShellHtml(toolArticleHtml, commonStats),
-      });
+      }, seoOptimizers);
 
       fs.writeFileSync(path.join(toolOutDir, `${tool.id}.html`), pageHtml, 'utf-8');
       toolManifest[tool.id] = {
         name: tool.name,
-        title,
-        description,
+        title: optimizeSeoTitle(title, 60),
+        description: optimizeMetaDescription(description),
         canonical,
       };
       toolCount += 1;
@@ -892,14 +921,14 @@ async function main() {
         ogImage,
         schemaGraph: graph,
         rootHtml: buildShellHtml(articleHtml, commonStats),
-      });
+      }, seoOptimizers);
 
       fs.writeFileSync(path.join(blogOutDir, `${slug}.html`), pageHtml, 'utf-8');
       postManifest[slug] = {
         id: post.id,
         title: post.title,
-        seoTitle: title,
-        description,
+        seoTitle: optimizeSeoTitle(title, 60),
+        description: optimizeMetaDescription(description),
         canonical,
         ogImage,
       };
@@ -991,7 +1020,7 @@ async function main() {
         },
       ],
       rootHtml: buildShellHtml(sitemapMainHtml, commonStats),
-    });
+    }, seoOptimizers);
     fs.writeFileSync(path.join(distDir, 'sitemap.html'), sitemapPageHtml, 'utf-8');
 
     // 6. Inject auto-generated post-ID -> canonical slug 301 rules into dist/.htaccess for hosting.com Apache/LiteSpeed

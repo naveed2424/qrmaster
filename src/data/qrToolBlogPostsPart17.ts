@@ -16,7 +16,7 @@ export const QR_TOOL_BLOG_POSTS_PART17: BlogPost[] = [
     id: 'post-88',
     slug: 'x-twitter-profile-prefilled-post-qr-code-generator-events-media',
     title: 'X (Twitter) Profile & Pre-Filled Post QR Code Generator: Conference Panels, Press Rooms & Badges (2026)',
-    seoTitle: 'X (Twitter) Profile & Pre-Filled Post QR Code Generator (Conference SVG) | 2qrcode.com',
+    seoTitle: 'X (Twitter) QR Guide: Events & Badges | 2qrcode.com',
     metaDescription: 'Turn tech conference stage placards, press lounge table tents, and attendee lanyards into instant X profile follows or pre-filled hashtag posts. Free static SVG.',
     primaryKeyword: 'x twitter profile and prefilled post qr code generator',
     secondaryKeywords: [
@@ -402,7 +402,7 @@ Turn every shipping box and collector presentation case into a confident five-st
     id: 'post-92',
     slug: 'clipboard-copy-action-qr-code-generator-license-keys-promos',
     title: 'Clipboard Copy Action QR Code Generator: Software Keys, Promo Codes & Serials (2026)',
-    seoTitle: 'Clipboard Copy Action QR Code Generator (1-Tap License Key & Promo SVG) | 2qrcode.com',
+    seoTitle: 'Clipboard QR Guide: Keys & Promo Codes | 2qrcode.com',
     metaDescription: 'Let customers copy 25-character software activation keys, print-catalog promo vouchers, and Wi-Fi secrets in one mobile tap without typing typos. Free static SVG.',
     primaryKeyword: 'clipboard copy action qr code generator',
     secondaryKeywords: [

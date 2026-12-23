@@ -114,7 +114,7 @@ Stop letting high-intent handshakes turn cold inside unread Tuesday follow-up em
     id: 'post-82',
     slug: 'pinterest-board-idea-pin-qr-code-generator-showrooms-bridal',
     title: 'Pinterest Board & Idea Pin QR Code Generator: Material Showrooms, Swatch Books & Bridal Expos (2026)',
-    seoTitle: 'Pinterest Board & Idea Pin QR Code Generator (Showroom & Swatch SVG) | 2qrcode.com',
+    seoTitle: 'Pinterest Board QR Guide for Showrooms | 2qrcode.com',
     metaDescription: 'Link physical stone tile swatches, fabric sample books, floral tables, and hardware paint displays straight to curated Pinterest room inspiration boards. Free SVG.',
     primaryKeyword: 'pinterest board and idea pin qr code generator',
     secondaryKeywords: [

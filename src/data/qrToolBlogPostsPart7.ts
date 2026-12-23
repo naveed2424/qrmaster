@@ -16,7 +16,7 @@ export const QR_TOOL_BLOG_POSTS_PART7: BlogPost[] = [
     id: 'post-41',
     slug: 'wifi-qr-code-generator-instant-guest-network-login-cafes-airbnb',
     title: 'Free Wi-Fi QR Code Generator: Let Guests Join WPA2/WPA3 Networks Without Typing Passwords (2026 Guide)',
-    seoTitle: 'Free Wi-Fi QR Code Generator (Zero Password Typing, SVG & Offline) | 2qrcode.com',
+    seoTitle: 'Wi-Fi QR Code Guide for Cafes & Airbnb | 2qrcode.com',
     metaDescription: 'Create permanent offline Wi-Fi QR codes using WIFI:T:WPA protocols for cafes, Airbnb rentals, offices, and hotel suites. Zero password typos, instant iOS & Android join.',
     primaryKeyword: 'free wifi qr code generator without typing password',
     secondaryKeywords: [
