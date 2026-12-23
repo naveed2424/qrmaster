@@ -1699,4 +1699,63 @@
     <lastmod>2026-12-21</lastmod>
     <priority>0.85</priority>
   </url>
+
+  <!-- 6 New Social Media QR Code Generators (Dec 23, 2026) -->
+  <url>
+    <loc>https://2qrcode.com/?tool=reddit</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://2qrcode.com/?tool=mastodon</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://2qrcode.com/?tool=medium</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://2qrcode.com/?tool=substack</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://2qrcode.com/?tool=line</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://2qrcode.com/?tool=signal</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.85</priority>
+  </url>
+
+  <!-- 5 New Social Media QR Playbook Guides (post-231 to post-235, Dec 23, 2026) -->
+  <url>
+    <loc>https://2qrcode.com/?view=blog&amp;post=reddit-subreddit-ama-qr-code-generator-free-guide</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://2qrcode.com/?view=blog&amp;post=social-media-qr-code-generator-instagram-facebook-all-platforms</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://2qrcode.com/?view=blog&amp;post=substack-medium-newsletter-qr-code-generator-books-talks</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://2qrcode.com/?view=blog&amp;post=line-official-account-qr-code-generator-retail-japan-apac</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://2qrcode.com/?view=blog&amp;post=signal-private-chat-group-qr-code-generator-offline</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.85</priority>
+  </url>
 </urlset>

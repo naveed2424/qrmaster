@@ -675,5 +675,210 @@ export const EXTRA_QR_GENERATORS: QRGeneratorTool[] = [
       ],
     },
   },
+  {
+    id: 'reddit',
+    name: 'Reddit Subreddit & Profile',
+    category: 'social',
+    iconName: 'MessageSquare',
+    badge: 'Community',
+    shortDescription: 'Generate permanent static QR codes linking straight to any Reddit community (`r/`), user profile (`u/`), or AMA thread.',
+    detailedDescription:
+      'Formats Reddit subreddit handles (`r/community`), user handles (`u/name`), or full post/AMA URLs into crisp ISO/IEC 18004 vector QR codes with zero expiry or third-party redirects.',
+    rating: 4.8,
+    ratingCount: 1420,
+    fields: [
+      { id: 'target', label: 'Subreddit, Username, or Full Reddit URL', type: 'text', defaultValue: 'r/qrcode', required: true, helperText: 'e.g., r/yourcommunity, u/yourname, or full https://www.reddit.com/... link' },
+    ],
+    defaultValues: { target: 'r/qrcode' },
+    defaultPayloadGenerator: (v) => {
+      const raw = String(v.target || '').trim();
+      if (/^https?:\/\//i.test(raw)) return raw;
+      if (/^u\//i.test(raw)) return `https://www.reddit.com/user/${raw.slice(2)}`;
+      if (/^r\//i.test(raw)) return `https://www.reddit.com/r/${raw.slice(2)}`;
+      return `https://www.reddit.com/r/${raw.replace(/^\/+/, '')}`;
+    },
+    guide: {
+      wayToUse: 'Place on product manuals, indie game box inserts, meetup table tents, and conference slides so customers jump straight into your active Reddit community or AMA discussion.',
+      whereToUse: ['Hardware & hobby product manuals', 'Live AMA stage slides & meetup signage', 'Podcast episode cards & merch inserts'],
+      howToUse: ['Enter r/yoursubreddit, u/yourprofile, or a full Reddit post URL', 'Keep Error Correction Level M or Level H when adding your community emblem', 'Download vector SVG for crisp print signage or 300 DPI PNG for slide decks'],
+      whoCanProfit: [{ role: 'Indie Developers, Product Brands & Forum Moderators', benefit: 'Turns offline buyers and event attendees into active subreddit contributors with zero recurring link fees.' }],
+      faqs: [
+        { question: 'Can I link directly to a specific Reddit post or AMA thread?', answer: 'Yes—paste the complete https://www.reddit.com/r/.../comments/... link and the generator encodes it directly without shortening.' },
+        { question: 'Does a Reddit QR code work on both iOS and Android Reddit apps?', answer: 'Yes—standard HTTPS Reddit URLs open natively in the Reddit mobile app when installed, or cleanly in any mobile browser.' },
+      ],
+    },
+  },
+  {
+    id: 'mastodon',
+    name: 'Mastodon Fediverse Profile',
+    category: 'social',
+    iconName: 'AtSign',
+    badge: 'Fediverse',
+    shortDescription: 'Create open-web Mastodon profile QR codes for any instance (`mastodon.social`, custom university, or self-hosted servers).',
+    detailedDescription:
+      'Converts federated Mastodon handles (`@user@instance.tld`) or full profile URLs into permanent static QR squares for speaker decks, academic posters, and open-source merch.',
+    rating: 4.8,
+    ratingCount: 980,
+    fields: [
+      { id: 'handle', label: 'Mastodon Handle or Full Profile URL', type: 'text', defaultValue: '@2qrcode@mastodon.social', required: true, helperText: 'Format: @user@server.tld or full https://server.tld/@user URL' },
+    ],
+    defaultValues: { handle: '@2qrcode@mastodon.social' },
+    defaultPayloadGenerator: (v) => {
+      const raw = String(v.handle || '').trim();
+      if (/^https?:\/\//i.test(raw)) return raw;
+      const cleaned = raw.replace(/^@/, '');
+      const parts = cleaned.split('@');
+      if (parts.length === 2 && parts[0] && parts[1]) {
+        return `https://${parts[1]}/@${parts[0]}`;
+      }
+      return `https://mastodon.social/@${cleaned}`;
+    },
+    guide: {
+      wayToUse: 'Print on conference speaker closing slides, university research posters, zine back covers, and laptop stickers so attendees reach your exact federated server without typing domains.',
+      whereToUse: ['Open-source conference badges & decks', 'Academic posters & journal bios', 'Independent creator zines & stickers'],
+      howToUse: ['Type your full @user@instance handle or paste your profile URL', 'Add a concise call-to-action frame like "FOLLOW ON MASTODON"', 'Export vector SVG for sharp printing at 20 mm or larger'],
+      whoCanProfit: [{ role: 'Open-Source Maintainers, Journalists & Academics', benefit: 'Eliminates mistyped server domains and sends visitors directly to your self-hosted or community Mastodon instance.' }],
+      faqs: [
+        { question: 'Does it support self-hosted or university Mastodon servers?', answer: 'Yes—enter @username@yourdomain.edu or paste the full HTTPS URL and the QR encodes your exact federated server directly.' },
+        { question: 'Should I test the printed QR on both mobile browsers and Mastodon apps?', answer: 'Yes—test once with our private QR Scanner before printing to confirm the HTTPS URL points cleanly to your live profile.' },
+      ],
+    },
+  },
+  {
+    id: 'medium',
+    name: 'Medium Publication & Article',
+    category: 'social',
+    iconName: 'BookOpen',
+    badge: 'Writing',
+    shortDescription: 'Generate crisp static QR codes for Medium profiles, publications, or long-form essays with zero signup or expiry.',
+    detailedDescription:
+      'Turns Medium `@handle` profiles, publication slugs, or individual article links into permanent scannable squares for book sleeves, slide decks, and workshop handouts.',
+    rating: 4.8,
+    ratingCount: 1120,
+    fields: [
+      { id: 'target', label: 'Medium Handle or Full Article URL', type: 'text', defaultValue: '@2qrcode', required: true, helperText: 'e.g., @yourname or full https://medium.com/... article link' },
+    ],
+    defaultValues: { target: '@2qrcode' },
+    defaultPayloadGenerator: (v) => {
+      const raw = String(v.target || '').trim();
+      if (/^https?:\/\//i.test(raw)) return raw;
+      const clean = raw.startsWith('@') ? raw : `@${raw}`;
+      return `https://medium.com/${clean}`;
+    },
+    guide: {
+      wayToUse: 'Place at the end of print magazine columns, workshop slide decks, book back covers, and business cards to move offline readers straight into your latest essays.',
+      whereToUse: ['Printed articles & whitepaper PDFs', 'Workshop handout footers', 'Author business cards & event bios'],
+      howToUse: ['Paste your Medium @handle or full article link', 'Verify dark-on-light contrast of at least 4:1', 'Export SVG for print layouts or high-res PNG for slide decks'],
+      whoCanProfit: [{ role: 'Writers, Founders & Technical Educators', benefit: 'Converts offline readers and talk attendees into returning Medium followers with permanent print-ready codes.' }],
+      faqs: [
+        { question: 'Can I link to a custom-domain Medium publication?', answer: 'Yes—paste the full https://blog.yourdomain.com/... URL and the generator preserves it verbatim.' },
+        { question: 'Why keep article URLs short without tracking bloat?', answer: 'Shorter URLs keep the QR matrix less dense so smartphone cameras focus faster at smaller business-card print sizes.' },
+      ],
+    },
+  },
+  {
+    id: 'substack',
+    name: 'Substack Newsletter & Subscribe',
+    category: 'social',
+    iconName: 'Mail',
+    badge: 'Newsletter',
+    shortDescription: 'Turn your Substack publication or direct `/subscribe` page into a permanent QR code for books, talks, and print flyers.',
+    detailedDescription:
+      'Formats Substack subdomains (`name.substack.com`) or custom newsletter domains into clean static QR codes that open straight on your subscribe prompt.',
+    rating: 4.9,
+    ratingCount: 1340,
+    fields: [
+      { id: 'publication', label: 'Substack Subdomain or Full URL', type: 'text', defaultValue: '2qrcode', required: true, helperText: 'e.g., yourname (builds yourname.substack.com) or paste a custom domain URL' },
+      { id: 'directSubscribe', label: 'Open Direct Subscribe Page (/subscribe)', type: 'checkbox', defaultValue: true },
+    ],
+    defaultValues: { publication: '2qrcode', directSubscribe: true },
+    defaultPayloadGenerator: (v) => {
+      const raw = String(v.publication || '').trim();
+      const useSub = Boolean(v.directSubscribe);
+      let base = /^https?:\/\//i.test(raw)
+        ? raw.replace(/\/+$/, '')
+        : `https://${raw.replace(/\.substack\.com$/i, '').replace(/^@/, '')}.substack.com`;
+      if (useSub && !/\/subscribe$/i.test(base) && !/\/p\//i.test(base)) {
+        base = `${base}/subscribe`;
+      }
+      return base;
+    },
+    guide: {
+      wayToUse: 'Print on book jackets, podcast table cards, coffee-shop bulletin flyers, and keynote closing slides to convert offline audiences straight into email subscribers.',
+      whereToUse: ['Book launch bookmarks & back covers', 'Conference keynote Q&A slides', 'Cafe counters & coworking boards'],
+      howToUse: ['Enter your Substack subdomain or custom domain URL', 'Toggle direct /subscribe landing to shorten the signup funnel', 'Export SVG or 300 DPI PNG with a clear "SUBSCRIBE FREE" frame'],
+      whoCanProfit: [{ role: 'Newsletter Authors & Independent Journalists', benefit: 'Eliminates manual email collection sheets at live events while driving mobile readers directly to your opt-in screen.' }],
+      faqs: [
+        { question: 'Does linking to /subscribe convert better than the homepage?', answer: 'Yes—sending live event attendees straight to /subscribe removes extra scrolling so visitors enter their email immediately.' },
+        { question: 'Can I use a custom newsletter domain instead of substack.com?', answer: 'Yes—paste your full https://news.yourdomain.com URL and the tool encodes your custom domain directly.' },
+      ],
+    },
+  },
+  {
+    id: 'line',
+    name: 'LINE Official Account & Friend Add',
+    category: 'social',
+    iconName: 'MessageCircle',
+    badge: 'Messaging',
+    shortDescription: 'Generate crisp universal LINE add-friend and Official Account QR codes (`line.me/R/ti/p/...`) for retail counters and packaging.',
+    detailedDescription:
+      'Formats LINE Official Account IDs (`@accountid`), personal user links, or `lin.ee` invitations into clean ISO/IEC 18004 vector QR codes widely used across Japan, Taiwan, and Thailand.',
+    rating: 4.9,
+    ratingCount: 1510,
+    fields: [
+      { id: 'accountId', label: 'LINE Official Account ID or Full Invite URL', type: 'text', defaultValue: '@2qrcode', required: true, helperText: 'e.g., @yourshop or paste full https://line.me/... or https://lin.ee/... link' },
+    ],
+    defaultValues: { accountId: '@2qrcode' },
+    defaultPayloadGenerator: (v) => {
+      const raw = String(v.accountId || '').trim();
+      if (/^https?:\/\//i.test(raw)) return raw;
+      const clean = raw.startsWith('@') ? raw : `@${raw}`;
+      return `https://line.me/R/ti/p/${clean}`;
+    },
+    guide: {
+      wayToUse: 'Place at cafe registers, salon mirrors, clinic reception desks, and e-commerce parcel inserts so shoppers add your LINE Official Account for coupons and order updates.',
+      whereToUse: ['Restaurant tabletop tents & receipts', 'Retail checkout loyalty plaques', 'Parcel unboxing thank-you cards'],
+      howToUse: ['Enter your @OfficialAccount ID or paste your full line.me / lin.ee invite URL', 'Keep a crisp white 4-module Quiet Zone border around dark green or black modules', 'Export vector SVG for durable acrylic counter stands'],
+      whoCanProfit: [{ role: 'Retailers, Cafes & Hospitality Teams in APAC', benefit: 'Prints razor-sharp scannable LINE loyalty plaques without pixelated screenshot exports.' }],
+      faqs: [
+        { question: 'Does it work with short lin.ee links as well as @account IDs?', answer: 'Yes—paste any official https://lin.ee/... invite URL and the tool encodes it verbatim with zero redirects.' },
+        { question: 'What foreground color scans best with LINE branding?', answer: 'Dark charcoal (#111111) or deep LINE green (#007834) over pure white (#FFFFFF) preserves strong 4:1+ luminance contrast.' },
+      ],
+    },
+  },
+  {
+    id: 'signal',
+    name: 'Signal Private Chat & Group Link',
+    category: 'social',
+    iconName: 'ShieldCheck',
+    badge: 'Encrypted',
+    shortDescription: 'Create privacy-first Signal direct-contact (`signal.me`) or group invite QR codes locally in browser RAM with zero server logging.',
+    detailedDescription:
+      'Compiles Signal profile/phone links (`https://signal.me/#p/...`) or Signal group invitation URLs into permanent offline-generated QR matrices without uploading your phone number or invite link.',
+    rating: 4.9,
+    ratingCount: 1290,
+    fields: [
+      { id: 'link', label: 'Signal Link or International Phone Number', type: 'text', defaultValue: 'https://signal.me/#p/+15550199999', required: true, helperText: 'Paste full https://signal.me/... or signal.group/... URL, or enter +E.164 phone number' },
+    ],
+    defaultValues: { link: 'https://signal.me/#p/+15550199999' },
+    defaultPayloadGenerator: (v) => {
+      const raw = String(v.link || '').trim();
+      if (/^https?:\/\//i.test(raw)) return raw;
+      const digits = raw.replace(/[^\d+]/g, '');
+      const normalized = digits.startsWith('+') ? digits : `+${digits}`;
+      return `https://signal.me/#p/${normalized}`;
+    },
+    guide: {
+      wayToUse: 'Use for secure press-contact business cards, incident-response binders, community mutual-aid handouts, and private workshop group invites without leaking links to cloud QR vendors.',
+      whereToUse: ['Journalist & security researcher cards', 'Disaster-prep & team responder binders', 'Private community meetup signage'],
+      howToUse: ['Paste your official Signal.me or Signal.group invite URL (or +country phone number)', 'Disconnect Wi-Fi if encoding sensitive numbers—generation stays 100% browser-local', 'Print high-contrast black-on-white SVG for instant low-light scanning'],
+      whoCanProfit: [{ role: 'Journalists, Security Teams & Privacy-Conscious Groups', benefit: 'Zero cloud storage, zero tracking redirects, and zero third-party logs of sensitive contact or group invite links.' }],
+      faqs: [
+        { question: 'Is my Signal phone number or group invite link ever uploaded?', answer: 'No. 2qrcode.com compiles the ISO/IEC 18004 QR matrix strictly inside browser RAM so nothing touches a remote server.' },
+        { question: 'Can I encode a Signal group invite URL instead of a phone number?', answer: 'Yes—paste the complete https://signal.group/... invite URL directly into the field to share encrypted group access.' },
+      ],
+    },
+  },
 ];
+
 

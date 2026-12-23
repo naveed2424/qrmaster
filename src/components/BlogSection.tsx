@@ -24,6 +24,7 @@ import { BlogPost, BlogCategory, SupportedLanguage } from '../types/qr';
 import { BLOG_POSTS } from '../data/blogPosts';
 import { BLOG_EDITORIAL_CATEGORIES, MASTER_PROMPT_REGISTRY } from '../data/blogMasterGuidelines';
 import { QR_GENERATORS } from '../data/generators';
+import { SISTER_SITES } from '../data/sisterSites';
 import { LEGACY_POST_SLUG_MAP, resolveCanonicalPostSlug } from '../data/postSlugMap';
 import { translateDocumentMeta } from '../utils/pageTranslator';
 import AdSenseUnit from './AdSenseUnit';
@@ -616,7 +617,7 @@ export default function BlogSection({
               onClick={() => onNavigate?.('directory')}
               className="px-5 py-2.5 bg-[#FBF2E3] hover:bg-[#F4E3C8] text-stone-900 border border-[#DFC7A0] font-bold rounded-xl text-xs cursor-pointer"
             >
-              Explore 82 Free QR Tools
+              Explore {QR_GENERATORS.length} Free QR Tools
             </button>
           </div>
         </div>
@@ -968,6 +969,38 @@ export default function BlogSection({
               </div>
             </div>
           )}
+
+          {/* Automatic Sister-Site Dofollow Backlinks (All Old, New & Future Articles) */}
+          <section
+            aria-label="Companion Free Tools"
+            className="p-5 bg-[#FBF2E3] border border-[#DFC7A0] rounded-2xl space-y-3"
+          >
+            <div className="flex items-center gap-2 text-xs font-black text-amber-900 uppercase tracking-wider">
+              <ExternalLink className="w-4 h-4 text-amber-800" aria-hidden="true" />
+              <span>Companion Free Tools From Our Network</span>
+            </div>
+            <p className="text-xs text-stone-700 leading-relaxed">
+              Pair your static QR codes with our free sister utilities built by Naveed Afzal—no signup required:
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {SISTER_SITES.map((site) => (
+                <a
+                  key={site.id}
+                  href={site.url}
+                  target="_blank"
+                  rel="noopener"
+                  className="p-3.5 bg-white hover:bg-[#FFFDF9] border border-[#DFC7A0] hover:border-amber-700/60 rounded-xl text-left transition-all group shadow-xs block"
+                >
+                  <div className="flex items-center justify-between gap-2 text-xs font-extrabold text-stone-900 group-hover:text-amber-900">
+                    <span>{site.name}</span>
+                    <ExternalLink className="w-3.5 h-3.5 text-amber-800 shrink-0" aria-hidden="true" />
+                  </div>
+                  <div className="text-[11px] font-semibold text-amber-800 mt-0.5">{site.tagline}</div>
+                  <p className="text-[11px] text-stone-600 leading-relaxed mt-1">{site.description}</p>
+                </a>
+              ))}
+            </div>
+          </section>
 
           {/* Structured FAQ Section */}
           {selectedPost.faqs && selectedPost.faqs.length > 0 && (
@@ -1429,7 +1462,7 @@ export default function BlogSection({
                 <ul className="list-disc pl-5 space-y-1 text-stone-700">
                   <li><strong>Experience:</strong> Every guide includes practical measurements, physical testing rules, and concrete real-world numbers.</li>
                   <li><strong>Expertise:</strong> All technical explanations adhere to ISO/IEC 18004 QR standards and Reed-Solomon algorithmic proofs.</li>
-                  <li><strong>Authoritativeness:</strong> Deep topical authority with 82 specialized generators directly linked from articles.</li>
+                  <li><strong>Authoritativeness:</strong> Deep topical authority with {QR_GENERATORS.length} specialized generators directly linked from articles.</li>
                   <li><strong>Trust:</strong> Transparent author identity, zero sponsored spam, zero deceptive paywalls, 100% free lifetime access.</li>
                 </ul>
               </div>

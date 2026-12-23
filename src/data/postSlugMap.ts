@@ -247,6 +247,11 @@ export const POST_ID_TO_SLUG: Record<string, string> = {
   'post-228': 'medical-alert-ice-lost-pet-id-tag-qr-offline-guide',
   'post-229': 'real-estate-yard-sign-qr-code-curbside-sizing-guide',
   'post-230': 'ecommerce-unboxing-insert-qr-coupons-video-reviews',
+  'post-231': 'reddit-subreddit-ama-qr-code-generator-free-guide',
+  'post-232': 'social-media-qr-code-generator-instagram-facebook-all-platforms',
+  'post-233': 'substack-medium-newsletter-qr-code-generator-books-talks',
+  'post-234': 'line-official-account-qr-code-generator-retail-japan-apac',
+  'post-235': 'signal-private-chat-group-qr-code-generator-offline',
 };
 
 export function resolveCanonicalPostSlug(slugOrId: string): string {

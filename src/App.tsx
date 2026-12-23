@@ -4,6 +4,7 @@ import Footer from './components/Footer';
 import GeneratorsDirectory from './components/GeneratorsDirectory';
 import AnimatedQRBackground from './components/AnimatedQRBackground';
 import CookieConsentBanner from './components/CookieConsentBanner';
+import GlobalToolSearch from './components/GlobalToolSearch';
 import { QR_GENERATORS } from './data/generators';
 import { resolveCanonicalPostSlug } from './data/postSlugMap';
 import {
@@ -295,6 +296,25 @@ export default function App() {
     safeStorageSet('qr_language', lang);
   };
 
+  const [searchOpen, setSearchOpen] = useState(false);
+
+  useEffect(() => {
+    const onGlobalKey = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      const tag = target?.tagName?.toLowerCase();
+      const isTyping = tag === 'input' || tag === 'textarea' || tag === 'select' || Boolean(target?.isContentEditable);
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setSearchOpen((prev) => !prev);
+      } else if (e.key === '/' && !isTyping && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        e.preventDefault();
+        setSearchOpen(true);
+      }
+    };
+    window.addEventListener('keydown', onGlobalKey);
+    return () => window.removeEventListener('keydown', onGlobalKey);
+  }, []);
+
   const handleToggleTheme = () => {
     setIsDark((prev) => !prev);
   };
@@ -510,6 +530,7 @@ export default function App() {
         activeView={activeView}
         onNavigate={handleNavigate}
         onQuickCreate={() => handleSelectTool('url')}
+        onOpenSearch={() => setSearchOpen(true)}
         isDark={isDark}
         onToggleTheme={handleToggleTheme}
       />
@@ -663,6 +684,14 @@ export default function App() {
 
       {/* GDPR / AdSense Cookie Consent Banner */}
       <CookieConsentBanner onNavigate={handleNavigate} />
+
+      {/* Global Site-Wide Tool Search Palette */}
+      <GlobalToolSearch
+        isOpen={searchOpen}
+        onClose={() => setSearchOpen(false)}
+        onSelectTool={(toolId) => handleSelectTool(toolId)}
+        onNavigate={(view) => handleNavigate(view)}
+      />
     </div>
   );
 }

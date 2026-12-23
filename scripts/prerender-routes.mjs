@@ -294,6 +294,7 @@ async function main() {
         export { QR_GENERATORS } from './src/data/generators.ts';
         export { getToolTechnicalProfile, getWorkspaceProfile } from './src/data/toolExtendedProfiles.ts';
         export { BLOG_POSTS } from './src/data/blogPosts.ts';
+        export { SISTER_SITES } from './src/data/sisterSites.ts';
         export { POST_ID_TO_SLUG, LEGACY_POST_SLUG_MAP } from './src/data/postSlugMap.ts';
         export {
           SITE_URL,
@@ -326,6 +327,7 @@ async function main() {
       getToolTechnicalProfile,
       getWorkspaceProfile,
       BLOG_POSTS,
+      SISTER_SITES,
       POST_ID_TO_SLUG,
       LEGACY_POST_SLUG_MAP,
       SITE_URL,
@@ -835,6 +837,17 @@ async function main() {
         ${faqHtml ? `<section class="space-y-3"><h2>Frequently Asked Questions</h2>${faqHtml}</section>` : ''}
 
         ${relatedLinks ? `<section class="space-y-2"><h2>Related Free QR Tools</h2><p>${relatedLinks}</p></section>` : ''}
+
+        <section aria-label="Companion Free Tools" class="p-5 bg-[#FBF2E3] border border-[#DFC7A0] rounded-2xl space-y-2">
+          <h2>Companion Free Tools From Our Network</h2>
+          <p class="text-xs text-stone-700">Pair your static QR codes with our free sister utilities built by ${escapeHtml(FOUNDER_NAME)}:</p>
+          <ul class="space-y-1.5 text-sm">
+            ${SISTER_SITES.map(
+              (site) =>
+                `<li><a href="${escapeHtml(site.url)}" target="_blank" rel="noopener"><strong>${escapeHtml(site.name)}</strong></a> &mdash; ${escapeHtml(site.description)}</li>`
+            ).join('\n            ')}
+          </ul>
+        </section>
       </article>`;
 
       const graph = [

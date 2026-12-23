@@ -79,13 +79,13 @@ export const MASTER_PROMPT_REGISTRY = {
   eeatPillars: {
     experience: 'Practical real-world measurements, live trend research, and hands-on engineering benchmarks.',
     expertise: 'Technical accuracy verified against ISO/IEC 18004 standards and primary research reports (Stanford HAI, Pew, WEF, Google Search Central).',
-    authoritativeness: 'Comprehensive topical coverage across 72 specialized tools and 8 structured categories.',
+    authoritativeness: 'Comprehensive topical coverage across 88 specialized tools and 8 structured categories.',
     trust: 'Transparent creator profile, zero duplicate/recycled photos, verified external citations, and lifetime free utility access.',
   },
   geoAeoRules: [
     'Direct Answers: Every section leads with a crisp 40-50 word direct answer for search snippets and AI citations.',
     'Concrete Numbers & Tables: Provide explicit statistics, primary source citations, and scannable comparison tables.',
-    'Internal & External Authority Graph: Contextually link 2–5 internal 2qrcode.com tools/articles plus 1–3 authoritative external institutions.',
+    'Internal & External Authority Graph: Contextually link 2–5 internal 2qrcode.com tools/articles plus permanent dofollow backlinks to sister utilities https://fixpdf.org/ and https://naviseo.org/.',
     'Structured FAQs: Include 3–4 verified reader questions with direct, actionable answers.',
   ],
   dailyTrendingSeoPrompt: {
@@ -98,7 +98,7 @@ export const MASTER_PROMPT_REGISTRY = {
       '3–6 Secondary Keywords & Semantic Variations',
       'SEO Meta Title & Meta Description (150–160 characters)',
     ],
-    requiredLinks: '2–5 internal site/post/tool links ([Anchor](tool:...), [Anchor](view:...), [Anchor](post:...)) + 1–3 authoritative external citations/backlinks',
+    requiredLinks: '2–5 internal site/post/tool links ([Anchor](tool:...), [Anchor](view:...), [Anchor](post:...)) + permanent dofollow sister-site backlinks to https://fixpdf.org/ and https://naviseo.org/',
     outputSections: [
       'Title, Meta Title & Meta Description (150–160 chars)',
       'Engaging Hook Introduction (Why this topic matters right now)',

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Globe, Menu, X, Sparkles, Sun, ChevronDown, Check } from 'lucide-react';
+import { Globe, Menu, X, Sparkles, Sun, ChevronDown, Check, Search } from 'lucide-react';
 import { SupportedLanguage } from '../types/qr';
 import { TRANSLATIONS } from '../data/translations';
 import BrandLogo from './BrandLogo';
@@ -11,6 +11,7 @@ interface NavbarProps {
   activeView: string;
   onNavigate: (view: string) => void;
   onQuickCreate: () => void;
+  onOpenSearch: () => void;
   isDark: boolean;
   onToggleTheme: () => void;
 }
@@ -62,6 +63,7 @@ export default function Navbar({
   activeView,
   onNavigate,
   onQuickCreate,
+  onOpenSearch,
   isDark,
   onToggleTheme,
 }: NavbarProps) {
@@ -123,8 +125,27 @@ export default function Navbar({
           })}
         </nav>
 
-        {/* Zone 3: Champagne Tone Toggle + High-Contrast Language Switcher + CTA + Mobile Menu */}
-        <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
+        {/* Zone 3: Search + Champagne Tone Toggle + High-Contrast Language Switcher + CTA + Mobile Menu */}
+        <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+          {/* Global Tool Search Bar Trigger */}
+          <button
+            type="button"
+            onClick={() => {
+              setMobileMenuOpen(false);
+              setLangDropdownOpen(false);
+              onOpenSearch();
+            }}
+            aria-label="Search QR code tools"
+            title="Search all QR tools (/ or Ctrl+K)"
+            className="flex items-center gap-2 px-2 sm:px-2.5 xl:px-3 py-1.5 sm:py-2 rounded-xl border border-[#CFA96D] bg-[#FFFDF8] hover:bg-white hover:border-amber-600 text-stone-700 hover:text-amber-900 transition-all cursor-pointer shadow-xs"
+          >
+            <Search className="w-4 h-4 text-amber-800 shrink-0" aria-hidden="true" />
+            <span className="hidden xl:inline text-xs font-semibold whitespace-nowrap">Search tools...</span>
+            <kbd className="hidden xl:inline-flex items-center px-1.5 py-0.5 rounded bg-[#F4E3C7] text-[10px] font-mono font-bold text-amber-950 border border-[#D8B986]">
+              /
+            </kbd>
+          </button>
+
           {/* Champagne Silk / Pearl Tone Toggle */}
           <button
             onClick={onToggleTheme}
@@ -244,6 +265,17 @@ export default function Navbar({
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
         <div className="lg:hidden bg-[#FBF4E7] border-b-2 border-[#D4B075] px-4 py-4 space-y-4 max-h-[82vh] overflow-y-auto shadow-2xl">
+          <button
+            type="button"
+            onClick={() => {
+              setMobileMenuOpen(false);
+              onOpenSearch();
+            }}
+            className="w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-white border border-[#CFA96D] text-stone-600 text-xs font-semibold text-left cursor-pointer shadow-xs"
+          >
+            <Search className="w-4 h-4 text-amber-800 shrink-0" aria-hidden="true" />
+            <span>Search all QR tools (Instagram, Reddit, Wi-Fi, PDF...)</span>
+          </button>
           <nav aria-label="Mobile Navigation" data-no-translate="true" className="grid grid-cols-2 gap-1.5">
             {navLinks.map((link) => {
               const isActive = activeView === link.id;

@@ -127,7 +127,7 @@ export default function SemanticKeywordAgent({
           Find the exact QR tool for any search intent
         </h1>
         <p className="text-sm sm:text-base text-stone-700 leading-relaxed">
-          Describe a real-world business problem, troubleshooting symptom, or search phrase in plain language. This semantic agent maps natural queries across 82 specialized static QR generators, 4 studio workspaces, and 230 technical guides—and exports clean FAQ Schema snippets for search and AI crawlers.
+          Describe a real-world business problem, troubleshooting symptom, or search phrase in plain language. This semantic agent maps natural queries across 88 specialized static QR generators, 4 studio workspaces, and 235 technical guides—and exports clean FAQ Schema snippets for search and AI crawlers.
         </p>
         <div className="p-4 rounded-2xl bg-[#FFFDF9]/95 border border-[#DFC7A0] text-xs sm:text-sm text-stone-800 leading-relaxed">
           <strong>Direct Answer:</strong> Enter any real-world workflow (such as restaurant menus, CSV shelf barcodes, or HIPAA-safe patient intake) to instantly match the exact $0/month ISO/IEC 18004:2024 static QR generator and copy ready-to-use Schema.org FAQ JSON-LD markup.

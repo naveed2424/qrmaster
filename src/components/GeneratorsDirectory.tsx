@@ -211,7 +211,7 @@ export default function GeneratorsDirectory({
           <div className="max-w-3xl mx-auto p-4 rounded-2xl bg-[#FFFDF9]/95 border border-[#DFC7A0] text-left space-y-2.5 shadow-[0_8px_24px_-10px_rgba(120,82,25,0.14)]">
             <p className="text-xs sm:text-sm text-stone-900 leading-relaxed font-medium">
               <strong className="text-amber-950">Direct Answer:</strong>{' '}
-              2qrcode.com generates 82 types of permanent static QR codes for free, with no signup, no expiration, and no redirect servers. Every code compiles locally in your browser in under 12 ms using ISO/IEC 18004:2024 modules. Printed QR codes keep working at $0/year forever with unlimited scans and SVG or 300 DPI PNG export.
+              2qrcode.com generates {generators.length} types of permanent static QR codes for free, with no signup, no expiration, and no redirect servers. Every code compiles locally in your browser in under 12 ms using ISO/IEC 18004:2024 modules. Printed QR codes keep working at $0/year forever with unlimited scans and SVG or 300 DPI PNG export.
             </p>
             <p className="text-xs text-stone-700 leading-relaxed pt-2 border-t border-[#E6D0AC]">
               <strong className="text-stone-900">Citable Summary (December 2026):</strong>{' '}
@@ -816,7 +816,7 @@ export default function GeneratorsDirectory({
             {
               q: 'Are QR codes created on 2qrcode.com really free forever?',
               shortAnswer: 'Yes, every QR code created on 2qrcode.com is free forever with no signup, no scan limits, and no trial expiration.',
-              explanation: 'All 82 static QR generators, logo and frame customization tools, Batch CSV-to-ZIP exports, and SVG, PNG, and JPG downloads run locally in your browser without paid tiers. Because there is no redirect server behind the code, nothing can be turned off later.',
+              explanation: `All ${generators.length} static QR generators, logo and frame customization tools, Batch CSV-to-ZIP exports, and SVG, PNG, and JPG downloads run locally in your browser without paid tiers. Because there is no redirect server behind the code, nothing can be turned off later.`,
               evidence: "In 2qrcode.com's ISO/IEC 18004 comparison, static codes cost $0/year forever versus $180 to $468/year for dynamic SaaS trackers.",
               actionTip: 'Pick any generator, enter your data, and download your permanent code without creating an account.',
             },
@@ -852,7 +852,7 @@ export default function GeneratorsDirectory({
               q: 'Can I use these QR codes for commercial products and clients?',
               shortAnswer: 'Yes, every QR code generated on 2qrcode.com includes perpetual, royalty-free commercial usage rights with zero attribution required.',
               explanation: 'Whether you generate a single link code or export hundreds of labels via Batch CSV-to-ZIP, the resulting PNG, JPG, and SVG files belong completely to your project. There are no watermarks, per-scan fees, or account restrictions on client deliveries.',
-              evidence: 'All 82 tools output open-standard codes (including ISO/IEC 18004, IETF RFC 3986, GS1 Digital Link v1.2, and EPC069-12) at $0/year forever with unlimited scans.',
+              evidence: `All ${generators.length} tools output open-standard codes (including ISO/IEC 18004, IETF RFC 3986, GS1 Digital Link v1.2, and EPC069-12) at $0/year forever with unlimited scans.`,
               actionTip: 'Run a test scan on both an iPhone and an Android device from final printed stock before shipping commercial packaging or handing files to a client.',
             },
           ].map((faq) => (

@@ -37,8 +37,8 @@ if (!fs.existsSync(distIndex) || !fs.existsSync(manifestPath)) {
 const manifest = fs.existsSync(manifestPath)
   ? JSON.parse(fs.readFileSync(manifestPath, 'utf-8'))
   : {
-      totalToolsCount: 82,
-      totalGuidesCount: 230,
+      totalToolsCount: 88,
+      totalGuidesCount: 235,
       viewMeta: {},
       tools: {},
       postsBySlug: {},
@@ -567,7 +567,7 @@ app.post('/api/growth/ai', express.json({ limit: '64kb' }), async (req, res) => 
 
     const systemInstruction = [
       'You are the 2QRCode AI Growth Agent operating under Supervised Autonomy.',
-      'Site: https://2qrcode.com — 82 free browser-local static QR code generators, 230 technical guides, zero signup, zero expiration.',
+      'Site: https://2qrcode.com — 88 free browser-local static QR code generators, 235 technical guides, zero signup, zero expiration.',
       'Verified site facts you may cite: <12 ms compile time, 99.4% first-frame focus lock at 20 mm Level H (n = 500 scans), 2.4 s per 500 CSV rows, $0/year forever.',
       'Strict anti-spam & honesty rules: NEVER fabricate search volumes, keyword difficulty numbers, traffic stats, fake reviews, testimonials, or unverified competitor pricing.',
       'Never propose fake traffic, click farms, spam backlinks, or unsolicited mass emails. Clearly label estimates as unverified.',
