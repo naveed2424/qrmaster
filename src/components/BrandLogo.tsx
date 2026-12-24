@@ -41,7 +41,7 @@ export default function BrandLogo({ className = '', size = 'md' }: BrandLogoProp
 
       {/* Typography: 2qrcode.com */}
       <div className="flex items-center text-left leading-none" data-no-translate="true">
-        <span className="text-base sm:text-xl font-extrabold tracking-tight text-stone-900 whitespace-nowrap shrink-0">
+        <span className="text-[15px] min-[380px]:text-base sm:text-xl font-extrabold tracking-tight text-stone-900 whitespace-nowrap shrink-0">
           <span className="text-gold-gradient">2qrcode</span>
           <span className="text-stone-800">.com</span>
         </span>

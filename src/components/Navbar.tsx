@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Globe, Menu, X, Sparkles, Sun, ChevronDown, Check, Search } from 'lucide-react';
+import { Globe, Menu, X, Sparkles, Sun, ChevronDown, Check, Search, BookOpen, Plus } from 'lucide-react';
 import { SupportedLanguage } from '../types/qr';
 import { TRANSLATIONS } from '../data/translations';
 import BrandLogo from './BrandLogo';
@@ -83,9 +83,20 @@ export default function Navbar({
     { id: 'faqs', label: nl.faqs },
   ];
 
+  const mobileQuickLinks = [
+    { id: 'directory', label: nl.directory },
+    { id: 'blog', label: nl.blog },
+    { id: 'customizer', label: nl.customizer },
+    { id: 'batch', label: nl.batch },
+    { id: 'scanner', label: nl.scanner },
+    { id: 'converter', label: nl.converter },
+    { id: 'about', label: nl.about },
+    { id: 'faqs', label: nl.faqs },
+  ];
+
   return (
-    <header className="sticky top-0 z-50 bg-[#FBF4E7]/98 md:bg-[#FBF4E7]/95 md:backdrop-blur-md border-b border-[#DFC69C] transition-all shadow-[0_6px_28px_rgba(120,82,25,0.10)]">
-      <div className="max-w-7xl mx-auto px-2.5 sm:px-6 flex items-center justify-between gap-1.5 sm:gap-4 lg:gap-6 h-16 sm:h-20">
+    <header className="sticky top-0 z-50 w-full max-w-full bg-[#FBF4E7]/98 md:bg-[#FBF4E7]/95 md:backdrop-blur-md border-b border-[#DFC69C] transition-all shadow-[0_6px_28px_rgba(120,82,25,0.10)]">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-4 lg:gap-6 h-14 sm:h-20">
         {/* Zone 1: Brand Logo */}
         <a
           href="/"
@@ -93,8 +104,9 @@ export default function Navbar({
           onClick={(e) => {
             e.preventDefault();
             onNavigate('directory');
+            setMobileMenuOpen(false);
           }}
-          className="text-left cursor-pointer transition-transform hover:scale-[1.02] shrink-0"
+          className="text-left cursor-pointer transition-transform hover:scale-[1.02] min-w-0 shrink"
         >
           <BrandLogo size="md" />
         </a>
@@ -146,10 +158,10 @@ export default function Navbar({
             </kbd>
           </button>
 
-          {/* Champagne Silk / Pearl Tone Toggle */}
+          {/* Champagne Silk / Pearl Tone Toggle (desktop/tablet top bar; inside drawer on small phones) */}
           <button
             onClick={onToggleTheme}
-            className="p-1.5 sm:p-2.5 rounded-xl border border-[#D9BE91] bg-[#FFFDF8] text-amber-800 hover:border-amber-600 hover:bg-[#FAF0DE] transition-all cursor-pointer shadow-xs"
+            className="hidden sm:inline-flex p-2.5 rounded-xl border border-[#D9BE91] bg-[#FFFDF8] text-amber-800 hover:border-amber-600 hover:bg-[#FAF0DE] transition-all cursor-pointer shadow-xs"
             title={isDark ? 'Switch to Warm Silk Champagne' : 'Switch to Pearl Champagne'}
             aria-label="Switch Champagne Background Tone"
           >
@@ -184,7 +196,7 @@ export default function Navbar({
                 <div
                   role="dialog"
                   aria-label="Language Selector"
-                  className="fixed inset-x-3 top-20 sm:inset-auto sm:absolute sm:right-0 sm:top-full sm:mt-2 sm:w-80 bg-[#FFFDF9] text-stone-900 rounded-2xl shadow-[0_24px_60px_rgba(120,82,25,0.25)] border-2 border-[#D4B075] z-[100] overflow-hidden"
+                  className="fixed inset-x-3 top-[104px] sm:inset-auto sm:absolute sm:right-0 sm:top-full sm:mt-2 sm:w-80 bg-[#FFFDF9] text-stone-900 rounded-2xl shadow-[0_24px_60px_rgba(120,82,25,0.25)] border-2 border-[#D4B075] z-[100] overflow-hidden"
                 >
                   <div className="px-4 py-3 bg-[#F4E3C7] text-stone-900 border-b border-[#D8B986] flex items-center justify-between">
                     <div className="flex items-center gap-2 text-xs font-extrabold tracking-wide">
@@ -237,30 +249,63 @@ export default function Navbar({
             )}
           </div>
 
-          {/* Primary Action Button */}
+          {/* Primary Action Button (hidden on very small phones so Menu always fits cleanly; placed in drawer on mobile) */}
           <button
             onClick={onQuickCreate}
             data-no-translate="true"
-            className="px-2.5 sm:px-5 py-1.5 sm:py-2.5 bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-stone-950 border border-amber-700/25 rounded-xl text-[11px] sm:text-xs font-extrabold tracking-wider uppercase whitespace-nowrap transition-all shadow-[0_4px_16px_rgba(180,115,20,0.22)] cursor-pointer"
+            className="hidden sm:inline-flex items-center px-4 sm:px-5 py-2 sm:py-2.5 bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-stone-950 border border-amber-700/25 rounded-xl text-xs font-extrabold tracking-wider uppercase whitespace-nowrap transition-all shadow-[0_4px_16px_rgba(180,115,20,0.22)] cursor-pointer"
           >
-            <span className="sm:hidden">+ QR</span>
-            <span className="hidden sm:inline">{t.quickCreate}</span>
+            <span>{t.quickCreate}</span>
           </button>
 
-          {/* Mobile hamburger toggle */}
+          {/* Mobile & tablet hamburger toggle — always fits clearly inside the header */}
           <button
+            type="button"
             onClick={() => {
               setMobileMenuOpen((prev) => !prev);
               setLangDropdownOpen(false);
             }}
             aria-expanded={mobileMenuOpen}
-            className="lg:hidden p-2 rounded-xl border border-[#D9BE91] bg-[#FFFDF8] text-amber-800 hover:bg-[#FAF0DE] transition-colors cursor-pointer"
-            aria-label="Toggle Menu"
+            aria-label={mobileMenuOpen ? 'Close Menu' : 'Open Menu'}
+            className="lg:hidden inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-[#CFA96D] bg-amber-100 hover:bg-amber-200 text-stone-900 font-extrabold text-xs transition-colors cursor-pointer shrink-0 shadow-xs"
           >
-            {mobileMenuOpen ? <X className="w-5 h-5" aria-hidden="true" /> : <Menu className="w-5 h-5" aria-hidden="true" />}
+            {mobileMenuOpen ? <X className="w-4 h-4 text-amber-950" aria-hidden="true" /> : <Menu className="w-4 h-4 text-amber-950" aria-hidden="true" />}
+            <span className="hidden min-[360px]:inline">Menu</span>
           </button>
         </div>
       </div>
+
+      {/* Always-visible compact quick-nav bar on phones & tablets so Blog and core tools are 1 tap away */}
+      <nav
+        aria-label="Mobile Quick Navigation"
+        data-no-translate="true"
+        className="lg:hidden border-t border-[#E6D0AC] bg-[#FFFDF9]/95 px-2.5 py-1.5 flex items-center gap-1.5 overflow-x-auto scrollbar-none"
+      >
+        {mobileQuickLinks.map((link) => {
+          const isActive = activeView === link.id;
+          const href = link.id === 'directory' ? '/' : `/?view=${link.id}`;
+          return (
+            <a
+              key={link.id}
+              href={href}
+              aria-current={isActive ? 'page' : undefined}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate(link.id);
+                setMobileMenuOpen(false);
+              }}
+              className={`inline-flex items-center gap-1 whitespace-nowrap shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-bold transition-colors cursor-pointer ${
+                isActive
+                  ? 'bg-amber-400 text-stone-950 border border-amber-700/30 font-extrabold shadow-xs'
+                  : 'bg-[#FBF2E3] text-stone-800 hover:bg-amber-100 hover:text-amber-950 border border-[#E2CAA4]'
+              }`}
+            >
+              {link.id === 'blog' && <BookOpen className="w-3 h-3 shrink-0" aria-hidden="true" />}
+              <span>{link.label}</span>
+            </a>
+          );
+        })}
+      </nav>
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
@@ -290,17 +335,43 @@ export default function Navbar({
                     onNavigate(link.id);
                     setMobileMenuOpen(false);
                   }}
-                  className={`text-left py-2.5 px-3 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
+                  className={`flex items-center gap-1.5 text-left py-2.5 px-3 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
                     isActive
                       ? 'bg-amber-400 text-stone-950 font-extrabold border border-amber-700/30'
                       : 'bg-[#FFFDF8] text-stone-800 hover:bg-[#FAF0DE] hover:text-amber-900 border border-[#DFC7A0]'
                   }`}
                 >
-                  {link.label}
+                  {link.id === 'blog' && <BookOpen className="w-3.5 h-3.5 text-amber-800 shrink-0" aria-hidden="true" />}
+                  <span>{link.label}</span>
                 </a>
               );
             })}
           </nav>
+
+          {/* Mobile Quick Actions (moved from top row so phones stay uncrowded) */}
+          <div className="sm:hidden flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                onQuickCreate();
+              }}
+              data-no-translate="true"
+              className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 text-stone-950 border border-amber-700/25 text-xs font-extrabold uppercase tracking-wider cursor-pointer shadow-xs"
+            >
+              <Plus className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>{t.quickCreate}</span>
+            </button>
+            <button
+              type="button"
+              onClick={onToggleTheme}
+              className="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl border border-[#D9BE91] bg-[#FFFDF8] text-amber-900 text-xs font-bold cursor-pointer"
+              aria-label="Switch Champagne Background Tone"
+            >
+              {isDark ? <Sparkles className="w-3.5 h-3.5 text-amber-700" aria-hidden="true" /> : <Sun className="w-3.5 h-3.5 text-amber-700" aria-hidden="true" />}
+              <span>{isDark ? 'Pearl' : 'Silk'}</span>
+            </button>
+          </div>
 
           {/* High-Contrast Mobile Language Panel */}
           <div className="p-3 rounded-2xl bg-[#FFFDF9] text-stone-900 border-2 border-[#D4B075] shadow-md space-y-2.5">
