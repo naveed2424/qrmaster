@@ -1482,10 +1482,10 @@ export default function BlogSection({
 
               <div className="p-3.5 bg-emerald-50 border border-emerald-300 rounded-xl space-y-2">
                 <div className="text-xs font-extrabold text-emerald-900 uppercase tracking-wide">
-                  Locked Permanent Daily &amp; Future Post Standard ({MASTER_PROMPT_REGISTRY.dailyTrendingSeoPrompt.minWords}+ Words)
+                  Locked Permanent 17-Phase Standard ({MASTER_PROMPT_REGISTRY.version})
                 </div>
                 <p className="text-stone-700">
-                  <strong>Media Rule:</strong> {MASTER_PROMPT_REGISTRY.dailyTrendingSeoPrompt.requiredMedia}
+                  <strong>Required Structure:</strong> {MASTER_PROMPT_REGISTRY.dailyTrendingSeoPrompt.outputSections.join(' · ')}
                 </p>
                 <p className="text-stone-700">
                   <strong>Linking Rule:</strong> {MASTER_PROMPT_REGISTRY.dailyTrendingSeoPrompt.requiredLinks}

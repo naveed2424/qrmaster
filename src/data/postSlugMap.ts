@@ -253,6 +253,7 @@ export const POST_ID_TO_SLUG: Record<string, string> = {
   'post-234': 'line-official-account-qr-code-generator-retail-japan-apac',
   'post-235': 'signal-private-chat-group-qr-code-generator-offline',
   'post-236': 'mastodon-fediverse-qr-code-generator-guide',
+  'post-237': 'stripe-payment-link-qr-code-fees-security-deactivation',
 };
 
 export function resolveCanonicalPostSlug(slugOrId: string): string {
