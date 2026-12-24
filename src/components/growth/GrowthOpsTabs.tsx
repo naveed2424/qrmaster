@@ -138,7 +138,7 @@ export function RecommendationsTab(props: GrowthOpsSharedProps) {
           onClick={() =>
             void props.onRunAi(
               'seo_recommendations',
-              `Total traffic events loaded: ${props.traffic.length}. Open recommendations: ${props.recommendations.length}. Site has 88 static QR tools and 235 guides.`
+              `Total traffic events loaded: ${props.traffic.length}. Open recommendations: ${props.recommendations.length}. Site has 88 static QR tools and 236 guides.`
             )
           }
           className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 disabled:opacity-50 text-stone-950 border border-amber-700/30 text-xs font-extrabold cursor-pointer"
