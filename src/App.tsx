@@ -35,6 +35,7 @@ const VALID_VIEWS = new Set([
   'video',
   'agent',
   'sms-generator',
+  'gps-generator',
   'growth',
 ]);
 
@@ -51,6 +52,7 @@ const QRScannerDecoder = lazy(() => import('./components/QRScannerDecoder'));
 const LegalPages = lazy(() => import('./components/LegalPages'));
 const SemanticKeywordAgent = lazy(() => import('./components/SemanticKeywordAgent'));
 const SmsTextGenerator = lazy(() => import('./components/SmsTextGenerator'));
+const GpsGenerator = lazy(() => import('./components/GpsGenerator'));
 const WorkspaceToolDetails = lazy(() => import('./components/WorkspaceToolDetails'));
 const GrowthCenter = lazy(() => import('./components/growth/GrowthCenter'));
 
@@ -327,7 +329,7 @@ export default function App() {
     if (toolId === 'overview') {
       setActiveView('directory');
       window.history.pushState(null, '', '/');
-    } else if (toolId === 'batch' || toolId === 'customizer' || toolId === 'converter' || toolId === 'scanner' || toolId === 'agent' || toolId === 'video' || toolId === 'sms-generator') {
+    } else if (toolId === 'batch' || toolId === 'customizer' || toolId === 'converter' || toolId === 'scanner' || toolId === 'agent' || toolId === 'video' || toolId === 'sms-generator' || toolId === 'gps-generator') {
       setActiveView(toolId);
       window.history.pushState(null, '', `/?view=${toolId}`);
     } else {
@@ -649,6 +651,20 @@ export default function App() {
               onOpenSmsQr={(url) => {
                 setIsNotFound(false);
                 setSelectedToolId('sms');
+                setActiveView('tool');
+                const parsedUrl = new URL(url, window.location.origin);
+                window.history.pushState(null, '', `${parsedUrl.pathname}${parsedUrl.search}`);
+                window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+              }}
+            />
+          )}
+
+          {activeView === 'gps-generator' && (
+            <GpsGenerator
+              customization={customization}
+              onOpenGeoQr={(url) => {
+                setIsNotFound(false);
+                setSelectedToolId('geo');
                 setActiveView('tool');
                 const parsedUrl = new URL(url, window.location.origin);
                 window.history.pushState(null, '', `${parsedUrl.pathname}${parsedUrl.search}`);

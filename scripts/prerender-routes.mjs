@@ -37,7 +37,7 @@ function escapeHtml(str) {
     .replace(/"/g, '&quot;');
 }
 
-const WORKSPACE_VIEW_IDS = new Set(['customizer', 'batch', 'converter', 'scanner', 'agent', 'sms-generator']);
+const WORKSPACE_VIEW_IDS = new Set(['customizer', 'batch', 'converter', 'scanner', 'agent', 'sms-generator', 'gps-generator']);
 const TOOL_ALIAS_MAP = {
   'google-review': 'reviews',
   calendar: 'event',
@@ -635,6 +635,24 @@ async function main() {
         <section class="space-y-2">
           <h2>Honest Scope &amp; Related Guides</h2>
           <p class="text-sm text-stone-700 leading-relaxed">This workspace does not send messages, verify phone numbers, or enforce messaging regulations such as TCPA or GDPR consent. Segment counts are standard-based estimates; final splitting and billing depend on your SMS provider and recipient carrier. Read our full <a href="/?view=blog&amp;post=sms-text-message-generator-gsm7-unicode-segments-guide">SMS Text Message Generator Guide</a> or explore all <a href="/?view=blog">${TOTAL_GUIDES_COUNT} Guides</a> and <a href="/">${TOTAL_TOOLS_COUNT} QR Tools</a>.</p>
+        </section>
+      </article>`,
+      'gps-generator': () => `<article class="bg-[#FFFDF9]/95 border border-[#DFC7A0] rounded-3xl p-8 space-y-6">
+        <p class="text-xs font-extrabold uppercase tracking-wider text-amber-900">Browser-Local GPS Coordinate &amp; Geo URI Generator</p>
+        <h1 class="text-3xl font-extrabold text-stone-900">${escapeHtml(VIEW_SEO_META['gps-generator'].h1)}</h1>
+        <p class="text-sm text-stone-700 leading-relaxed"><strong>Direct Answer:</strong> ${escapeHtml(VIEW_SEO_META['gps-generator'].description)} Paste or type latitude and longitude coordinates locally in your browser to convert Decimal Degrees (DD), Degrees-Minutes-Seconds (DMS), Degrees-Decimal-Minutes (DDM), RFC 5870 <code>geo:</code> URIs, GeoJSON Point objects (<code>[lon, lat]</code> order), GPX 1.1 waypoints, and universal map links, calculate great-circle distance and initial bearing via the Haversine formula, and send coordinates straight to the <a href="/?tool=geo">GPS Location QR Code Generator</a>.</p>
+        <section class="space-y-2">
+          <h2>Key Capabilities of the GPS Generator Workspace</h2>
+          <ul>
+            <li><strong>Multi-Format Conversion:</strong> Converts simultaneously between DD, DMS, DDM, RFC 5870 <code>geo:</code> URIs (with optional altitude and <code>;u=</code> uncertainty), RFC 7946 GeoJSON, Google Maps URLs, Apple Maps, OpenStreetMap, and Waze deep links.</li>
+            <li><strong>Smart Paste &amp; Optional Geolocation:</strong> Parses pasted <code>lat, lon</code>, <code>geo:</code> URIs, or DMS strings, includes 5 landmark presets plus a random sample point generator, and offers an opt-in <em>Use My Location</em> button.</li>
+            <li><strong>Distance &amp; Bearing Calculator:</strong> Computes great-circle distance (km, miles, meters, nautical miles) and initial compass bearing between Point A and Point B using a spherical Earth approximation (mean radius 6,371 km).</li>
+            <li><strong>File Export &amp; QR Handoff:</strong> Download a <code>.gpx</code> waypoint or <code>.txt</code> summary, or open the pre-filled <a href="/?tool=geo">GPS Location QR Tool</a>.</li>
+          </ul>
+        </section>
+        <section class="space-y-2">
+          <h2>Honest Scope &amp; Related Guides</h2>
+          <p class="text-sm text-stone-700 leading-relaxed">Coordinate math runs locally inside your browser without uploading points to a 2qrcode.com backend. Because Haversine uses a spherical Earth model, avoid relying on it for aviation, maritime navigation, land surveying, or emergency dispatch. Read our full <a href="/?view=blog&amp;post=gps-generator-coordinates-dms-geo-uri-gpx-guide">GPS Generator Guide</a> or browse all <a href="/?view=blog">${TOTAL_GUIDES_COUNT} Guides</a> and <a href="/">${TOTAL_TOOLS_COUNT} QR Tools</a>.</p>
         </section>
       </article>`,
     };

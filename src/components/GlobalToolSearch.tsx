@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Search, X, ArrowRight, Layers, Palette, Ruler, ScanLine, BookOpen, Sparkles, MessageSquareText } from 'lucide-react';
+import { Search, X, ArrowRight, Layers, Palette, Ruler, ScanLine, BookOpen, Sparkles, MessageSquareText, MapPin } from 'lucide-react';
 import { QR_GENERATORS } from '../data/generators';
 
 interface GlobalToolSearchProps {
@@ -104,6 +104,14 @@ const WORKSPACE_ENTRIES: SearchEntry[] = [
   },
   {
     kind: 'view',
+    id: 'gps-generator',
+    title: 'GPS Generator & Coordinate Converter',
+    subtitle: 'Convert DD, DMS, DDM, RFC 5870 geo: URIs, GeoJSON, GPX waypoints, distance & QR codes.',
+    badge: 'Workspace',
+    searchBlob: 'gps generator coordinates converter latitude longitude dd dms ddm geo uri geojson gpx haversine distance bearing map pin',
+  },
+  {
+    kind: 'view',
     id: 'agent',
     title: 'Semantic Tool & Keyword Finder',
     subtitle: 'Describe your goal in plain English to match the right QR generator.',
@@ -130,6 +138,7 @@ function renderWorkspaceIcon(id: string) {
     case 'converter': return <Ruler className="w-4 h-4 text-amber-800 shrink-0" aria-hidden="true" />;
     case 'scanner': return <ScanLine className="w-4 h-4 text-amber-800 shrink-0" aria-hidden="true" />;
     case 'sms-generator': return <MessageSquareText className="w-4 h-4 text-amber-800 shrink-0" aria-hidden="true" />;
+    case 'gps-generator': return <MapPin className="w-4 h-4 text-amber-800 shrink-0" aria-hidden="true" />;
     case 'blog': return <BookOpen className="w-4 h-4 text-amber-800 shrink-0" aria-hidden="true" />;
     default: return <Sparkles className="w-4 h-4 text-amber-800 shrink-0" aria-hidden="true" />;
   }

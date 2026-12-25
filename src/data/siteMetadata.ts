@@ -117,7 +117,7 @@ export const VIEW_SEO_META: Record<string, RouteMetaEntry> = {
   },
   agent: {
     title: 'Semantic QR Tool & Keyword Finder | 2qrcode.com',
-    description: `Match any business problem or search query across ${TOTAL_TOOLS_COUNT} free browser-local QR generators, 5 studio workspaces, and ${TOTAL_GUIDES_COUNT} practical workflow guides.`,
+    description: `Match any business problem or search query across ${TOTAL_TOOLS_COUNT} free browser-local QR generators, 6 studio workspaces, and ${TOTAL_GUIDES_COUNT} practical workflow guides.`,
     canonical: `${SITE_URL}/?view=agent`,
     h1: 'Semantic QR Tool & Long-Tail Keyword Finder',
   },
@@ -127,5 +127,12 @@ export const VIEW_SEO_META: Record<string, RouteMetaEntry> = {
       'Draft SMS text messages, check GSM-7 vs Unicode segment counts, replace smart punctuation, copy RFC 5724 sms: links, and launch pre-filled SMS QR codes.',
     canonical: `${SITE_URL}/?view=sms-generator`,
     h1: 'SMS Text Message Generator',
+  },
+  'gps-generator': {
+    title: 'GPS Generator: Coordinates, DMS & Geo URI | 2qrcode.com',
+    description:
+      'Generate and convert GPS coordinates between DD, DMS, DDM, RFC 5870 geo: URIs, GeoJSON, GPX waypoints, map links, and pre-filled QR codes in browser.',
+    canonical: `${SITE_URL}/?view=gps-generator`,
+    h1: 'GPS Generator & Coordinate Converter',
   },
 };

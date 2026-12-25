@@ -95,7 +95,7 @@
           var VALID_VIEWS = {
             customizer: 1, batch: 1, converter: 1, scanner: 1, blog: 1, reviews: 1,
             about: 1, faqs: 1, privacy: 1, cookies: 1, terms: 1, contact: 1, video: 1, agent: 1,
-            'sms-generator': 1
+            'sms-generator': 1, 'gps-generator': 1
           };
           var VALID_TOOLS = 'url,multilink,landing,appstore,bookmark,shortlink,form,portfolio,instagram,whatsapp,facebook,youtube,tiktok,twitter,linkedin,telegram,discord,spotify,threads,vcard,menu,coupon,business,reviews,sku,realestate,booking,job,email,sms,phone,facetime,skype,viber,mecard,pdf,mp3,video,images,presentation,ebook,event,zoom,meet,geo,boardingpass,hotel,wedding,wifi,2fa,plaintext,clipboard,github,ssh,wireguard,bitcoin,ethereum,solana,paypal,upi,venmo,cashapp,sepa,pix,podcast,twitch,pinterest,calendly,airbnb,matter,docker,rss,gs1,emergency,pettag,teams,trustpilot,applemaps,waze,stripe,snapchat,bluesky,reddit,mastodon,medium,substack,line,signal'.split(',');
           var TOOL_LOOKUP = {};
@@ -362,7 +362,8 @@
             'post-235': 'signal-private-chat-group-qr-code-generator-offline',
             'post-236': 'mastodon-fediverse-qr-code-generator-guide',
             'post-237': 'stripe-payment-link-qr-code-fees-security-deactivation',
-            'post-238': 'sms-text-message-generator-gsm7-unicode-segments-guide'
+            'post-238': 'sms-text-message-generator-gsm7-unicode-segments-guide',
+            'post-239': 'gps-generator-coordinates-dms-geo-uri-gpx-guide'
           };
           var SLUG_LOOKUP = {};
           for (var pk in POST_ID_SLUGS) SLUG_LOOKUP[POST_ID_SLUGS[pk]] = 1;
@@ -635,8 +636,9 @@
               <a href="/?view=batch" class="hover:text-amber-900">Batch CSV</a>
               <a href="/?view=converter" class="hover:text-amber-900">Metric Converter</a>
               <a href="/?view=scanner" class="hover:text-amber-900">QR Scanner</a>
-              <a href="/?view=blog" class="hover:text-amber-900">238 Guides</a>
+              <a href="/?view=blog" class="hover:text-amber-900">239 Guides</a>
               <a href="/?view=sms-generator" class="hover:text-amber-900">SMS Generator</a>
+              <a href="/?view=gps-generator" class="hover:text-amber-900">GPS Generator</a>
               <a href="/?view=agent" class="hover:text-amber-900">Tool Finder</a>
             </nav>
           </div>
@@ -746,8 +748,9 @@
           </section>
 
           <section aria-label="Studio Workspaces & Engineering Guides" class="bg-[#FFFDF9]/90 border border-[#DFC7A0] rounded-2xl p-6 space-y-3 text-xs">
-            <h2 class="text-base font-extrabold text-stone-900">Featured Studio Workspaces &amp; 238 Technical Guides</h2>
+            <h2 class="text-base font-extrabold text-stone-900">Featured Studio Workspaces &amp; 239 Technical Guides</h2>
             <div class="flex flex-wrap gap-3 font-semibold text-stone-800">
+              <a href="/?view=gps-generator">GPS Generator &amp; Coordinate Converter</a>
               <a href="/?view=sms-generator">SMS Text Message Generator</a>
               <a href="/?view=customizer">QR Customizer Studio</a>
               <a href="/?view=batch">Bulk CSV QR Generator</a>
@@ -755,6 +758,7 @@
               <a href="/?view=scanner">QR Scanner &amp; iCalendar Decoder</a>
               <a href="/?view=agent">Semantic Long-Tail QR Tool Finder</a>
               <a href="/?view=video">Vertical QR Promo Video Studio</a>
+              <a href="/?view=blog&amp;post=gps-generator-coordinates-dms-geo-uri-gpx-guide">GPS Generator &amp; Geo URI Guide</a>
               <a href="/?view=blog&amp;post=sms-text-message-generator-gsm7-unicode-segments-guide">SMS Text Message Generator &amp; Segment Guide</a>
               <a href="/?view=blog&amp;post=icalendar-qr-code-decoder-and-generator-rfc-5545-guide">iCalendar QR Decoder &amp; RFC 5545 Guide</a>
               <a href="/?view=blog&amp;post=how-to-scan-and-decode-qr-code-from-image-or-camera-safely">Safe QR Image &amp; Camera Decoder</a>
@@ -815,7 +819,7 @@
               <a href="/?view=blog&amp;post=signal-private-chat-group-qr-code-generator-offline">Signal Private Chat &amp; Group QR Guide</a>
               <a href="/?view=blog&amp;post=mastodon-fediverse-qr-code-generator-guide">Mastodon Fediverse QR Guide</a>
               <a href="/?view=blog&amp;post=stripe-payment-link-qr-code-fees-security-deactivation">Stripe Payment Link QR Fees &amp; Safety</a>
-              <a href="/sitemap.html">Browse Complete HTML Sitemap (All 342 Pages)</a>
+              <a href="/sitemap.html">Browse Complete HTML Sitemap (All 344 Pages)</a>
             </div>
           </section>
 
@@ -895,7 +899,7 @@
               <a href="/?view=about" class="hover:text-amber-900">About Us</a>
               <a href="/?view=reviews" class="hover:text-amber-900">Reviews</a>
               <a href="/?view=faqs" class="hover:text-amber-900">FAQs</a>
-              <a href="/?view=blog" class="hover:text-amber-900">238 Guides</a>
+              <a href="/?view=blog" class="hover:text-amber-900">239 Guides</a>
               <a href="/?view=agent" class="hover:text-amber-900">Tool Finder</a>
               <a href="/?view=privacy" class="hover:text-amber-900">Privacy Policy</a>
               <a href="/?view=cookies" class="hover:text-amber-900">Cookie &amp; Ad Policy</a>

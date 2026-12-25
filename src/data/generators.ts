@@ -1194,7 +1194,7 @@ export const QR_GENERATORS: QRGeneratorTool[] = [
     iconName: 'MapPin',
     badge: 'Navigation',
     shortDescription: 'Opens turn-by-turn navigation directly to your exact coordinates or business address.',
-    detailedDescription: 'Guides drivers, tourists, and delivery couriers straight to your door with GPS accuracy.',
+    detailedDescription: 'Guides drivers, tourists, and delivery couriers straight to your door with GPS accuracy. Need DD/DMS/DDM conversion, GeoJSON, GPX waypoints, or distance math? Use our companion GPS Generator at /?view=gps-generator.',
     rating: 4.9,
     ratingCount: 4190,
     fields: [
