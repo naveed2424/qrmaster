@@ -34,6 +34,7 @@ const VALID_VIEWS = new Set([
   'contact',
   'video',
   'agent',
+  'sms-generator',
   'growth',
 ]);
 
@@ -49,6 +50,7 @@ const BatchQRGenerator = lazy(() => import('./components/BatchQRGenerator'));
 const QRScannerDecoder = lazy(() => import('./components/QRScannerDecoder'));
 const LegalPages = lazy(() => import('./components/LegalPages'));
 const SemanticKeywordAgent = lazy(() => import('./components/SemanticKeywordAgent'));
+const SmsTextGenerator = lazy(() => import('./components/SmsTextGenerator'));
 const WorkspaceToolDetails = lazy(() => import('./components/WorkspaceToolDetails'));
 const GrowthCenter = lazy(() => import('./components/growth/GrowthCenter'));
 
@@ -325,7 +327,7 @@ export default function App() {
     if (toolId === 'overview') {
       setActiveView('directory');
       window.history.pushState(null, '', '/');
-    } else if (toolId === 'batch' || toolId === 'customizer' || toolId === 'converter' || toolId === 'scanner' || toolId === 'agent' || toolId === 'video') {
+    } else if (toolId === 'batch' || toolId === 'customizer' || toolId === 'converter' || toolId === 'scanner' || toolId === 'agent' || toolId === 'video' || toolId === 'sms-generator') {
       setActiveView(toolId);
       window.history.pushState(null, '', `/?view=${toolId}`);
     } else {
@@ -639,6 +641,20 @@ export default function App() {
 
           {activeView === 'scanner' && (
             <QRScannerDecoder onSelectTool={handleSelectTool} />
+          )}
+
+          {activeView === 'sms-generator' && (
+            <SmsTextGenerator
+              customization={customization}
+              onOpenSmsQr={(url) => {
+                setIsNotFound(false);
+                setSelectedToolId('sms');
+                setActiveView('tool');
+                const parsedUrl = new URL(url, window.location.origin);
+                window.history.pushState(null, '', `${parsedUrl.pathname}${parsedUrl.search}`);
+                window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+              }}
+            />
           )}
 
           {activeView === 'blog' && (

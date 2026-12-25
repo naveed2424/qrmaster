@@ -31,7 +31,7 @@ ErrorDocument 404 /404.html
   RewriteCond %{QUERY_STRING} (^|&)view=decoder(&|$) [NC]
   RewriteRule ^$ /?view=scanner [R=301,L]
 
-  RewriteCond %{QUERY_STRING} (^|&)tool=(batch|customizer|converter|scanner|agent)(&|$) [NC]
+  RewriteCond %{QUERY_STRING} (^|&)tool=(batch|customizer|converter|scanner|agent|sms-generator)(&|$) [NC]
   RewriteRule ^$ /?view=%2 [R=301,L]
 
   RewriteCond %{QUERY_STRING} (^|&)tool=decoder(&|$) [NC]
@@ -75,13 +75,13 @@ ErrorDocument 404 /404.html
   RewriteRule ^(en|es|fr|de|pt|it|ja|zh|hi|ru|ko|tr|id|nl|pl|ar)/terms(-of-service)?(\.html)?/?$ /?view=terms [R=301,L,NC]
   RewriteRule ^(en|es|fr|de|pt|it|ja|zh|hi|ru|ko|tr|id|nl|pl|ar)/faqs?(\.html)?/?$ /?view=faqs [R=301,L,NC]
   RewriteRule ^(en|es|fr|de|pt|it|ja|zh|hi|ru|ko|tr|id|nl|pl|ar)/(scanner|decoder|qr-code-scanner|qr-code-decoder)(\.html)?/?$ /?view=scanner [R=301,L,NC]
-  RewriteRule ^(en|es|fr|de|pt|it|ja|zh|hi|ru|ko|tr|id|nl|pl|ar)/(blog|batch|customizer|converter|scanner|agent|about|faqs|reviews|contact|privacy|cookies|terms|video)(\.html)?/?$ /?view=$2 [R=301,L,NC]
+  RewriteRule ^(en|es|fr|de|pt|it|ja|zh|hi|ru|ko|tr|id|nl|pl|ar)/(blog|batch|customizer|converter|scanner|agent|sms-generator|about|faqs|reviews|contact|privacy|cookies|terms|video)(\.html)?/?$ /?view=$2 [R=301,L,NC]
   RewriteRule ^(en|es|fr|de|pt|it|ja|zh|hi|ru|ko|tr|id|nl|pl|ar)/tools?/decoder(\.html)?/?$ /?view=scanner [R=301,L,NC]
   RewriteRule ^(en|es|fr|de|pt|it|ja|zh|hi|ru|ko|tr|id|nl|pl|ar)/tools?/google-review(\.html)?/?$ /?tool=reviews [R=301,L,NC]
   RewriteRule ^(en|es|fr|de|pt|it|ja|zh|hi|ru|ko|tr|id|nl|pl|ar)/tools?/calendar(\.html)?/?$ /?tool=event [R=301,L,NC]
   RewriteRule ^(en|es|fr|de|pt|it|ja|zh|hi|ru|ko|tr|id|nl|pl|ar)/tools?/(barcode|product)(\.html)?/?$ /?tool=sku [R=301,L,NC]
   RewriteRule ^(en|es|fr|de|pt|it|ja|zh|hi|ru|ko|tr|id|nl|pl|ar)/tools?/location(\.html)?/?$ /?tool=geo [R=301,L,NC]
-  RewriteRule ^(en|es|fr|de|pt|it|ja|zh|hi|ru|ko|tr|id|nl|pl|ar)/tools?/(batch|customizer|converter|scanner|agent)(\.html)?/?$ /?view=$2 [R=301,L,NC]
+  RewriteRule ^(en|es|fr|de|pt|it|ja|zh|hi|ru|ko|tr|id|nl|pl|ar)/tools?/(batch|customizer|converter|scanner|agent|sms-generator)(\.html)?/?$ /?view=$2 [R=301,L,NC]
   RewriteRule ^(en|es|fr|de|pt|it|ja|zh|hi|ru|ko|tr|id|nl|pl|ar)/tools?/([a-z0-9-]+)(\.html)?/?$ /?tool=$2 [R=301,L,NC]
   RewriteRule ^(en|es|fr|de|pt|it|ja|zh|hi|ru|ko|tr|id|nl|pl|ar)/blog/([a-z0-9-]+)(\.html)?/?$ /?view=blog&post=$2 [R=301,L,NC]
 
@@ -96,6 +96,7 @@ ErrorDocument 404 /404.html
   RewriteRule ^converter(\.html)?/?$ /?view=converter [R=301,L,NC]
   RewriteRule ^(scanner|decoder|qr-code-scanner|qr-code-decoder)(\.html)?/?$ /?view=scanner [R=301,L,NC]
   RewriteRule ^agent(\.html)?/?$ /?view=agent [R=301,L,NC]
+  RewriteRule ^sms-generator(\.html)?/?$ /?view=sms-generator [R=301,L,NC]
   RewriteRule ^about(-us)?(\.html)?/?$ /?view=about [R=301,L,NC]
   RewriteRule ^faqs?(\.html)?/?$ /?view=faqs [R=301,L,NC]
   RewriteRule ^reviews(\.html)?/?$ /?view=reviews [R=301,L,NC]
@@ -108,7 +109,7 @@ ErrorDocument 404 /404.html
 
   # 301 Redirect legacy /tools/*, /tool/*, /qr/*, and /generator/* aliases
   RewriteRule ^(tools?|qr|generator)/decoder(\.html)?/?$ /?view=scanner [R=301,L,NC]
-  RewriteRule ^(tools?|qr|generator)/(batch|customizer|converter|scanner|agent)(\.html)?/?$ /?view=$2 [R=301,L,NC]
+  RewriteRule ^(tools?|qr|generator)/(batch|customizer|converter|scanner|agent|sms-generator)(\.html)?/?$ /?view=$2 [R=301,L,NC]
   RewriteRule ^(tools?|qr|generator)/google-review(\.html)?/?$ /?tool=reviews [R=301,L,NC]
   RewriteRule ^(tools?|qr|generator)/calendar(\.html)?/?$ /?tool=event [R=301,L,NC]
   RewriteRule ^(tools?|qr|generator)/(barcode|product)(\.html)?/?$ /?tool=sku [R=301,L,NC]
@@ -125,7 +126,7 @@ ErrorDocument 404 /404.html
 
   RewriteCond %{QUERY_STRING} !(^|&)post= [NC]
   RewriteCond %{QUERY_STRING} !(^|&)q= [NC]
-  RewriteCond %{QUERY_STRING} (^|&)view=([a-z]+)(&|$) [NC]
+  RewriteCond %{QUERY_STRING} (^|&)view=([a-z0-9-]+)(&|$) [NC]
   RewriteCond %{DOCUMENT_ROOT}/prerendered/view/%2.html -f
   RewriteRule ^$ prerendered/view/%2.html [L]
 

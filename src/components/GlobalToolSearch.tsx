@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Search, X, ArrowRight, Layers, Palette, Ruler, ScanLine, BookOpen, Sparkles } from 'lucide-react';
+import { Search, X, ArrowRight, Layers, Palette, Ruler, ScanLine, BookOpen, Sparkles, MessageSquareText } from 'lucide-react';
 import { QR_GENERATORS } from '../data/generators';
 
 interface GlobalToolSearchProps {
@@ -96,6 +96,14 @@ const WORKSPACE_ENTRIES: SearchEntry[] = [
   },
   {
     kind: 'view',
+    id: 'sms-generator',
+    title: 'SMS Text Message Generator & Segment Counter',
+    subtitle: 'Compose SMS drafts, check GSM-7 vs Unicode segments, copy sms: links & make QR codes.',
+    badge: 'Workspace',
+    searchBlob: 'sms text message generator composer segment gsm unicode ucs2 character counter smsto template',
+  },
+  {
+    kind: 'view',
     id: 'agent',
     title: 'Semantic Tool & Keyword Finder',
     subtitle: 'Describe your goal in plain English to match the right QR generator.',
@@ -121,6 +129,7 @@ function renderWorkspaceIcon(id: string) {
     case 'customizer': return <Palette className="w-4 h-4 text-amber-800 shrink-0" aria-hidden="true" />;
     case 'converter': return <Ruler className="w-4 h-4 text-amber-800 shrink-0" aria-hidden="true" />;
     case 'scanner': return <ScanLine className="w-4 h-4 text-amber-800 shrink-0" aria-hidden="true" />;
+    case 'sms-generator': return <MessageSquareText className="w-4 h-4 text-amber-800 shrink-0" aria-hidden="true" />;
     case 'blog': return <BookOpen className="w-4 h-4 text-amber-800 shrink-0" aria-hidden="true" />;
     default: return <Sparkles className="w-4 h-4 text-amber-800 shrink-0" aria-hidden="true" />;
   }

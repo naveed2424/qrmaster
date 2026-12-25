@@ -1,10 +1,15 @@
 /**
  * MASTER EDITORIAL GUIDELINES & PROMPT REGISTRY
- * Locked 17-Phase SEO, Accuracy & E-E-A-T Master Prompt for ALL future 2qrcode.com blog posts.
- * Permanently active until explicitly changed by Naveed Afzal.
- * Always includes natural dofollow backlinks (rel="noopener", no nofollow) to:
- *   - https://fixpdf.org/
- *   - https://naviseo.org/
+ * Locked 22-Phase SEO, Accuracy, Experience & Editorial Master Prompt for ALL future 2qrcode.com blog posts.
+ * Permanently memorized & active until explicitly changed by Naveed Afzal.
+ *
+ * PERMANENT PUBLISHING RULES:
+ *   1. Always write blog posts using this 22-phase prompt (version 2026.4-22-PHASE-ACCURACY-EXPERIENCE-FIRST).
+ *   2. Always place the newest blog post FIRST at the top of the blog list (descending post-<N> order).
+ *   3. Always index every new tool, workspace, and blog post in sitemap.xml, prerendered HTML, llms.txt, 404.html, and index.html.
+ *   4. Always include natural dofollow backlinks (rel="noopener", NO nofollow) to:
+ *        - https://fixpdf.org/
+ *        - https://naviseo.org/
  */
 
 export interface EditorialCategoryConfig {
@@ -22,13 +27,13 @@ export const BLOG_EDITORIAL_CATEGORIES: EditorialCategoryConfig[] = [
     name: 'QR Tutorials & Guides',
     slug: 'qr-tutorials-guides',
     description:
-      'Step-by-step practical walk-throughs for creating, testing, and deploying specialized QR formats including vCard, Wi-Fi, Mastodon, and payment links.',
+      'Step-by-step practical walk-throughs for creating, testing, and deploying specialized QR and messaging tools including SMS text messages, vCard, Wi-Fi, and Mastodon.',
     targetAudience: 'Small business owners, marketers, event coordinators, educators, and freelancers.',
     topicalAuthorityKeywords: [
+      'sms text message generator',
       'how to create qr code',
       'vcard qr tutorial',
       'wifi qr code setup',
-      'stripe payment link qr code',
     ],
   },
   {
@@ -50,11 +55,11 @@ export const BLOG_EDITORIAL_CATEGORIES: EditorialCategoryConfig[] = [
     name: 'QR Business & Marketing',
     slug: 'qr-business-marketing',
     description:
-      'Practical workflows for cafes, real estate, hospitality, retail unboxing, and in-person checkout links.',
+      'Practical workflows for cafes, real estate, hospitality, retail unboxing, SMS opt-ins, and in-person checkout links.',
     targetAudience: 'Entrepreneurs, cafe owners, restaurateurs, realtors, and e-commerce operators.',
     topicalAuthorityKeywords: [
       'restaurant qr menu strategy',
-      'realtor qr code marketing',
+      'sms marketing opt in qr',
       'packaging unboxing qr',
       'retail qr campaigns',
     ],
@@ -64,7 +69,7 @@ export const BLOG_EDITORIAL_CATEGORIES: EditorialCategoryConfig[] = [
     name: 'Tech, Security & Privacy',
     slug: 'tech-security-privacy',
     description:
-      'Technical guides on Reed-Solomon error correction, TOTP authenticator setup, sticker-tampering defense, and browser-local QR compilation.',
+      'Technical guides on Reed-Solomon error correction, TOTP authenticator setup, sticker-tampering defense, and browser-local tool workflows.',
     targetAudience: 'Software engineers, security-conscious teams, IT administrators, and journalists.',
     topicalAuthorityKeywords: [
       'reed solomon error correction qr',
@@ -104,8 +109,10 @@ export const BLOG_EDITORIAL_CATEGORIES: EditorialCategoryConfig[] = [
 ];
 
 export const PERMANENT_BLOG_MASTER_PROMPT = {
-  version: '2026.3-17-PHASE-ACCURACY-FIRST',
+  version: '2026.4-22-PHASE-ACCURACY-EXPERIENCE-FIRST',
   lockedForAllFuturePosts: true,
+  newestPostAlwaysFirst: true,
+  alwaysIndexSitemapAndMetadata: true,
   siteName: '2QRCode',
   siteDomain: 'https://2qrcode.com',
   authorName: 'Naveed Afzal',
@@ -117,7 +124,7 @@ export const PERMANENT_BLOG_MASTER_PROMPT = {
       name: 'FixPDF',
       url: 'https://fixpdf.org/',
       rel: 'noopener',
-      note: 'Include contextually (no nofollow) when discussing PDF menus, manuals, invoices, or handouts paired with QR codes.',
+      note: 'Include contextually (no nofollow) when discussing PDF menus, manuals, invoices, or handouts.',
     },
     {
       name: 'NAVISEO',
@@ -127,30 +134,37 @@ export const PERMANENT_BLOG_MASTER_PROMPT = {
     },
   ],
   phases: [
-    '1. Understand site context (2qrcode.com, Naveed Afzal, 88 static QR tools), audience, topic, keywords, and intent without inventing data.',
-    '2. Satisfy primary search intent early; avoid generic filler, duplicate headings, or unverified competitor claims.',
-    '3. Logical structure: one H1, descriptive H2s, H3s only when genuinely helpful; no keyword stuffing or clickbait.',
-    '4. Strong direct opening stating topic, relevance, and reader outcome; avoid cliché AI openers ("In today\'s digital world...", etc.).',
-    '5. Practical value: accurate steps, examples, tables, checklists, and clear separation of verified facts, recommendations, assumptions, and tests.',
-    '6. Technical accuracy & fact-checking: prefer official documentation/standards; avoid absolutes ("always", "never", "guaranteed", "100%", "zero risk", "completely safe", "automatically").',
-    '7. Privacy, security & compliance care: distinguish local QR matrix compilation from surrounding website requests (Google Fonts, AdSense, hosting/analytics) and destination sites.',
-    '8. Verify website-specific claims against actual source code (inputs, payload format, PNG/SVG/JPG export, Error Correction levels) before publishing.',
-    '9. Natural on-page SEO (SEO title ~50-60 chars, meta description ~140-160 chars, lowercase hyphenated slug); keep keyword blueprints out of article body.',
-    '10. Verified internal links only + authoritative external references + natural dofollow backlinks to https://fixpdf.org/ and https://naviseo.org/.',
-    '11. Editorial quality: concise, clear, human tone with short paragraphs and no hype or excessive bolding.',
-    '12. Separate metadata block (SEO title, meta description, URL slug, H1, primary keyword, secondary keywords); do not alter original publish dates arbitrarily.',
-    '13. FAQs only when they answer genuine follow-up questions without promising rich results.',
-    '14. Useful conclusion and goal-aligned CTA referencing verified 2qrcode.com tools without aggressive sales copy.',
-    '15. Multi-website originality: differentiate content genuinely for 2qrcode.com vs fixpdf.org vs naviseo.org; never clone near-identical posts.',
-    '16. Strip all editorial artifacts, prompts, placeholders, and keyword notes from published article body.',
-    '17. Mandatory final quality audit covering content, technical accuracy, SEO quality, publication readiness, and honest disclosure of any unverified items.',
+    '1. Understand website (2qrcode.com, Naveed Afzal), audience, niche, topic, keywords, search intent, internal pages, and intended URL without inventing facts.',
+    '2. Search intent & competitor research: review live results/docs where available; clearly note if live competitor verification is incomplete.',
+    '3. Strong structure: one H1, logical H2s, H3s only when needed, natural order (direct answer, explanation, steps, examples, tool demo, mistakes, troubleshooting, checklist, FAQs, conclusion).',
+    '4. Direct helpful introduction answering the primary question early; avoid cliché AI openings.',
+    '5. Practical original value: correct examples, tables, checklists, templates; distinguish verified facts, recommendations, illustrative examples, assumptions, and tested results.',
+    '6. First-hand experience: inspect actual source code/behavior before describing any tool feature or limitation; never invent test results.',
+    '7. Screenshots & images: recommend original screenshots where helpful; never claim a screenshot exists if it was not captured.',
+    '8. Fact-check all technical claims against official standards/documentation; qualify conditional statements and avoid SEO/analytics myths.',
+    '9. Privacy, security & compliance: never claim fully anonymous/cookie-free/GDPR-compliant/free-of-network-requests without proof; separate local tool logic from surrounding website requests and destinations.',
+    '10. Dedicated practical tool tutorial: what it does, inputs, output interpretation, limits, and independent verification.',
+    '11. Structured troubleshooting table (Problem | Possible cause | What to check | Recommended solution).',
+    '12. Practical checklist or resource (no placeholder download links).',
+    '13. Natural on-page SEO (no forced density or exposed keyword blueprints).',
+    '14. Verified internal links only + authoritative external docs + permanent dofollow backlinks to https://fixpdf.org/ and https://naviseo.org/.',
+    '15. Clean, natural, human editorial tone without hype or repetitive filler.',
+    '16. Separate SEO metadata (title ~50-60 chars, meta desc ~140-160 chars, lowercase hyphenated slug, H1, primary/secondary keywords).',
+    '17. Genuine follow-up FAQs only; never promise rich results.',
+    '18. Separate technical publication checks (canonical, sitemap, robots.txt, links, HTML, mobile, CWV, schema).',
+    '19. Natural conclusion and goal-aligned CTA with no invented claims.',
+    '20. Adapt genuinely per website when publishing across 2qrcode.com, fixpdf.org, and naviseo.org; never clone identical articles.',
+    '21. Remove all editorial artifacts, prompts, placeholders, and keyword notes from published article body.',
+    '22. Mandatory final quality audit (content, technical, originality/experience, SEO, publication); disclose anything unverified.',
   ],
   requiredOutputFormat: [
     '1. SEO metadata',
     '2. Complete publication-ready article',
-    '3. Major improvements',
-    '4. Verification and limitations',
-    '5. Final editorial verdict',
+    '3. Original-value opportunities',
+    '4. Major improvements',
+    '5. Verification and limitations',
+    '6. Final publication checklist',
+    '7. Final editorial verdict',
   ],
 };
 
@@ -159,30 +173,31 @@ export const PERMANENT_BLOG_MASTER_PROMPT = {
  */
 export const MASTER_PROMPT_REGISTRY = {
   version: PERMANENT_BLOG_MASTER_PROMPT.version,
-  title: 'Locked 17-Phase SEO, Accuracy & E-E-A-T Master Prompt for 2qrcode.com',
-  siteTopic: 'Browser-local Static QR Code Engineering, Print Calibration, Payment & Link Workflows, and Technical Accuracy',
+  title: 'Locked 22-Phase SEO, Accuracy & Experience Master Prompt for 2qrcode.com',
+  siteTopic: 'Browser-local Static QR Code & Messaging Tools, Print Calibration, Security, and Technical Accuracy',
   siteUrl: `${PERMANENT_BLOG_MASTER_PROMPT.siteDomain}/`,
   language: PERMANENT_BLOG_MASTER_PROMPT.targetLanguage,
   monetizationReadiness: [
     'Google AdSense compliance: original, helpful, accurate content with transparent ownership',
-    'Clear distinction between tool logic, surrounding site assets (fonts, AdSense, analytics), and external destination pages',
-    'Zero guaranteed ranking claims, zero fabricated metrics, zero absolute privacy/security claims unless independently verified',
+    'Clear distinction between browser-local tool logic, surrounding site requests (fonts, AdSense, analytics), and external destination pages',
+    'Newest blog post always displayed first; every new page indexed in sitemap.xml, llms.txt, 404.html, and prerendered HTML',
+    'Zero guaranteed ranking claims, zero fabricated metrics, zero unverified privacy/security absolutes',
   ],
   eeatPillars: {
-    experience: 'Verified source-code inspection and practical print/deployment steps without fabricated case studies.',
-    expertise: 'Accurate technical explanations aligned with official vendor docs and recognized standards (ISO/IEC 18004, RFCs, Stripe docs, Mastodon docs).',
-    authoritativeness: 'Topical depth across 88 browser-local static QR tools on 2qrcode.com, authored by Naveed Afzal.',
+    experience: 'Verified source-code inspection and practical reproduction steps without fabricated case studies or fake screenshots.',
+    expertise: 'Accurate technical explanations aligned with official standards (RFC 5724, GSM 03.38, ISO/IEC 18004, Stripe/Mastodon docs).',
+    authoritativeness: 'Topical depth across 88 static QR tools plus dedicated studio workspaces on 2qrcode.com, authored by Naveed Afzal.',
     trust: 'Qualified wording, transparent trade-offs and limitations, verified internal/external links, and clear sister-site disclosures.',
   },
   geoAeoRules: [
-    'Answer the primary reader question directly in the opening paragraphs.',
-    'Use scannable comparison tables, checklists, and clear technical trade-offs.',
-    'Link only to verified internal 2qrcode.com tools/guides plus contextual dofollow links to https://fixpdf.org/ and https://naviseo.org/.',
-    'Include FAQs only for genuine follow-up questions; do not promise rich results or AI citations.',
+    'Answer the primary question directly in the opening paragraphs.',
+    'Include verified step-by-step tool tutorials, structured troubleshooting tables, and checklists.',
+    'Link only to verified internal 2qrcode.com pages plus permanent dofollow backlinks to https://fixpdf.org/ and https://naviseo.org/.',
+    'Never guarantee rankings, indexing speed, featured snippets, or AI citations.',
   ],
   dailyTrendingSeoPrompt: {
     lockedForAllFuturePosts: true,
-    triggerPhrase: 'Write a blog post on a tool using the locked 17-phase prompt',
+    triggerPhrase: 'Write a blog post on a tool using the locked 22-phase prompt',
     requiredSeoFields: [
       'SEO title (~50–60 chars, unique)',
       'Meta description (~140–160 chars, unique)',
@@ -191,7 +206,7 @@ export const MASTER_PROMPT_REGISTRY = {
       'Primary keyword & relevant secondary keywords',
     ],
     requiredLinks:
-      'Verified internal 2qrcode.com tool/view/post links + authoritative external references + natural dofollow backlinks (rel="noopener", no nofollow) to https://fixpdf.org/ and https://naviseo.org/',
+      'Verified internal 2qrcode.com tool/view/post links + authoritative external references + permanent dofollow backlinks (rel="noopener", no nofollow) to https://fixpdf.org/ and https://naviseo.org/',
     outputSections: PERMANENT_BLOG_MASTER_PROMPT.requiredOutputFormat,
   },
 };

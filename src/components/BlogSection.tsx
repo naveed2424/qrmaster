@@ -359,9 +359,13 @@ export default function BlogSection({
     };
   }, [selectedPost, missingPostParam, searchQuery, articleWordCount, currentLang]);
 
-  // Filtered posts based on active category and search query
+  // Filtered posts — ALWAYS sorted newest first (highest post-<N> ID first)
   const filteredPosts = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
+    const getPostNum = (id: string) => {
+      const m = String(id).match(/(\d+)$/);
+      return m ? parseInt(m[1], 10) : 0;
+    };
     return BLOG_POSTS.filter((post) => {
       const matchesCategory =
         activeCategory === 'All' || post.category === activeCategory;
@@ -373,6 +377,10 @@ export default function BlogSection({
         (post.primaryKeyword && post.primaryKeyword.toLowerCase().includes(q)) ||
         (post.secondaryKeywords && post.secondaryKeywords.some((k) => k.toLowerCase().includes(q)));
       return matchesCategory && matchesSearch;
+    }).sort((a, b) => {
+      const diff = getPostNum(b.id) - getPostNum(a.id);
+      if (diff !== 0) return diff;
+      return new Date(b.date).getTime() - new Date(a.date).getTime();
     });
   }, [activeCategory, searchQuery]);
 

@@ -1768,4 +1768,15 @@
     <lastmod>2026-12-24</lastmod>
     <priority>0.85</priority>
   </url>
+  <url>
+    <loc>https://2qrcode.com/?view=sms-generator</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://2qrcode.com/?view=blog&amp;post=sms-text-message-generator-gsm7-unicode-segments-guide</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.9</priority>
+  </url>
 </urlset>

@@ -37,7 +37,7 @@ function escapeHtml(str) {
     .replace(/"/g, '&quot;');
 }
 
-const WORKSPACE_VIEW_IDS = new Set(['customizer', 'batch', 'converter', 'scanner', 'agent']);
+const WORKSPACE_VIEW_IDS = new Set(['customizer', 'batch', 'converter', 'scanner', 'agent', 'sms-generator']);
 const TOOL_ALIAS_MAP = {
   'google-review': 'reviews',
   calendar: 'event',
@@ -421,7 +421,12 @@ async function main() {
         </article>`;
       },
       blog: () => {
-        const listHtml = BLOG_POSTS.map(
+        const getPostNum = (id) => {
+          const m = String(id).match(/(\d+)$/);
+          return m ? parseInt(m[1], 10) : 0;
+        };
+        const sortedPosts = [...BLOG_POSTS].sort((a, b) => getPostNum(b.id) - getPostNum(a.id));
+        const listHtml = sortedPosts.map(
           (post) =>
             `<li><a href="/?view=blog&amp;post=${escapeHtml(post.slug)}"><strong>${escapeHtml(post.title)}</strong></a> — <span>${escapeHtml(post.category)} (${escapeHtml(post.date)})</span><p>${escapeHtml(post.excerpt)}</p></li>`
         ).join('\n');
@@ -612,6 +617,24 @@ async function main() {
           <p class="text-sm text-stone-700 leading-relaxed"><a href="/">All ${TOTAL_TOOLS_COUNT} Generators</a> &middot; <a href="/?view=customizer">Customizer Studio</a> &middot; <a href="/?view=batch">Batch CSV ZIP</a> &middot; <a href="/?view=converter">10:1 Print Converter</a> &middot; <a href="/?view=scanner">QR Scanner &amp; Decoder</a> &middot; <a href="/?view=blog">All ${TOTAL_GUIDES_COUNT} Guides</a></p>
           <h3>How does intent matching work without sending data to a server?</h3>
           <p class="text-sm text-stone-700 leading-relaxed">All keyword scoring runs deterministically inside your browser over our structured library of ${TOTAL_TOOLS_COUNT} static generators, protocol specifications, FAQs, and ${TOTAL_GUIDES_COUNT} engineering guides. No search query is logged or sent to external tracking APIs, and every recommended tool stays 100% free with zero signup.</p>
+        </section>
+      </article>`,
+      'sms-generator': () => `<article class="bg-[#FFFDF9]/95 border border-[#DFC7A0] rounded-3xl p-8 space-y-6">
+        <p class="text-xs font-extrabold uppercase tracking-wider text-amber-900">Browser-Local SMS Composer &amp; Segment Checker</p>
+        <h1 class="text-3xl font-extrabold text-stone-900">${escapeHtml(VIEW_SEO_META['sms-generator'].h1)}</h1>
+        <p class="text-sm text-stone-700 leading-relaxed"><strong>Direct Answer:</strong> ${escapeHtml(VIEW_SEO_META['sms-generator'].description)} Paste or draft any SMS message locally in your browser to inspect GSM-7 septet counts (160 single / 153 multi-part) versus UCS-2 Unicode counts (70 single / 67 multi-part), catch smart punctuation that triggers extra segments, copy RFC 5724 <code>sms:</code> URIs or <code>smsto:</code> QR payloads, and jump straight into the <a href="/?tool=sms">SMS QR Code Generator</a>.</p>
+        <section class="space-y-2">
+          <h2>Key Features of the SMS Text Message Generator</h2>
+          <ul>
+            <li><strong>GSM-7 &amp; UCS-2 Segment Counter:</strong> Distinguishes standard GSM-7 characters (1 septet), extended GSM-7 characters (2 septets: <code>^ { } \\ [ ~ ] | €</code>), and non-GSM Unicode characters (switching limits from 160 to 70 characters).</li>
+            <li><strong>Smart Punctuation Cleanup:</strong> Detects curly quotes, em dashes, en dashes, ellipses, and non-breaking spaces and converts them to plain GSM-7 equivalents on demand.</li>
+            <li><strong>Starter Templates:</strong> Includes illustrative templates for appointment reminders, pickup notices, support replies, delivery windows, opt-in confirmations, and feedback asks.</li>
+            <li><strong>Dual Link Export &amp; QR Handoff:</strong> Copy plain text, download a <code>.txt</code> draft, copy an RFC 5724 <code>sms:</code> URI, copy a <code>smsto:</code> QR payload, or open the pre-filled <a href="/?tool=sms">SMS QR Tool</a>.</li>
+          </ul>
+        </section>
+        <section class="space-y-2">
+          <h2>Honest Scope &amp; Related Guides</h2>
+          <p class="text-sm text-stone-700 leading-relaxed">This workspace does not send messages, verify phone numbers, or enforce messaging regulations such as TCPA or GDPR consent. Segment counts are standard-based estimates; final splitting and billing depend on your SMS provider and recipient carrier. Read our full <a href="/?view=blog&amp;post=sms-text-message-generator-gsm7-unicode-segments-guide">SMS Text Message Generator Guide</a> or explore all <a href="/?view=blog">${TOTAL_GUIDES_COUNT} Guides</a> and <a href="/">${TOTAL_TOOLS_COUNT} QR Tools</a>.</p>
         </section>
       </article>`,
     };

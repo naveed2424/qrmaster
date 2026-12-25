@@ -6,8 +6,8 @@ export const BRAND_NAME = '2QRCode';
 export const FOUNDER_NAME = 'Naveed Afzal';
 export const FOUNDER_PORTRAIT = '/assets/aistudio/Portrait_professionnel_au_bureau_parisien_2e8850fa.png';
 export const CONTACT_EMAIL = 'contact@2qrcode.com';
-export const LAST_UPDATED_ISO = '2026-12-24';
-export const LAST_UPDATED_HUMAN = 'December 24, 2026';
+export const LAST_UPDATED_ISO = '2026-12-25';
+export const LAST_UPDATED_HUMAN = 'December 25, 2026';
 
 export const TOTAL_TOOLS_COUNT = QR_GENERATORS.length;
 export const TOTAL_GUIDES_COUNT = Object.keys(POST_ID_TO_SLUG).length;
@@ -117,8 +117,15 @@ export const VIEW_SEO_META: Record<string, RouteMetaEntry> = {
   },
   agent: {
     title: 'Semantic QR Tool & Keyword Finder | 2qrcode.com',
-    description: `Match any business problem or search query across ${TOTAL_TOOLS_COUNT} free browser-local QR generators, 4 studio workspaces, and ${TOTAL_GUIDES_COUNT} practical workflow guides.`,
+    description: `Match any business problem or search query across ${TOTAL_TOOLS_COUNT} free browser-local QR generators, 5 studio workspaces, and ${TOTAL_GUIDES_COUNT} practical workflow guides.`,
     canonical: `${SITE_URL}/?view=agent`,
     h1: 'Semantic QR Tool & Long-Tail Keyword Finder',
+  },
+  'sms-generator': {
+    title: 'SMS Text Message Generator & Segment Counter | 2qrcode.com',
+    description:
+      'Draft SMS text messages, check GSM-7 vs Unicode segment counts, replace smart punctuation, copy RFC 5724 sms: links, and launch pre-filled SMS QR codes.',
+    canonical: `${SITE_URL}/?view=sms-generator`,
+    h1: 'SMS Text Message Generator',
   },
 };
