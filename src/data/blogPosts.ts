@@ -1,4 +1,5 @@
 import { BlogPost } from '../types/qr';
+import { QR_TOOL_BLOG_POSTS_PART39 } from './qrToolBlogPostsPart39';
 import { QR_TOOL_BLOG_POSTS_PART38 } from './qrToolBlogPostsPart38';
 import { QR_TOOL_BLOG_POSTS_PART37 } from './qrToolBlogPostsPart37';
 import { QR_TOOL_BLOG_POSTS_PART36 } from './qrToolBlogPostsPart36';
@@ -39,6 +40,7 @@ import { AI_TREND_BLOG_POSTS_PART2 } from './aiTrendBlogPostsPart2';
 import { AI_TREND_BLOG_POSTS_PART3 } from './aiTrendBlogPostsPart3';
 
 export const BLOG_POSTS: BlogPost[] = [
+  ...QR_TOOL_BLOG_POSTS_PART39,
   ...QR_TOOL_BLOG_POSTS_PART38,
   ...QR_TOOL_BLOG_POSTS_PART37,
   ...QR_TOOL_BLOG_POSTS_PART36,

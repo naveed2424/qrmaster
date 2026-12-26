@@ -87,11 +87,14 @@ export function formatMeCard(data: {
 }
 
 export function formatEmail(to = '', subject = '', body = ''): string {
-  const params = new URLSearchParams();
-  if (subject) params.append('subject', subject);
-  if (body) params.append('body', body);
-  const q = params.toString();
-  return `mailto:${to.trim()}${q ? '?' + q : ''}`;
+  const params: string[] = [];
+  if (subject) params.push(`subject=${encodeURIComponent(subject)}`);
+  if (body) {
+    // RFC 6068 Section 2: encode spaces as %20 (not +) and line breaks as CRLF (%0D%0A)
+    const normalizedBody = body.replace(/\r?\n/g, '\r\n');
+    params.push(`body=${encodeURIComponent(normalizedBody)}`);
+  }
+  return `mailto:${to.trim()}${params.length > 0 ? '?' + params.join('&') : ''}`;
 }
 
 export function formatSms(phone = '', message = ''): string {
