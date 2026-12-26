@@ -17,6 +17,13 @@ import { GlobalDomTranslator, translateDocumentMeta } from './utils/pageTranslat
 import { parseToolShareConfig } from './utils/sharePermalink';
 import { recordTrafficEvent } from './lib/trafficTracker';
 import { optimizeSeoTitle, optimizeMetaDescription } from './utils/seoMeta';
+import {
+  detectInitialLanguage,
+  fetchServerGeoLanguage,
+  hasManualLanguagePreference,
+  isSearchBot,
+  saveManualLanguagePreference,
+} from './utils/languageDetection';
 
 const VALID_VIEWS = new Set([
   'directory',
@@ -74,8 +81,9 @@ function safeStorageSet(key: string, value: string): void {
 
 export default function App() {
   const [currentLang, setCurrentLang] = useState<SupportedLanguage>(() => {
-    return (safeStorageGet('qr_language') as SupportedLanguage) || 'en';
+    return detectInitialLanguage().lang;
   });
+  const manualLangSelectedRef = useRef<boolean>(hasManualLanguagePreference());
 
   const [isDark, setIsDark] = useState<boolean>(() => {
     // Default to Silk Champagne mode; toggle switches softly between Silk Champagne and Pearl Champagne
@@ -297,9 +305,22 @@ export default function App() {
   }, []);
 
   const handleLanguageChange = (lang: SupportedLanguage) => {
+    manualLangSelectedRef.current = true;
+    saveManualLanguagePreference(lang);
     setCurrentLang(lang);
-    safeStorageSet('qr_language', lang);
   };
+
+  useEffect(() => {
+    if (manualLangSelectedRef.current || isSearchBot()) return;
+    const controller = new AbortController();
+    void fetchServerGeoLanguage(controller.signal).then((detected) => {
+      if (!detected || manualLangSelectedRef.current || controller.signal.aborted) return;
+      setCurrentLang((prev) => (prev === detected ? prev : detected));
+    });
+    return () => {
+      controller.abort();
+    };
+  }, []);
 
   const [searchOpen, setSearchOpen] = useState(false);
 

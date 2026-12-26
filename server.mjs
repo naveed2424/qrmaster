@@ -626,6 +626,58 @@ app.post('/api/growth/ai', express.json({ limit: '64kb' }), async (req, res) => 
   }
 });
 
+const GEO_COUNTRY_TO_LANG = {
+  DE: 'de', AT: 'de', LI: 'de', CH: 'de',
+  FR: 'fr', MC: 'fr', LU: 'fr', GP: 'fr', MQ: 'fr', GF: 'fr', RE: 'fr', YT: 'fr', SN: 'fr', CI: 'fr', CM: 'fr',
+  ES: 'es', MX: 'es', AR: 'es', CO: 'es', CL: 'es', PE: 'es', VE: 'es', EC: 'es', BO: 'es', PY: 'es', UY: 'es',
+  CR: 'es', PA: 'es', GT: 'es', HN: 'es', SV: 'es', NI: 'es', DO: 'es', CU: 'es', PR: 'es',
+  PT: 'pt', BR: 'pt', AO: 'pt', MZ: 'pt', CV: 'pt',
+  IT: 'it', SM: 'it', VA: 'it',
+  NL: 'nl', BE: 'nl', SR: 'nl',
+  PL: 'pl',
+  JP: 'ja',
+  KR: 'ko',
+  CN: 'zh', TW: 'zh', HK: 'zh', MO: 'zh',
+  IN: 'hi',
+  RU: 'ru', BY: 'ru', KZ: 'ru', KG: 'ru',
+  TR: 'tr', CY: 'tr',
+  ID: 'id',
+  SA: 'ar', AE: 'ar', EG: 'ar', MA: 'ar', DZ: 'ar', TN: 'ar', LY: 'ar', IQ: 'ar', JO: 'ar',
+  KW: 'ar', QA: 'ar', BH: 'ar', OM: 'ar', YE: 'ar', LB: 'ar', SY: 'ar', PS: 'ar', SD: 'ar',
+  US: 'en', GB: 'en', CA: 'en', AU: 'en', NZ: 'en', IE: 'en', ZA: 'en', SG: 'en', PH: 'en', NG: 'en', KE: 'en', GH: 'en', PK: 'en',
+};
+
+// Privacy-safe country-to-language hint from reverse-proxy headers only (no IP logging, no external API calls)
+app.get('/api/geo-language', (req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+  const headerNames = [
+    'cf-ipcountry',
+    'x-vercel-ip-country',
+    'cloudfront-viewer-country',
+    'x-appengine-country',
+    'x-nf-country',
+    'x-country-code',
+  ];
+  let countryCode = null;
+  for (const name of headerNames) {
+    const raw = req.headers[name];
+    const val = Array.isArray(raw) ? raw[0] : raw;
+    if (typeof val === 'string') {
+      const upper = val.trim().toUpperCase();
+      if (/^[A-Z]{2}$/.test(upper) && upper !== 'XX' && upper !== 'ZZ' && upper !== 'T1') {
+        countryCode = upper;
+        break;
+      }
+    }
+  }
+  const language = countryCode ? GEO_COUNTRY_TO_LANG[countryCode] || null : null;
+  res.json({
+    countryCode,
+    language,
+    source: countryCode ? 'geo-header' : 'none',
+  });
+});
+
 // Root SPA entry serving full route-specific prerendered HTML & metadata for all search/AI crawlers
 app.get('/', (req, res) => {
   const result = resolveRoute(req.query);

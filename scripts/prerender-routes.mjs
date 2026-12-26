@@ -373,7 +373,7 @@ async function main() {
     const founderPerson = {
       '@type': 'Person',
       name: FOUNDER_NAME,
-      jobTitle: 'Founder & Senior QR Systems Architect',
+      jobTitle: 'Founder',
       url: `${SITE_URL}/?view=about`,
       image: `${SITE_URL}${FOUNDER_PORTRAIT}`,
     };
@@ -458,9 +458,9 @@ async function main() {
         </section>
       </article>`,
       about: () => `<article class="bg-[#FFFDF9]/95 border border-[#DFC7A0] rounded-3xl p-8 space-y-6">
-        <p class="text-xs font-extrabold uppercase tracking-wider text-amber-900">Publisher Profile &amp; E-E-A-T Credentials</p>
+        <p class="text-xs font-extrabold uppercase tracking-wider text-amber-900">Creator Profile</p>
         <h1 class="text-3xl font-extrabold text-stone-900">${escapeHtml(VIEW_SEO_META.about.h1)}</h1>
-        <p class="text-sm text-stone-700 leading-relaxed"><strong>Naveed Afzal</strong> is the Founder &amp; Senior QR Systems Architect of <strong>2qrcode.com</strong>, a browser-local suite of ${TOTAL_TOOLS_COUNT} permanent ISO/IEC 18004 static QR code generators, Batch CSV-to-ZIP tools, Client-Side QR Scanner &amp; iCalendar Decoder, and ${TOTAL_GUIDES_COUNT} engineering guides designed to give individuals and small businesses dependable print-ready codes with zero subscription traps.</p>
+        <p class="text-sm text-stone-700 leading-relaxed"><strong>Naveed Afzal</strong> is the founder of <strong>2qrcode.com</strong>, bringing <strong>15 years of hands-on computer ability</strong> and practical experience in the languages used to build clean web tools (HTML5, JavaScript, TypeScript, Java, and CSS3). 2qrcode.com is a browser-local suite of ${TOTAL_TOOLS_COUNT} permanent ISO/IEC 18004 static QR code generators, Batch CSV-to-ZIP tools, Client-Side QR Scanner &amp; iCalendar Decoder, and ${TOTAL_GUIDES_COUNT} guides designed to give individuals and small businesses dependable print-ready codes with zero subscription traps.</p>
         <section class="space-y-2">
           <h2>Core Technical Standards &amp; Engineering Philosophy</h2>
           <ul>

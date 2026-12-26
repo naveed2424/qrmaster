@@ -70,7 +70,7 @@ export const VIEW_SEO_META: Record<string, RouteMetaEntry> = {
   about: {
     title: 'About 2qrcode.com & Founder Naveed Afzal',
     description:
-      'Meet Naveed Afzal, Founder & Senior QR Systems Architect of 2qrcode.com. Learn our zero-tracking, never-expiring static QR engineering standards.',
+      'Meet Naveed Afzal, founder of 2qrcode.com — 15 years of hands-on computer ability, web languages, and free client-side static QR tools.',
     canonical: `${SITE_URL}/?view=about`,
     h1: 'About 2qrcode.com & Founder Naveed Afzal',
   },
