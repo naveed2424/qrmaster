@@ -104,7 +104,7 @@ Creators and developer advocates deploy **threads by instagram conference lanyar
 Convention halls and recording studios mix dim ambient spotlights with reflective plastic badge sleeves:
 
 - **Eliminate Sleeve Glare with Matte Stock:** Glossy badge inserts beneath clear vinyl pouches bounce ceiling lights directly into smartphone lenses. Print directly on heavy uncoated 350gsm cardstock and apply Level H (30%) inside our [QR Customizer Studio](view:customizer) so minor scuffs never break decoding.
-- **Maintain Generous Four-Module Quiet Zones:** Verify exact badge artwork dimensions inside our [300 DPI Print Calculator](view:converter) and check our [Print Sizing Guide](post:post-5) before sending badge templates to print.
+- **Maintain Generous Four-Module Quiet Zones:** Verify exact badge artwork dimensions inside our [300 DPI Print Calculator](view:converter) and check our [Print Sizing Guide](post:post-105) before sending badge templates to print.
 
 ---
 
@@ -284,7 +284,7 @@ See how global firms deploy **international consulting reception desk skype voic
 Metallic signage looks prestigious but demands careful finish verification:
 
 - **Prefer Matte Lacquered Brass or Ivory Contrast:** Brushed bare metal reflects bright window reflections horizontally; satin anodized surfaces or ivory ceramic inserts guarantee camera lock under **0.4 seconds**. Test dimension clarity via our [300 DPI Print Calculator](view:converter) and style branded overlays inside our [QR Customizer Studio](view:customizer).
-- **Check Minimum Quiet Margins on Booklet Spine Gutters:** Keep QR blocks at least **18 mm away** from central saddle-stitch folds in printed catalogs so curvature never warps matrix proportions; review distortion tolerances in our [Troubleshooting Print Errors Guide](post:post-29).
+- **Check Minimum Quiet Margins on Booklet Spine Gutters:** Keep QR blocks at least **18 mm away** from central saddle-stitch folds in printed catalogs so curvature never warps matrix proportions; review distortion tolerances in our [Troubleshooting Print Errors Guide](post:post-216).
 
 ---
 
@@ -454,7 +454,7 @@ Inspect how **mini letterpress calling card mecard vs vcard compact qr** craft a
 
 1. **Uncoated Letterpress Cotton & Linen Grain:** Heavy debossed cotton cardstock absorbs wet ink slightly outward (ink gain) while deep paper fibers scatter reflections. Because MeCard modules are significantly wider than full vCard dots, zero ink bridges form between neighboring squares—keeping \`"SAVE CONTACT CARD"\` effortless even in dim lounge bars.
 2. **Sustainable Kraft & Recycled Expo Badges:** Unbleached kraft pulp flecks create mottled background noise that degrades tight micro-matrices. Pairing thick MeCard geometry with a clean **white protective halo or crisp square frame** ensures instant camera recognition on eco-friendly trade show passes.
-3. **Laser-Engraved Metal Keychains & Hardware Tags:** Keep short URLs (\`https://...\`) trimmed when building MeCard prints, or review full [vCard Digital Card Playbook](post:post-7) and [Short Link Low-Density Strategies](post:post-40) before final engraving.
+3. **Laser-Engraved Metal Keychains & Hardware Tags:** Keep short URLs (\`https://...\`) trimmed when building MeCard prints, or review full [vCard Digital Card Playbook](post:post-42) and [Short Link Low-Density Strategies](post:post-40) before final engraving.
 
 ---
 
@@ -519,7 +519,7 @@ Never sacrifice instant camera lock on minimalist calling cards or specialty sta
 
 Whether preparing seasonal SKU rack tags for a regional warehouse, labeling five hundred classroom Chromebooks before fall semester, or printing VIP lanyard passes ahead of a tech summit, creating QR codes individually turns creative teams into exhausted copy-paste robots. Worse, popular commercial SaaS generators routinely lock "Bulk CSV Upload" behind $49–$199/month enterprise seats while capturing private company lists on external servers.
 
-Inside 2qrcode.com's [batch csv bulk qr code generator](view:batch), every row compiles natively inside browser memory using zero-upload client processing—mirroring zero-trust browser architectures highlighted across our [WebAssembly Client-Side Privacy Analysis](post:post-22).
+Inside 2qrcode.com's [batch csv bulk qr code generator](view:batch), every row compiles natively inside browser memory using zero-upload client processing—mirroring zero-trust browser architectures highlighted across our [WebAssembly Client-Side Privacy Analysis](post:post-152).
 
 ---
 
@@ -542,7 +542,7 @@ Examine how fulfillment supervisors and event coordinators run **warehouse inven
 
 ![High-angle sunlight view over conference registration desk organized with rows of printed cream attendee badges showing crisp individual QR codes and cotton lanyards](${batchEventBadgesImg})
 
-1. **Zero-Leak Event Attendee Badge Production:** Publishing executive VIP lists onto unknown cloud SaaS portals violates corporate NDAs and GDPR agreements. Running local CSV exports on your registration laptop compiles every attendee's personalized check-in or contact badge straight into one local ZIP archive ready for Adobe InDesign Data Merge. Review badge sizing protocols in our [CSV Scaling Deep Dive](post:post-9).
+1. **Zero-Leak Event Attendee Badge Production:** Publishing executive VIP lists onto unknown cloud SaaS portals violates corporate NDAs and GDPR agreements. Running local CSV exports on your registration laptop compiles every attendee's personalized check-in or contact badge straight into one local ZIP archive ready for Adobe InDesign Data Merge. Review badge sizing protocols in our [CSV Scaling Deep Dive](post:post-103).
 2. **Pre-Print Bin & Shelf Verification:** Serialized warehouse aisles suffer when low-contrast thermal ink blurs dense URLs. Pair concise URL slugs (\`/s/4012\`) with crisp white margins inside our [Warehouse SKU Logistics Guide](post:post-66) and calibrate minimum rack widths via our [300 DPI Print Calculator](view:converter).
 3. **Consistent Brand Polish Across 500 Files:** Lock in your company's primary dark ink, circular brand emblem, and bottom CTA label once—our batch builder stamps identical visual precision across all hundreds of exported assets simultaneously.
 
@@ -622,8 +622,8 @@ Compare safe luxury styling decisions against risky design traps:
 | :--- | :--- | :--- | :--- |
 | **Module Polarity** | Dark charcoal/espresso/forest on light ivory | White dots directly on black foil tins | [QR Customizer Studio](view:customizer) |
 | **Linear Gradients** | Deep espresso \`#291D0E\` → Bronze \`#92400E\` | Pastel rose \`#FDA4AF\` → Pale cream \`#FFFDF9\` | [Instagram Brand QR](tool:instagram) |
-| **Centered Emblem** | 18%–22% width + crisp opaque white mask | Transparent text stamped directly over modules | [Error Correction Guide](post:post-2) |
-| **Corner Finder Eyes**| High-contrast solid dark frame + eyeball | Ultra-low-opacity decorative corner flourishes | [CTA Frame Strategies](post:post-1) |
+| **Centered Emblem** | 18%–22% width + crisp opaque white mask | Transparent text stamped directly over modules | [Error Correction Guide](post:post-162) |
+| **Corner Finder Eyes**| High-contrast solid dark frame + eyeball | Ultra-low-opacity decorative corner flourishes | [CTA Frame Strategies](post:post-104) |
 
 ---
 
@@ -634,7 +634,7 @@ Explore real packaging setups implementing **coffee packaging custom rounded dot
 ![Minimalist luxury apothecary travertine retail counter holding thick cream matte cards printed with high-contrast deep forest-green QR codes and gold border lines beside amber glass bottles](${customizerRetailImg})
 
 1. **Forest Green & Matte Cream on Counter Displays:** Deep botanical green (\`#14532D\`) on warm cream cotton delivers crisp **9:1 luminance contrast** while feeling effortlessly cohesive beside amber apothecary bottles and brushed brass stands. Framing thin burnished gold hairline borders **outside** the four-module quiet zone avoids distracting smartphone edge-detection routines.
-2. **Dark Espresso Tins Need Solid Light Backing Cards:** Notice how craft coffee bags look striking with espresso-brown rounded modules straight on beige kraft paper, whereas matte black steel tins stay strictly reliable when paired with clean white-backed sticker labels or distinct white inner panels. Review metallic contrast physics in our [Troubleshooting Print Failures Guide](post:post-29) and [Coupon Unboxing Guide](post:post-38).
+2. **Dark Espresso Tins Need Solid Light Backing Cards:** Notice how craft coffee bags look striking with espresso-brown rounded modules straight on beige kraft paper, whereas matte black steel tins stay strictly reliable when paired with clean white-backed sticker labels or distinct white inner panels. Review metallic contrast physics in our [Troubleshooting Print Failures Guide](post:post-216) and [Coupon Unboxing Guide](post:post-38).
 3. **Consistent Frame Calls-To-Action:** Pair custom brand styles with clear human benefit banners (\`"EXPLORE OUR COLLECTION"\`, \`"BREW GUIDE"\`, \`"CLAIM 15% OFF"\`) so curious shoppers immediately understand why scanning benefits them.
 
 ---
@@ -714,7 +714,7 @@ Benchmark common signage deployments across distance, metric size, and commercia
 | **Table Tent & Flyer** | 0.45 m – 0.60 m | 45 mm – 60 mm | 531 – 709 px | [Restaurant Menu QR](tool:menu) |
 | **Storefront Glass Decal** | 2.00 m – 2.50 m | 200 mm – 250 mm | 2,362 – 2,953 px (Vector SVG) | [Business Profile Hub](tool:business) |
 | **Trade Show Pop-Up Banner** | 3.00 m – 4.00 m | 300 mm – 400 mm | Vector SVG Mandatory | [Keynote Slide Deck QR](post:post-73) |
-| **Outdoor Transit Poster** | 6.00 m – 8.00 m | 600 mm – 800 mm | Vector SVG Mandatory | [Definitive Sizing Deep Dive](post:post-5) |
+| **Outdoor Transit Poster** | 6.00 m – 8.00 m | 600 mm – 800 mm | Vector SVG Mandatory | [Definitive Sizing Deep Dive](post:post-105) |
 
 ---
 
@@ -726,7 +726,7 @@ Compare precision **print shop inspection ruler qr millimeter size calibration s
 
 1. **Storefront Glass Needs Solid White Backing Vinyl:** Never apply transparent-cut black vinyl modules directly onto clear retail glass doors. Dark bakery shelves or interior reflections behind the glass erase dark-to-light contrast immediately. Ordering a solid opaque white vinyl backing plate—sized to **250 mm** so pedestrians scan comfortably from 2.5 meters out—makes after-hours menu and ordering checks effortless.
 2. **Pre-Press Module Loupe Checks:** Commercial printers verify crisp 90-degree edges with an 8x optical loupe before running full lithographic press plates. Exporting infinitely scalable SVG graphics straight from 2qrcode.com eliminates fuzzy JPEG compression artifacts entirely.
-3. **Trim Long URLs Before Scaling Tiny Packaging:** Before resizing below 25 mm, shorten verbose marketing links cleanly or verify pixel-vs-vector selection strategies in our [File Formats Field Guide](post:post-24).
+3. **Trim Long URLs Before Scaling Tiny Packaging:** Before resizing below 25 mm, shorten verbose marketing links cleanly or verify pixel-vs-vector selection strategies in our [File Formats Field Guide](post:post-164).
 
 ---
 
@@ -814,8 +814,8 @@ Study real hospitality craftsmanship pairing **european cafe oak brass table ten
 
 ![Artisan bakery marble checkout counter featuring linen wooden frame with crisp QR code reading LEAVE A 5-STAR REVIEW beside twine-tied pastry boxes and brass bill tray](${hospitalityCheckoutImg})
 
-1. **Keep Dual Table Codes Clearly Separated Vertically:** Notice how clean wooden tabletop frames space \`"VIEW MENU"\` comfortably above \`"FREE GUEST WIFI"\` with generous cream whitespace between them. Smartphone cameras isolate whichever half fills the frame naturally—zero accidental wrong scans. Dive deeper into table savings inside our [Restaurant Menu Cost Playbook](post:post-6) and [Cafe Wi-Fi Setup Guide](post:post-41).
-2. **Place Review Prompts Strictly at Checkout Delight Moments:** Asking for Google feedback *before* food arrives feels premature. Positioning a clean linen frame reading \`"LEAVE A 5-STAR REVIEW"\` right beside wrapped pastry boxes at checkout harnesses peak hospitality goodwill. Read full policy-safe Maps strategies in our [Google Reviews Triple-Rating Guide](post:post-27) and [Reviews Booster Deep Dive](post:post-71).
+1. **Keep Dual Table Codes Clearly Separated Vertically:** Notice how clean wooden tabletop frames space \`"VIEW MENU"\` comfortably above \`"FREE GUEST WIFI"\` with generous cream whitespace between them. Smartphone cameras isolate whichever half fills the frame naturally—zero accidental wrong scans. Dive deeper into table savings inside our [Restaurant Menu Cost Playbook](post:post-167) and [Cafe Wi-Fi Setup Guide](post:post-41).
+2. **Place Review Prompts Strictly at Checkout Delight Moments:** Asking for Google feedback *before* food arrives feels premature. Positioning a clean linen frame reading \`"LEAVE A 5-STAR REVIEW"\` right beside wrapped pastry boxes at checkout harnesses peak hospitality goodwill. Read full policy-safe Maps strategies in our [Google Reviews Triple-Rating Guide](post:post-71) and [Reviews Booster Deep Dive](post:post-71).
 3. **Pair Multilingual Menus Seamlessly:** Coastal tourist bistros linking table menu QRs to lightweight multi-language web pages eliminate clunky multi-binder stacks across tables.
 
 ---
@@ -825,7 +825,7 @@ Study real hospitality craftsmanship pairing **european cafe oak brass table ten
 Patio tables and bustling espresso counters test physical print durability daily:
 
 - **Protect Inserts Inside Wipeable Matte Sleeves or Lacquered Wood:** Espresso drips and patio breeze warp bare cardstock within two weeks. Tuck laser-printed inserts behind crisp non-glare frosted acrylic covers or wipeable matte laminate.
-- **Own Your Menu URL Domain Forever:** Always encode your own website route (\`yourcafe.com/menu\`) rather than third-party SaaS shortlinks so you never lose printed oak table standees to sudden subscription ransom notices. See how smart hosts protect against shutoffs in our [Exposing Expiring QR Scams Guide](post:post-8).
+- **Own Your Menu URL Domain Forever:** Always encode your own website route (\`yourcafe.com/menu\`) rather than third-party SaaS shortlinks so you never lose printed oak table standees to sudden subscription ransom notices. See how smart hosts protect against shutoffs in our [Exposing Expiring QR Scams Guide](post:post-224).
 
 ---
 

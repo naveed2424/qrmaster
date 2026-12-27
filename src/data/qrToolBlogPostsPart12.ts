@@ -101,7 +101,7 @@ Explore how distribution centers, CNC job shops, and commercial equipment builde
 
 Direct thermal printers operate at **203 DPI or 300 DPI** rather than glossy 1200 DPI offset presses—making naive tiny codes prone to ink bridging:
 
-- **Snap Pixel Modules Cleanly & Avoid Pale Tints:** Keep thermal dots pure solid black on bright uncoated white stock, configure **Level Q or Level H Error Correction** via our [QR Customizer Studio](view:customizer), calculate crisp physical sticker dimensions at exact **300 DPI pixel scale** using our [Metric Print Calculator](view:converter), and review warehouse lighting contrast checklists inside our [Definitive Physical Print Sizing Guide](post:post-5).
+- **Snap Pixel Modules Cleanly & Avoid Pale Tints:** Keep thermal dots pure solid black on bright uncoated white stock, configure **Level Q or Level H Error Correction** via our [QR Customizer Studio](view:customizer), calculate crisp physical sticker dimensions at exact **300 DPI pixel scale** using our [Metric Print Calculator](view:converter), and review warehouse lighting contrast checklists inside our [Definitive Physical Print Sizing Guide](post:post-105).
 - **Clear Quiet Zones Around Box Seams:** Keep thermal stickers at least **15mm away from carton tape folds and corners** so curving flaps never distort finder square proportions.
 
 ---
@@ -202,7 +202,7 @@ See how independent retail owners, regional logistics fleets, and enterprise eng
 Storefront sunlight and mobile ATS bottlenecks represent the two silent killers of hiring QR conversions:
 
 - **Fix Mobile Application Friction Before Printing:** Audit your Greenhouse, Workday, or custom careers portal on a phone first—never lock walk-in baristas behind mandatory 8-step account creation walls or desktop file-upload dialogs! Mobile-friendly intake forms built alongside simple custom [Quick Apply Forms](tool:form) triple finished applications.
-- **Size Exterior Posters Using the 10:1 Optical Rule:** Glass-door signs scanned across sidewalks from **1.5–2 meters** should print at **150mm+** code width; verify exact scaling cleanly inside our [Metric Print Calculator](view:converter), match brand typography inside our [QR Customizer Studio](view:customizer), and double-check window glare rules inside our [Definitive Physical Print Sizing Guide](post:post-5).
+- **Size Exterior Posters Using the 10:1 Optical Rule:** Glass-door signs scanned across sidewalks from **1.5–2 meters** should print at **150mm+** code width; verify exact scaling cleanly inside our [Metric Print Calculator](view:converter), match brand typography inside our [QR Customizer Studio](view:customizer), and double-check window glare rules inside our [Definitive Physical Print Sizing Guide](post:post-105).
 
 ---
 
@@ -312,7 +312,7 @@ Explore how enterprise IT departments and homelab infrastructure architects appl
 Because INI WireGuard configs typically range from **220 to 320 characters**, squares pack noticeably tighter dots than short homepage links:
 
 - **Zero Logos Inside High-Density Configs:** Never drop branded icon overlays onto dense cryptographic INI codes! Keep **monochrome pure black on bright matte white** with crisp **4-module Quiet Zones**—verify zero clutter styling inside our [QR Customizer Studio](view:customizer) and compute crisp minimum paper print dimensions (**55mm+ square**) inside our [Metric Print Calculator](view:converter).
-- **Trim Trailing Comments & Unneeded Whitespace:** Omitting verbose \`# comment\` lines keeps Version density compact so smartphone cameras lock inside dimly lit server rooms without focus hunting. Review key contrast principles inside our [Static vs Dynamic QR Privacy Guide](post:post-3).
+- **Trim Trailing Comments & Unneeded Whitespace:** Omitting verbose \`# comment\` lines keeps Version density compact so smartphone cameras lock inside dimly lit server rooms without focus hunting. Review key contrast principles inside our [Static vs Dynamic QR Privacy Guide](post:post-163).
 
 ---
 
@@ -418,7 +418,7 @@ Notice how modern Indian retailers, independent clinics, and D2C courier teams d
 Because physical merchant QR codes handle real Rupee settlements daily, combine crisp engineering geometry with simple storefront hygiene:
 
 - **Embed Clean Merchant Branding & Check Counter Integrity Weekly:** Display clear Payee Name spelling directly beneath your QR square so customers verify the bank confirmation popup matches your printed signage before entering their UPI PIN—protecting against malicious counter sticker-swapping.
-- **Export Crisp Vector SVG for Local Print Shops:** Never upscale blurry WhatsApp screenshot JPEGs onto laminated counter tents! Verify physical standee print width cleanly using our [Metric Print Calculator](view:converter), add a neat custom frame badge via our [QR Customizer Studio](view:customizer), and double-check Error Correction thresholds inside our [Logo & Reed-Solomon Engineering Guide](post:post-2).
+- **Export Crisp Vector SVG for Local Print Shops:** Never upscale blurry WhatsApp screenshot JPEGs onto laminated counter tents! Verify physical standee print width cleanly using our [Metric Print Calculator](view:converter), add a neat custom frame badge via our [QR Customizer Studio](view:customizer), and double-check Error Correction thresholds inside our [Logo & Reed-Solomon Engineering Guide](post:post-162).
 
 ---
 
@@ -519,7 +519,7 @@ Explore how forward-looking indie cafés, international creative consultants, an
 
 Cryptographic payment displays demand crisp optical precision plus common-sense physical storefront security:
 
-- **Print Subtle Matching Amber Borders — Keep Code Dots Strictly Obsidian on White:** Bright orange Bitcoin modules look stylish around frames, yet pale amber dots inside the matrix itself struggle under dim bar pendants. Lock modules deep black on crisp white with clear **4-module Quiet Zones** inside our [QR Customizer Studio](view:customizer), calculate ideal invoice corner or standee widths via our [Metric Print Calculator](view:converter), and follow hardware contrast best practices in our [Logo & Reed-Solomon Engineering Guide](post:post-2).
+- **Print Subtle Matching Amber Borders — Keep Code Dots Strictly Obsidian on White:** Bright orange Bitcoin modules look stylish around frames, yet pale amber dots inside the matrix itself struggle under dim bar pendants. Lock modules deep black on crisp white with clear **4-module Quiet Zones** inside our [QR Customizer Studio](view:customizer), calculate ideal invoice corner or standee widths via our [Metric Print Calculator](view:converter), and follow hardware contrast best practices in our [Logo & Reed-Solomon Engineering Guide](post:post-162).
 - **Tamper-Resistant Placement:** Place fixed reception or cashier POS stands behind front glass or directly beside staff point-of-sale terminals—never leave unattended paper Bitcoin donation stickers pasted out on unmonitored street poles where sticker-swappers operate.
 
 ---

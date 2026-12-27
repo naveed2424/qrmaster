@@ -220,7 +220,7 @@ Empty brochure boxes outside a listed home waste warm leads. When a serious buye
 1. **Always Use Short Reusable Paths:** Keeping URLs short (e.g., \`domain.com/123oak\`) produces larger, chunkier black squares that car-window cameras detect even in light rain or overcast dusk.
 2. **Pre-Fill the WhatsApp Property Message:** Set your message text to \`"Hi, I'm interested in 123 Oak St — could you send showing times?"\` so buyers hit send immediately instead of staring at a blank chat.
 3. **Skip Shiny Vinyl on Sunny Yards:** Specify **matte UV-laminated** outdoor vinyl or brushed aluminum composites so afternoon sunlight does not blind phone sensors.
-4. **Verify Exact Print Dimensions First:** Double-check outdoor widths in millimeters, inches, and 300 DPI pixels using our [10:1 Print Size Calculator](view:converter) and read [10:1 Print Sizing & 300 DPI Math](post:post-5) before ordering bulk yard signs.`,
+4. **Verify Exact Print Dimensions First:** Double-check outdoor widths in millimeters, inches, and 300 DPI pixels using our [10:1 Print Size Calculator](view:converter) and read [10:1 Print Sizing & 300 DPI Math](post:post-105) before ordering bulk yard signs.`,
   },
 
   // POST 183 — NONPROFIT, CHARITY GALA & COMMUNITY FUNDRAISER DONATION QR KIT

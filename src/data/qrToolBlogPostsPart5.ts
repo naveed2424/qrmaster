@@ -107,7 +107,7 @@ Adding prefilled greeting sentences increases the character count inside your ma
 
 - **Keep Greetings Crisp (Under 65 Characters):** Long two-sentence prefilled messages cram tiny modules together. Write tight triggers like \`Hi! Question about Order / Catalog Card\` to keep square dots generous and bold.
 - **Pair With a WhatsApp Icon Under Level H:** Inside our [Custom QR Studio](view:customizer), select the WhatsApp center preset badge while keeping **Error Correction Level H (30% recovery)** active and maintaining bright background contrast (dark charcoal or forest emerald dots on crisp white/ivory stock).
-- **Check Physical Print Millimeters:** For small box inserts or coffee sleeves, ensure at least **24mm × 24mm (1 inch)** matrix width; for storefront doors scanned from a meter away, verify dimensions inside our [300 DPI Metric Print Calculator](view:converter) and avoid glossy glare mistakes explained in [why printed QR codes fail to scan](post:post-29).
+- **Check Physical Print Millimeters:** For small box inserts or coffee sleeves, ensure at least **24mm × 24mm (1 inch)** matrix width; for storefront doors scanned from a meter away, verify dimensions inside our [300 DPI Metric Print Calculator](view:converter) and avoid glossy glare mistakes explained in [why printed QR codes fail to scan](post:post-216).
 - **Bundle Multi-Channel Contacts When Needed:** If walk-in leads also want your email, LinkedIn, and office location saved to Apple Contacts, link your back card using our [vCard 3.0 digital business card generator](tool:vcard) or [Multi-Link Tree hub QR builder](tool:multilink).
 
 ---
@@ -200,7 +200,7 @@ Across creator desks, conference stages, and hospitality counters, our [one QR c
 
 Because Link-in-Bio pages already sport clean, compact URLs (\`linktr.ee/yourbrand\` or \`brand.co/go\`), your generated QR matrix stays remarkably low-density (**Version 2: 25×25 modules**). Low-density squares let you push branding further without compromising scan accuracy:
 
-1. **Always Include a Clear Action Frame:** Never drop a naked QR square without context. Pick the bottom banner inside our [QR Customizer Studio](view:customizer) reading \`"ALL LINKS & SOCIALS"\` or \`"CONNECT WITH US"\`—delivering the +47% scan boost documented in our [QR CTA frame psychology guide](post:post-1).
+1. **Always Include a Clear Action Frame:** Never drop a naked QR square without context. Pick the bottom banner inside our [QR Customizer Studio](view:customizer) reading \`"ALL LINKS & SOCIALS"\` or \`"CONNECT WITH US"\`—delivering the +47% scan boost documented in our [QR CTA frame psychology guide](post:post-104).
 2. **Use Pure Domain Paths Wherever Possible:** Following Google SEO & mobile UX recommendations from [web.dev Mobile UX Performance](https://web.dev/), hosting your \`/links\` hub on your primary domain boosts brand credibility in the iOS camera preview pill and eliminates extra third-party DNS hops.
 3. **Preserve Strict Quiet Zones & Vector SVG Output:** Keep four blank module widths wrapping the corners and export scalable **Vector SVG** for lanyards, tote bags, and acrylic plaques—verify exact screen-to-badge sizing using our [Metric Print & 10:1 Distance Calculator](view:converter).
 4. **Measure Offline-to-Bio Funnel Clicks Cleanly:** Even though your static link-hub QR matrix itself tracks nothing on third-party servers, you can view real audience engagement inside your Linktree, Carrd, or Google Analytics 4 referral reports by appending \`?utm_source=lanyard\` to specific event cards or comparing speaker badge scans against our [WhatsApp direct chat QR generator](tool:whatsapp) inquiries.
@@ -303,7 +303,7 @@ Look at where **increase mobile app installs with print qr code** campaigns gene
 
 Hardware manuals and transit displays suffer two distinct optical hazards. Protect scan speed across every production run:
 
-- **Eliminate High-Gloss Specular Hotspots:** Laminated quick-start booklets reflect overhead kitchen spotlights right across finder squares. Use matte uncoated 300gsm cardstock, and read [how to eliminate paper glare & low-contrast errors](post:post-29) before sending plates to print.
+- **Eliminate High-Gloss Specular Hotspots:** Laminated quick-start booklets reflect overhead kitchen spotlights right across finder squares. Use matte uncoated 300gsm cardstock, and read [how to eliminate paper glare & low-contrast errors](post:post-216) before sending plates to print.
 - **Center Your App Icon Under Level H:** In our [QR Code Customizer Studio](view:customizer), upload your crisp square app icon (around 20% width) under **Error Correction Level H** so customers recognize your trusted icon visually before tapping the notification banner.
 - **Add Clean Attribution Tags for Print Channels:** Append a clean query ref inside your smart route (or build separate campaign variants with our [Dynamic Landing Page QR tool](tool:landing)) so product teams compare install rates between packaging inserts, trade booths, and storefront windows.
 
@@ -406,7 +406,7 @@ A gorgeous QR code will still frustrate visitors if scanning it triggers a slugg
 - **Compress Under 3–5 MB & Enable Fast Web View:** Strip hidden print bleed crops, flatten vector layers, and downsample embedded photos to 150 DPI for mobile screens.
 - **Avoid "Click to Sign In" Cloud Permissions:** If linking a Google Drive or SharePoint PDF, test in an Incognito browser window first to confirm sharing is set strictly to **"Anyone with the link can view"**—broken permission prompts kill trust instantly.
 - **Follow Laser-Etch & Print Contrast Specs:** On metal plates, black laser-marked oxidation against matte silver aluminum maintains sharp contrast; avoid polished chrome surfaces that create blinding mirror glare, and double-check minimum size math inside our [300 DPI Metric Print Calculator](view:converter).
-- **Bundle Multi-Document Revisions Cleanly:** Manufacturing facilities managing twenty separate machine models across one factory floor can export every serialized manual plaque inside a single ZIP folder using our [Batch CSV QR Generator](view:batch) and keep field specs calibrated alongside our [PDF print sizing engineering guide](post:post-5).
+- **Bundle Multi-Document Revisions Cleanly:** Manufacturing facilities managing twenty separate machine models across one factory floor can export every serialized manual plaque inside a single ZIP folder using our [Batch CSV QR Generator](view:batch) and keep field specs calibrated alongside our [PDF print sizing engineering guide](post:post-105).
 
 ---
 
@@ -486,7 +486,7 @@ END:VCALENDAR
 
 Look at why this matters across real-world physical venues:
 
-- **100% Zero-Internet Offline Reliability:** Massive convention center halls and concrete hotel basements are notorious for dead cellular reception. Because VCALENDAR is a pure offline static payload—just like [Wi-Fi and vCard offline QR formats](post:post-28)—attendees scan registration kiosks effortlessly even when conference Wi-Fi stalls.
+- **100% Zero-Internet Offline Reliability:** Massive convention center halls and concrete hotel basements are notorious for dead cellular reception. Because VCALENDAR is a pure offline static payload—just like [Wi-Fi and vCard offline QR formats](post:post-178)—attendees scan registration kiosks effortlessly even when conference Wi-Fi stalls.
 - **Automatic Maps & Traffic Alerts:** Including a crisp street address inside \`LOCATION\` triggers native Apple Maps and Google Maps time-to-leave alerts on the morning of your gathering.
 - **No Subscription Links Needed:** An invitation printed six months ahead of a wedding or trade show will never suffer link rot or paid tracker shutoffs.
 

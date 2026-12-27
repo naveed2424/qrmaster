@@ -166,7 +166,7 @@ Most mobile QR camera apps display only a tiny 18-character domain snippet befor
 | **2qrcode.com Local Scanner** | Zero (Canvas 2D in RAM) | Never—requires manual click | Yes (masked secrets + \`.ics\`/\`.vcf\`) |
 | **Cloud Upload Scanner Sites** | Sends private screenshots to remote API | Often displays ads/redirects | Limited raw text only |
 
-For deeper guidance on securing physical signs against tampering, see our [Quishing Security & Tamper-Proof Signage Guide](post:post-26) and [Website URL QR Generator](tool:url).`,
+For deeper guidance on securing physical signs against tampering, see our [Quishing Security & Tamper-Proof Signage Guide](post:post-152) and [Website URL QR Generator](tool:url).`,
   },
 
   // POST 162 — BRANDED CENTER LOGO + LEVEL H + SVG FIDELITY (?view=customizer, ?tool=url)
@@ -307,7 +307,7 @@ When you search for a QR builder and pick a platform asking you to "create an ac
 - **Native Offline Protocols:** For [Wi-Fi Network QR](tool:wifi) and [vCard 3.0 Business Cards](tool:vcard), static encoding is objectively safer and faster because guest devices connect without needing mobile internet first.
 - **Bulk Projects:** Need 200 employee badges or warehouse labels at once? Run everything locally inside the [Batch CSV QR Generator](view:batch) with zero paywall limits.
 
-Learn how to rescue old trial flyers in [How to Rescue Deactivated Free-Trial QR Codes](post:post-30).`,
+Learn how to rescue old trial flyers in [How to Rescue Deactivated Free-Trial QR Codes](post:post-224).`,
   },
 
   // POST 164 — SVG VS PNG VS JPG EXPORT GUIDE (?view=customizer, ?view=converter)
@@ -453,7 +453,7 @@ Aisle-A2,SKU-90415,Shelf-Mid
 | **Step 3: Brand Styling** | Live WCAG contrast & Level H warning | Flags unreadable pastel combos before bulk export |
 | **Step 4: ZIP / Print Sheet** | Reports exact generated vs. skipped count | Ensures zero silent missing rows |
 
-Need to verify your batch sizing math before sending sticker sheets to press? Run a quick calculation in our [Metric Print Size Converter](view:converter) or read [Generate 500 Standardized QR Codes From CSV](post:post-9).`,
+Need to verify your batch sizing math before sending sticker sheets to press? Run a quick calculation in our [Metric Print Size Converter](view:converter) or read [Generate 500 Standardized QR Codes From CSV](post:post-103).`,
   },
 
   // POST 166 — COLOR CONTRAST & DARK BACKGROUND RULES (?view=customizer, ?view=scanner)
@@ -592,7 +592,7 @@ Hospitality owners rarely realize their menu QR vendor is holding table standees
 | **Guest Wi-Fi** | [Wi-Fi QR](tool:wifi) | Espresso bar & wall placard | 35–45 mm |
 | **Review Booster** | [Google Reviews QR](tool:reviews) | Bill folder & takeout bag | 25–35 mm |
 
-Explore our companion guides: [Save Menu Reprinting Costs](post:post-6) and [Fix Hidden SSID & Android Wi-Fi QR Errors](post:post-128).`,
+Explore our companion guides: [Save Menu Reprinting Costs](post:post-167) and [Fix Hidden SSID & Android Wi-Fi QR Errors](post:post-128).`,
   },
 
   // POST 168 — GPS GEO: COORDINATES VS GOOGLE MAPS LINK (?tool=geo, ?tool=realestate)

@@ -97,7 +97,7 @@ Discover how independent labels, specialty roasters, and touring artists turn ph
 Letterpress cotton coasters and matte uncoated LP cardboard absorb dark ink slightly differently than coated glossy flyers—causing tiny squares to swell and merge if printed below minimum specs. Maintain generous margins using three simple prepress safeguards:
 
 - **Respect 4-Module Clear Padding:** Keep pure unprinted cream or white paper margin all around the square code so textured pulp fibers or halftone artwork never encroach upon finder eyes.
-- **Avoid Low-Contrast Dark Ink on Kraft Brown:** Pair pure forest green (\`#14532D\`) or obsidian black against crisp bright cream paper rather than bright neon lime on dark charcoal jackets. Preview color contrast safely inside our [QR Customizer Studio](view:customizer), calculate crisp dimensions via our [Metric Print Calculator](view:converter), and follow ink-gain checks inside our [Print Sizing & Substrate Guide](post:post-5).
+- **Avoid Low-Contrast Dark Ink on Kraft Brown:** Pair pure forest green (\`#14532D\`) or obsidian black against crisp bright cream paper rather than bright neon lime on dark charcoal jackets. Preview color contrast safely inside our [QR Customizer Studio](view:customizer), calculate crisp dimensions via our [Metric Print Calculator](view:converter), and follow ink-gain checks inside our [Print Sizing & Substrate Guide](post:post-105).
 
 ---
 
@@ -198,7 +198,7 @@ See how tournament directors, Twitch creators, and developer advocates engineer 
 Gaming arenas and developer hackathons famously mix neon ambient RGB floods with dark black tablecloths—two visual extremes that trip up poorly formatted QR prints:
 
 - **Always Preserve Dark Dots on Bright White:** Never print glowing neon-blue or light-lavender QR modules directly onto dark black acrylic! Keep finder squares and data bits pure obsidian black (\`#0F172A\`) centered inside a solid snow-white panel (\`#FFFFFF\`), even when the surrounding border frame glows indigo.
-- **Keep Stream Overlay Graphics Sharp & Static:** Animated bouncing QR overlays cause phone cameras to lose lock mid-frame. Display static crisp **300px+** high-contrast squares inside OBS, verify safe print widths using our [Metric Print Calculator](view:converter), customize framing cleanly via our [QR Customizer Studio](view:customizer), and double-check contrast safety rules in our [Logo & Error Correction Deep Dive](post:post-2).
+- **Keep Stream Overlay Graphics Sharp & Static:** Animated bouncing QR overlays cause phone cameras to lose lock mid-frame. Display static crisp **300px+** high-contrast squares inside OBS, verify safe print widths using our [Metric Print Calculator](view:converter), customize framing cleanly via our [QR Customizer Studio](view:customizer), and double-check contrast safety rules in our [Logo & Error Correction Deep Dive](post:post-162).
 
 ---
 
@@ -300,7 +300,7 @@ See how Developer Relations (DevRel) engineers, hackathon organizers, and hardwa
 Bright stage house lights routinely wash out subtle gray themes or transparent PNG slides. Protect camera lock across every room size:
 
 - **White Cardstock Container Mandatory on Dark Slides:** Even if your slide deck uses dark-mode themes, always surround your QR square with a bold snow-white rectangle incorporating full **4-module Quiet Zones**—so inverse-contrast projector glare never fools camera edge detectors.
-- **Verify Vector SVG & Contrast Safety:** Keep Error Correction high when embedding small central badges, export lossless **Vector SVG** for sticker die-cuts and Keynote decks, verify minimum sticker width inside our [Metric Print Calculator](view:converter), customize crisp badge accents in our [QR Customizer Studio](view:customizer), and double-check Error Correction thresholds inside our [Logo & Reed-Solomon Engineering Guide](post:post-2).
+- **Verify Vector SVG & Contrast Safety:** Keep Error Correction high when embedding small central badges, export lossless **Vector SVG** for sticker die-cuts and Keynote decks, verify minimum sticker width inside our [Metric Print Calculator](view:converter), customize crisp badge accents in our [QR Customizer Studio](view:customizer), and double-check Error Correction thresholds inside our [Logo & Reed-Solomon Engineering Guide](post:post-162).
 
 ---
 
@@ -400,7 +400,7 @@ Explore how security operations teams and IT onboarding desks apply **offline lo
 Because anyone holding a printed Base32 secret QR card can clone future 6-digit codes, pair strong engineering discipline with crisp print legibility:
 
 - **Close Tab & Clear Print Spooler After Vaulting:** Generate offline if handling Tier-1 production roots, print via local USB cable rather than cloud-synced office queues, and lock physical cards inside fireproof tamper-evident envelopes immediately.
-- **Avoid Decorative Logos Inside Cryptographic Matrices:** Keep \`otpauth://\` tokens monochrome **pure obsidian black on crisp white** with zero center logos and comfortable 4-module Quiet Zones so hardware USB camera scanners and older budget authenticators lock cleanly. Apply clean crisp monochrome borders without visual clutter using our [QR Customizer Studio](view:customizer), double-check safe print sizes via our [Metric Print Calculator](view:converter), and explore offline static integrity concepts inside our [Static vs Dynamic QR Security Guide](post:post-3).
+- **Avoid Decorative Logos Inside Cryptographic Matrices:** Keep \`otpauth://\` tokens monochrome **pure obsidian black on crisp white** with zero center logos and comfortable 4-module Quiet Zones so hardware USB camera scanners and older budget authenticators lock cleanly. Apply clean crisp monochrome borders without visual clutter using our [QR Customizer Studio](view:customizer), double-check safe print sizes via our [Metric Print Calculator](view:converter), and explore offline static integrity concepts inside our [Static vs Dynamic QR Security Guide](post:post-163).
 
 ---
 
@@ -500,7 +500,7 @@ See how workplace operations managers, university AV teams, and workshop facilit
 Conference rooms combine expansive glass exterior windows with gleaming overhead linear LED strips—creating mirror-like glare across shiny laminated paper or naked transparent sleeves:
 
 - **Print Non-Glare Matte Inserts Inside Crisp Slate Stands:** Use heavy 300gsm matte satin inserts inside single-layer bevel frames, keeping clean **4-module Quiet Zones** around obsidian dots against snow-white paper.
-- **Size for Seated Reach Distance (0.6m–1.2m):** Following our 10:1 optical formula, print table-tent QR codes at **50mm–70mm** wide so seated colleagues scan smoothly from opposite corners of the oak table without leaning across coffee cups. Measure exact pixel margins using our [Metric Print Calculator](view:converter), customize subtle slate borders inside our [QR Customizer Studio](view:customizer), and cross-check substrate reflection tips in our [Definitive Physical Print Sizing Guide](post:post-5).
+- **Size for Seated Reach Distance (0.6m–1.2m):** Following our 10:1 optical formula, print table-tent QR codes at **50mm–70mm** wide so seated colleagues scan smoothly from opposite corners of the oak table without leaning across coffee cups. Measure exact pixel margins using our [Metric Print Calculator](view:converter), customize subtle slate borders inside our [QR Customizer Studio](view:customizer), and cross-check substrate reflection tips in our [Definitive Physical Print Sizing Guide](post:post-105).
 
 ---
 

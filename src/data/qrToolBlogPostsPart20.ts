@@ -244,7 +244,7 @@ Configure your driver settings and QR geometry accurately across the world's mos
 
 Every restaurant, bakery, and retail boutique already pays for thermal paper rolls on every single transaction. Adding a pre-tagged reorder offer or [Google Reviews Booster QR](tool:reviews) inside the bottom footer turns wasted blank margin into trackable repeat business—without paying any monthly receipt-app platform fee. Export compact payload links cleanly via our [Batch CSV Bulk QR Generator](view:batch) if each shipment needs unique lot numbers or batch tracking SKUs.
 
-Before shipping ten thousand printed thermal rolls or cartons, consult the [GS1 2D Barcode & Thermal Print Quality Verification Guidelines](https://www.gs1.org/standards/barcodes/2d-in-retail) and run a real scan test across warm, wrinkled paper under dim kitchen lighting. Want to diagnose subtle bleed or quiet-zone clipping on other paper stocks too? Read our [12-Point Print & Ink Contrast Troubleshooting Checklist](post:post-29) alongside our [GS1 Sunrise 2027 Packaging Blueprint](post:post-25).`,
+Before shipping ten thousand printed thermal rolls or cartons, consult the [GS1 2D Barcode & Thermal Print Quality Verification Guidelines](https://www.gs1.org/standards/barcodes/2d-in-retail) and run a real scan test across warm, wrinkled paper under dim kitchen lighting. Want to diagnose subtle bleed or quiet-zone clipping on other paper stocks too? Read our [12-Point Print & Ink Contrast Troubleshooting Checklist](post:post-216) alongside our [GS1 Sunrise 2027 Packaging Blueprint](post:post-201).`,
   },
 
   // POST 111 — QR CODES VS NFC TAGS HYBRID SIGNAGE GUIDE
@@ -318,7 +318,7 @@ Evaluate NFC versus Static QR deployment across real engineering and hospitality
 
 ![Brushed champagne-gold metal smart networking card with a crisp laser-etched QR code resting on a stone cafe table beside a leather notebook](${nfcCardImg})
 
-Avoid overpaying $29/month SaaS "smart card" startups that brick your card's URL the moment you cancel an annual plan—the exact billing trap dissected in our [Exposing the Expiring QR Code Scam](post:post-8) report. Instead, take full ownership: order blank brushed-metal or wood-core cards with embedded NTAG215 chips, encode your own personal domain or [Google Reviews Booster](tool:reviews) link straight onto the chip, and laser-engrave a crisp permanent vector SVG downloaded from our [Branded QR Customizer](view:customizer).
+Avoid overpaying $29/month SaaS "smart card" startups that brick your card's URL the moment you cancel an annual plan—the exact billing trap dissected in our [Exposing the Expiring QR Code Scam](post:post-224) report. Instead, take full ownership: order blank brushed-metal or wood-core cards with embedded NTAG215 chips, encode your own personal domain or [Google Reviews Booster](tool:reviews) link straight onto the chip, and laser-engrave a crisp permanent vector SVG downloaded from our [Branded QR Customizer](view:customizer).
 
 Following guidance published by the [NFC Forum Technical Specification Overview](https://nfc-forum.org/build/specifications) alongside [Apple CoreNFC Background Tag Reading](https://developer.apple.com/documentation/corenfc/adding_support_for_background_tag_reading), always place the QR engraving at least 20mm away from curved edges with generous Quiet Zones. Need one physical card to share guest router credentials too? Pair hybrid counter stands effortlessly with our [Zero-Signal Wi-Fi QR Code Guide](post:post-41).`,
   },
@@ -395,7 +395,7 @@ Deploy specific patient touchpoints cleanly across reception, exam rooms, and di
 
 Medical environments demand both crystal-clear legibility and physical sticker integrity. Review standards set out by the [U.S. HHS HIPAA Security & Technical Safeguards Guidance](https://www.hhs.gov/hipaa/for-professionals/security/index.html) when choosing hosted EHR portal forms—never embed Protected Health Information (PHI) directly inside an unencrypted QR string itself, and always route via HTTPS portals owned by your practice.
 
-To guard against physical sticker replacement attacks documented in our [Quishing Phishing & Physical Tampering Security Playbook](post:post-26), place lobby intake placards behind sealed acrylic panes or behind the staffed reception glass rather than outdoors in unmonitored hallways. For independent pharmacies printing custom thermal bag tags at the counter, verify dot crispness using our [203 DPI Thermal Receipt & Label Calibration Guide](post:post-110).`,
+To guard against physical sticker replacement attacks documented in our [Quishing Phishing & Physical Tampering Security Playbook](post:post-152), place lobby intake placards behind sealed acrylic panes or behind the staffed reception glass rather than outdoors in unmonitored hallways. For independent pharmacies printing custom thermal bag tags at the counter, verify dot crispness using our [203 DPI Thermal Receipt & Label Calibration Guide](post:post-110).`,
   },
 
   // POST 113 — TRADE SHOW BOOTH & EXHIBITOR LEAD CAPTURE KIT (?tool=landing, ?tool=vcard, ?tool=presentation)
@@ -545,7 +545,7 @@ Choose the exact encoding standard and physical label durability rating for each
 
 Bright noon sunlight reflecting off glossy plastic pouches creates white specular glare that washes out camera contrast on outdoor lifts. Always specify **matte** UV overlaminate film rather than gloss lamination, and keep Quiet Zones generous so stamped metal edges never crowd corner finder squares. Refer directly to [OSHA Hazard Communication Standard 29 CFR 1910.1200](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1200) to guarantee worker training and offline contingency compliance across your facility.
 
-When equipping an entire fleet of 200 rental generators or warehouse aisles at once, prepare one spreadsheet listing every equipment unit URL and compile your complete print pack inside our [Batch CSV Bulk ZIP Studio](view:batch). Need subterranean or zero-connectivity reliability for elevator shafts and boiler rooms? Combine online PDF plaques with our [Zero-Signal Offline QR Engineering Playbook](post:post-28).`,
+When equipping an entire fleet of 200 rental generators or warehouse aisles at once, prepare one spreadsheet listing every equipment unit URL and compile your complete print pack inside our [Batch CSV Bulk ZIP Studio](view:batch). Need subterranean or zero-connectivity reliability for elevator shafts and boiler rooms? Combine online PDF plaques with our [Zero-Signal Offline QR Engineering Playbook](post:post-178).`,
   },
 
   // POST 115 — MUSEUM, ART GALLERY & BOTANICAL TRAIL AUDIO TOUR QR (?tool=mp3, ?tool=images, ?tool=geo)

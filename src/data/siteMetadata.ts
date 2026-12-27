@@ -24,7 +24,7 @@ export const VIEW_SEO_META: Record<string, RouteMetaEntry> = {
     title: 'Free Static QR Code Generator - No Signup | 2qrcode.com',
     description: `Create permanent static QR codes free with no signup. ${TOTAL_TOOLS_COUNT} tools (Wi-Fi, vCard, GS1, Stripe, Batch CSV) run in your browser with SVG and PNG export.`,
     canonical: `${SITE_URL}/`,
-    h1: `${TOTAL_TOOLS_COUNT} Free Static QR Code Generators, Batch CSV & Customizer`,
+    h1: `Free QR Code Generator — ${TOTAL_TOOLS_COUNT} Permanent Static Tools`,
   },
   customizer: {
     title: 'Custom QR Code Maker With Logo & Frame | 2qrcode.com',

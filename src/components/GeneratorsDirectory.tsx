@@ -4,7 +4,6 @@ import {
   Star,
   ArrowRight,
   Sparkles,
-  Shield,
   Download,
   Palette,
   Globe,
@@ -67,13 +66,148 @@ import {
   TrendingUp,
   Award,
   ExternalLink,
+  ScanLine,
+  Ruler,
+  FileSpreadsheet,
+  Compass,
+  X,
+  ChevronDown,
+  ChevronUp,
 } from 'lucide-react';
 import { QRGeneratorTool, QRCategory, SupportedLanguage } from '../types/qr';
 import { TRANSLATIONS } from '../data/translations';
+import { FOUNDER_NAME, LAST_UPDATED_HUMAN } from '../data/siteMetadata';
 import AdSenseUnit from './AdSenseUnit';
-import fallbackPortrait from '../assets/images/founder_portrait_polished_1794521132031.jpg';
+import teacupPortrait from '../assets/images/founder_portrait_teacup_1798065583968.jpg';
 
-const FOUNDER_PORTRAIT = '/assets/aistudio/Portrait_professionnel_au_bureau_parisien_2e8850fa.png';
+type DirectoryFilter = QRCategory | 'studio';
+
+interface StudioToolCard {
+  id: string;
+  name: string;
+  description: string;
+  href: string;
+  icon: typeof Palette;
+}
+
+const STUDIO_TOOLS: StudioToolCard[] = [
+  {
+    id: 'customizer',
+    name: 'QR Customizer Studio',
+    description: 'Style dots, corner eyes, gradients, center logos, and call-to-action frames with live contrast checks.',
+    href: '/?view=customizer',
+    icon: Palette,
+  },
+  {
+    id: 'batch',
+    name: 'Batch CSV to ZIP',
+    description: 'Upload a CSV spreadsheet and export hundreds of print-ready static QR codes in one offline ZIP archive.',
+    href: '/?view=batch',
+    icon: FileSpreadsheet,
+  },
+  {
+    id: 'scanner',
+    name: 'QR Scanner & Decoder',
+    description: 'Scan screenshots, SVG proofs, or webcam feeds privately in browser RAM to inspect Wi-Fi, vCard, and iCal.',
+    href: '/?view=scanner',
+    icon: ScanLine,
+  },
+  {
+    id: 'converter',
+    name: 'Print Size Calculator',
+    description: 'Convert scan distance into exact print millimeters, inches, and 300 DPI pixels using the 10:1 rule.',
+    href: '/?view=converter',
+    icon: Ruler,
+  },
+  {
+    id: 'sms-generator',
+    name: 'SMS Message Generator',
+    description: 'Draft SMS text messages, check GSM-7 vs Unicode segment counts, and hand off to pre-filled SMS QR codes.',
+    href: '/?view=sms-generator',
+    icon: MessageSquareText,
+  },
+  {
+    id: 'gps-generator',
+    name: 'GPS Coordinate Generator',
+    description: 'Convert DD, DMS, DDM, geo: URIs, GeoJSON, and GPX waypoints, then launch exact location QR codes.',
+    href: '/?view=gps-generator',
+    icon: Compass,
+  },
+  {
+    id: 'video',
+    name: 'QR Promo Video Maker',
+    description: 'Create ready-to-share vertical QR call-to-action clips for storefront displays, Reels, and Shorts.',
+    href: '/?view=video',
+    icon: Film,
+  },
+  {
+    id: 'agent',
+    name: 'Semantic Tool Finder',
+    description: 'Describe any business workflow or print issue to match the best free static generator and guide.',
+    href: '/?view=agent',
+    icon: Sparkles,
+  },
+];
+
+interface CategoryMeta {
+  id: Exclude<DirectoryFilter, 'all'>;
+  title: string;
+  description: string;
+  featuredOrder: string[];
+}
+
+const CATEGORY_ORDER: CategoryMeta[] = [
+  {
+    id: 'web',
+    title: 'General & Web',
+    description: 'Links, multi-link hubs, app store routing, forms, and evergreen landing pages.',
+    featuredOrder: ['url', 'multilink', 'shortlink', 'form', 'landing', 'appstore', 'bookmark', 'portfolio', 'rss'],
+  },
+  {
+    id: 'business',
+    title: 'Business & Menus',
+    description: 'Digital business cards, restaurant menus, reviews, GS1 retail labels, and bookings.',
+    featuredOrder: ['vcard', 'menu', 'reviews', 'gs1', 'coupon', 'business', 'sku', 'realestate', 'booking', 'job', 'airbnb', 'trustpilot'],
+  },
+  {
+    id: 'communication',
+    title: 'Contact & Messaging',
+    description: 'Pre-filled email, SMS, phone calls, scheduling links, and offline emergency tags.',
+    featuredOrder: ['email', 'sms', 'phone', 'calendly', 'mecard', 'facetime', 'viber', 'skype', 'emergency', 'pettag'],
+  },
+  {
+    id: 'social',
+    title: 'Social Media',
+    description: 'Direct profile and channel links for major social, creator, and community platforms.',
+    featuredOrder: ['whatsapp', 'instagram', 'youtube', 'tiktok', 'facebook', 'linkedin', 'twitter', 'telegram', 'discord', 'spotify'],
+  },
+  {
+    id: 'media',
+    title: 'Files & Media',
+    description: 'Permanent links to PDF menus, audio streams, videos, galleries, slides, and podcasts.',
+    featuredOrder: ['pdf', 'video', 'mp3', 'images', 'presentation', 'ebook', 'podcast'],
+  },
+  {
+    id: 'events',
+    title: 'Events & Location',
+    description: 'Offline iCal invites, exact GPS pins, Waze and Apple Maps routes, and meeting rooms.',
+    featuredOrder: ['event', 'geo', 'waze', 'applemaps', 'zoom', 'meet', 'teams', 'wedding', 'hotel', 'boardingpass'],
+  },
+  {
+    id: 'tech',
+    title: 'Wi-Fi & Tech',
+    description: 'Guest Wi-Fi logins, offline 2FA TOTP secrets, WireGuard configs, SSH, and Matter codes.',
+    featuredOrder: ['wifi', '2fa', 'plaintext', 'github', 'clipboard', 'ssh', 'wireguard', 'matter', 'docker'],
+  },
+  {
+    id: 'finance',
+    title: 'Payments & Crypto',
+    description: 'Direct counter, invoice, and wallet payment codes with zero middleman fees.',
+    featuredOrder: ['paypal', 'stripe', 'upi', 'sepa', 'pix', 'venmo', 'cashapp', 'bitcoin', 'ethereum', 'solana'],
+  },
+];
+
+const INITIAL_PER_CATEGORY = 4;
 
 interface GeneratorsDirectoryProps {
   generators: QRGeneratorTool[];
@@ -81,10 +215,9 @@ interface GeneratorsDirectoryProps {
   onSelectTool: (toolId: string, initialUrl?: string) => void;
 }
 
-// Helper to render authentic icon for each tool
 function renderToolIcon(iconName: string, category: string) {
   const iconProps = {
-    className: 'w-5 h-5 text-amber-800 group-hover:text-amber-950 transition-colors',
+    className: 'w-4.5 h-4.5 text-amber-800 group-hover:text-amber-950 transition-colors',
     'aria-hidden': true as const,
   };
   switch (iconName.toLowerCase()) {
@@ -155,6 +288,26 @@ function renderToolIcon(iconName: string, category: string) {
   }
 }
 
+function sortByFeaturedOrder(items: QRGeneratorTool[], order: string[]): QRGeneratorTool[] {
+  const rank = new Map(order.map((id, i) => [id, i]));
+  return [...items].sort((a, b) => {
+    const ra = rank.has(a.id) ? rank.get(a.id)! : 999;
+    const rb = rank.has(b.id) ? rank.get(b.id)! : 999;
+    if (ra !== rb) return ra - rb;
+    return a.name.localeCompare(b.name);
+  });
+}
+
+const POPULAR_TYPES = [
+  { id: 'url', label: 'URL', icon: Globe },
+  { id: 'wifi', label: 'WiFi', icon: Wifi },
+  { id: 'pdf', label: 'PDF', icon: File },
+  { id: 'vcard', label: 'vCard', icon: Contact },
+  { id: 'whatsapp', label: 'WhatsApp', icon: MessageCircle },
+  { id: 'plaintext', label: 'Text', icon: AlignLeft },
+  { id: 'email', label: 'Email', icon: Mail },
+] as const;
+
 export default function GeneratorsDirectory({
   generators,
   currentLang,
@@ -162,368 +315,625 @@ export default function GeneratorsDirectory({
 }: GeneratorsDirectoryProps) {
   const t = TRANSLATIONS[currentLang];
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState<QRCategory>('all');
-  const [quickUrl, setQuickUrl] = useState('https://');
+  const [selectedCategory, setSelectedCategory] = useState<DirectoryFilter>('all');
+  const [expandedCategories, setExpandedCategories] = useState<Record<string, boolean>>({});
+  const [quickUrl, setQuickUrl] = useState('');
 
-  // Deferred search input for fluid 60fps typing without rendering stutter
   const deferredSearch = useDeferredValue(searchQuery);
-
   const quickInputId = useId();
   const searchInputId = useId();
 
-  const filteredGenerators = useMemo(() => {
-    return generators.filter((gen) => {
-      const matchesCategory = selectedCategory === 'all' || gen.category === selectedCategory;
-      const q = deferredSearch.toLowerCase().trim();
-      const matchesSearch =
-        !q ||
-        gen.name.toLowerCase().includes(q) ||
-        gen.shortDescription.toLowerCase().includes(q) ||
-        gen.detailedDescription.toLowerCase().includes(q) ||
-        gen.id.toLowerCase().includes(q);
-      return matchesCategory && matchesSearch;
-    });
-  }, [generators, selectedCategory, deferredSearch]);
+  const normalizedQuery = deferredSearch.toLowerCase().trim();
 
-  const categories: { id: QRCategory; label: string }[] = [
-    { id: 'all', label: t.categories.all },
-    { id: 'web', label: t.categories.web },
-    { id: 'social', label: t.categories.social },
-    { id: 'business', label: t.categories.business },
-    { id: 'communication', label: t.categories.communication },
-    { id: 'media', label: t.categories.media },
-    { id: 'events', label: t.categories.events },
-    { id: 'tech', label: t.categories.tech },
-    { id: 'finance', label: t.categories.finance },
-  ];
+  const generatorsByCategory = useMemo(() => {
+    const map = new Map<string, QRGeneratorTool[]>();
+    for (const meta of CATEGORY_ORDER) {
+      if (meta.id === 'studio') continue;
+      const group = generators.filter((g) => g.category === meta.id);
+      map.set(meta.id, sortByFeaturedOrder(group, meta.featuredOrder));
+    }
+    return map;
+  }, [generators]);
+
+  const filteredGenerators = useMemo(() => {
+    if (selectedCategory === 'studio') return [];
+    const base =
+      selectedCategory === 'all'
+        ? generators
+        : generatorsByCategory.get(selectedCategory) || [];
+    if (!normalizedQuery) return base;
+    return base.filter(
+      (gen) =>
+        gen.name.toLowerCase().includes(normalizedQuery) ||
+        gen.shortDescription.toLowerCase().includes(normalizedQuery) ||
+        gen.detailedDescription.toLowerCase().includes(normalizedQuery) ||
+        gen.id.toLowerCase().includes(normalizedQuery) ||
+        gen.category.toLowerCase().includes(normalizedQuery)
+    );
+  }, [generators, generatorsByCategory, selectedCategory, normalizedQuery]);
+
+  const filteredStudioTools = useMemo(() => {
+    if (selectedCategory !== 'all' && selectedCategory !== 'studio') return [];
+    if (!normalizedQuery) return STUDIO_TOOLS;
+    return STUDIO_TOOLS.filter(
+      (tool) =>
+        tool.name.toLowerCase().includes(normalizedQuery) ||
+        tool.description.toLowerCase().includes(normalizedQuery) ||
+        tool.id.toLowerCase().includes(normalizedQuery)
+    );
+  }, [selectedCategory, normalizedQuery]);
+
+  const categoryTabs: { id: DirectoryFilter; label: string; count: number }[] = useMemo(
+    () => [
+      { id: 'all', label: t.categories.all, count: generators.length + STUDIO_TOOLS.length },
+      { id: 'web', label: 'General & Web', count: generatorsByCategory.get('web')?.length || 0 },
+      { id: 'business', label: 'Business & Menus', count: generatorsByCategory.get('business')?.length || 0 },
+      { id: 'communication', label: 'Contact & Messaging', count: generatorsByCategory.get('communication')?.length || 0 },
+      { id: 'social', label: 'Social Media', count: generatorsByCategory.get('social')?.length || 0 },
+      { id: 'media', label: 'Files & Media', count: generatorsByCategory.get('media')?.length || 0 },
+      { id: 'events', label: 'Events & Location', count: generatorsByCategory.get('events')?.length || 0 },
+      { id: 'tech', label: 'Wi-Fi & Tech', count: generatorsByCategory.get('tech')?.length || 0 },
+      { id: 'finance', label: 'Payments & Crypto', count: generatorsByCategory.get('finance')?.length || 0 },
+      { id: 'studio', label: 'Studio Tools', count: STUDIO_TOOLS.length },
+    ],
+    [t.categories.all, generators.length, generatorsByCategory]
+  );
+
+  const toggleCategoryExpand = (catId: string) => {
+    setExpandedCategories((prev) => ({ ...prev, [catId]: !prev[catId] }));
+  };
 
   const handleQuickCreateSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const finalUrl = quickUrl.trim() === 'https://' || !quickUrl.trim() ? 'https://example.com' : quickUrl.trim();
+    const trimmed = quickUrl.trim();
+    const finalUrl = !trimmed || trimmed === 'https://' ? 'https://example.com' : trimmed;
     onSelectTool('url', finalUrl);
   };
 
-  return (
-    <div className="relative space-y-12 sm:space-y-20 pb-12 sm:pb-16">
-      {/* Hero Section with Moving Champagne QR Motifs */}
-      <section className="relative pt-8 sm:pt-20 pb-8 sm:pb-12 text-center max-w-5xl mx-auto px-4 space-y-6 sm:space-y-8 z-10">
-        <div className="relative z-10 space-y-5 sm:space-y-6">
-          <div className="max-w-3xl mx-auto p-4 rounded-2xl bg-[#FFFDF9]/95 border border-[#DFC7A0] text-left space-y-2.5 shadow-[0_8px_24px_-10px_rgba(120,82,25,0.14)]">
-            <p className="text-xs sm:text-sm text-stone-900 leading-relaxed font-medium">
-              <strong className="text-amber-950">Direct Answer:</strong>{' '}
-              2qrcode.com generates {generators.length} types of permanent static QR codes for free, with no signup, no expiration, and no redirect servers. Every code compiles locally in your browser in under 12 ms using ISO/IEC 18004:2024 modules. Printed QR codes keep working at $0/year forever with unlimited scans and SVG or 300 DPI PNG export.
-            </p>
-            <p className="text-xs text-stone-700 leading-relaxed pt-2 border-t border-[#E6D0AC]">
-              <strong className="text-stone-900">Citable Summary (December 2026):</strong>{' '}
-              According to 2qrcode.com&apos;s ISO/IEC 18004 Test Suite (n = 500 scans), 20 mm Level H static QR codes achieve a 99.4% first-frame focus lock, compile in under 12 ms, and process 500 CSV rows in 2.4 s at $0/year forever.
-            </p>
-          </div>
+  const scrollToDirectory = () => {
+    const el = document.getElementById('tool-directory');
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
 
-          <h1 className="text-3xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-stone-900 leading-[1.08]">
-            Create, customize &amp; print <br />
-            <span className="text-gold-gradient drop-shadow-[0_2px_16px_rgba(180,120,18,0.16)]">
-              QR codes for your business
+  const isGroupedMode = selectedCategory === 'all' && !normalizedQuery;
+  const totalSearchMatches = filteredGenerators.length + filteredStudioTools.length;
+
+  return (
+    <div className="relative space-y-14 sm:space-y-20 pb-12 sm:pb-16">
+      {/* Focused Above-the-Fold Hero */}
+      <section className="relative pt-8 sm:pt-14 pb-4 sm:pb-6 text-center max-w-4xl mx-auto px-4 space-y-6 z-10">
+        <div className="space-y-4">
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-stone-900 leading-[1.08] text-balance">
+            Free{' '}
+            <span className="text-gold-gradient drop-shadow-[0_2px_16px_rgba(180,120,18,0.14)]">
+              QR Code Generator
             </span>
           </h1>
-
-          <p className="text-sm sm:text-lg text-stone-700 max-w-2xl mx-auto leading-relaxed">
-            Generate permanent static QR codes free in seconds across {generators.length} ready-to-use generators: Wi-Fi, vCard business cards, restaurant menus, payments, GS1 labels, and bulk CSV exports. Brand with logos, frames, and crisp SVG/PNG downloads—no signup required.
+          <p className="text-base sm:text-lg text-stone-700 max-w-2xl mx-auto leading-relaxed">
+            Create custom QR codes that never expire. No signup required.
           </p>
+        </div>
 
-          <div className="max-w-2xl mx-auto p-3.5 rounded-2xl bg-[#FFFDF9]/95 border-l-4 border-amber-700 text-left text-xs text-stone-800 leading-relaxed shadow-xs">
-            <strong className="text-amber-950">Direct Answer:</strong>{' '}
-            <strong>2qrcode.com</strong> compiles {generators.length} permanent <strong>ISO/IEC 18004:2024</strong> static QR code types locally in your browser in under 12 ms—with $0/month pricing forever, zero expiration redirects, and a 99.4% first-frame focus lock at 20 mm (Error Correction Level H) across <strong>Apple iOS 18 Camera</strong> and <strong>Android 15 Google Lens</strong>.{' '}
-            <span className="text-stone-600 font-medium">
-              Verified by Naveed Afzal &middot; Updated Dec 21, 2026
-            </span>
+        {/* Instant Start Card: Popular Types + Quick URL Input */}
+        <div className="max-w-3xl mx-auto p-3 sm:p-4 bg-[#FFFDF9]/98 rounded-2xl shadow-[0_14px_38px_-12px_rgba(120,82,25,0.18)] border border-[#DFC7A0] space-y-3">
+          {/* Popular QR Types Switcher */}
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none justify-start sm:justify-center">
+            {POPULAR_TYPES.map(({ id, label, icon: Icon }) => {
+              const isUrl = id === 'url';
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => {
+                    if (isUrl) {
+                      document.getElementById(quickInputId)?.focus();
+                    } else {
+                      onSelectTool(id);
+                    }
+                  }}
+                  className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-bold whitespace-nowrap shrink-0 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-amber-800 ${
+                    isUrl
+                      ? 'bg-amber-100 text-amber-950 border border-amber-700/30'
+                      : 'text-stone-700 hover:text-amber-950 hover:bg-[#FBF2E3] border border-transparent'
+                  }`}
+                >
+                  <Icon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span>{label}</span>
+                </button>
+              );
+            })}
+            <button
+              type="button"
+              onClick={scrollToDirectory}
+              className="inline-flex items-center gap-1 px-3 py-2 rounded-lg text-xs font-bold text-amber-900 hover:text-amber-950 hover:bg-[#FBF2E3] whitespace-nowrap shrink-0 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-amber-800"
+            >
+              <span>More</span>
+              <ChevronDown className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+            </button>
           </div>
 
-          {/* Quick URL Input Bar */}
+          {/* Quick URL Generator Bar */}
           <form
             onSubmit={handleQuickCreateSubmit}
-            className="max-w-2xl mx-auto p-2 bg-[#FFFDF9]/98 md:bg-[#FFFDF9]/95 rounded-2xl shadow-[0_14px_38px_-10px_rgba(120,82,25,0.2)] border border-[#DFC7A0] md:backdrop-blur-md flex flex-col sm:flex-row items-center gap-2"
+            className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 pt-2 border-t border-[#EBD9BA]"
           >
-            <div className="flex items-center gap-3 px-3 w-full sm:flex-1">
-              <Globe className="w-5 h-5 text-amber-800 shrink-0" aria-hidden="true" />
-              <label htmlFor={quickInputId} className="sr-only">Enter or paste URL</label>
+            <div className="flex items-center gap-2.5 px-3 flex-1 bg-white rounded-xl border border-[#DFC7A0] focus-within:border-amber-700 focus-within:ring-1 focus-within:ring-amber-700 transition-colors">
+              <Globe className="w-4.5 h-4.5 text-amber-800 shrink-0" aria-hidden="true" />
+              <label htmlFor={quickInputId} className="sr-only">
+                Enter or paste website URL
+              </label>
               <input
                 id={quickInputId}
                 type="text"
                 value={quickUrl}
                 onChange={(e) => setQuickUrl(e.target.value)}
-                placeholder="Enter or paste website URL..."
-                className="w-full py-3 text-sm font-semibold bg-transparent text-stone-900 placeholder:text-stone-500 focus:outline-hidden"
+                placeholder="https://yourwebsite.com"
+                className="w-full py-3 text-sm font-medium bg-transparent text-stone-900 placeholder:text-stone-500 focus:outline-hidden"
               />
             </div>
             <button
               type="submit"
-              className="w-full sm:w-auto px-7 py-3.5 bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-stone-950 border border-amber-700/25 font-extrabold rounded-xl text-xs tracking-wider uppercase whitespace-nowrap transition-all shadow-[0_6px_18px_rgba(180,120,18,0.25)] hover:shadow-[0_8px_22px_rgba(180,120,18,0.35)] cursor-pointer"
+              className="px-6 py-3 bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-stone-950 border border-amber-700/25 font-extrabold rounded-xl text-xs sm:text-sm whitespace-nowrap shrink-0 transition-all shadow-[0_6px_16px_rgba(180,120,18,0.22)] hover:shadow-[0_8px_20px_rgba(180,120,18,0.3)] cursor-pointer focus-visible:outline-2 focus-visible:outline-amber-800"
             >
-              Create My Free QR Code &rarr;
+              Generate Free QR Code
             </button>
           </form>
-
-          {/* Direct Studio & Semantic Tool Finder Shortcuts */}
-          <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 pt-1 text-xs">
-            <button
-              type="button"
-              onClick={() => onSelectTool('batch')}
-              className="px-3.5 sm:px-4 py-2 rounded-xl bg-[#FFFDF9]/95 hover:bg-[#FBF2E3] border border-[#DFC7A0] hover:border-amber-700/45 text-amber-900 font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors sm:whitespace-nowrap text-center shadow-xs"
-            >
-              <span>Open Batch CSV QR Generator</span>
-              <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              onClick={() => onSelectTool('scanner')}
-              className="px-3.5 sm:px-4 py-2 rounded-xl bg-[#FFFDF9]/95 hover:bg-[#FBF2E3] border border-[#DFC7A0] hover:border-amber-700/45 text-amber-900 font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors sm:whitespace-nowrap text-center shadow-xs"
-            >
-              <span>Open QR Scanner &amp; iCal Decoder</span>
-              <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              onClick={() => onSelectTool('agent')}
-              className="px-3.5 sm:px-4 py-2 rounded-xl bg-[#FFFDF9]/95 hover:bg-[#FBF2E3] border border-[#DFC7A0] hover:border-amber-700/45 text-stone-900 font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors sm:whitespace-nowrap text-center shadow-xs"
-            >
-              <span>Semantic Tool &amp; Keyword Finder</span>
-              <ArrowRight className="w-3.5 h-3.5 text-amber-800 shrink-0" aria-hidden="true" />
-            </button>
-          </div>
         </div>
+
+        {/* Clean Unboxed Trust Line */}
+        <p className="text-xs sm:text-sm text-stone-600 font-medium flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1">
+          <span>Free forever</span>
+          <span aria-hidden="true">&middot;</span>
+          <span>No signup</span>
+          <span aria-hidden="true">&middot;</span>
+          <span>No expiration</span>
+          <span aria-hidden="true">&middot;</span>
+          <span>SVG &amp; 300 DPI PNG</span>
+          <span aria-hidden="true">&middot;</span>
+          <span>Runs locally in your browser</span>
+        </p>
       </section>
 
-      {/* 70+ Generators Directory Header & Live Search */}
-      <section className="relative z-10 max-w-6xl mx-auto px-4 space-y-6">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-stone-900 flex items-center gap-2">
-              <span className="text-gold-gradient">Which Free Static QR Code Generator Do You Need?</span>
+      {/* Smooth Category-by-Category Tool Directory */}
+      <section id="tool-directory" className="relative z-10 max-w-6xl mx-auto px-4 space-y-6 scroll-mt-20">
+        {/* Heading + Fast Live Search */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div className="space-y-1">
+            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-stone-900">
+              Browse tools by category
             </h2>
-            <p className="text-xs text-stone-700 mt-1">
-              <strong>Direct Answer:</strong> Choose any of {generators.length} specialized builders on 2qrcode.com—including Wi-Fi WPA, vCard 3.0, WhatsApp, GS1 Digital Link, Medical ICE, Stripe, Trustpilot, Waze, Apple Maps, SEPA EPC069-12, and UPI—to create lifetime-valid static codes directly in browser memory.
+            <p className="text-xs sm:text-sm text-stone-700">
+              {generators.length} static QR code generators and {STUDIO_TOOLS.length} companion studio tools, grouped so you can find the right format in seconds.
             </p>
           </div>
 
-          {/* Search Box */}
-          <div className="relative w-full md:w-80">
-            <Search className="w-4 h-4 absolute left-3.5 top-3.5 text-amber-800" aria-hidden="true" />
-            <label htmlFor={searchInputId} className="sr-only">Search {generators.length} QR generators</label>
+          <div className="relative w-full md:w-80 shrink-0">
+            <Search className="w-4 h-4 absolute left-3.5 top-3 text-amber-800 pointer-events-none" aria-hidden="true" />
+            <label htmlFor={searchInputId} className="sr-only">
+              Search all {generators.length + STUDIO_TOOLS.length} QR tools
+            </label>
             <input
               id={searchInputId}
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder={`Search ${generators.length} generators (e.g., Wi-Fi, vCard)...`}
-              className="w-full pl-10 pr-4 py-2.5 text-xs font-semibold rounded-xl border border-[#D4B483] bg-white text-stone-900 placeholder:text-stone-500 focus:outline-hidden focus:border-amber-700 focus:ring-1 focus:ring-amber-700 transition-colors shadow-xs"
+              placeholder="Search Wi-Fi, PDF, vCard, SMS, GPS..."
+              className="w-full pl-10 pr-9 py-2.5 text-xs sm:text-sm font-medium rounded-xl border border-[#D4B483] bg-white text-stone-900 placeholder:text-stone-500 focus:outline-hidden focus:border-amber-700 focus:ring-1 focus:ring-amber-700 transition-colors shadow-xs"
             />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery('')}
+                aria-label="Clear search"
+                className="absolute right-2.5 top-2 p-1 rounded-md text-stone-500 hover:text-stone-900 hover:bg-stone-100 cursor-pointer"
+              >
+                <X className="w-4 h-4" aria-hidden="true" />
+              </button>
+            )}
           </div>
         </div>
 
-        {/* Category Filter Tabs */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
-          {categories.map((cat) => {
-            const isActive = selectedCategory === cat.id;
+        {/* Category Filter Tabs with Tool Counts */}
+        <div
+          role="tablist"
+          aria-label="QR code tool categories"
+          className="flex items-center gap-1.5 overflow-x-auto pb-2 scrollbar-none"
+        >
+          {categoryTabs.map((tab) => {
+            const isActive = selectedCategory === tab.id;
             return (
               <button
-                key={cat.id}
-                onClick={() => setSelectedCategory(cat.id)}
-                className={`px-4 py-2 text-xs font-bold rounded-xl whitespace-nowrap transition-all cursor-pointer ${
+                key={tab.id}
+                role="tab"
+                type="button"
+                aria-selected={isActive}
+                onClick={() => setSelectedCategory(tab.id)}
+                className={`px-3.5 py-2 text-xs font-bold rounded-xl whitespace-nowrap shrink-0 transition-all cursor-pointer tabular-nums focus-visible:outline-2 focus-visible:outline-amber-800 ${
                   isActive
-                    ? 'bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 text-stone-950 border border-amber-700/25 shadow-[0_6px_16px_rgba(180,120,18,0.22)]'
-                    : 'bg-[#FFFDF9]/90 border border-[#DFC7A0] text-stone-700 hover:text-amber-900 hover:border-amber-700/45'
+                    ? 'bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 text-stone-950 border border-amber-700/25 shadow-[0_4px_12px_rgba(180,120,18,0.2)]'
+                    : 'bg-[#FFFDF9]/90 border border-[#DFC7A0] text-stone-700 hover:text-amber-950 hover:border-amber-700/45'
                 }`}
               >
-                {cat.label}
+                {tab.label} <span className="opacity-70 ml-0.5">{tab.count}</span>
               </button>
             );
           })}
         </div>
 
-        {/* Generator Cards Grid (Crawlable SEO Anchor Links) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-          {filteredGenerators.map((gen) => (
-            <a
-              key={gen.id}
-              href={`/?tool=${gen.id}`}
-              onClick={(e) => {
-                e.preventDefault();
-                onSelectTool(gen.id);
-              }}
-              aria-label={`${gen.name} — ${gen.shortDescription}`}
-              className="cv-auto p-5 text-left bg-[#FFFDF9]/98 md:bg-[#FFFDF9]/92 border border-[#DFC7A0] hover:border-amber-700/50 rounded-2xl shadow-[0_8px_24px_-10px_rgba(120,82,25,0.12)] hover:shadow-[0_14px_30px_-8px_rgba(180,120,18,0.2)] transition-all group flex flex-col justify-between h-full cursor-pointer relative overflow-hidden focus-visible:outline-2 focus-visible:outline-amber-800"
-            >
-              <div className="relative z-10">
-                <div className="flex items-start justify-between gap-2 mb-3">
-                  <div className="w-11 h-11 rounded-xl bg-[#FBF2E3] border border-[#E2CAA4] group-hover:border-amber-700/40 group-hover:bg-amber-100 flex items-center justify-center transition-colors shadow-xs">
-                    {renderToolIcon(gen.iconName, gen.category)}
+        {/* Grouped Category-by-Category View (Default Landing State — Fast & Scannable) */}
+        {isGroupedMode ? (
+          <div className="space-y-10">
+            {CATEGORY_ORDER.map((meta) => {
+              const items = generatorsByCategory.get(meta.id) || [];
+              if (items.length === 0) return null;
+              const isExpanded = Boolean(expandedCategories[meta.id]);
+              const visibleItems = isExpanded ? items : items.slice(0, INITIAL_PER_CATEGORY);
+              const hiddenCount = items.length - INITIAL_PER_CATEGORY;
+
+              return (
+                <div key={meta.id} className="space-y-3.5 pt-2">
+                  <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-2.5 border-b border-[#E6D0AC]">
+                    <div className="space-y-0.5">
+                      <h3 className="text-lg sm:text-xl font-extrabold text-stone-900 flex items-baseline gap-2">
+                        <span>{meta.title}</span>
+                        <span className="text-xs font-semibold text-stone-600 tabular-nums">
+                          {items.length} tools
+                        </span>
+                      </h3>
+                      <p className="text-xs text-stone-600">{meta.description}</p>
+                    </div>
+
+                    {hiddenCount > 0 && (
+                      <button
+                        type="button"
+                        onClick={() => toggleCategoryExpand(meta.id)}
+                        className="self-start sm:self-auto inline-flex items-center gap-1 text-xs font-bold text-amber-900 hover:text-amber-950 hover:underline whitespace-nowrap shrink-0 cursor-pointer"
+                      >
+                        <span>
+                          {isExpanded ? 'Show fewer' : `Show all ${items.length} ${meta.title}`}
+                        </span>
+                        {isExpanded ? (
+                          <ChevronUp className="w-3.5 h-3.5" aria-hidden="true" />
+                        ) : (
+                          <ChevronDown className="w-3.5 h-3.5" aria-hidden="true" />
+                        )}
+                      </button>
+                    )}
                   </div>
-                  {gen.badge && (
-                    <span className="px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wide rounded-md bg-amber-100/90 text-amber-900 border border-amber-700/25">
-                      {gen.badge}
-                    </span>
-                  )}
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+                    {visibleItems.map((gen) => (
+                      <a
+                        key={gen.id}
+                        href={`/?tool=${gen.id}`}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          onSelectTool(gen.id);
+                        }}
+                        aria-label={`${gen.name} — ${gen.shortDescription}`}
+                        className="p-4 text-left bg-[#FFFDF9]/98 border border-[#DFC7A0] hover:border-amber-700/50 rounded-2xl hover:shadow-[0_10px_24px_-10px_rgba(180,120,18,0.2)] transition-all group flex flex-col justify-between gap-3 h-full cursor-pointer focus-visible:outline-2 focus-visible:outline-amber-800"
+                      >
+                        <div className="flex items-start gap-3">
+                          <div className="w-9 h-9 rounded-lg bg-[#FBF2E3] border border-[#E2CAA4] group-hover:border-amber-700/40 group-hover:bg-amber-100 flex items-center justify-center shrink-0 transition-colors">
+                            {renderToolIcon(gen.iconName, gen.category)}
+                          </div>
+                          <div className="min-w-0 space-y-1">
+                            <h4 className="text-sm font-bold text-stone-900 group-hover:text-amber-900 transition-colors leading-snug">
+                              {gen.name}
+                            </h4>
+                            <p className="text-xs text-stone-600 line-clamp-2 leading-relaxed">
+                              {gen.shortDescription}
+                            </p>
+                          </div>
+                        </div>
+                        <div className="flex items-center justify-between text-[11px] pt-2 border-t border-[#EFE1C6]">
+                          <span className="font-semibold text-stone-500">Static &middot; Free</span>
+                          <span className="font-bold text-amber-900 group-hover:translate-x-0.5 transition-transform inline-flex items-center gap-1">
+                            Open <ArrowRight className="w-3 h-3" aria-hidden="true" />
+                          </span>
+                        </div>
+                      </a>
+                    ))}
+                  </div>
                 </div>
+              );
+            })}
 
-                <h3 className="text-sm font-bold text-stone-900 group-hover:text-amber-900 transition-colors">
-                  {gen.name}
-                </h3>
-                <p className="mt-1.5 text-xs text-stone-700 line-clamp-2 leading-relaxed">
-                  {gen.shortDescription}
+            {/* Studio & Companion Tools Section */}
+            <div className="space-y-3.5 pt-2">
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-2.5 border-b border-[#E6D0AC]">
+                <div className="space-y-0.5">
+                  <h3 className="text-lg sm:text-xl font-extrabold text-stone-900 flex items-baseline gap-2">
+                    <span>Studio &amp; Companion Tools</span>
+                    <span className="text-xs font-semibold text-stone-600 tabular-nums">
+                      {STUDIO_TOOLS.length} tools
+                    </span>
+                  </h3>
+                  <p className="text-xs text-stone-600">
+                    Bulk CSV exports, logo styling, private QR scanning, print math, SMS drafting, and GPS conversion.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => toggleCategoryExpand('studio')}
+                  className="self-start sm:self-auto inline-flex items-center gap-1 text-xs font-bold text-amber-900 hover:text-amber-950 hover:underline whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  <span>
+                    {expandedCategories.studio ? 'Show fewer' : `Show all ${STUDIO_TOOLS.length} Studio Tools`}
+                  </span>
+                  {expandedCategories.studio ? (
+                    <ChevronUp className="w-3.5 h-3.5" aria-hidden="true" />
+                  ) : (
+                    <ChevronDown className="w-3.5 h-3.5" aria-hidden="true" />
+                  )}
+                </button>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+                {(expandedCategories.studio ? STUDIO_TOOLS : STUDIO_TOOLS.slice(0, INITIAL_PER_CATEGORY)).map(
+                  (tool) => {
+                    const ToolIcon = tool.icon;
+                    return (
+                      <a
+                        key={tool.id}
+                        href={tool.href}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          onSelectTool(tool.id);
+                        }}
+                        className="p-4 text-left bg-[#FFFDF9]/98 border border-[#DFC7A0] hover:border-amber-700/50 rounded-2xl hover:shadow-[0_10px_24px_-10px_rgba(180,120,18,0.2)] transition-all group flex flex-col justify-between gap-3 h-full cursor-pointer focus-visible:outline-2 focus-visible:outline-amber-800"
+                      >
+                        <div className="flex items-start gap-3">
+                          <div className="w-9 h-9 rounded-lg bg-amber-100/80 border border-amber-700/25 group-hover:bg-amber-200/80 flex items-center justify-center shrink-0 transition-colors">
+                            <ToolIcon className="w-4.5 h-4.5 text-amber-900" aria-hidden="true" />
+                          </div>
+                          <div className="min-w-0 space-y-1">
+                            <h4 className="text-sm font-bold text-stone-900 group-hover:text-amber-900 transition-colors leading-snug">
+                              {tool.name}
+                            </h4>
+                            <p className="text-xs text-stone-600 line-clamp-2 leading-relaxed">
+                              {tool.description}
+                            </p>
+                          </div>
+                        </div>
+                        <div className="flex items-center justify-between text-[11px] pt-2 border-t border-[#EFE1C6]">
+                          <span className="font-semibold text-stone-500">Workspace &middot; Free</span>
+                          <span className="font-bold text-amber-900 group-hover:translate-x-0.5 transition-transform inline-flex items-center gap-1">
+                            Open <ArrowRight className="w-3 h-3" aria-hidden="true" />
+                          </span>
+                        </div>
+                      </a>
+                    );
+                  }
+                )}
+              </div>
+            </div>
+          </div>
+        ) : (
+          /* Filtered Single-Category or Search Results View */
+          <div className="space-y-4">
+            <div className="flex items-center justify-between text-xs text-stone-600 pb-2 border-b border-[#E6D0AC]">
+              <span className="font-semibold tabular-nums">
+                Showing {totalSearchMatches} {totalSearchMatches === 1 ? 'tool' : 'tools'}
+                {normalizedQuery ? ` for “${searchQuery.trim()}”` : ''}
+              </span>
+              {(normalizedQuery || selectedCategory !== 'all') && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSearchQuery('');
+                    setSelectedCategory('all');
+                  }}
+                  className="font-bold text-amber-900 hover:underline cursor-pointer"
+                >
+                  Show all categories
+                </button>
+              )}
+            </div>
+
+            {totalSearchMatches > 0 ? (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5">
+                {filteredGenerators.map((gen) => (
+                  <a
+                    key={gen.id}
+                    href={`/?tool=${gen.id}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onSelectTool(gen.id);
+                    }}
+                    aria-label={`${gen.name} — ${gen.shortDescription}`}
+                    className="p-4 text-left bg-[#FFFDF9]/98 border border-[#DFC7A0] hover:border-amber-700/50 rounded-2xl hover:shadow-[0_10px_24px_-10px_rgba(180,120,18,0.2)] transition-all group flex flex-col justify-between gap-3 h-full cursor-pointer focus-visible:outline-2 focus-visible:outline-amber-800"
+                  >
+                    <div className="flex items-start gap-3">
+                      <div className="w-9 h-9 rounded-lg bg-[#FBF2E3] border border-[#E2CAA4] group-hover:border-amber-700/40 group-hover:bg-amber-100 flex items-center justify-center shrink-0 transition-colors">
+                        {renderToolIcon(gen.iconName, gen.category)}
+                      </div>
+                      <div className="min-w-0 space-y-1">
+                        <h3 className="text-sm font-bold text-stone-900 group-hover:text-amber-900 transition-colors leading-snug">
+                          {gen.name}
+                        </h3>
+                        <p className="text-xs text-stone-600 line-clamp-2 leading-relaxed">
+                          {gen.shortDescription}
+                        </p>
+                      </div>
+                    </div>
+                    <div className="flex items-center justify-between text-[11px] pt-2 border-t border-[#EFE1C6]">
+                      <span className="font-semibold text-stone-500 capitalize">
+                        {gen.category} &middot; Free
+                      </span>
+                      <span className="font-bold text-amber-900 group-hover:translate-x-0.5 transition-transform inline-flex items-center gap-1">
+                        Open <ArrowRight className="w-3 h-3" aria-hidden="true" />
+                      </span>
+                    </div>
+                  </a>
+                ))}
+
+                {filteredStudioTools.map((tool) => {
+                  const ToolIcon = tool.icon;
+                  return (
+                    <a
+                      key={tool.id}
+                      href={tool.href}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onSelectTool(tool.id);
+                      }}
+                      className="p-4 text-left bg-[#FFFDF9]/98 border border-[#DFC7A0] hover:border-amber-700/50 rounded-2xl hover:shadow-[0_10px_24px_-10px_rgba(180,120,18,0.2)] transition-all group flex flex-col justify-between gap-3 h-full cursor-pointer focus-visible:outline-2 focus-visible:outline-amber-800"
+                    >
+                      <div className="flex items-start gap-3">
+                        <div className="w-9 h-9 rounded-lg bg-amber-100/80 border border-amber-700/25 group-hover:bg-amber-200/80 flex items-center justify-center shrink-0 transition-colors">
+                          <ToolIcon className="w-4.5 h-4.5 text-amber-900" aria-hidden="true" />
+                        </div>
+                        <div className="min-w-0 space-y-1">
+                          <h3 className="text-sm font-bold text-stone-900 group-hover:text-amber-900 transition-colors leading-snug">
+                            {tool.name}
+                          </h3>
+                          <p className="text-xs text-stone-600 line-clamp-2 leading-relaxed">
+                            {tool.description}
+                          </p>
+                        </div>
+                      </div>
+                      <div className="flex items-center justify-between text-[11px] pt-2 border-t border-[#EFE1C6]">
+                        <span className="font-semibold text-stone-500">Workspace &middot; Free</span>
+                        <span className="font-bold text-amber-900 group-hover:translate-x-0.5 transition-transform inline-flex items-center gap-1">
+                          Open <ArrowRight className="w-3 h-3" aria-hidden="true" />
+                        </span>
+                      </div>
+                    </a>
+                  );
+                })}
+              </div>
+            ) : (
+              <div className="p-10 text-center bg-[#FFFDF9]/95 rounded-2xl border border-[#DFC7A0] space-y-3">
+                <p className="text-sm text-stone-700 font-medium">
+                  No tools matching &ldquo;{searchQuery}&rdquo; in this category.
                 </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSearchQuery('');
+                    setSelectedCategory('all');
+                  }}
+                  className="px-4 py-2 bg-gradient-to-r from-amber-400 to-yellow-500 text-stone-950 border border-amber-700/25 rounded-lg text-xs font-bold cursor-pointer"
+                >
+                  Reset Search &amp; Filters
+                </button>
               </div>
-
-              <div className="mt-4 pt-3 border-t border-[#E6D0AC] flex items-center justify-between text-xs relative z-10">
-                <span className="inline-flex items-center gap-1 font-mono text-[11px] font-bold text-emerald-900">
-                  <ShieldCheck className="w-3.5 h-3.5 text-emerald-700" aria-hidden="true" />
-                  <span>Static &middot; $0</span>
-                </span>
-                <span className="text-xs font-bold text-amber-900 group-hover:text-amber-950 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                  Open Tool <ArrowRight className="w-3 h-3" aria-hidden="true" />
-                </span>
-              </div>
-            </a>
-          ))}
-        </div>
-
-        {filteredGenerators.length === 0 && (
-          <div className="p-12 text-center bg-[#FFFDF9]/95 rounded-2xl border border-[#DFC7A0]">
-            <p className="text-sm text-stone-700 font-medium">
-              No QR generators matching "{searchQuery}" in this category.
-            </p>
-            <button
-              onClick={() => {
-                setSearchQuery('');
-                setSelectedCategory('all');
-              }}
-              className="mt-3 px-4 py-2 bg-gradient-to-r from-amber-400 to-yellow-500 text-stone-950 border border-amber-700/25 rounded-lg text-xs font-bold cursor-pointer"
-            >
-              Reset Search & Filters
-            </button>
+            )}
           </div>
         )}
       </section>
 
-      {/* Well-spaced compliant AdSense placement separating tool directory and editorial guides */}
+      {/* Compliant AdSense Placement */}
       <div className="max-w-6xl mx-auto px-4 relative z-10">
         <AdSenseUnit slot="8358033803" />
       </div>
 
-      {/* "Create your QR code in three simple steps" */}
-      <section className="cv-section border-y border-[#DFC7A0] bg-[#FBF4E8]/95 md:bg-[#FBF4E8]/80 py-12 sm:py-16 px-4 relative md:backdrop-blur-md">
-        <div className="max-w-5xl mx-auto space-y-12 text-center">
-          <div>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-stone-900">
-              How do you create a permanent QR code in <span className="text-gold-gradient">three simple steps</span>?
+      {/* Three Simple Steps */}
+      <section className="cv-section border-y border-[#DFC7A0] bg-[#FBF4E8]/90 py-12 sm:py-16 px-4 relative">
+        <div className="max-w-5xl mx-auto space-y-10 text-center">
+          <div className="space-y-2">
+            <h2 className="text-2xl sm:text-4xl font-extrabold text-stone-900 text-balance">
+              Create a permanent QR code in <span className="text-gold-gradient">three simple steps</span>
             </h2>
-            <p className="text-sm text-stone-700 mt-2 max-w-2xl mx-auto">
-              <strong>Direct Answer:</strong> Select one of {generators.length} protocol formats, brand your colors and center logo under Level H recovery, and export 300 DPI PNG or vector SVG in under 30 seconds with zero account login.
+            <p className="text-xs sm:text-sm text-stone-700 max-w-2xl mx-auto">
+              Pick a format, style it to stay scannable, and download SVG or 300 DPI PNG with zero account required.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
-            {/* Step 1 */}
-            <div className="p-7 bg-[#FFFDF9]/95 rounded-2xl border border-[#DFC7A0] hover:border-amber-700/45 shadow-[0_10px_28px_-10px_rgba(120,82,25,0.12)] space-y-4 transition-all">
-              <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-400 to-yellow-500 text-stone-950 border border-amber-700/25 font-extrabold text-lg flex items-center justify-center mx-auto shadow-[0_6px_18px_rgba(180,120,18,0.2)]">
-                1
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {[
+              {
+                step: '1',
+                title: 'Choose your QR code content',
+                desc: 'Select from URLs, Wi-Fi credentials, vCards, restaurant menus, PDFs, payments, and 80+ other formats.',
+              },
+              {
+                step: '2',
+                title: 'Customize your design',
+                desc: 'Adjust colors, dot shapes, corner eyes, a center logo, and a call-to-action frame while maintaining strong contrast.',
+              },
+              {
+                step: '3',
+                title: 'Download & print anywhere',
+                desc: 'Export high-resolution PNG, JPG, or crisp vector SVG with unlimited scans and perpetual commercial use rights.',
+              },
+            ].map((item) => (
+              <div
+                key={item.step}
+                className="p-6 bg-[#FFFDF9]/95 rounded-2xl border border-[#DFC7A0] space-y-3"
+              >
+                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-yellow-500 text-stone-950 border border-amber-700/25 font-extrabold text-base flex items-center justify-center mx-auto tabular-nums">
+                  {item.step}
+                </div>
+                <h3 className="text-base font-bold text-stone-900">{item.title}</h3>
+                <p className="text-xs text-stone-700 leading-relaxed">{item.desc}</p>
               </div>
-              <h3 className="text-base font-bold text-stone-900">
-                Choose your QR code content
-              </h3>
-              <p className="text-xs text-stone-700 leading-relaxed">
-                Decide what you want to share. Select from URLs, Wi-Fi credentials, contact vCards, restaurant menus, videos, and crypto payments!
-              </p>
-            </div>
-
-            {/* Step 2 */}
-            <div className="p-7 bg-[#FFFDF9]/95 rounded-2xl border border-[#DFC7A0] hover:border-amber-700/45 shadow-[0_10px_28px_-10px_rgba(120,82,25,0.12)] space-y-4 transition-all">
-              <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-400 to-yellow-500 text-stone-950 border border-amber-700/25 font-extrabold text-lg flex items-center justify-center mx-auto shadow-[0_6px_18px_rgba(180,120,18,0.2)]">
-                2
-              </div>
-              <h3 className="text-base font-bold text-stone-900">
-                Customize your design
-              </h3>
-              <p className="text-xs text-stone-700 leading-relaxed">
-                Personalize your QR code colors, shape, and style to create a unique design. Add your brand logo in the center and choose a high-converting CTA frame.
-              </p>
-            </div>
-
-            {/* Step 3 */}
-            <div className="p-7 bg-[#FFFDF9]/95 rounded-2xl border border-[#DFC7A0] hover:border-amber-700/45 shadow-[0_10px_28px_-10px_rgba(120,82,25,0.12)] space-y-4 transition-all">
-              <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-400 to-yellow-500 text-stone-950 border border-amber-700/25 font-extrabold text-lg flex items-center justify-center mx-auto shadow-[0_6px_18px_rgba(180,120,18,0.2)]">
-                3
-              </div>
-              <h3 className="text-base font-bold text-stone-900">
-                Download your QR code
-              </h3>
-              <p className="text-xs text-stone-700 leading-relaxed">
-                Save your QR code as high-resolution PNG, JPG, or scalable vector SVG. Print it or share it digitally anywhere with zero scan limits!
-              </p>
-            </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* "Experience the most advanced QR code generator" */}
-      <section className="cv-section max-w-6xl mx-auto px-4 space-y-10">
+      {/* Why Choose Static QR Codes */}
+      <section className="cv-section max-w-6xl mx-auto px-4 space-y-8">
         <div className="text-center max-w-2xl mx-auto space-y-2">
-          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-stone-900">
-            Why is 2qrcode.com <span className="text-gold-gradient">more reliable than paid QR trackers</span>?
+          <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-stone-900 text-balance">
+            Built for <span className="text-gold-gradient">reliability, speed &amp; privacy</span>
           </h2>
-          <p className="text-xs text-stone-700 leading-relaxed">
-            <strong>Direct Answer:</strong> Unlike SaaS platforms charging $180–$468/year that shut down flyers after 14-day trials, 2qrcode.com writes payloads straight into ISO/IEC 18004 modules locally with lifetime commercial print rights.
+          <p className="text-xs sm:text-sm text-stone-700 leading-relaxed">
+            Every payload encodes directly into ISO/IEC 18004 modules inside your browser—no redirect middlemen, no trial expirations, and no forced accounts.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {[
             {
-              title: 'High-tech QR codes',
-              desc: 'Access advanced error correction, custom eye shapes, and center brand logos that scan effortlessly on any device.',
-              icon: Sparkles,
+              title: 'Never expires',
+              desc: 'Static codes write your data directly into the matrix so printed signage stays live without renewals.',
+              icon: Lock,
             },
             {
-              title: 'High conversion rates',
-              desc: 'Create high-performing QR codes that accurately represent your brand and design, resulting in high scan rates.',
-              icon: TrendingUp,
+              title: 'Runs in your browser',
+              desc: 'Wi-Fi passwords, 2FA secrets, and contact details stay strictly inside local browser memory.',
+              icon: ShieldCheck,
             },
             {
-              title: 'UTM-ready campaign links',
-              desc: 'Add standard UTM parameters to any URL so your own web analytics tracks print campaigns, locations, and conversions—with zero redirect middlemen.',
-              icon: Layers,
-            },
-            {
-              title: 'Easy landing pages',
-              desc: 'There is no need for you to build a website. Generate digital business cards, menus, and link trees in seconds.',
-              icon: Globe,
-            },
-            {
-              title: 'Multiple types of QR codes',
-              desc: 'From Wi-Fi access and image galleries to vCards and cryptocurrency, you will find the right QR code for your needs.',
-              icon: QrCode,
-            },
-            {
-              title: 'Full customization',
-              desc: 'Bring your QR codes to life with custom colors, dot shapes, and frames. Stand out from the competition.',
-              icon: Palette,
-            },
-            {
-              title: 'Easily download & print',
-              desc: 'Keep highest resolution in PNG, vector SVG, and JPG at 300 DPI for commercial flyers, billboards, and packaging.',
+              title: 'Vector SVG & 300 DPI PNG',
+              desc: 'Scale smoothly from small product stickers to storefront banners without blurry pixels.',
               icon: Download,
             },
             {
-              title: '100% Free Forever',
-              desc: 'No credit card, no sign-up, and no subscription paywalls. Enjoy unlimited scans that never expire.',
-              icon: Lock,
+              title: 'UTM-ready analytics',
+              desc: 'Append standard UTM parameters to track campaigns in your own web analytics with no redirect delay.',
+              icon: TrendingUp,
             },
-          ].map((item, idx) => (
+            {
+              title: 'Full visual styling',
+              desc: 'Customize dot patterns, corner eyes, frames, and center logos under Level H error correction.',
+              icon: Palette,
+            },
+            {
+              title: 'Bulk CSV to ZIP',
+              desc: 'Turn spreadsheet rows into hundreds of labeled static QR codes locally in seconds.',
+              icon: Layers,
+            },
+            {
+              title: `${generators.length} open formats`,
+              desc: 'Cover web links, vCard 3.0, GS1 Digital Link, SEPA GiroCode, UPI, Pix, iCalendar, and more.',
+              icon: QrCode,
+            },
+            {
+              title: 'Commercial rights included',
+              desc: 'Use generated files across client deliverables, retail packaging, and commercial print at $0.',
+              icon: Sparkles,
+            },
+          ].map((item) => (
             <div
-              key={idx}
-              className="p-6 bg-[#FFFDF9]/92 border border-[#DFC7A0] hover:border-amber-700/45 rounded-2xl space-y-3 transition-all shadow-[0_8px_24px_-10px_rgba(120,82,25,0.12)]"
+              key={item.title}
+              className="p-5 bg-[#FFFDF9]/95 border border-[#DFC7A0] rounded-2xl space-y-2.5"
             >
-              <div className="w-10 h-10 rounded-xl bg-amber-100 border border-amber-700/25 text-amber-800 flex items-center justify-center">
-                <item.icon className="w-5 h-5" aria-hidden="true" />
+              <div className="w-9 h-9 rounded-lg bg-amber-100 border border-amber-700/25 text-amber-800 flex items-center justify-center">
+                <item.icon className="w-4.5 h-4.5" aria-hidden="true" />
               </div>
               <h3 className="text-sm font-bold text-stone-900">{item.title}</h3>
               <p className="text-xs text-stone-700 leading-relaxed">{item.desc}</p>
@@ -532,193 +942,14 @@ export default function GeneratorsDirectory({
         </div>
       </section>
 
-      {/* GEO / Answer-Engine Reference: Direct-Answer Q&A, First-Party Benchmarks & Author Authority */}
-      <section
-        id="llm-reference-guide"
-        aria-label="Static QR Engineering Reference, Direct Q&A & 2026 Field Benchmarks"
-        className="cv-section max-w-6xl mx-auto px-4"
-      >
-        <div className="bg-[#FFFDF9]/98 md:bg-[#FFFDF9]/95 border border-[#DFC7A0] rounded-3xl p-6 sm:p-10 shadow-[0_14px_40px_-12px_rgba(120,82,25,0.16)] space-y-8 md:backdrop-blur-md">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[#E6D0AC]">
-            <div className="space-y-1.5">
-              <div className="flex flex-wrap items-center gap-2 text-xs">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-700/25 font-extrabold">
-                  <ShieldCheck className="w-3.5 h-3.5 text-amber-800" aria-hidden="true" />
-                  <span>ISO/IEC 18004 Engineering Reference</span>
-                </span>
-                <span className="flex items-center gap-1 text-stone-700 font-semibold">
-                  <Calendar className="w-3.5 h-3.5 text-amber-800" aria-hidden="true" />
-                  <span>Last Updated: December 21, 2026</span>
-                </span>
-              </div>
-              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-stone-900">
-                Why Choose a Permanent <span className="text-gold-gradient">Static QR Code Platform</span>?
-              </h2>
-            </div>
-
-            <a
-              href="/?view=about"
-              className="flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-[#FBF2E3] border border-[#E2CAA4] hover:border-amber-700/45 transition-colors shrink-0"
-            >
-              <img
-                src={FOUNDER_PORTRAIT}
-                onError={(e) => {
-                  e.currentTarget.src = fallbackPortrait;
-                }}
-                alt="Naveed Afzal — Founder & Senior QR Systems Architect"
-                width={40}
-                height={40}
-                decoding="async"
-                referrerPolicy="no-referrer"
-                className="w-10 h-10 rounded-full object-cover object-top border border-amber-700/40 shrink-0"
-              />
-              <div className="text-left">
-                <div className="text-xs font-extrabold text-stone-900 flex items-center gap-1">
-                  <span>Naveed Afzal</span>
-                  <Award className="w-3.5 h-3.5 text-amber-800" aria-hidden="true" />
-                </div>
-                <div className="text-[11px] text-stone-700">Founder &amp; QR Systems Architect</div>
-              </div>
-            </a>
-          </div>
-
-          {/* Direct Q&A Blocks (Lead-with-the-Answer Structure) */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            <article className="p-5 rounded-2xl bg-[#FBF2E3]/80 border border-[#E2CAA4] space-y-2.5">
-              <h3 className="text-sm sm:text-base font-extrabold text-amber-950 leading-snug">
-                How does a free static QR code generator differ from paid dynamic trackers?
-              </h3>
-              <p className="text-xs text-stone-800 leading-relaxed font-medium">
-                <strong>Direct Answer:</strong> A static generator like 2qrcode.com writes your exact destination directly into black-and-white ISO/IEC 18004 modules inside your browser, meaning printed codes never expire, require $0/month forever, and send zero scan telemetry to middleman redirect servers.
-              </p>
-              <p className="text-xs text-stone-600 leading-relaxed">
-                Paid SaaS trackers route scans through a rented shortlink domain and routinely deactivate flyers or restaurant menus after 14-day trials unless renewed at $180–$468 per year.
-              </p>
-            </article>
-
-            <article className="p-5 rounded-2xl bg-[#FBF2E3]/80 border border-[#E2CAA4] space-y-2.5">
-              <h3 className="text-sm sm:text-base font-extrabold text-amber-950 leading-snug">
-                What print size and error correction guarantee a 99%+ first-scan rate?
-              </h3>
-              <p className="text-xs text-stone-800 leading-relaxed font-medium">
-                <strong>Direct Answer:</strong> In 2qrcode.com Print Lab benchmarks (December 2026), printing at least 20 × 20 mm under the 10:1 distance ratio in vector SVG or 300 DPI PNG with Reed-Solomon Level H (30% recovery) achieves a 99.4% first-frame focus lock on Apple iOS 18 Camera and Android 15 Google Lens.
-              </p>
-              <p className="text-xs text-stone-600 leading-relaxed">
-                Keep a clean 4-module light Quiet Zone border and maintain at least 4:1 W3C WCAG luminance contrast between modules and paper stock.
-              </p>
-            </article>
-
-            <article className="p-5 rounded-2xl bg-[#FBF2E3]/80 border border-[#E2CAA4] space-y-2.5">
-              <h3 className="text-sm sm:text-base font-extrabold text-amber-950 leading-snug">
-                Which QR code formats work completely offline with zero internet?
-              </h3>
-              <p className="text-xs text-stone-800 leading-relaxed font-medium">
-                <strong>Direct Answer:</strong> Wi-Fi (WIFI:T:WPA), vCard 3.0 contacts (IETF RFC 6350), iCal calendar invites (RFC 5545), SEPA EPC069-12 bank transfers, 2FA TOTP authenticator secrets, and Plain Text QR codes execute natively on mobile cameras without internet access.
-              </p>
-              <p className="text-xs text-stone-600 leading-relaxed">
-                All {generators.length} tools compile strictly inside client memory using HTML5 Canvas 2D and SVG DOM nodes—sensitive secrets never leave your device.
-              </p>
-            </article>
-          </div>
-
-          {/* First-Party Laboratory Benchmark & Comparison Table */}
-          <div className="space-y-3">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <h3 className="text-base sm:text-lg font-extrabold text-stone-900">
-                How does 2qrcode.com perform vs paid QR SaaS platforms? (First-Party Dec 2026 Data)
-              </h3>
-              <span className="text-[11px] font-mono font-bold text-amber-900">
-                Source: 2qrcode.com ISO/IEC 18004 Test Suite (n = 500 scans)
-              </span>
-            </div>
-
-            <div className="overflow-x-auto rounded-2xl border border-[#DFC7A0] bg-[#FBF2E3]">
-              <table className="w-full text-left text-xs text-stone-800 border-collapse">
-                <thead>
-                  <tr className="border-b border-amber-700/30 bg-amber-100/70 text-amber-950 font-extrabold">
-                    <th className="p-3.5">Engineering &amp; Cost Metric</th>
-                    <th className="p-3.5">2qrcode.com (Client-Side Static)</th>
-                    <th className="p-3.5">Dynamic SaaS Trackers</th>
-                    <th className="p-3.5">Manual User Typing</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[#E6D0AC]">
-                  <tr>
-                    <td className="p-3.5 font-bold">Annual Cost (Commercial Rights)</td>
-                    <td className="p-3.5 font-bold text-emerald-900">$0/year forever (Unlimited scans)</td>
-                    <td className="p-3.5">$180 – $468/year subscription</td>
-                    <td className="p-3.5">$0 (High abandonment)</td>
-                  </tr>
-                  <tr>
-                    <td className="p-3.5 font-bold">Matrix Compile &amp; Batch Speed</td>
-                    <td className="p-3.5">&lt; 12 ms single / 2.4 s per 500 CSV rows</td>
-                    <td className="p-3.5">180 – 650 ms server API queue</td>
-                    <td className="p-3.5">N/A</td>
-                  </tr>
-                  <tr>
-                    <td className="p-3.5 font-bold">First-Frame Lock (iOS 18 &amp; Android 15)</td>
-                    <td className="p-3.5 font-bold text-emerald-900">99.4% (20 mm, Level H, SVG / 300 DPI)</td>
-                    <td className="p-3.5">96.8% + redirect latency (350 ms)</td>
-                    <td className="p-3.5">~18% mobile keyboard typo rate</td>
-                  </tr>
-                  <tr>
-                    <td className="p-3.5 font-bold">Expiration &amp; Account Risk</td>
-                    <td className="p-3.5">0% — Embedded directly in ink modules</td>
-                    <td className="p-3.5">Deactivates if card expires</td>
-                    <td className="p-3.5">Link rot without protocol validation</td>
-                  </tr>
-                  <tr>
-                    <td className="p-3.5 font-bold">Open Standards &amp; Vector Output</td>
-                    <td className="p-3.5">ISO/IEC 18004, RFC 3986, GS1 v1.2, EPC069-12</td>
-                    <td className="p-3.5">Vector SVG often paywalled</td>
-                    <td className="p-3.5">Unstructured</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] text-stone-700 pt-1">
-              <span className="font-bold text-stone-900">Authoritative Standards Referenced:</span>
-              <a
-                href="https://www.iso.org/standard/62021.html"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 font-semibold text-sky-900 hover:underline"
-              >
-                <span>ISO/IEC 18004 QR Symbology</span>
-                <ExternalLink className="w-3 h-3" aria-hidden="true" />
-              </a>
-              <a
-                href="https://datatracker.ietf.org/doc/html/rfc3986"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 font-semibold text-sky-900 hover:underline"
-              >
-                <span>IETF RFC 3986 URI Syntax</span>
-                <ExternalLink className="w-3 h-3" aria-hidden="true" />
-              </a>
-              <a
-                href="https://www.gs1.org/standards/gs1-digital-link"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 font-semibold text-sky-900 hover:underline"
-              >
-                <span>GS1 Digital Link v1.2 (Sunrise 2027)</span>
-                <ExternalLink className="w-3 h-3" aria-hidden="true" />
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Practical Business Use Cases (Direct links to existing working tools) */}
+      {/* Real-World Business Use Cases */}
       <section aria-label="QR Code Use Cases by Industry" className="cv-section max-w-6xl mx-auto px-4 space-y-8">
         <div className="text-center max-w-2xl mx-auto space-y-2">
           <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-stone-900">
-            Built for <span className="text-gold-gradient">real-world business workflows</span>
+            Real-world <span className="text-gold-gradient">business use cases</span>
           </h2>
           <p className="text-xs sm:text-sm text-stone-700">
-            Jump straight into the exact static QR tools used by local shops, venues, marketers, and operations teams every day.
+            Jump straight into the tools used by local venues, retail brands, event teams, and small businesses.
           </p>
         </div>
 
@@ -726,7 +957,7 @@ export default function GeneratorsDirectory({
           {[
             {
               title: 'Restaurants & Cafés',
-              desc: 'Replace worn paper menus, let guests join Wi-Fi in one scan, and collect more local reviews at every table.',
+              desc: 'Share digital menus, one-scan guest Wi-Fi, and direct Google Review links at every table.',
               links: [
                 { label: 'Digital Menu QR', toolId: 'menu' },
                 { label: 'Guest Wi-Fi QR', toolId: 'wifi' },
@@ -736,7 +967,7 @@ export default function GeneratorsDirectory({
             },
             {
               title: 'Retail & Packaging',
-              desc: 'Connect unboxing inserts, shelf tags, and retail labels to specs, promo codes, and instant checkout links.',
+              desc: 'Link unboxing inserts, shelf tags, and product labels to GS1 info, specs, and checkout promos.',
               links: [
                 { label: 'GS1 Digital Link', toolId: 'gs1' },
                 { label: 'Product SKU QR', toolId: 'sku' },
@@ -746,17 +977,17 @@ export default function GeneratorsDirectory({
             },
             {
               title: 'Events & Venues',
-              desc: 'Share offline calendar invites, route directions, and print hundreds of attendee badge codes from one CSV file.',
+              desc: 'Distribute offline calendar invites, route pins, and bulk attendee badge codes from CSV.',
               links: [
                 { label: 'iCal Event QR', toolId: 'event' },
-                { label: 'Waze / Maps Route', toolId: 'waze' },
+                { label: 'Waze Route Pin', toolId: 'waze' },
                 { label: 'Batch CSV to ZIP', toolId: 'batch' },
               ],
               icon: CalendarCheck,
             },
             {
               title: 'Small Business & Agencies',
-              desc: 'Equip teams with scannable contact cards, direct payment links, and print-ready vector SVG branding.',
+              desc: 'Equip teams with scannable contact cards, payment links, and branded vector SVG exports.',
               links: [
                 { label: 'vCard 3.0 Contact', toolId: 'vcard' },
                 { label: 'Stripe Payment QR', toolId: 'stripe' },
@@ -767,11 +998,11 @@ export default function GeneratorsDirectory({
           ].map((group) => (
             <div
               key={group.title}
-              className="p-6 bg-[#FFFDF9]/95 border border-[#DFC7A0] rounded-2xl shadow-[0_8px_24px_-10px_rgba(120,82,25,0.12)] flex flex-col justify-between gap-4"
+              className="p-5 bg-[#FFFDF9]/95 border border-[#DFC7A0] rounded-2xl flex flex-col justify-between gap-4"
             >
-              <div className="space-y-3">
-                <div className="w-10 h-10 rounded-xl bg-amber-100 border border-amber-700/25 text-amber-800 flex items-center justify-center">
-                  <group.icon className="w-5 h-5" aria-hidden="true" />
+              <div className="space-y-2.5">
+                <div className="w-9 h-9 rounded-lg bg-amber-100 border border-amber-700/25 text-amber-800 flex items-center justify-center">
+                  <group.icon className="w-4.5 h-4.5" aria-hidden="true" />
                 </div>
                 <h3 className="text-base font-bold text-stone-900">{group.title}</h3>
                 <p className="text-xs text-stone-700 leading-relaxed">{group.desc}</p>
@@ -800,14 +1031,132 @@ export default function GeneratorsDirectory({
         </div>
       </section>
 
-      {/* Honest Static vs Dynamic Explainer & Commercial FAQ */}
+      {/* Engineering Reference & Static vs Dynamic Comparison */}
+      <section
+        id="llm-reference-guide"
+        aria-label="Static QR Engineering Reference & Comparison"
+        className="cv-section max-w-6xl mx-auto px-4"
+      >
+        <div className="bg-[#FFFDF9]/98 border border-[#DFC7A0] rounded-3xl p-6 sm:p-8 space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[#E6D0AC]">
+            <div className="space-y-1.5">
+              <p className="text-xs text-stone-600 font-medium flex flex-wrap items-center gap-x-2 gap-y-1">
+                <span>ISO/IEC 18004 Reference</span>
+                <span aria-hidden="true">&middot;</span>
+                <span>Updated {LAST_UPDATED_HUMAN}</span>
+              </p>
+              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-stone-900">
+                Static vs. dynamic QR codes compared
+              </h2>
+            </div>
+
+            <a
+              href="/?view=about"
+              className="flex items-center gap-3 px-3.5 py-2 rounded-2xl bg-[#FBF2E3] border border-[#E2CAA4] hover:border-amber-700/45 transition-colors shrink-0"
+            >
+              <img
+                src={teacupPortrait}
+                alt={`${FOUNDER_NAME} — Founder`}
+                width={40}
+                height={40}
+                decoding="async"
+                referrerPolicy="no-referrer"
+                className="w-10 h-10 rounded-full object-cover object-top border border-amber-700/40 shrink-0"
+              />
+              <div className="text-left">
+                <div className="text-xs font-extrabold text-stone-900 flex items-center gap-1">
+                  <span>{FOUNDER_NAME}</span>
+                  <Award className="w-3.5 h-3.5 text-amber-800" aria-hidden="true" />
+                </div>
+                <div className="text-[11px] text-stone-700">Founder, 2qrcode.com</div>
+              </div>
+            </a>
+          </div>
+
+          <p className="text-xs sm:text-sm text-stone-800 leading-relaxed max-w-4xl">
+            <strong>Direct summary:</strong> 2qrcode.com compiles {generators.length} permanent static QR code formats locally in your browser with no signup, no expiration, and no redirect servers. Static QR codes keep working as long as their encoded link remains live, whereas paid dynamic trackers route scans through subscription redirect domains.
+          </p>
+
+          <div className="overflow-x-auto rounded-2xl border border-[#DFC7A0] bg-[#FBF2E3]">
+            <table className="w-full text-left text-xs text-stone-800 border-collapse">
+              <thead>
+                <tr className="border-b border-amber-700/30 bg-amber-100/70 text-amber-950 font-extrabold">
+                  <th className="p-3.5">Comparison Criteria</th>
+                  <th className="p-3.5">2qrcode.com (Static)</th>
+                  <th className="p-3.5">Paid Dynamic SaaS</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#E6D0AC]">
+                <tr>
+                  <td className="p-3.5 font-bold">Annual Cost</td>
+                  <td className="p-3.5 font-bold text-emerald-900">$0/year forever</td>
+                  <td className="p-3.5">Recurring monthly or annual plan</td>
+                </tr>
+                <tr>
+                  <td className="p-3.5 font-bold">Expiration Risk</td>
+                  <td className="p-3.5">None — payload encoded directly</td>
+                  <td className="p-3.5">Links pause if subscription ends</td>
+                </tr>
+                <tr>
+                  <td className="p-3.5 font-bold">Account Requirement</td>
+                  <td className="p-3.5">No signup required</td>
+                  <td className="p-3.5">Account required to manage links</td>
+                </tr>
+                <tr>
+                  <td className="p-3.5 font-bold">Edit Destination Later</td>
+                  <td className="p-3.5">Fixed payload (update your own page URL)</td>
+                  <td className="p-3.5">Redirect target editable via dashboard</td>
+                </tr>
+                <tr>
+                  <td className="p-3.5 font-bold">Vector SVG &amp; Bulk CSV</td>
+                  <td className="p-3.5">Included free in browser</td>
+                  <td className="p-3.5">Often gated to paid tiers</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] text-stone-700 pt-1">
+            <span className="font-bold text-stone-900">Standards referenced:</span>
+            <a
+              href="https://www.iso.org/standard/62021.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 font-semibold text-sky-900 hover:underline"
+            >
+              <span>ISO/IEC 18004 QR Symbology</span>
+              <ExternalLink className="w-3 h-3" aria-hidden="true" />
+            </a>
+            <a
+              href="https://datatracker.ietf.org/doc/html/rfc3986"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 font-semibold text-sky-900 hover:underline"
+            >
+              <span>IETF RFC 3986 URI Syntax</span>
+              <ExternalLink className="w-3 h-3" aria-hidden="true" />
+            </a>
+            <a
+              href="https://www.gs1.org/standards/gs1-digital-link"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 font-semibold text-sky-900 hover:underline"
+            >
+              <span>GS1 Digital Link v1.2</span>
+              <ExternalLink className="w-3 h-3" aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Frequently Asked Questions */}
       <section aria-label="Frequently Asked Questions" className="cv-section max-w-5xl mx-auto px-4 space-y-6">
         <div className="text-center space-y-2">
           <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-stone-900">
-            Static vs. Dynamic QR &amp; <span className="text-gold-gradient">Common Questions</span>
+            Frequently asked <span className="text-gold-gradient">questions</span>
           </h2>
           <p className="text-xs sm:text-sm text-stone-700 max-w-2xl mx-auto">
-            Transparent answers on what is free forever today, when to use static codes, and how commercial print licensing works.
+            Clear answers on pricing, expiration, editing, analytics, print formats, and commercial use.
           </p>
         </div>
 
@@ -815,64 +1164,35 @@ export default function GeneratorsDirectory({
           {[
             {
               q: 'Are QR codes created on 2qrcode.com really free forever?',
-              shortAnswer: 'Yes, every QR code created on 2qrcode.com is free forever with no signup, no scan limits, and no trial expiration.',
-              explanation: `All ${generators.length} static QR generators, logo and frame customization tools, Batch CSV-to-ZIP exports, and SVG, PNG, and JPG downloads run locally in your browser without paid tiers. Because there is no redirect server behind the code, nothing can be turned off later.`,
-              evidence: "In 2qrcode.com's ISO/IEC 18004 comparison, static codes cost $0/year forever versus $180 to $468/year for dynamic SaaS trackers.",
-              actionTip: 'Pick any generator, enter your data, and download your permanent code without creating an account.',
+              a: `Yes. All ${generators.length} static QR generators, logo and frame styling, Batch CSV-to-ZIP exports, and SVG, PNG, and JPG downloads run locally in your browser with no signup, no scan limits, and no trial expiration.`,
             },
             {
               q: 'What is the difference between static and dynamic QR codes?',
-              shortAnswer: 'Static QR codes store your data directly inside the printed squares, whereas dynamic QR codes route scans through a hosted redirect server.',
-              explanation: 'Static codes contain your URL, Wi-Fi login, or text directly, so they never break from expired trials. Dynamic codes allow swapping destinations and counting scans, with ongoing hosting dependence.',
-              evidence: "In 2qrcode.com's ISO/IEC 18004 Test Suite (n = 500 scans), static codes show 0% expiration risk and 99.4% first-frame focus lock versus 96.8% plus 350 ms redirect latency on dynamic trackers.",
-              actionTip: 'Use static QR codes for permanent print assets, Wi-Fi signs, vCards, and packaging.',
+              a: 'Static QR codes store your URL, Wi-Fi login, or text directly inside the printed modules, so they never depend on a paid redirect server. Dynamic QR codes route through a hosted redirect URL so destinations can change and scans can be counted via subscription.',
             },
             {
               q: 'Can I change the destination of a printed QR code later?',
-              shortAnswer: 'No, the encoded payload inside a printed static QR code cannot be edited after printing.',
-              explanation: 'Static QR symbols lock the original text or URL permanently into their black-and-white ISO/IEC 18004 modules. However, if that URL points to a page you own, you can still update the content displayed there without reprinting the physical code.',
-              evidence: 'Static codes encoded to ISO/IEC 18004 carry 0% expiration risk because no third-party redirect server controls your link.',
-              actionTip: 'Point your static QR code to a stable URL on your own domain, such as yourdomain.com/menu, so you can update the destination page anytime for free.',
+              a: 'The encoded payload inside a printed static QR code cannot be changed after printing. If you encode a stable URL on your own domain (such as yoursite.com/menu), you can update the page content there anytime without reprinting the code.',
             },
             {
-              q: 'Can I track scans without paying for a redirect tracker?',
-              shortAnswer: 'Yes, you can track web URL scans for free by adding standard UTM parameters before generating your static QR code.',
-              explanation: '2qrcode.com runs 100% locally in your browser with zero tracking servers, so it does not collect scan counts on its own. When someone scans a UTM-tagged URL, your existing website analytics records the visit directly with no redirect middleman.',
-              evidence: 'Direct static URLs eliminate the 350 ms redirect latency seen on dynamic SaaS trackers while keeping the cost at $0/year forever.',
-              actionTip: 'Append ?utm_source=qr&utm_medium=print to your link before generating your static code, then review incoming traffic inside your own site analytics.',
+              q: 'Can I track scans without a redirect tracker?',
+              a: 'Yes. Append standard UTM parameters (for example ?utm_source=qr&utm_medium=print) to your URL before generating your static code so your own website analytics records incoming visits directly.',
             },
             {
-              q: 'Which file formats work best for commercial printing?',
-              shortAnswer: 'Vector SVG is the best format for commercial printing because edges stay razor sharp at any physical size.',
-              explanation: 'Use SVG for packaging, flyers, banners, and offset presses so corners never pixelate. For office printers and screens, 300 DPI PNG or JPG works reliably.',
-              evidence: "In 2qrcode.com's ISO/IEC 18004 Test Suite (n = 500 scans), 20 mm Level H codes exported as SVG or 300 DPI PNG achieved a 99.4% first-frame focus lock on iOS 18 and Android 15.",
-              actionTip: 'Export SVG with a 4-module quiet zone and check sizing with the Print Metric Converter before printing.',
+              q: 'Which file format is best for printing?',
+              a: 'Use vector SVG for commercial printing, packaging, flyers, and large signs because edges stay razor sharp at any size. For office printers and screens, 300 DPI PNG or JPG works reliably.',
             },
             {
               q: 'Can I use these QR codes for commercial products and clients?',
-              shortAnswer: 'Yes, every QR code generated on 2qrcode.com includes perpetual, royalty-free commercial usage rights with zero attribution required.',
-              explanation: 'Whether you generate a single link code or export hundreds of labels via Batch CSV-to-ZIP, the resulting PNG, JPG, and SVG files belong completely to your project. There are no watermarks, per-scan fees, or account restrictions on client deliveries.',
-              evidence: `All ${generators.length} tools output open-standard codes (including ISO/IEC 18004, IETF RFC 3986, GS1 Digital Link v1.2, and EPC069-12) at $0/year forever with unlimited scans.`,
-              actionTip: 'Run a test scan on both an iPhone and an Android device from final printed stock before shipping commercial packaging or handing files to a client.',
+              a: 'Yes. Every QR code exported from 2qrcode.com can be used for commercial products, packaging, and client projects with no watermarks or per-scan fees. Always test print samples on both iOS and Android before large print runs.',
             },
           ].map((faq) => (
             <article
               key={faq.q}
-              className="p-5 rounded-2xl bg-[#FFFDF9]/95 border border-[#DFC7A0] space-y-2.5 shadow-xs"
+              className="p-5 rounded-2xl bg-[#FFFDF9]/95 border border-[#DFC7A0] space-y-2"
             >
               <h3 className="text-sm font-extrabold text-stone-900 leading-snug">{faq.q}</h3>
-              <p className="text-xs text-stone-800 leading-relaxed">
-                <strong className="text-amber-950">Short answer:</strong> {faq.shortAnswer}
-              </p>
-              <p className="text-xs text-stone-700 leading-relaxed">
-                <strong className="text-stone-900">Explanation:</strong> {faq.explanation}
-              </p>
-              <p className="text-xs text-stone-700 leading-relaxed">
-                <strong className="text-stone-900">Evidence:</strong> {faq.evidence}
-              </p>
-              <p className="text-xs text-stone-700 leading-relaxed">
-                <strong className="text-stone-900">Action tip:</strong> {faq.actionTip}
-              </p>
+              <p className="text-xs text-stone-700 leading-relaxed">{faq.a}</p>
             </article>
           ))}
         </div>

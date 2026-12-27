@@ -321,7 +321,7 @@ Independent salons, chiropractic clinics, pet groomers, and tailors spend thousa
 
 **Direct Answer:** Tape or mount inside-glass plaques flush against the interior pane (never 3cm back on a wire hanger where streetlamps reflect across the air gap) and confirm 4:1 luminance contrast per [W3C Contrast Standards](https://www.w3.org/TR/WCAG21/#contrast-minimum).
 
-Check our [Dedicated Business Door Hub Guide](post:post-72) and [Google Review Counter Playbook](post:post-27) for extra countertop conversion layouts.`,
+Check our [Dedicated Business Door Hub Guide](post:post-72) and [Google Review Counter Playbook](post:post-71) for extra countertop conversion layouts.`,
   },
 
   // POST 142 — SALON MIRROR & E-COMMERCE PACKAGING INSTAGRAM / TIKTOK FOLLOWER QR (?tool=instagram, ?tool=tiktok, ?tool=multilink, ?tool=coupon)

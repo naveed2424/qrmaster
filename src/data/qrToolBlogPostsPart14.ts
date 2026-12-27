@@ -97,7 +97,7 @@ Notice how forward-thinking Brazilian operators deploy **brazilian cafe counter 
 
 Because official **PIX Copia e Cola** EMVCo strings pack **110 to 160 characters** (containing merchant names, cities, currency code \`986\`, and CRC16 validation tags), codes contain noticeably finer squares than bare URLs:
 
-- **Configure Level H Only If Keeping Dimensions Generous:** Placing an icon over a dense BR Code demands crisp **Level H (30% recovery)** inside our [QR Customizer Studio](view:customizer) paired with at least **40mm–50mm** physical square width calculated cleanly inside our [Metric Print Calculator](view:converter). If printing smaller thermal delivery stickers (~30mm), omit center icons entirely and preserve crisp **4-module Quiet Zones** following our [Logo & Reed-Solomon Engineering Guide](post:post-2).
+- **Configure Level H Only If Keeping Dimensions Generous:** Placing an icon over a dense BR Code demands crisp **Level H (30% recovery)** inside our [QR Customizer Studio](view:customizer) paired with at least **40mm–50mm** physical square width calculated cleanly inside our [Metric Print Calculator](view:converter). If printing smaller thermal delivery stickers (~30mm), omit center icons entirely and preserve crisp **4-module Quiet Zones** following our [Logo & Reed-Solomon Engineering Guide](post:post-162).
 
 ---
 
@@ -299,7 +299,7 @@ Explore how local barbers, touring musicians, and neighborhood food trucks combi
 
 Dark music halls and sunlit barber storefront windows punish weak pastel styling faster than quiet office desks:
 
-- **Keep Emerald Strictly Outside the Matrix:** Cash App's bright green signature hue energizes acrylic frames beautifully—yet never print lime-green squares on white paper! Lock interior data dots deep pure obsidian black atop snow-white matte inserts protecting crisp **4-module Quiet Zones** inside our [QR Customizer Studio](view:customizer), calculate **45mm–60mm** booth viewing scale using our [Metric Print Calculator](view:converter), and follow high-contrast principles inside our [Definitive Print Sizing Guide](post:post-5).
+- **Keep Emerald Strictly Outside the Matrix:** Cash App's bright green signature hue energizes acrylic frames beautifully—yet never print lime-green squares on white paper! Lock interior data dots deep pure obsidian black atop snow-white matte inserts protecting crisp **4-module Quiet Zones** inside our [QR Customizer Studio](view:customizer), calculate **45mm–60mm** booth viewing scale using our [Metric Print Calculator](view:converter), and follow high-contrast principles inside our [Definitive Print Sizing Guide](post:post-105).
 
 ---
 
@@ -495,7 +495,7 @@ See how non-fiction authors, independent investigative journalists, and network 
 
 Dust jackets, textured cotton paper, and soft-touch apparel hangtags require mindful contrast protection:
 
-- **Avoid Gloss Foil & Emboss Distortion Over Dots:** Foil stamping and spot-UV varnishes reflect desk lamps wildly onto phone lenses. Keep your **25mm–30mm** book-flap square printed flat crisp black matte ink over pale cream or snow-white paper with generous **4-module Quiet Zones** styled in our [QR Customizer Studio](view:customizer), calculate crisp dimensions via our [Metric Print Calculator](view:converter), and double-check Error Correction headroom inside our [Logo & Reed-Solomon Engineering Guide](post:post-2).
+- **Avoid Gloss Foil & Emboss Distortion Over Dots:** Foil stamping and spot-UV varnishes reflect desk lamps wildly onto phone lenses. Keep your **25mm–30mm** book-flap square printed flat crisp black matte ink over pale cream or snow-white paper with generous **4-module Quiet Zones** styled in our [QR Customizer Studio](view:customizer), calculate crisp dimensions via our [Metric Print Calculator](view:converter), and double-check Error Correction headroom inside our [Logo & Reed-Solomon Engineering Guide](post:post-162).
 
 ---
 

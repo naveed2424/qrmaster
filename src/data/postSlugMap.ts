@@ -1,52 +1,22 @@
-// Canonical slug lookup and legacy slug aliasing for all 240 blog posts.
+// Canonical slug lookup and legacy slug aliasing for all 211 blog posts.
 // Kept lightweight (~5 KB) so App.tsx, GeneratorToolPage.tsx, and BlogSection.tsx
 // can normalize URLs and <a href> links without pulling the full article corpus into main chunks.
 
 export const LEGACY_POST_SLUG_MAP: Record<string, string> = {
   // Aliases for legacy Nov 19 slugs that previously triggered 404s in Search Console
   'quishing-qr-code-phishing-scams-protection-guide-2026':
-    'quishing-qr-code-phishing-scams-parking-meter-security-guide',
+    'qr-code-security-risks-quishing-and-browser-local-privacy-guide',
   'google-review-qr-code-get-more-5-star-reviews-2026':
-    'google-review-qr-code-triple-5-star-ratings-local-seo-2026',
+    'google-reviews-booster-qr-code-generator-counters-receipts-vans',
   'offline-qr-codes-wifi-vcard-ical-plaintext-without-internet':
-    'offline-zero-signal-qr-codes-wifi-vcard-ical-no-internet',
+    'offline-industrial-asset-tagging-plaintext-sku-clipboard-sms-qr',
   'why-printed-qr-code-wont-scan-fix-12-print-ink-mistakes':
-    'why-qr-code-wont-scan-print-ink-contrast-troubleshooting',
+    'qr-code-contrast-quiet-zone-logo-size-print-checklist',
   'free-qr-code-expired-deactivated-scam-rescue-permanent-static-qr':
-    'free-qr-code-expired-how-to-decode-rescue-rebuild-forever',
+    'free-qr-code-generators-no-expiration-no-signup-checklist',
 };
 
 export const POST_ID_TO_SLUG: Record<string, string> = {
-  'post-1': 'high-converting-qr-frames-cta-strategies',
-  'post-2': 'add-logos-to-qr-codes-error-correction-guide',
-  'post-3': 'dynamic-vs-static-qr-codes-small-businesses',
-  'post-4': '60-creative-ways-businesses-creators-profit-from-qr-codes',
-  'post-5': 'definitive-guide-qr-code-print-sizing-10-to-1-ratio-dpi-math',
-  'post-6': 'restaurants-eliminate-menu-printing-costs-free-qr-wifi',
-  'post-7': 'vcard-3-vs-traditional-paper-business-cards-2026-playbook',
-  'post-8': 'exposing-expiring-qr-code-scam-subscription-traps',
-  'post-9': 'bulk-generate-500-standardized-qr-codes-from-csv-spreadsheet',
-  'post-10': 'contactless-crypto-paypal-upi-qr-payments-checkout-guide',
-  'post-11': 'zero-typing-customer-support-whatsapp-ical-gps-2fa-qr-codes',
-  'post-12': 'social-media-creator-qr-codes-double-follower-conversion',
-  'post-13': 'service-business-real-estate-clinics-hotel-qr-workflows',
-  'post-14': 'pdf-manuals-slide-decks-github-resumes-clean-qr-density-guide',
-  'post-15': 'ai-in-daily-life-2026-benefits-hidden-side-effects-guide',
-  'post-16': 'ai-workplace-automation-burnout-career-resilience-2026',
-  'post-17': 'living-in-big-city-guided-by-ai-two-decades-transformation',
-  'post-18': 'big-city-daily-survival-playbook-ai-menus-cashless-privacy',
-  'post-19': 'agentic-ai-security-shift-google-trends-november-2026',
-  'post-20': 'google-november-2026-core-update-ai-compute-trends-seo',
-  'post-21': 'gartner-november-2026-ai-governance-agent-risks-chip-controls',
-  'post-22': 'fbi-warning-free-online-file-converters-malware-webassembly-safety',
-  'post-23': 'browser-webgpu-local-edge-ai-zero-server-privacy-2026',
-  'post-24': 'svg-png-webp-avif-300dpi-pdf-file-conversion-field-guide-2026',
-  'post-25': 'gs1-sunrise-2027-digital-link-2d-qr-codes-retail-barcodes',
-  'post-26': 'quishing-qr-code-phishing-scams-parking-meter-security-guide',
-  'post-27': 'google-review-qr-code-triple-5-star-ratings-local-seo-2026',
-  'post-28': 'offline-zero-signal-qr-codes-wifi-vcard-ical-no-internet',
-  'post-29': 'why-qr-code-wont-scan-print-ink-contrast-troubleshooting',
-  'post-30': 'free-qr-code-expired-how-to-decode-rescue-rebuild-forever',
   'post-31': 'whatsapp-direct-chat-qr-code-generator-prefilled-message-guide',
   'post-32': 'multi-link-tree-bio-qr-code-generator-creators-business-cards',
   'post-33': 'app-store-play-store-qr-code-generator-mobile-app-installs',
@@ -257,6 +227,7 @@ export const POST_ID_TO_SLUG: Record<string, string> = {
   'post-238': 'sms-text-message-generator-gsm7-unicode-segments-guide',
   'post-239': 'gps-generator-coordinates-dms-geo-uri-gpx-guide',
   'post-240': 'mailto-email-qr-code-generator-rfc-6068-guide',
+  'post-241': 'trustpilot-evaluate-qr-code-domain-cleanup-policy-guide',
 };
 
 export function resolveCanonicalPostSlug(slugOrId: string): string {

@@ -95,7 +95,7 @@ export const SEMANTIC_KEYWORD_CLUSTERS: SemanticKeywordCluster[] = [
     targetId: 'url',
     targetLabel: 'Website URL QR Generator',
     category: 'web',
-    recommendedPostId: 'post-8',
+    recommendedPostId: 'post-224',
     answerHook:
       'Generate permanent ISO/IEC 18004 static URL QR codes locally in your browser with zero middleman redirects, zero scan limits, and vector SVG export.',
     relatedLongTails: [
@@ -316,7 +316,7 @@ export const SEMANTIC_KEYWORD_CLUSTERS: SemanticKeywordCluster[] = [
     targetId: 'reviews',
     targetLabel: 'Google Reviews Booster QR',
     category: 'business',
-    recommendedPostId: 'post-27',
+    recommendedPostId: 'post-71',
     answerHook:
       'Link directly to your official Google Place ID writereview popup—cutting customer friction from 6 manual taps down to 1 camera scan at checkout.',
     relatedLongTails: [
@@ -333,7 +333,7 @@ export const SEMANTIC_KEYWORD_CLUSTERS: SemanticKeywordCluster[] = [
     targetId: 'sku',
     targetLabel: 'SKU & GS1 Digital Link QR',
     category: 'business',
-    recommendedPostId: 'post-25',
+    recommendedPostId: 'post-201',
     answerHook:
       'Prepare CPG packaging for the 2027 global retail POS transition by combining GTIN/SKU identifiers and consumer web experiences inside one crisp 2D matrix.',
     relatedLongTails: [
@@ -382,7 +382,7 @@ export const SEMANTIC_KEYWORD_CLUSTERS: SemanticKeywordCluster[] = [
     targetId: 'shortlink',
     targetLabel: 'Clean Domain & Custom Framed QR',
     category: 'tech',
-    recommendedPostId: 'post-26',
+    recommendedPostId: 'post-152',
     answerHook:
       'Pair branded domain URLs, tamper-evident acrylic mounts, and explicit visible domain captions below your CTA frame so users recognize authentic signage.',
     relatedLongTails: [

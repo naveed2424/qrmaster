@@ -271,7 +271,7 @@ When businesses hear warnings about "QR phishing" (often called **quishing**), i
 1. **Show Human-Readable URLs Beside Printed Codes:** Print \`https://yourbrand.com/pay\` directly beneath your frame so customers can confirm the domain in their camera preview matches the printed text.
 2. **Use Tamper-Evident Laminates or Under-Glass Mounting:** Place payment, menu, and storefront codes *behind* window glass, inside locked acrylic frames, or on integrated full-color flyers rather than loose unguarded stickers.
 3. **Never Scan Mystery Stickers on Public Meters Without Checking:** Rub the edge of unattended street-sign QR codes lightly to ensure a fake decal wasn't pasted on top, and inspect the exact preview URL before opening.
-4. **Never Share Unencrypted Passwords in Public Emails—Use Offline Local Tools:** When provisioning [WireGuard tunnels](tool:wireguard) or [2FA Authenticator tokens](tool:2fa), build codes locally in browser RAM rather than pasting secret keys into remote server generators. Read more in our [Quishing Phishing Defense Guide](post:post-26) and [Offline 2FA & WireGuard Guide](post:post-130).
+4. **Never Share Unencrypted Passwords in Public Emails—Use Offline Local Tools:** When provisioning [WireGuard tunnels](tool:wireguard) or [2FA Authenticator tokens](tool:2fa), build codes locally in browser RAM rather than pasting secret keys into remote server generators. Read more in our [Quishing Phishing Defense Guide](post:post-152) and [Offline 2FA & WireGuard Guide](post:post-130).
 5. **Test Public Links Over HTTPS Only:** Verify every encoded destination starts with \`https://\` and serves a valid TLS certificate.
 
 ---
@@ -841,7 +841,7 @@ Warehouse supervisors, campus facility teams, and field service fleets deal with
 | **Single Bin / Retail 2D Tag** | [Product SKU QR](tool:sku) | SKU string or [GS1 Digital Link](https://www.gs1.org/standards/gs1-digital-link) | \`25–30 mm\` high-contrast black |
 | **50–500+ Rack Labels** | [Batch CSV Studio](view:batch) | Bulk CSV column -> ZIP PNGs | \`>= 512px\` pure black on white |
 
-Explore our [Bulk 500 CSV QR Guide](post:post-9) and [OSHA Safety Binder & Inspection Tag Guide](post:post-114) for full industrial print setups.
+Explore our [Bulk 500 CSV QR Guide](post:post-103) and [OSHA Safety Binder & Inspection Tag Guide](post:post-114) for full industrial print setups.
 
 ---
 

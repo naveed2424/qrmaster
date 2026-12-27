@@ -114,7 +114,7 @@ Before sending dielines to your label converter or screen-printer, examine the e
 
 ### Avoiding the Disposable Free-Shortener Subscription Trap
 
-Many marketers unknowingly trade print reliability for severe vendor lock-in by pasting third-party trial shortlinks directly onto 50,000 cans or apparel hangtags. As documented in our audit of [how expiring QR subscription traps hold brand labels hostage](post:post-8), free shortener startups regularly expire redirects, inject pop-up interstitial ads, or demand $39/month upgrades months after products leave factories.
+Many marketers unknowingly trade print reliability for severe vendor lock-in by pasting third-party trial shortlinks directly onto 50,000 cans or apparel hangtags. As documented in our audit of [how expiring QR subscription traps hold brand labels hostage](post:post-224), free shortener startups regularly expire redirects, inject pop-up interstitial ads, or demand $39/month upgrades months after products leave factories.
 
 Instead, pair this static generator with an ultra-lean **own-domain redirect rule**:
 1. Configure a concise route on your own primary or secondary domain (such as \`https://brand.co/s1\` or \`https://oak.io/care\`) inside Cloudflare Redirect Rules, Shopify URL Redirects, or WordPress.
@@ -223,7 +223,7 @@ Before approving final Pantone or digital flexographic proofs on compact merchan
       {
         anchorKeyword: 'Google Reviews counter plaque best practices',
         targetType: 'post',
-        target: 'post-27',
+        target: 'post-71',
         contextNote: 'Learn compliance rules separating private feedback from public reviews',
       },
       {
@@ -261,7 +261,7 @@ When a cafe owner prints Table 01 through Table 20 via subtle parameter shiftsâ€
 
 ### Keeping Feedback Surveys Strictly Compliant With Google & FTC Review Rules
 
-A crucial E-E-A-T distinction protects local businesses from Google Business Profile suspension: **never use conditional "review gating"** inside a single public review prompt (asking *"Were you happy?"* and blocking unhappy guests from accessing public Google Maps reviews). As outlined in our [Google Reviews counter plaque compliance guide](post:post-27), strict separation keeps operations rock solid:
+A crucial E-E-A-T distinction protects local businesses from Google Business Profile suspension: **never use conditional "review gating"** inside a single public review prompt (asking *"Were you happy?"* and blocking unhappy guests from accessing public Google Maps reviews). As outlined in our [Google Reviews counter plaque compliance guide](post:post-71), strict separation keeps operations rock solid:
 
 1. **Keep Internal Quality Improvement Forms Independent:** Frame table tents honestly as *"Help Our Chef & Team Improve Today's Experience"* linked directly to your Typeform or Google Form via our [Google Reviews & Star Rating Booster QR tool](tool:reviews) kept separate at checkout for happy public sharers.
 2. **Offer Instant Service Recovery Before Exit:** Want to rescue a cold dish or clinic delay while the customer is still seated? Pair your table card beside a [Direct WhatsApp Concierge Chat QR generator](tool:whatsapp) option so guests alert the floor manager immediately.
@@ -501,7 +501,7 @@ To ensure every printed portfolio handout makes a sharp first impression across 
       {
         anchorKeyword: 'Reed-Solomon Level H Logo Error Correction guide',
         targetType: 'post',
-        target: 'post-2',
+        target: 'post-162',
         contextNote: 'Understand how centered brand logos scan safely with zero dropouts',
       },
       {
@@ -551,7 +551,7 @@ Putting a social code silently inside a dusty storefront window corner draws ver
 
 Following [Meta Instagram Brand Resources](https://about.meta.com/brand/resources/instagram/instagram-brand/) alongside **ISO/IEC 18004** specifications keeps luxury custom codes effortless to read:
 
-1. **Always Select Level H When Embedding Logos:** Center badges obscure inner data squares. Level H Reed-Solomon error correction (detailed inside our [Reed-Solomon Level H Logo Error Correction guide](post:post-2)) reconstructs up to 30% of obscured modules cleanly.
+1. **Always Select Level H When Embedding Logos:** Center badges obscure inner data squares. Level H Reed-Solomon error correction (detailed inside our [Reed-Solomon Level H Logo Error Correction guide](post:post-162)) reconstructs up to 30% of obscured modules cleanly.
 2. **Dark Foreground Over Crisp Matte Ivory:** Never print pastel yellow dots on white parchment or dark charcoal dots over walnut wood grain. Preserve at least a 4:1 luminance ratio and clear four-module empty Quiet Zones around the outer edges before printing cards.
 3. **Measure Social Follower Attribution Using Dedicated Story Highlights or Link-in-Bio Slugs:** Curious whether mirror vanity stands at salon stations outperform kraft pastry box inserts? While clean \`https://instagram.com/handle\` codes always land cleanly inside native apps, boutiques can compare monthly scan lift effortlessly by rotating unique seasonal story giveaway keywords on mirror plaques versus packaging insertsâ€”or check our [Instagram salon & unboxing growth guide](post:post-37) for tested incentive frameworks alongside exact plaque sizing rules in our [10:1 print distance calculator](view:converter). Keeping physical signage cohesive through [Vector SVG export](view:customizer) ensures your storefront brand polish turns casual store browsers into recurring social story viewers without awkward sticker clutter.`,
     expandedFaqs: [

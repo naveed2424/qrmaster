@@ -172,7 +172,7 @@ Generating clean replacement sheets via our [Matter Smart Home Setup QR Generato
 
 **Direct Answer:** Print pure \`#000000\` black Square modules on matte white polypropylene stock at \`22mm+\` width with Error Correction Level H and a full 4-module white border so smartphone flashlights do not wash out contrast.
 
-Check the official [Connectivity Standards Alliance (CSA) Matter Onboarding Specification](https://csa-iot.org/all-solutions/matter/) for \`MT:\` alphanumeric encoding hygiene, and keep each label separated by at least \`6mm\` of white space so iPhone Apple Home cameras do not accidentally read an adjacent room's switch code. Looking to isolate your whole home lab? Read our dedicated [Matter Smart Home QR Architecture Guide](post:post-90) and [Offline Zero-Signal QR Playbook](post:post-28).`,
+Check the official [Connectivity Standards Alliance (CSA) Matter Onboarding Specification](https://csa-iot.org/all-solutions/matter/) for \`MT:\` alphanumeric encoding hygiene, and keep each label separated by at least \`6mm\` of white space so iPhone Apple Home cameras do not accidentally read an adjacent room's switch code. Looking to isolate your whole home lab? Read our dedicated [Matter Smart Home QR Architecture Guide](post:post-90) and [Offline Zero-Signal QR Playbook](post:post-178).`,
   },
 
   // POST 120 — STOREFRONT "NOW HIRING — APPLY IN 60 SECONDS" WINDOW QR (?tool=job, ?tool=form, ?tool=vcard)
@@ -412,7 +412,7 @@ When you paste your exact **Copia e Cola** string into our free [PIX Instant Pay
 
 **Direct Answer:** Print courier parcel stickers onto uncoated matte white thermal-transfer stock at \`55mm × 55mm\` and validate module geometry against the official [Banco Central do Brasil PIX Manual](https://www.bcb.gov.br/estabilidadefinanceira/pix).
 
-Apartment entrances and porch lights at dusk leave mobile cameras struggling to resolve tiny modules on wrinkled paper delivery bags. Generating lossless SVG files inside our [Branded QR Code Customizer](view:customizer) with sharp \`Square\` dots, solid \`#000000\` black ink, and a bold **"PAGUE COM PIX"** frame ensures instant first-frame recognition—even from an arm's length away. Explore regional payment setups in our dedicated [Brazil PIX Merchant Guide](post:post-76) and [Payment QR Comparison](post:post-10).`,
+Apartment entrances and porch lights at dusk leave mobile cameras struggling to resolve tiny modules on wrinkled paper delivery bags. Generating lossless SVG files inside our [Branded QR Code Customizer](view:customizer) with sharp \`Square\` dots, solid \`#000000\` black ink, and a bold **"PAGUE COM PIX"** frame ensures instant first-frame recognition—even from an arm's length away. Explore regional payment setups in our dedicated [Brazil PIX Merchant Guide](post:post-76) and [Payment QR Comparison](post:post-218).`,
   },
 
   // POST 123 — FIT CONTACT QR ON TINY WRISTBAND OR RUBBER STAMP: MECARD VS VCARD 3.0 (?tool=mecard, ?tool=vcard, ?tool=phone)
@@ -488,7 +488,7 @@ Opening our free [MeCard Compact Contact QR Generator](tool:mecard) compiles com
 
 **Direct Answer:** Keep custom center logos disabled, set dot geometry strictly to crisp \`Square\`, maintain a \`4-module\` blank border, and confirm exact pixel sizing in our [Metric Print Calculator](view:converter).
 
-When manufacturing deep-etched polymer or laser-cut rubber stamps, verify character formatting rules against the [IETF RFC 6350 vCard & Compact Contact Interop Spec](https://datatracker.ietf.org/doc/html/rfc6350) and request pure vector **SVG** artwork. Never stamp onto textured burlap or glossy coated labels; uncoated matte paper absorbs crisp oil-based pigment ink cleanly. For fuller networking funnels, compare our [vCard vs Paper Card Playbook](post:post-7) and [Dedicated MeCard Badge Guide](post:post-102).`,
+When manufacturing deep-etched polymer or laser-cut rubber stamps, verify character formatting rules against the [IETF RFC 6350 vCard & Compact Contact Interop Spec](https://datatracker.ietf.org/doc/html/rfc6350) and request pure vector **SVG** artwork. Never stamp onto textured burlap or glossy coated labels; uncoated matte paper absorbs crisp oil-based pigment ink cleanly. For fuller networking funnels, compare our [vCard vs Paper Card Playbook](post:post-42) and [Dedicated MeCard Badge Guide](post:post-102).`,
   },
 
   // POST 124 — ONE-SCAN VIDEO CALL QR FOR ELDERLY PARENTS & HOTEL CONCIERGE (?tool=facetime, ?tool=skype, ?tool=viber, ?tool=sms)

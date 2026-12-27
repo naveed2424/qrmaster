@@ -96,7 +96,7 @@ Explore how independent hotels, neighborhood wellness bars, and medical clinics 
 Even crisp vector matrices underperform if guests mistrust an unlabeled square or land inside a tiny desktop spreadsheet requiring endless pinch-zooming:
 
 - **Verify Mobile Form Contrast & Speed First:** Keep your Typeform or Google Form single-column with large radio buttons; test loading speed over mid-tier 4G cellular reception before printing counter batches.
-- **Maintain Crisp Matte Framing & Prepress Geometry:** Protect clean **4-module Quiet Zones** inside clear borders styled cleanly with our [QR Customizer Studio](view:customizer), calculate ideal countertop print width using our [Metric Print Calculator](view:converter), produce branch-tagged cards across 50 stores at once with our [Bulk Batch QR Generator](view:batch), and audit indoor spotlight reflection rules in our [Physical Print Sizing & Substrate Guide](post:post-5).
+- **Maintain Crisp Matte Framing & Prepress Geometry:** Protect clean **4-module Quiet Zones** inside clear borders styled cleanly with our [QR Customizer Studio](view:customizer), calculate ideal countertop print width using our [Metric Print Calculator](view:converter), produce branch-tagged cards across 50 stores at once with our [Bulk Batch QR Generator](view:batch), and audit indoor spotlight reflection rules in our [Physical Print Sizing & Substrate Guide](post:post-105).
 
 ---
 
@@ -194,7 +194,7 @@ Notice how standout architects, UX researchers, and multidisciplinary studios de
 Overbearing giant black squares ruin thoughtful Swiss-grid resume layouts. Balance visual restraint with reliable optical decode speed:
 
 - **Use Dark Charcoal Instead of Harsh Ink Saturation if Needed:** Deep charcoal slate (\`#1E293B\`) on warm ivory cotton maintains >10:1 optical contrast while blending gracefully beside editorial serif headings—never use pale gray or pastel inks that vanish under dim boardroom lights!
-- **Test Print Samples on Actual Resume Stock Before Interview Day:** Verify exact **vector svg qr code for indesign canva resume layouts** scaling inside our [Metric Print Calculator](view:converter), customize subtle rounded square corner styling in our [QR Customizer Studio](view:customizer), and double-check minimum uncoated cardstock dot safety inside our [Definitive Physical Print Sizing Guide](post:post-5).
+- **Test Print Samples on Actual Resume Stock Before Interview Day:** Verify exact **vector svg qr code for indesign canva resume layouts** scaling inside our [Metric Print Calculator](view:converter), customize subtle rounded square corner styling in our [QR Customizer Studio](view:customizer), and double-check minimum uncoated cardstock dot safety inside our [Definitive Physical Print Sizing Guide](post:post-105).
 
 ---
 
@@ -292,7 +292,7 @@ See how university faculty, food publishers, and technical trainers engineer **u
 Bookmarks and kitchen cards encounter curved spines, matte-laminated plastic pouches, and overhead desk lamps that punish weak contrast:
 
 - **Always Specify Matte Lamination on Kitchen & Lab Cards:** Glossy thermal pouch lamination turns ceiling bulbs into blinding white mirrors across black modules. Matte thermal sheets diffuse light gently so **save recipe guide** squares scan smoothly beside stove hoods.
-- **Avoid Bleed Trimming Inside Quiet Zones:** Leave generous **4-module paper padding** away from punch holes, perforated edges, or book gutters. Preview safe margin dimensions inside our [Metric Print Calculator](view:converter), match brand border hues cleanly via our [QR Customizer Studio](view:customizer), and cross-check substrate durability tips inside our [Physical Print Sizing & Substrate Guide](post:post-5).
+- **Avoid Bleed Trimming Inside Quiet Zones:** Leave generous **4-module paper padding** away from punch holes, perforated edges, or book gutters. Preview safe margin dimensions inside our [Metric Print Calculator](view:converter), match brand border hues cleanly via our [QR Customizer Studio](view:customizer), and cross-check substrate durability tips inside our [Physical Print Sizing & Substrate Guide](post:post-105).
 
 ---
 
@@ -399,7 +399,7 @@ See how independent retailers, farmers market vendors, and civic organizers turn
 Facebook's signature royal blue (\`#1877F2\`) looks sharp around sign borders—but printing blue-on-blue dots inside low-contrast backgrounds slows smartphone autofocus under warm tungsten café lighting:
 
 - **White Cardstock Window Mandatory:** Always place obsidian black (\`#0F172A\`) QR squares atop a pure white (\`#FFFFFF\`) inner window surrounded by generous **4-module Quiet Zones** inside your royal-blue frame, matching our clean bakery placard above.
-- **Size Flyers for Standing Bulletin Board Distance:** Print corkboard flyers at least **65mm–80mm** across following our [Metric Print Calculator](view:converter), customize subtle Facebook-blue badges seamlessly in our [QR Customizer Studio](view:customizer), and double-check contrast mistakes inside our [12 Costly Print Errors Audit](post:post-29).
+- **Size Flyers for Standing Bulletin Board Distance:** Print corkboard flyers at least **65mm–80mm** across following our [Metric Print Calculator](view:converter), customize subtle Facebook-blue badges seamlessly in our [QR Customizer Studio](view:customizer), and double-check contrast mistakes inside our [12 Costly Print Errors Audit](post:post-216).
 
 ---
 
@@ -502,7 +502,7 @@ Discover how meetup organizers, financial commentators, and developer ecosystems
 Telegram's iconic crisp cyan/sky-blue accent looks vibrant across acrylic bases and studio frames—so long as data squares stay strictly dark obsidian against bright white paper:
 
 - **Obsidian Modules on Pure White Interior:** Never invert white dots onto bright sky-blue ink—ambient camera metering blooms bright cyan hues on paper and acrylic, causing autofocus hesitation. Keep inner card rectangles pure snow-white (\`#FFFFFF\`) framed by clean **4-module Quiet Zones**.
-- **Export Crisp Vector Assets for Booth Banners & Desk Frames:** Calculate readable counter stand distances accurately inside our [Metric Print Calculator](view:converter), match crisp Telegram-blue frame badges via our [QR Customizer Studio](view:customizer), and double-check Error Correction thresholds inside our [Logo & Reed-Solomon Engineering Guide](post:post-2).
+- **Export Crisp Vector Assets for Booth Banners & Desk Frames:** Calculate readable counter stand distances accurately inside our [Metric Print Calculator](view:converter), match crisp Telegram-blue frame badges via our [QR Customizer Studio](view:customizer), and double-check Error Correction thresholds inside our [Logo & Reed-Solomon Engineering Guide](post:post-162).
 
 ---
 

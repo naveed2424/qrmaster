@@ -85,7 +85,7 @@ See how summit organizers, developer advocates, and trade journalists deploy **t
 
 1. **Keynote Stage Moderator Tables & Auditorium Screens:** Setting a brushed slate placard reading \`"JOIN LIVE Q&A ON X"\` directly on stage desks—paired alongside closing projection frames—lets rear-row viewers submit tagged speaker questions directly into live moderator feeds without passing handheld microphones down forty crowded rows.
 2. **Press Lounge Worktables for Tech Reporters:** Journalists filing same-hour launch notes appreciate tabletop tent cards reading \`"POST EVENT RECAP ON X"\` featuring the exact embargoed hashtag, official company handle, and crisp product URL ready for instant citation.
-3. **Creator Lanyards & Community Meetup Flyers:** Printed cards tucked inside speaker kits bridge casual hallway chats straight into permanent digital follow connections—and creators managing multi-network bios can cross-link seamlessly alongside our [Multi-Link Hub Directory](tool:multilink) and [Social Media Cross-Channel Guide](post:post-10).
+3. **Creator Lanyards & Community Meetup Flyers:** Printed cards tucked inside speaker kits bridge casual hallway chats straight into permanent digital follow connections—and creators managing multi-network bios can cross-link seamlessly alongside our [Multi-Link Hub Directory](tool:multilink) and [Social Media Cross-Channel Guide](post:post-218).
 
 ---
 
@@ -93,7 +93,7 @@ See how summit organizers, developer advocates, and trade journalists deploy **t
 
 Conference rooms present fierce optical traps: blinding stage trusses, low dimmed audience seating, and glossy vinyl press passes:
 
-- **Respect Long-Distance Projector Math:** A tiny 4cm QR buried inside a 16:9 slide footer vanishes beyond row six. Always size projection badges generously using our [Metric Print Converter](view:converter) and verify screen-to-row geometry in our [Definitive Print Sizing Guide](post:post-5).
+- **Respect Long-Distance Projector Math:** A tiny 4cm QR buried inside a 16:9 slide footer vanishes beyond row six. Always size projection badges generously using our [Metric Print Converter](view:converter) and verify screen-to-row geometry in our [Definitive Print Sizing Guide](post:post-105).
 - **Keep Pre-Filled Intent Strings Concise:** Stuffing 240 encoded characters into a query parameter forces tight, ultra-dense matrix squares that lose edge lock across wide lecture halls. Write crisp 60-to-90-character prompts with strong foreground contrast inside our [QR Customizer Studio](view:customizer) and export sharp Vector SVG layers that scale crisply across 20-foot LED walls.
 - **Batch Print Speaker Table Nameplates Together:** Symposium directors coordinating forty breakout tracks can export every speaker handle card at once inside our browser-local [Bulk Batch CSV Generator](view:batch) and verify smooth calendar RSVPs with our [Event Calendar Tool](tool:event).
 
@@ -190,7 +190,7 @@ See how digital art curators, independent software consultants, and Web3 event h
 
 Hardware wallets and dark museum lighting demand strict attention to print hygiene:
 
-- **Protect Checksum Capitalization & Error Resilience:** Standard Ethereum \`0x\` addresses use mixed-case EIP-55 capitalization checksums; copying and pasting directly prevents manual mistakes. When embossing matte black gallery plaques with inverted white squares, set crisp high contrast inside our [QR Customizer Studio](view:customizer) and test-scan with two separate mobile wallets before sending files to laser engravers—guided by our [Definitive Print Sizing Guide](post:post-5).
+- **Protect Checksum Capitalization & Error Resilience:** Standard Ethereum \`0x\` addresses use mixed-case EIP-55 capitalization checksums; copying and pasting directly prevents manual mistakes. When embossing matte black gallery plaques with inverted white squares, set crisp high contrast inside our [QR Customizer Studio](view:customizer) and test-scan with two separate mobile wallets before sending files to laser engravers—guided by our [Definitive Print Sizing Guide](post:post-105).
 - **State Network & Gas Expectations Beside the Frame:** Always add a clean 8-point caption line such as \`"EVM: ETH Mainnet, Base & Arbitrum (USDC / ETH)"\` right beneath the QR matrix—and compute exact millimeter layout for folded price cards using our [Metric Print Calculator](view:converter).
 - **Batch Generate Unique Collector Receipts or Booth Tags:** Hackathon sponsors and multi-artist exhibitions can generate distinct settlement sheets per booth in one offline browser step via our [Bulk Batch QR Studio](view:batch).
 
@@ -287,7 +287,7 @@ See how custom home integrators, remodeling electricians, and DIY homeowners dep
 
 Matter QR strings contain compact compressed hardware discriminators that require sharp square precision:
 
-- **Preserve Sharp Square Modules & Strict 1:1 Aspect Ratio:** Never stretch rectangular labels or apply blurry dot rounding onto compact IoT payloads. Keep classic sharp squares with **Level M or Q** inside our [QR Customizer Studio](view:customizer) and print high-contrast black ink over matte white archival paper—using our [Metric Print Calculator](view:converter) and [Definitive Print Sizing Guide](post:post-5) to ensure minimum 25mm square edges on binder templates.
+- **Preserve Sharp Square Modules & Strict 1:1 Aspect Ratio:** Never stretch rectangular labels or apply blurry dot rounding onto compact IoT payloads. Keep classic sharp squares with **Level M or Q** inside our [QR Customizer Studio](view:customizer) and print high-contrast black ink over matte white archival paper—using our [Metric Print Calculator](view:converter) and [Definitive Print Sizing Guide](post:post-105) to ensure minimum 25mm square edges on binder templates.
 - **Process Whole-House IoT Spreadsheets Locally & Privately:** Homeowners logging forty smart bulbs, blinds, and sensors should never upload house security pairing strings onto third-party cloud tracker dashboards. Generate crisp offline backups in one private browser batch using our [Bulk Batch CSV Generator](view:batch) alongside offline safety steps from our [Plain Text Offline Guide](post:post-87).
 
 ---
@@ -383,7 +383,7 @@ Discover how independent watchmakers, D2C appliance founders, and furniture show
 
 Physical box interiors create shadow pockets and textured fibers that test cheap printing workflows:
 
-- **Never Print Black Ink Barely Over Brown Kraft Flaps:** Natural brown corrugated Kraft cardboard slashes foreground-background luminance ratio below safe phone detection thresholds, causing camera autofocus hunting under living-room lamps. Always print dark matrices onto crisp white recycled insert cards or bright matte labels styled in our [QR Customizer Studio](view:customizer), calculate ideal card scale via our [Metric Print Converter](view:converter), and inspect material contrast benchmarks in our [Definitive Print Sizing Guide](post:post-5).
+- **Never Print Black Ink Barely Over Brown Kraft Flaps:** Natural brown corrugated Kraft cardboard slashes foreground-background luminance ratio below safe phone detection thresholds, causing camera autofocus hunting under living-room lamps. Always print dark matrices onto crisp white recycled insert cards or bright matte labels styled in our [QR Customizer Studio](view:customizer), calculate ideal card scale via our [Metric Print Converter](view:converter), and inspect material contrast benchmarks in our [Definitive Print Sizing Guide](post:post-105).
 - **Keep Multi-SKU Packaging Runs Organized in Bulk:** Consumer brands rolling out twenty appliance variants can assemble unique setup-video links across serialized factory carton inserts simultaneously via our 100% browser-local [Bulk Batch CSV Exporter](view:batch).
 
 ---
@@ -480,7 +480,7 @@ See how indie software developers, print furniture brands, and retail checkout b
 Licensing keys and unique single-use vouchers introduce strict security and sizing needs:
 
 - **Generate Thousands of Unique Codes 100% Locally:** Never upload unredeemed software license spreadsheets to third-party online QR trackers! Import your CSV list directly into our 100% browser-local [Bulk Batch CSV QR Generator](view:batch) so unique key cards stay exclusively inside your local workstation memory.
-- **Keep Margins Crisp Near Catalog Gutters & Ink Coatings:** Magazine page curves near center bindings distort small square corners if placed too close to staples. Position catalog promo squares toward outer margins at **22mm+** scaled via our [Metric Print Converter](view:converter), lock crisp square borders inside our [QR Customizer Studio](view:customizer), and double-check coated paper ink bleed specs via our [Definitive Print Sizing Guide](post:post-5).
+- **Keep Margins Crisp Near Catalog Gutters & Ink Coatings:** Magazine page curves near center bindings distort small square corners if placed too close to staples. Position catalog promo squares toward outer margins at **22mm+** scaled via our [Metric Print Converter](view:converter), lock crisp square borders inside our [QR Customizer Studio](view:customizer), and double-check coated paper ink bleed specs via our [Definitive Print Sizing Guide](post:post-105).
 
 ---
 

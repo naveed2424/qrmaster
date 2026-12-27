@@ -88,7 +88,7 @@ See how cultural curators, municipal parks, and independent book publishers depl
 Physical signage and variable Wi-Fi inside thick masonry walls demand smart audio engineering:
 
 - **Optimize Bitrate for Instant Tap-to-Play:** Uncompressed WAV exports stall visitors standing in basement gallery wings with two bars of LTE. Compressing voice tracks cleanly to 96 kbps mono MP3 shrinks file size dramatically without audible fidelity loss—and keeping HTTPS direct MP3 URLs concise lowers matrix density inside our [QR Customizer Studio](view:customizer).
-- **Guard Light Reflection on Brass & Anodized Metal:** Raw mirrored brass bounces overhead spotlights right back into phone lenses, washing out QR square edges. Always matte-bead-blast metallic surfaces or embed the black-and-white QR inside a non-reflective ceramic enamel block calculated via our [Metric Print Converter](view:converter) and reviewed against our [Definitive Print Sizing Guide](post:post-5).
+- **Guard Light Reflection on Brass & Anodized Metal:** Raw mirrored brass bounces overhead spotlights right back into phone lenses, washing out QR square edges. Always matte-bead-blast metallic surfaces or embed the black-and-white QR inside a non-reflective ceramic enamel block calculated via our [Metric Print Converter](view:converter) and reviewed against our [Definitive Print Sizing Guide](post:post-105).
 - **Serve Multilingual Visitors From One Single Plaque:** Rather than cramping five separate QR squares onto one small painting caption card, pair multilingual tracks behind one lightweight language-selector web page or group regional exhibitions cleanly across printable stop labels using our browser-local [Bulk Batch QR Exporter](view:batch).
 
 ---
@@ -193,7 +193,7 @@ Because **encode raw text directly inside qr dot matrix iso iec 18004** patterns
 
 ### Engineering Zero-Dependency Data That Outlives Cloud Platforms
 
-Software platforms change domain names, subscription trackers sunset without warning, and cellular networks fail precisely during emergencies. By preserving compact equipment notes inside durable vector engravings tested against our [Definitive Print Sizing Guide](post:post-5), engineering supervisors build physical documentation that remains readable thirty years from now on any standard smartphone camera. Whether documenting industrial air-compressor shutoffs, safe-deposit box manifests, or offline lab protocols, raw text QR matrices transform stainless steel and cotton cardstock into permanently self-explanatory records.
+Software platforms change domain names, subscription trackers sunset without warning, and cellular networks fail precisely during emergencies. By preserving compact equipment notes inside durable vector engravings tested against our [Definitive Print Sizing Guide](post:post-105), engineering supervisors build physical documentation that remains readable thirty years from now on any standard smartphone camera. Whether documenting industrial air-compressor shutoffs, safe-deposit box manifests, or offline lab protocols, raw text QR matrices transform stainless steel and cotton cardstock into permanently self-explanatory records.
 
 ---
 

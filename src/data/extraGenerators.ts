@@ -491,7 +491,13 @@ export const EXTRA_QR_GENERATORS: QRGeneratorTool[] = [
     ],
     defaultValues: { domain: '2qrcode.com' },
     defaultPayloadGenerator: (v) => {
-      const clean = String(v.domain || '').trim().replace(/^https?:\/\//i, '').replace(/^www\./i, '').split('/')[0];
+      const clean = String(v.domain || '')
+        .trim()
+        .replace(/^https?:\/\//i, '')
+        .replace(/^www\./i, '')
+        .split(/[/?#]/)[0]
+        .replace(/:\d+$/, '')
+        .toLowerCase();
       return `https://www.trustpilot.com/evaluate/${clean}`;
     },
     guide: {

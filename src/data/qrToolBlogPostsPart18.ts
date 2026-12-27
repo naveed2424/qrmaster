@@ -94,7 +94,7 @@ Explore how boutique aviation dispatchers, multi-day coach tour leaders, and res
 Traveler rosters carry personally identifiable itineraries that demand tight data privacy and rugged optical contrast:
 
 - **Process Passenger Names 100% Privately in Browser Memory:** Sending group traveler names and charter schedules through subscription SaaS QR redirect dashboards creates pointless data leaks. Both single forms and our [Bulk Batch CSV Exporter](view:batch) run strictly locally inside your browser tab so manifests never leave ground dispatch laptops.
-- **Size Thermal Boarding Slips for Dim Cabin Aisle Scanners:** Warm yellow bus aisle lights and smudged thermal receipt rolls challenge narrow matrices. Keep square sizes at **26mm+ wide**, select crisp square corners and **Level Q (25%)** inside our [QR Customizer Studio](view:customizer), calculate badge measurements cleanly via our [Metric Print Converter](view:converter), and check stock sizing tables in our [Definitive Print Sizing Guide](post:post-5).
+- **Size Thermal Boarding Slips for Dim Cabin Aisle Scanners:** Warm yellow bus aisle lights and smudged thermal receipt rolls challenge narrow matrices. Keep square sizes at **26mm+ wide**, select crisp square corners and **Level Q (25%)** inside our [QR Customizer Studio](view:customizer), calculate badge measurements cleanly via our [Metric Print Converter](view:converter), and check stock sizing tables in our [Definitive Print Sizing Guide](post:post-105).
 
 ---
 
@@ -189,7 +189,7 @@ See how mobile baristas, tour merch managers, and street performers turn **stree
 
 Harsh midday park sunlight and crowded booth shadows demand careful optical setup:
 
-- **Eliminate Gloss Reflections Outdoors:** Glossy plastic lamination turns unreadable mirrors under noon festival sun. Print **matte white vinyl** or matte-frosted acrylic blocks paired with pure \`#000000\` black squares inside our [QR Customizer Studio](view:customizer), calculate comfortable arm-reach display dimensions via our [Metric Print Converter](view:converter), and inspect outdoor luminance guidelines inside our [Definitive Print Sizing Guide](post:post-5).
+- **Eliminate Gloss Reflections Outdoors:** Glossy plastic lamination turns unreadable mirrors under noon festival sun. Print **matte white vinyl** or matte-frosted acrylic blocks paired with pure \`#000000\` black squares inside our [QR Customizer Studio](view:customizer), calculate comfortable arm-reach display dimensions via our [Metric Print Converter](view:converter), and inspect outdoor luminance guidelines inside our [Definitive Print Sizing Guide](post:post-105).
 - **Never Trust Cloud-Hosted Redirect Trackers With Your Storefront Wallet:** Printing static browser-generated SVG files embeds your verified public key permanently inside printed pixels with zero third-party web servers able to hijack payouts—and touring crews managing twenty city booths can assemble distinct booth tags cleanly in our local-only [Bulk Batch CSV Generator](view:batch).
 
 ---
@@ -285,7 +285,7 @@ Discover how network administrators, industrial IoT integrators, and self-hostin
 
 Server hot aisles reach 40°C airflow temperatures beside dusty fan intakes, punishing weak stickers:
 
-- **Print on Matte Industrial Polyester or Thermal Transfer Tape:** Direct thermal shipping paper yellows rapidly over exhaust vents; use crisp resin thermal transfer ribbons or matte vinyl labels paired with sharp black-and-white square dots configured in our [QR Customizer Studio](view:customizer). Verify label sizes easily via our [Metric Print Converter](view:converter) and cross-check narrow bezel scaling in our [Definitive Print Sizing Guide](post:post-5).
+- **Print on Matte Industrial Polyester or Thermal Transfer Tape:** Direct thermal shipping paper yellows rapidly over exhaust vents; use crisp resin thermal transfer ribbons or matte vinyl labels paired with sharp black-and-white square dots configured in our [QR Customizer Studio](view:customizer). Verify label sizes easily via our [Metric Print Converter](view:converter) and cross-check narrow bezel scaling in our [Definitive Print Sizing Guide](post:post-105).
 - **Generate Full 42U Rack Label Runs Strictly Locally:** Data center topology spreadsheets hold sensitive private hostnames and internal port conventions. Process entire rack CSV exports strictly inside local browser memory via our [Bulk Batch CSV Generator](view:batch) so infrastructure tables never cross external wires.
 
 ---
@@ -381,7 +381,7 @@ See how platform engineering leads, hackathon mentors, and DevOps bloggers put *
 
 Conference auditoriums and glossy die-cut stickers test visual contrast harder than office laser prints:
 
-- **Guard Contrast on Matte Die-Cut Sticker Stock:** Glossy metallic foil stickers create sharp camera glare under bright expo ceiling LEDs. Specify matte white vinyl paired with crisp deep charcoal/black modules in our [QR Customizer Studio](view:customizer), calculate room-scale projection badge dimensions through our [Metric Print Converter](view:converter), and inspect auditorium distance tables in our [Definitive Print Sizing Guide](post:post-5).
+- **Guard Contrast on Matte Die-Cut Sticker Stock:** Glossy metallic foil stickers create sharp camera glare under bright expo ceiling LEDs. Specify matte white vinyl paired with crisp deep charcoal/black modules in our [QR Customizer Studio](view:customizer), calculate room-scale projection badge dimensions through our [Metric Print Converter](view:converter), and inspect auditorium distance tables in our [Definitive Print Sizing Guide](post:post-105).
 - **Generate Whole-Semester Lab Decks Together Locally:** Computer science faculty running twelve sequential container modules across spring semesters can build every clean lab sheet QR in one offline pass via our [Bulk Batch CSV Generator](view:batch)—zero accounts or recurring monthly subscription maintenance required.
 
 ---
@@ -477,7 +477,7 @@ See how small-press editors, collegiate journalists, and open-source maintainers
 
 Independent zines love tactile uncoated cotton and textured recycled stock—materials that absorb ink radially across paper fibers:
 
-- **Give Uncoated Paper Room to Breathe:** When printing onto porous cream zine paper, thin 18mm grids smear white channels into dark mush. Size zine boxes cleanly at **24mm × 24mm+**, maintain **4-module blank margins** around square borders inside our [QR Customizer Studio](view:customizer), calculate exact print bleed via our [Metric Print Converter](view:converter), and follow uncoated stock spacing rules in our [Definitive Print Sizing Guide](post:post-5).
+- **Give Uncoated Paper Room to Breathe:** When printing onto porous cream zine paper, thin 18mm grids smear white channels into dark mush. Size zine boxes cleanly at **24mm × 24mm+**, maintain **4-module blank margins** around square borders inside our [QR Customizer Studio](view:customizer), calculate exact print bleed via our [Metric Print Converter](view:converter), and follow uncoated stock spacing rules in our [Definitive Print Sizing Guide](post:post-105).
 - **Generate Multi-Author Zine Issue Sheets Simultaneously:** Anthology editors publishing twenty contributor feeds across seasonal issues can batch-produce uniform crisp contributor footer graphics inside our private 100% browser-local [Bulk Batch CSV Generator](view:batch).
 
 ---

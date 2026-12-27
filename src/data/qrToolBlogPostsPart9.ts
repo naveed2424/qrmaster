@@ -93,11 +93,11 @@ See how museums, artisan food roasters, and omnichannel brands engineer **static
 
 ### Print Geometry, Quiet Zones & Packaging Surface Rules
 
-Even clean short links fail when squeezed beside dark foil foil-stamping or glossy laminated pouches that mirror overhead LED spotlights. Maintain three non-negotiable engineering safeguards from our [Complete Print Sizing & 10:1 Ratio Guide](post:post-5):
+Even clean short links fail when squeezed beside dark foil foil-stamping or glossy laminated pouches that mirror overhead LED spotlights. Maintain three non-negotiable engineering safeguards from our [Complete Print Sizing & 10:1 Ratio Guide](post:post-105):
 
 - **Respect the 4-Module Quiet Zone:** Keep crisp white or light kraft padding around all four edges of the square matrix so packaging seams and decorative borders never touch finder eyes.
 - **Export Crisp Vector Graphics Every Time:** Download native SVG straight into Adobe Illustrator or packaging die-lines for razor-sharp edges—never enlarge low-res PNG screenshots, and verify final print width inside our [Metric Print Calculator](view:converter) and [QR Customizer Studio](view:customizer).
-- **Avoid Curvature Distortion on Narrow Bottles:** On curved cans or glass jars, size your **vector svg website url qr code for commercial packaging** horizontally no wider than **25% of bottle diameter**, or rotate to vertical strips if printing tiny caps. Cross-check color contrast before ordering mass packaging runs inside our [12 Costly QR Print Mistakes Fix Guide](post:post-29).
+- **Avoid Curvature Distortion on Narrow Bottles:** On curved cans or glass jars, size your **vector svg website url qr code for commercial packaging** horizontally no wider than **25% of bottle diameter**, or rotate to vertical strips if printing tiny caps. Cross-check color contrast before ordering mass packaging runs inside our [12 Costly QR Print Mistakes Fix Guide](post:post-216).
 
 ---
 
@@ -189,7 +189,7 @@ See how high-growth SaaS launches, consumer hardware makers, and architectural s
 
 ### Matrix Density, Vector Print Prep & Batch Generation
 
-When combining deep campaign paths, anchor hashes, and \`?ref=\` parameters, keeping URLs tidy prevents dense microscopic dots on compact postcards. Strip redundant \`utm_content\` noise when \`?ref=\` already captures split tests cleanly, apply crisp high-contrast **Vector SVG** styling inside our [QR Customizer Studio](view:customizer), and calculate exact table-standee dimensions using our [300 DPI Metric Size Calculator](view:converter). Running regional mailers across fifty territories? Spin up every tagged variant simultaneously using our [Bulk Batch QR Generator](view:batch) or inspect physical contrast rules in our [High-Converting Frame & CTA Strategy Guide](post:post-1).
+When combining deep campaign paths, anchor hashes, and \`?ref=\` parameters, keeping URLs tidy prevents dense microscopic dots on compact postcards. Strip redundant \`utm_content\` noise when \`?ref=\` already captures split tests cleanly, apply crisp high-contrast **Vector SVG** styling inside our [QR Customizer Studio](view:customizer), and calculate exact table-standee dimensions using our [300 DPI Metric Size Calculator](view:converter). Running regional mailers across fifty territories? Spin up every tagged variant simultaneously using our [Bulk Batch QR Generator](view:batch) or inspect physical contrast rules in our [High-Converting Frame & CTA Strategy Guide](post:post-104).
 
 ---
 
@@ -291,7 +291,7 @@ Notice how equipment manufacturers and architectural suppliers weave **pre fille
 Because percent-encoding converts every space into \`%20\` and every newline into \`%0A\`, overly wordy body templates pack tiny squares densely. Follow two practical sizing rules:
 
 - **Keep Body Prompts Lean:** Use compact bullet prompts (\`Model:\\nSerial:\\nIssue:\`) under **160 characters** total so the code stays clean and bold at **28mm–35mm** width.
-- **Laser Contrast on Metal & Foil:** Engraved silver plates still need crisp dark-on-light contrast—black laser-marked anodized aluminum against brushed silver guarantees high optical contrast without glare bounce. Verify nameplate dimensions carefully inside our [Metric Print Calculator](view:converter) and style rounded module pads using our [QR Customizer Studio](view:customizer) or review hardware sizing principles inside our [Material Contrast & Print Engineering Guide](post:post-5).
+- **Laser Contrast on Metal & Foil:** Engraved silver plates still need crisp dark-on-light contrast—black laser-marked anodized aluminum against brushed silver guarantees high optical contrast without glare bounce. Verify nameplate dimensions carefully inside our [Metric Print Calculator](view:converter) and style rounded module pads using our [QR Customizer Studio](view:customizer) or review hardware sizing principles inside our [Material Contrast & Print Engineering Guide](post:post-105).
 
 ---
 
@@ -388,7 +388,7 @@ Explore how independent streetwear boutiques, festival promoters, and curbside s
 
 ### Designing Crisp, High-Contrast SMS Counter Displays
 
-Keep pre-written draft copy clear and succinct—ideally under **75 characters**—so QR squares render at ultra-clean **Version 3** density that snaps into focus from arm's length behind glass sneeze shields or checkout dividers. Check minimum physical print widths carefully inside our [Metric Print Calculator](view:converter), round soft corner modules cleanly using our [QR Customizer Studio](view:customizer), and print strictly onto **matte satin cardstock or brushed anodized signs** to prevent overhead track spotlight glare documented in our [Physical Print Sizing & Substrate Guide](post:post-5).
+Keep pre-written draft copy clear and succinct—ideally under **75 characters**—so QR squares render at ultra-clean **Version 3** density that snaps into focus from arm's length behind glass sneeze shields or checkout dividers. Check minimum physical print widths carefully inside our [Metric Print Calculator](view:converter), round soft corner modules cleanly using our [QR Customizer Studio](view:customizer), and print strictly onto **matte satin cardstock or brushed anodized signs** to prevent overhead track spotlight glare documented in our [Physical Print Sizing & Substrate Guide](post:post-105).
 
 ---
 
@@ -491,7 +491,7 @@ Always verify three crucial technical checkboxes before ordering fleet graphics 
 
 - **International E.164 Prefix Mandatory:** Always start with \`+\` and country code (\`+1\`, \`+44\`, \`+33\`) while omitting brackets and dashes (our builder strips whitespace automatically) so overseas visitors scan without carrier failures.
 - **Comma Telecom Pause for Extensions:** Append \`,105\` after the trunk line to pause two seconds automatically before entering reception or billing extension digits.
-- **Matte Lamination on Fleet Metal:** Glossy vinyl decals bounce blinding afternoon sunlight directly into camera lenses. Specify **cast matte overlaminate** sized cleanly with our [Metric Print Calculator](view:converter) and apply bold CTA framing inside our [QR Customizer Studio](view:customizer) or review vehicle reflection rules in our [Complete Print Sizing & Glare Calibration Guide](post:post-5).
+- **Matte Lamination on Fleet Metal:** Glossy vinyl decals bounce blinding afternoon sunlight directly into camera lenses. Specify **cast matte overlaminate** sized cleanly with our [Metric Print Calculator](view:converter) and apply bold CTA framing inside our [QR Customizer Studio](view:customizer) or review vehicle reflection rules in our [Complete Print Sizing & Glare Calibration Guide](post:post-105).
 
 ---
 

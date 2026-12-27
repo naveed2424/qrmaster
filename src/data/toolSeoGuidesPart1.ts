@@ -82,7 +82,7 @@ export const TOOL_SEO_GUIDES_PART1: Record<string, QRToolSEOArticle> = {
       {
         anchorKeyword: 'how to rescue deactivated free trial QR codes',
         targetType: 'post',
-        target: 'post-30',
+        target: 'post-224',
         contextNote: 'Compare pure static domain encoding vs SaaS billing traps',
       },
       {
@@ -122,7 +122,7 @@ Creating an attractive golden or charcoal code in our browser canvas takes secon
 1. **Apply the 10:1 Viewing Distance Formula:** Divide expected scanning distance by 10 to find minimum square width. A storefront standee scanned from **30 cm (12 in)** needs at least a **30 mm** matrix, whereas a sidewalk A-frame scanned from **1.5 meters** demands **150 mm (6 inches)**. Plug your exact viewing distance into our [QR print metric size & 300 DPI calculator](view:converter) before exporting.
 2. **Preserve a Full 4-Module Quiet Zone:** Camera edge-detection firmware searches for four blank background module widths wrapping all four corners of the code. Never let wood grain, borders, or sticker cutlines touch the three corner finder squares—our studio enforces safe margin padding automatically.
 3. **Export True Vector SVG for Commercial Presses:** Raster JPG compression creates fuzzy checkerboard artifacts around crisp right angles. For packaging boxes, vinyl decals, and window posters, always click **Download Vector SVG**. For high-volume SKU catalogs where dozens of unique product pages require individual matrices, switch directly to our [Batch CSV bulk URL QR generator](view:batch).
-4. **Future-Proof Changing Promotions Using Own-Domain Redirects:** Want flexibility to change where a printed bottle label points next season without paying subscription rent? Print a clean static URL like \`https://yourbrand.com/offer\` using this generator, and control the final destination anytime inside Shopify, WordPress, Cloudflare Rules, or your web server—a technique explained step by step in our [guide to rescuing expired QR codes forever](post:post-30).
+4. **Future-Proof Changing Promotions Using Own-Domain Redirects:** Want flexibility to change where a printed bottle label points next season without paying subscription rent? Print a clean static URL like \`https://yourbrand.com/offer\` using this generator, and control the final destination anytime inside Shopify, WordPress, Cloudflare Rules, or your web server—a technique explained step by step in our [guide to rescuing expired QR codes forever](post:post-224).
 
 ---
 
@@ -131,7 +131,7 @@ Creating an attractive golden or charcoal code in our browser canvas takes secon
 - Launching an ad flyer with multiple campaign parameters? Switch to our [promotional campaign landing page QR generator](tool:landing) for structured \`?ref=\` tracking.
 - Printing miniature garment care tags under 18mm? Pair with our [compact short-link redirect QR builder](tool:shortlink) to minimize pixel density.
 - Need a single gateway combining storefront links, WhatsApp support, and social handles? Build a gateway with our [multi-link social bio QR code tool](tool:multilink).
-- Reviewing print troubleshooting steps before pressing 10,000 labels? Read [how to fix 12 print & ink mistakes that stop QR scans](post:post-29).`,
+- Reviewing print troubleshooting steps before pressing 10,000 labels? Read [how to fix 12 print & ink mistakes that stop QR scans](post:post-216).`,
     expandedFaqs: [
       {
         question: 'Does adding a UTM source tag slow down website loading when customers scan?',
@@ -216,7 +216,7 @@ Creating an attractive golden or charcoal code in our browser canvas takes secon
       {
         anchorKeyword: 'Quishing security & domain-transparency rules',
         targetType: 'post',
-        target: 'post-26',
+        target: 'post-152',
         contextNote: 'Learn why human-readable domain labels lift scan trust at events',
       },
       {
@@ -257,7 +257,7 @@ Because Multi-Link bio pages serve high-touch networking environments—meetups,
 - **Use Error Correction Level H for Personal Headshots or Brand Icons:** Our generator sets **Level H (30% redundancy)** automatically in the right-hand studio so placing your circular brand mark in the center never breaks edge-angle reads under yellow conference-hall spotlights (reference [ISO/IEC 18004 standards](https://www.iso.org/standard/62021.html)). Keep uploaded emblems between **18% and 22%**.
 - **Choose Matte Over Glossy Lanyard Pouches:** Clear vinyl conference badge sleeves cast harsh ceiling glare right across QR finder eyes. Whenever possible, order matte-laminated rigid PVC badges or frosted acrylic tags so phones lock onto the square from an arm's length away.
 - **Pair Actionable Frame Text:** Swap generic "SCAN ME" labels for outcome-oriented copy like **"ALL LINKS & SOCIALS"** or **"BOOK & FOLLOW"** inside the frame panel to boost curiosity scans by up to 40%.
-- **Consider Offline Fallback for Basement Summits:** Trade center basements often suffer saturated Wi-Fi. If direct contact capture matters more than social clicks in low-signal halls, check out our [offline vCard 3.0 digital contact QR builder](tool:vcard) alongside your multi-link hub—or learn full internet-free tricks in our [Zero-Signal Offline QR guide](post:post-28).
+- **Consider Offline Fallback for Basement Summits:** Trade center basements often suffer saturated Wi-Fi. If direct contact capture matters more than social clicks in low-signal halls, check out our [offline vCard 3.0 digital contact QR builder](tool:vcard) alongside your multi-link hub—or learn full internet-free tricks in our [Zero-Signal Offline QR guide](post:post-178).
 
 ---
 
@@ -277,7 +277,7 @@ Scanning the QR is only half the conversion; what happens on the visitor's scree
 - Want one pure direct link with zero intermediate menu clicks? Build it with the [direct static website URL QR generator](tool:url).
 - Printing badges exclusively to grow IG followers at retail pop-ups? Try our dedicated [Instagram profile QR code customizer](tool:instagram).
 - Want animated gradients, custom corner eyes, and branded borders? Open the [full QR Customizer Studio](view:customizer).
-- Protecting conference attendees from fake badge stickers? Review our [Quishing security & domain-transparency guide](post:post-26).`,
+- Protecting conference attendees from fake badge stickers? Review our [Quishing security & domain-transparency guide](post:post-152).`,
     expandedFaqs: [
       {
         question: 'Can I put my Multi-Link Bio QR code on merch, stickers, and laptop decals permanently?',
@@ -362,7 +362,7 @@ Scanning the QR is only half the conversion; what happens on the visitor's scree
       {
         anchorKeyword: '12 Print & Ink Mistakes That Break Event QR Scans',
         targetType: 'post',
-        target: 'post-29',
+        target: 'post-216',
         contextNote: 'Avoid fabric banner glare and ink-bleed scan failures',
       },
       {
@@ -406,7 +406,7 @@ Why does this native query string architecture beat rented tracker domains for g
 Before sending PDF proofs to your print vendor or booth fabric printer, apply four proven engineering rules from commercial campaign audits:
 
 - **Match Eye Height on Vertical Trade Displays:** Placing QR codes near the baseboard of a 2-meter roll-up banner forces attendees to awkwardly crouch—slashing scan rates. Position promotional landing QR blocks between **1.2 m and 1.5 m (chest-to-eye level)** and size the graphic using our [Print Metric Distance & 300 DPI Calculator](view:converter).
-- **Specify Matte Stock Over High-Gloss UV Coating:** Overhead exhibition trusses and warm indoor downlights reflect bright specular streaks onto glossy coated banners and postcards, blinding phone autofocus. Choose matte paper or matte fabric media whenever budget allows, and inspect more print pitfalls in our [12 Print & Ink Mistakes guide](post:post-29).
+- **Specify Matte Stock Over High-Gloss UV Coating:** Overhead exhibition trusses and warm indoor downlights reflect bright specular streaks onto glossy coated banners and postcards, blinding phone autofocus. Choose matte paper or matte fabric media whenever budget allows, and inspect more print pitfalls in our [12 Print & Ink Mistakes guide](post:post-216).
 - **Preserve Native Brand Authority on Postcards:** VIP buyers inspect the domain preview pill before tapping open. Using an uncluttered static destination on your own domain beats anonymous URL shorteners that look suspiciously like spam redirects, especially in luxury hospitality and financial direct mail.
 - **Test Your Real Mobile Funnel End-to-End First:** Confirm that the target page loads under 2 seconds on 4G cellular networks, preserves \`?ref=\` query tags across form submissions, uses sticky thumb-friendly CTA buttons, and never hides behind aggressive desktop pop-ups.
 - **Scale Multi-Branch Print Runs Automatically:** Need unique campaign tags for 40 retail franchisees or 200 direct-mail zip regions? Skip manual one-by-one generation and export them together inside our [Batch CSV multi-campaign QR ZIP studio](view:batch).
@@ -423,7 +423,7 @@ Before approving final plates for magazine inserts, storefront window posters, o
 
 - Looking for full Google Analytics \`utm_source\` tagging on general web pages? Use the [Website URL QR Code Generator](tool:url).
 - Need ultra-sparse dots for tiny promotional stickers? Switch to the [Short Link & Redirect QR tool](tool:shortlink).
-- Want to verify why permanent static redirects beat trial QR lock-ins? Read our [Static vs Dynamic QR Rescue Playbook](post:post-30).`,
+- Want to verify why permanent static redirects beat trial QR lock-ins? Read our [Static vs Dynamic QR Rescue Playbook](post:post-224).`,
     expandedFaqs: [
       {
         question: 'How does ?ref= campaign tracking differ from utm_source inside Website URL QRs?',
@@ -502,7 +502,7 @@ Before approving final plates for magazine inserts, storefront window posters, o
       {
         anchorKeyword: 'Zero-Signal Offline QR onboarding workflows',
         targetType: 'post',
-        target: 'post-28',
+        target: 'post-178',
         contextNote: 'Pair Wi-Fi setup QRs alongside app install pamphlets seamlessly',
       },
       {
@@ -549,9 +549,9 @@ Instead, follow cross-platform mobile routing best practices defined in [Apple U
 Physical contexts for App Store QR codes span extreme physical extremes—from 12cm glossy pocket manuals to 1.8m backlit bus shelter posters:
 
 - **Outdoor Transit Displays (Bus Shelters & Subways):** Commuters rarely step within 30 cm of illuminated street glass. Size transit poster QRs at **160 mm to 220 mm square** using crisp black modules on a bright white **4-module padded card badge** (exactly like the sunlit glass shelter poster above), so cameras read through protective polycarbonate glass without glare lockups. Verify exact dimensions with our [Print Metric Distance & 300 DPI Calculator](view:converter).
-- **Hardware Quick-Start Booklets:** Inside compact device packaging, aim for at least **24 mm × 24 mm** printed on uncoated matte stock, accompanied by recognizable iOS/Android badges below the **"SCAN TO DOWNLOAD"** ribbon and optional setup steps in our [Zero-Signal Offline QR onboarding guide](post:post-28).
+- **Hardware Quick-Start Booklets:** Inside compact device packaging, aim for at least **24 mm × 24 mm** printed on uncoated matte stock, accompanied by recognizable iOS/Android badges below the **"SCAN TO DOWNLOAD"** ribbon and optional setup steps in our [Zero-Signal Offline QR onboarding guide](post:post-178).
 - **Track Physical Retail Attribution Inside App Store Connect & Play Console:** Append clean native campaign attribution tokens (\`pt=\`, \`ct=\` for Apple App Store Campaign Analytics or UTM parameters for Google Play Console referrer tracking) to measure which retail packaging insert, product box, or city transit line delivers the highest app install retention over 30 days.
-- **Pair Clear Action Copy Beside Every Code:** Tell buyers specifically what happens next—such as **"SCAN FOR SETUP APP (iOS & ANDROID)"** or **"DOWNLOAD COMPANION CONTROLLER"**—so cautious shoppers recognize the QR immediately rather than worrying about unknown spam links ([Quishing Protection Best Practices](post:post-26)).
+- **Pair Clear Action Copy Beside Every Code:** Tell buyers specifically what happens next—such as **"SCAN FOR SETUP APP (iOS & ANDROID)"** or **"DOWNLOAD COMPANION CONTROLLER"**—so cautious shoppers recognize the QR immediately rather than worrying about unknown spam links ([Quishing Protection Best Practices](post:post-152)).
 - **Visual Brand Polish:** Open our [QR Customizer Studio](view:customizer) to insert your rounded app icon at <=20% center scale using **Level H Error Correction** for unmistakable brand recognition.
 
 ---
@@ -560,7 +560,7 @@ Physical contexts for App Store QR codes span extreme physical extremes—from 1
 
 - Building a pre-launch waitlist page before store approval finishes? Switch to our [Promotional Landing Page QR generator](tool:landing).
 - Need a single static homepage fallback code? Use our [Website URL QR tool](tool:url).
-- Debugging tiny manual printing failures? Check [12 Print & Ink Mistakes That Break QR Scans](post:post-29).`,
+- Debugging tiny manual printing failures? Check [12 Print & Ink Mistakes That Break QR Scans](post:post-216).`,
     expandedFaqs: [
       {
         question: 'Can a single QR code detect iPhone vs Android and open the right store automatically?',
@@ -645,7 +645,7 @@ Physical contexts for App Store QR codes span extreme physical extremes—from 1
       {
         anchorKeyword: 'Offline QR Codes Guide for Workshops & Classrooms',
         targetType: 'post',
-        target: 'post-28',
+        target: 'post-178',
         contextNote: 'Compare internet-dependent documentation links vs offline payloads',
       },
       {
@@ -685,7 +685,7 @@ Printed engineering textbooks and laboratory binders frequently remain on shop b
 
 1. **Make Your Target Documentation Installable/Offline-Ready:** Pair clean semantic HTML reference pages with service-worker caching per [MDN Progressive Web documentation standards](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps) so technicians visiting a basement pump room can still open bookmarked safety sheets even after signal drops.
 2. **Choose Direct Canonical Links Over Temporary File Hashes:** Never encode fragile signed S3 links or temporary classroom LMS tokens that expire in 7 days. Encode a clean canonical URL (\`/manuals/model-400\` or \`/cs101/syllabus\`) so printed manuals and annual student handouts never rot across terms.
-3. **Add Redundancy for Dirty Shop Floors & Folded Handouts:** Setting **Error Correction Level Q or H** ensures technicians can still scan the footer QR even after coffee rings, oil smudges, highlighter ink, or corner fold creases wear down workbook margins. For fully offline equipment notes that require zero cellular data at all, explore our [Plaintext Offline QR Code card utility](tool:plaintext) or read our [Zero-Signal Offline QR guide](post:post-28).
+3. **Add Redundancy for Dirty Shop Floors & Folded Handouts:** Setting **Error Correction Level Q or H** ensures technicians can still scan the footer QR even after coffee rings, oil smudges, highlighter ink, or corner fold creases wear down workbook margins. For fully offline equipment notes that require zero cellular data at all, explore our [Plaintext Offline QR Code card utility](tool:plaintext) or read our [Zero-Signal Offline QR guide](post:post-178).
 4. **Combine Clean CTA Framing Below Course Links:** Add explicit banner instructions like **"SAVE COURSE DOCS"** or **"BOOKMARK SPEC SHEET"** inside our built-in frame editor so first-year students and busy assembly-line technicians understand right away why they should point their camera at the bottom margin.
 5. **Embed Matching Anchor Text Inside Accessible Digital Editions:** When publishing hybrid PDF + print workbooks, pair each QR image with a clickable hyperlink beside it and meaningful alt attributes so screen-reader users and laptop readers enjoy the exact same 1-click documentation access.
 
@@ -700,7 +700,7 @@ Right before stepping onto an auditorium stage or locking workbook artwork for p
 ### Related Tools for Educators & Technical Writers
 
 - Distributing a standalone syllabus PDF directly? Try our [PDF Document QR Code Builder](tool:pdf).
-- Measuring print ink-spread thresholds before ordering 2,000 workshop binders? Check [12 Print & Ink Mistakes to Fix Before Printing](post:post-29).
+- Measuring print ink-spread thresholds before ordering 2,000 workshop binders? Check [12 Print & Ink Mistakes to Fix Before Printing](post:post-216).
 - Need general analytics tagging alongside web bookmarks? Switch to the [Website URL QR Code Generator](tool:url).`,
     expandedFaqs: [
       {

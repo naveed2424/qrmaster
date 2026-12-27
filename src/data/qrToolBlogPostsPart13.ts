@@ -95,7 +95,7 @@ Explore how independent bistros, home repair fleets, and neighborhood boutiques 
 
 Hospitality environments combine warm pendant spotlights, polished wood reflections, and frequent sanitizer wiping that test cheap office printouts:
 
-- **Choose Matte Lamination Over Glossy Plastic:** Specular reflections under café bulbs blind macro autofocus. Print matte cardstock or sandblasted acrylic inserts with clean **4-module Quiet Zones** styled inside our [QR Customizer Studio](view:customizer), calculate ideal **40mm–50mm** standee sizing using our [Metric Print Calculator](view:converter), and inspect reflection pitfalls inside our [Definitive Print Sizing Guide](post:post-5).
+- **Choose Matte Lamination Over Glossy Plastic:** Specular reflections under café bulbs blind macro autofocus. Print matte cardstock or sandblasted acrylic inserts with clean **4-module Quiet Zones** styled inside our [QR Customizer Studio](view:customizer), calculate ideal **40mm–50mm** standee sizing using our [Metric Print Calculator](view:converter), and inspect reflection pitfalls inside our [Definitive Print Sizing Guide](post:post-105).
 - **Test Your Direct Link Logged Out First:** Verify your pasted \`g.page/r/...\` URL resolves directly to your verified storefront before sending 500 check presenter cards to your local print shop.
 
 ---
@@ -193,7 +193,7 @@ Notice how modern dental practices, luxury salons, and regional service headquar
 
 Sidewalk daylight and tinted storefront glass introduce reflections that swallow low-contrast vinyl decals quickly:
 
-- **Always Back Door Graphics With Solid Opaque White:** Never print bare black QR dots onto transparent window vinyl! Storefront lobby shadows behind dark glass swallow transparent black dots instantly. Place modules atop a crisp opaque white card window keeping clear **4-module Quiet Zones** styled cleanly in our [QR Customizer Studio](view:customizer), calculate sidewalk viewing dimensions via our [Metric Print Calculator](view:converter), and avoid subtle contrast pitfalls covered in our [12 Costly Print Mistakes Audit](post:post-29).
+- **Always Back Door Graphics With Solid Opaque White:** Never print bare black QR dots onto transparent window vinyl! Storefront lobby shadows behind dark glass swallow transparent black dots instantly. Place modules atop a crisp opaque white card window keeping clear **4-module Quiet Zones** styled cleanly in our [QR Customizer Studio](view:customizer), calculate sidewalk viewing dimensions via our [Metric Print Calculator](view:converter), and avoid subtle contrast pitfalls covered in our [12 Costly Print Mistakes Audit](post:post-216).
 - **Protect Against Sun Fade Outdoors:** Specify UV-matte acrylic laminates or anodized metal signage on south-facing entrances so black ink stays dense across multi-year sun exposure.
 
 ---
@@ -292,7 +292,7 @@ See how conference speakers, startup founders, and enterprise sales engineers de
 Dark mode corporate slide templates look sleek on MacBook Retinas—until house lights dim and bright white projection dots bleed into dark grey modules:
 
 - **Never Place Dark Dots Directly Over Textured Gradients:** Isolate your QR matrix inside a generous pure snow-white (\`#FFFFFF\`) rectangular card maintaining clean **4-module Quiet Zones** on every edge. Never invert white dots onto midnight navy projection themes; half of auditorium phone cameras delay lock under inverted contrast!
-- **Pre-Test From the Back Row Before Doors Open:** Export crisp **Vector SVG** straight into Keynote, PowerPoint, Figma Slides, or Canva using our [QR Customizer Studio](view:customizer), inspect back-row distance sizing via our [Metric Print Calculator](view:converter), and double-check contrast safety rules inside our [Logo & Reed-Solomon Engineering Guide](post:post-2).
+- **Pre-Test From the Back Row Before Doors Open:** Export crisp **Vector SVG** straight into Keynote, PowerPoint, Figma Slides, or Canva using our [QR Customizer Studio](view:customizer), inspect back-row distance sizing via our [Metric Print Calculator](view:converter), and double-check contrast safety rules inside our [Logo & Reed-Solomon Engineering Guide](post:post-162).
 
 ---
 
@@ -501,7 +501,7 @@ See how European design agencies, tax consultancies, and registered civic clubs 
 
 Unlike consumer marketing flyers tolerant of playful pastel dots, mobile banking OCR scanners inside Sparkasse, ING, Revolut, or KBC enforce strict optical discipline:
 
-- **Never Overlay Brand Icons Inside EPC GiroCodes:** Banking specifications strongly forbid centered logo stickers inside SEPA matrices because conservative banking parsers rely on clean Level M ECC integrity across crisp monochrome blocks. Keep dots pure black (\`#000000\`) over pure white (\`#FFFFFF\`) maintaining clean **4-module Quiet Zones** inside our [QR Customizer Studio](view:customizer), calculate crisp **32mm+** invoice dimensions using our [Metric Print Calculator](view:converter), and double-check financial print rules inside our [12 Costly Print Mistakes Audit](post:post-29).
+- **Never Overlay Brand Icons Inside EPC GiroCodes:** Banking specifications strongly forbid centered logo stickers inside SEPA matrices because conservative banking parsers rely on clean Level M ECC integrity across crisp monochrome blocks. Keep dots pure black (\`#000000\`) over pure white (\`#FFFFFF\`) maintaining clean **4-module Quiet Zones** inside our [QR Customizer Studio](view:customizer), calculate crisp **32mm+** invoice dimensions using our [Metric Print Calculator](view:converter), and double-check financial print rules inside our [12 Costly Print Mistakes Audit](post:post-216).
 - **Always Test Live With Your Own Bank App Before Mass Mailing:** Scan your generated invoice SVG from a test PDF print using your daily European banking app and verify payee spelling, IBAN checksum, and purpose text before mailing 500 membership renewal letters.
 
 ---
