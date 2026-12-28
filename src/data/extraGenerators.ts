@@ -577,10 +577,18 @@ export const EXTRA_QR_GENERATORS: QRGeneratorTool[] = [
       zoom: '17',
     },
     defaultPayloadGenerator: (v) => {
-      const lat = encodeURIComponent(String(v.lat || '').trim());
-      const lng = encodeURIComponent(String(v.lng || '').trim());
-      const z = String(v.zoom || '').replace(/\D/g, '');
-      return `https://waze.com/ul?ll=${lat},${lng}&navigate=yes${z ? `&z=${z}` : ''}`;
+      const parseCoord = (raw: unknown) => {
+        const cleaned = String(raw || '').trim().replace(/,+$/, '').replace(/[^\d.+-]/g, '');
+        const num = Number.parseFloat(cleaned);
+        return Number.isFinite(num) ? num : null;
+      };
+      const latNum = parseCoord(v.lat);
+      const lngNum = parseCoord(v.lng);
+      const validLat = latNum !== null && latNum >= -90 && latNum <= 90 ? String(latNum) : encodeURIComponent(String(v.lat || '').trim());
+      const validLng = lngNum !== null && lngNum >= -180 && lngNum <= 180 ? String(lngNum) : encodeURIComponent(String(v.lng || '').trim());
+      const zoomRaw = Number.parseInt(String(v.zoom || '').replace(/\D/g, ''), 10);
+      const clampedZoom = Number.isFinite(zoomRaw) && zoomRaw > 0 ? Math.min(20, Math.max(1, zoomRaw)) : null;
+      return `https://waze.com/ul?ll=${validLat},${validLng}&navigate=yes${clampedZoom ? `&z=${clampedZoom}` : ''}`;
     },
     guide: {
       wayToUse: 'Place on festival parking permits, contractor dispatch sheets, and commercial loading-dock directions so drivers route around congestion straight to Gate B.',
