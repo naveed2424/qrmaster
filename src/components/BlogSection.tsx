@@ -1157,7 +1157,7 @@ export default function BlogSection({
 
         <div className="max-w-2xl mx-auto p-3.5 rounded-2xl bg-[#FFFDF9]/98 border-l-4 border-amber-700 text-left text-xs text-stone-800 leading-relaxed shadow-xs">
           <strong className="text-amber-950">Direct Answer:</strong>{' '}
-          Every 2qrcode.com guide opens with a self-contained answer, pairs ISO/IEC 18004 print benchmarks (99.4% first-frame scan lock at 20 mm, Level H) with structured HTML data tables, and links straight to free client-side tools with zero paywalls.{' '}
+          Every 2qrcode.com guide opens with a clear answer, pairs practical print-sizing rules with helpful comparison tables, and links straight to free browser-based tools with no signup.{' '}
           <span className="text-stone-600 font-medium">Author: Naveed Afzal &middot; Updated {LAST_UPDATED_HUMAN}</span>
         </div>
 

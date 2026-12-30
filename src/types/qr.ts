@@ -105,6 +105,7 @@ export interface QRCustomization {
   frameText: string;
   frameColor: string;
   frameTextColor: string;
+  quietZone?: number;
 }
 
 export type BlogCategory =

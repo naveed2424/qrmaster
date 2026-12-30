@@ -167,8 +167,8 @@ export default function WorkspaceToolDetails({
                 <td className="py-2.5 px-3">$15–$49/month after 14-day trial</td>
               </tr>
               <tr>
-                <td className="py-2.5 px-3 font-bold text-stone-900">Processing &amp; Latency</td>
-                <td className="py-2.5 px-3">&lt; 12 ms local browser Canvas/SVG compile</td>
+                <td className="py-2.5 px-3 font-bold text-stone-900">Processing Location</td>
+                <td className="py-2.5 px-3">Runs directly inside your browser</td>
                 <td className="py-2.5 px-3">Cloud server queue + account login</td>
               </tr>
               <tr>

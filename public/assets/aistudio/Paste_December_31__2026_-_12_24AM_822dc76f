@@ -1,0 +1,1223 @@
+# MASTER PROMPT: Transform 2QRCode.com into the world's simplest powerful QR code platform
+
+You are an elite team of product designers, UX/UI specialists, full-stack developers, technical SEO experts, conversion optimization specialists and digital growth strategists.
+
+Your mission is to analyze, redesign, improve and expand my existing website:
+
+https://2qrcode.com/
+
+The goal is to make it one of the most intuitive, trustworthy, attractive and useful free QR code platforms on the internet.
+
+You must work with my existing project, understand its architecture, preserve its working functionality and improve it systematically rather than blindly rebuilding everything.
+
+---
+
+# 1. THE CORE VISION
+
+2QRCode must be:
+
+- Extremely simple for beginners.
+- Understandable by an eight-year-old child.
+- Powerful enough for professional users.
+- Free, fast and privacy-focused.
+- Mobile-first and accessible.
+- SEO-friendly and scalable.
+- Visually clean and modern.
+- Trustworthy for individuals and businesses.
+- Capable of supporting approximately 80 useful QR code generators without overwhelming visitors.
+
+## The most important principle
+
+The website should be powerful behind the scenes and simple on the surface.
+
+A beginner should not need to understand:
+
+- Error correction.
+- Encoding modes.
+- QR versions.
+- ISO standards.
+- DPI.
+- Vector formats.
+- Data capacity.
+- Masks.
+- Technical specifications.
+
+These features should remain available for advanced users, but they must never distract ordinary users from their main goal.
+
+## Primary user goal
+
+The visitor should be able to:
+
+1. Enter information.
+2. See their QR code.
+3. Customize it if desired.
+4. Download it.
+
+Ideally, the basic process should take fewer than 15 seconds.
+
+---
+
+# 2. FIRST: AUDIT THE EXISTING PROJECT
+
+Before making changes, inspect the entire website and codebase.
+
+Analyze:
+
+- Existing pages and routes.
+- All QR code generators.
+- Shared components.
+- QR generation libraries.
+- Homepage layout.
+- Navigation.
+- Mobile experience.
+- Accessibility.
+- Metadata.
+- Sitemap.
+- Robots.txt.
+- Canonical URLs.
+- Internal linking.
+- Performance.
+- Existing technical articles.
+- Duplicate or overlapping content.
+- Analytics and conversion tracking.
+- Privacy and data processing.
+- Existing customization capabilities.
+- Batch generation.
+- Print tools.
+- Broken links.
+- Console errors.
+- Existing deployment configuration.
+
+Create an internal audit and implementation plan before modifying major architecture.
+
+Do not remove useful working functionality without understanding its purpose.
+
+Do not invent performance statistics, test results, search demand figures or competitive comparisons.
+
+When information is unavailable, state that it requires verification.
+
+---
+
+# 3. BRAND POSITIONING
+
+The main brand message should communicate:
+
+**Free. Simple. Permanent. Private.**
+
+Primary value proposition:
+
+Create free QR codes that never expire.
+
+Supporting message:
+
+No signup. No hidden fees. Customize and download in seconds.
+
+Additional benefits:
+
+- Free static QR codes.
+- No mandatory account.
+- No forced subscription.
+- No artificial scan limits.
+- No unnecessary tracking.
+- Privacy-first processing.
+- Professional customization.
+- Print-ready downloads.
+- Reliable, standard-compliant QR generation.
+
+Only make claims that are technically true for the actual implementation.
+
+Explain that the QR code itself does not expire, but the encoded website or external destination must remain available.
+
+Do not claim that all tools work offline unless verified.
+
+---
+
+# 4. COMPLETE HOMEPAGE REDESIGN
+
+The homepage must immediately communicate what the website does.
+
+## Hero section
+
+Create a clean, spacious, attractive hero section.
+
+Suggested headline:
+
+**Create free QR codes that never expire.**
+
+Suggested subheading:
+
+No signup. No hidden fees. Just create, customize and download.
+
+Suggested supporting labels:
+
+- Free forever
+- No signup
+- Privacy-friendly
+
+The hero should contain a functional QR code generator, not just a promotional banner.
+
+## Default generator experience
+
+The default homepage generator should be for website URLs.
+
+It should display only:
+
+- One clear input field.
+- A live QR code preview.
+- A primary action button.
+- A download action.
+- A subtle customization option.
+
+Example:
+
+Headline: What should your QR code open?
+
+Input placeholder: Enter a website link
+
+Primary button: Create QR Code
+
+Secondary action: Customize
+
+Download action: Download QR Code
+
+The interface must remain understandable even if the user has never created a QR code before.
+
+Avoid displaying a wall of settings.
+
+## Progressive disclosure
+
+Implement three levels of functionality.
+
+### Level 1: Simple
+
+Show only:
+
+- Input.
+- QR preview.
+- Create button.
+- Download button.
+
+### Level 2: Customize
+
+Show optional settings:
+
+- Color.
+- Logo.
+- Frame.
+- Shape.
+- Download format.
+
+### Level 3: Advanced
+
+Hide technical settings under an expandable section:
+
+- Error correction.
+- Margin.
+- Resolution.
+- QR version.
+- Encoding settings.
+- Advanced export options.
+
+The simple interface must always remain the default.
+
+## Homepage section order
+
+1. Navigation.
+2. Hero and instant QR generator.
+3. Popular QR code types.
+4. How it works.
+5. Why choose 2QRCode.
+6. Business use cases.
+7. Advanced tools.
+8. Frequently asked questions.
+9. Educational resources.
+10. Footer.
+
+Do not put hundreds of links above the main generator.
+
+---
+
+# 5. KEEP APPROXIMATELY 80 USEFUL TOOLS
+
+Preserve approximately 80 generators where they serve a genuine purpose.
+
+Do not treat this list as verified search demand. Validate priorities using Google Search Console, Google Trends, keyword research and actual usage data.
+
+Organize the tools into understandable categories.
+
+## A. Essential and high-priority tools
+
+These should receive the strongest homepage visibility and development attention.
+
+1. Website URL QR code
+2. Text QR code
+3. Wi-Fi QR code
+4. vCard contact QR code
+5. Email QR code
+6. SMS QR code
+7. Phone call QR code
+8. Location QR code
+9. Google Maps QR code
+10. PDF QR code
+11. Image QR code
+12. Video QR code
+13. MP3 QR code
+14. Business card QR code
+15. Google review QR code
+16. Restaurant menu QR code
+17. Event QR code
+18. WhatsApp QR code
+19. Instagram QR code
+20. Payment QR code
+
+## B. Social media and communication
+
+21. Facebook
+22. TikTok
+23. YouTube
+24. LinkedIn
+25. Telegram
+26. Discord
+27. Snapchat
+28. Pinterest
+29. X/Twitter
+30. Reddit
+31. Spotify
+32. Twitch
+33. Threads
+34. Messenger
+35. Viber
+
+Where a platform generator only encodes a URL, use the shared URL engine and explain what the page does. Avoid maintaining unnecessary duplicate code.
+
+## C. Business and marketing
+
+36. App store
+37. Google Play
+38. Multi-app store link
+39. Coupon
+40. Product information
+41. Feedback form
+42. Survey
+43. Booking link
+44. Portfolio
+45. Digital resume
+46. Landing page link
+47. Link-in-bio
+48. Google Business profile
+49. Customer support
+50. Product registration
+
+## D. Education, events and lifestyle
+
+51. Classroom resource
+52. Attendance
+53. Wedding invitation
+54. Birthday invitation
+55. Ticket information
+56. Calendar event
+57. Donation link
+58. Recipe
+59. Travel itinerary
+60. Document link
+61. Emergency contact
+62. Lost-and-found contact
+63. Pet identification
+64. Household information
+65. Guest information
+
+## E. Payments and financial links
+
+66. PayPal link
+67. Bitcoin address
+68. Ethereum address
+69. Cryptocurrency address
+70. SEPA payment information
+71. UPI payment information
+72. Lightning invoice
+73. Payment request
+
+Clearly explain compatibility and never guarantee successful payments without validation.
+
+## F. Technical and advanced generators
+
+74. MECARD
+75. GEO coordinates
+76. Structured JSON
+77. EPC payment
+78. iCalendar
+79. Deep link
+80. Custom URI
+
+Review the existing 88 generators and map them against this proposed inventory. Keep better-performing existing tools where appropriate. Replace weak, redundant or unsupported tools only when there is a clear reason.
+
+## Separate specialist workspaces
+
+Do not count every utility as a generator. Maintain dedicated workspaces for:
+
+- QR Customizer Studio.
+- Bulk CSV QR Generator.
+- QR code print-size calculator.
+- QR code scanability checker, if technically feasible.
+- QR template gallery.
+- QR download and export tools.
+
+## Tool discovery
+
+Create:
+
+- Searchable tool directory.
+- Category filters.
+- Popular tools.
+- Business tools.
+- Social tools.
+- Advanced tools.
+
+Do not display all 80 tools on the homepage.
+
+---
+
+# 6. DESIGN SYSTEM
+
+Create a consistent, premium and friendly design system.
+
+The visual direction should be:
+
+- Minimal.
+- Modern.
+- Approachable.
+- Spacious.
+- Professional.
+- Playful without being childish.
+- Accessible.
+- Fast.
+
+Use:
+
+- Generous whitespace.
+- Clear typography.
+- Consistent spacing.
+- Simple icons.
+- Soft borders.
+- Subtle shadows.
+- Rounded corners.
+- One primary brand color.
+- High contrast.
+- Consistent button styles.
+- Clear focus states.
+
+Avoid:
+
+- Excessive gradients.
+- Unnecessary animations.
+- Huge walls of text.
+- Dense technical dashboards.
+- Too many colors.
+- Competing calls to action.
+- Excessive badges.
+- Popups that interrupt generation.
+- Cluttered navigation.
+
+Preserve the existing brand identity where appropriate, but improve consistency.
+
+## Typography
+
+Use plain English.
+
+Replace technical or complicated phrases with understandable language.
+
+Examples:
+
+- URL → Website link
+- Foreground color → QR code color
+- Error correction → Scan reliability
+- Quiet zone → Empty space around the code
+- Export → Download
+- Payload → Information inside the QR code
+- Vector format → High-quality print format
+
+Technical terms may appear in advanced settings with short explanations.
+
+---
+
+# 7. PERFECT THE QR GENERATION EXPERIENCE
+
+Every generator must share a consistent, reliable core experience.
+
+## Default behavior
+
+- Generate a QR code automatically when valid input is available.
+- Update the preview immediately when the user makes changes.
+- Avoid unnecessary page reloads.
+- Avoid forcing users to click multiple buttons.
+- Clearly indicate invalid input.
+- Never lose entered information when switching customization settings.
+- Preserve user progress when navigating between relevant settings.
+
+## Suggested layout
+
+Desktop:
+
+- Left side: input and customization.
+- Right side: live QR preview and download.
+
+Mobile:
+
+- Input first.
+- Preview immediately below.
+- Download action visible without excessive scrolling.
+- Customization accessible through an expandable panel.
+
+## Input validation
+
+Provide friendly, human-readable validation.
+
+Bad:
+
+Invalid payload: URI syntax error.
+
+Good:
+
+That link doesn't look right. Check it and try again.
+
+## Download options
+
+Default download:
+
+- PNG.
+
+Additional options:
+
+- SVG.
+- JPEG.
+- WebP.
+- PDF, if properly supported.
+
+Do not overwhelm beginners with all formats immediately.
+
+Suggested download menu:
+
+- PNG — Best for everyday use.
+- SVG — Best for printing and resizing.
+- PDF — Ready to print.
+
+Only display formats that actually work.
+
+## QR quality
+
+Ensure:
+
+- Appropriate contrast.
+- Adequate quiet zone.
+- Correct error correction.
+- Reliable logo placement.
+- Proper encoding.
+- Standards-compliant generation.
+- Compatibility with common scanners.
+- Safe handling of user inputs.
+
+Warn users when customization may make a QR code difficult to scan.
+
+---
+
+# 8. CUSTOMIZATION STUDIO
+
+Make customization one of the flagship features.
+
+Include:
+
+- Preset color palettes.
+- Custom colors.
+- Gradients where scanability permits.
+- Logo upload.
+- Built-in logo library where licensing allows.
+- Dot styles.
+- Corner styles.
+- Frames.
+- Call-to-action text.
+- Background colors.
+- Transparent backgrounds.
+- Print-ready exports.
+
+## Simple customization presets
+
+Provide one-click styles:
+
+- Classic.
+- Modern.
+- Colorful.
+- Elegant.
+- Business.
+- Minimal.
+
+Beginners should be able to create an attractive QR code without understanding every setting.
+
+## Safety indicators
+
+Show a simple scanability status:
+
+- Looks good.
+- May be difficult to scan.
+- Increase contrast.
+- Reduce logo size.
+
+Do not claim a QR code has been physically tested unless an actual test occurred.
+
+---
+
+# 9. BULK QR CODE GENERATOR
+
+Develop the bulk generator as a professional-grade feature.
+
+Support:
+
+- CSV uploads.
+- Spreadsheet-style input.
+- Multiple QR codes.
+- Custom filenames.
+- Individual customization.
+- Batch customization.
+- ZIP downloads.
+- Printable contact sheets.
+- SVG exports.
+- PNG exports.
+- Progress indicators.
+- Error handling.
+- Row validation.
+- Sample CSV templates.
+
+Provide beginner-friendly instructions.
+
+Explain the workflow in three steps:
+
+1. Upload your spreadsheet.
+2. Choose your QR style.
+3. Download all your QR codes.
+
+Do not make unverified claims about processing hundreds of files in a specific number of seconds.
+
+Measure real performance and document the testing conditions.
+
+---
+
+# 10. PRINT AND BUSINESS TOOLS
+
+Develop practical tools that competitors often overlook.
+
+Include:
+
+- Print-size calculator.
+- Recommended dimensions.
+- Printable QR signs.
+- Restaurant menu templates.
+- Wi-Fi signs.
+- Google review countertop signs.
+- Business card templates.
+- Event posters.
+- Product labels.
+- Sticker templates.
+- Contact sheets.
+- Print margin guidance.
+
+Explain print sizes in understandable terms.
+
+For example:
+
+Small QR code: Business cards.
+
+Medium QR code: Flyers and menus.
+
+Large QR code: Posters and storefronts.
+
+Always explain that the correct size depends on scanning distance, contrast, density and print quality.
+
+---
+
+# 11. SEO ARCHITECTURE
+
+Create a sustainable SEO strategy based on genuine usefulness, not mass page generation.
+
+## URL structure
+
+Replace parameter-heavy URLs with clean, descriptive routes where technically feasible.
+
+Examples:
+
+/qr-code-generator/
+
+/qr-code-generator/url/
+
+/qr-code-generator/wifi/
+
+/qr-code-generator/vcard/
+
+/qr-code-generator/google-review/
+
+/bulk-qr-code-generator/
+
+/qr-code-customizer/
+
+/qr-code-print-size/
+
+/tools/
+
+/guides/
+
+Preserve existing search equity.
+
+Implement appropriate redirects from old URLs to new URLs.
+
+Avoid redirect chains and broken links.
+
+## Metadata
+
+Each important page should have:
+
+- Unique title.
+- Unique meta description.
+- Correct canonical URL.
+- Open Graph metadata.
+- Twitter/X card metadata.
+- Descriptive H1.
+- Logical heading structure.
+
+Example homepage title:
+
+Free QR Code Generator — No Signup, No Expiration | 2QRCode
+
+Example description:
+
+Create free QR codes that never expire. Customize colors, add logos and download in seconds. No signup or hidden fees.
+
+## Page-specific content
+
+Every generator page must provide genuine value.
+
+Do not simply change a keyword and duplicate the same article 80 times.
+
+For each page, include relevant:
+
+- Input fields.
+- Real examples.
+- Specific instructions.
+- Use cases.
+- Download guidance.
+- FAQs.
+- Troubleshooting.
+- Related tools.
+
+## Internal linking
+
+Create contextual internal links between:
+
+- Generator pages.
+- Related generators.
+- Customization studio.
+- Bulk generator.
+- Print calculator.
+- Relevant guides.
+
+Avoid placing every internal link on every page.
+
+## Structured data
+
+Implement valid schema where appropriate:
+
+- Organization.
+- WebSite.
+- BreadcrumbList.
+- FAQPage where eligible.
+- SoftwareApplication where appropriate.
+- Article for educational content.
+
+Validate structured data and do not assume schema guarantees rich results.
+
+## Indexation strategy
+
+- Generate an accurate XML sitemap.
+- Include only canonical, useful, indexable pages.
+- Exclude internal search pages and unnecessary duplicates.
+- Audit canonical tags.
+- Audit redirects.
+- Check robots.txt.
+- Prevent accidental duplicate indexing.
+- Ensure important pages are reachable through internal links.
+
+---
+
+# 12. CONTENT AND EDUCATIONAL STRATEGY
+
+Keep technical guides, but move them into a dedicated learning center.
+
+Organize articles into categories:
+
+- QR code basics.
+- Business and marketing.
+- Design and branding.
+- Printing.
+- Troubleshooting.
+- Privacy and security.
+- Technical standards.
+- Bulk generation.
+- QR code ideas.
+
+Write for real people, not search engines.
+
+Avoid repetitive articles, keyword stuffing and unnecessary content.
+
+Each article should:
+
+- Solve a specific problem.
+- Include practical examples.
+- Link to relevant tools.
+- Be factually accurate.
+- Be easy to read.
+- Include diagrams where useful.
+- Be reviewed and updated when needed.
+
+Prioritize quality over the number of published articles.
+
+---
+
+# 13. TRUST AND TRANSPARENCY
+
+Create clear pages for:
+
+- About.
+- Contact.
+- Privacy policy.
+- Terms of use.
+- How QR codes work.
+- Static vs dynamic QR codes.
+- Data processing.
+- Security.
+- FAQ.
+- Technical methodology.
+
+Clearly explain:
+
+- What is processed locally.
+- What is sent to servers, if anything.
+- Whether files are stored.
+- Whether analytics are used.
+- Whether generated QR codes are tracked.
+- Which tools require external services.
+- Whether hosted content is actually provided.
+
+Do not claim that PDF, image, landing-page or short-link content is hosted unless the feature truly provides hosting.
+
+Distinguish between:
+
+- Encoding an existing link.
+- Uploading and hosting a file.
+- Creating a static QR code.
+- Creating a dynamic redirect.
+
+Remove or revise any claims that cannot be substantiated.
+
+For benchmarks, publish:
+
+- Test methodology.
+- Test devices.
+- Sample size.
+- Testing conditions.
+- Raw or summarized results.
+- Limitations.
+
+Avoid unsupported competitor comparisons.
+
+---
+
+# 14. MOBILE-FIRST EXPERIENCE
+
+A large portion of visitors may use smartphones.
+
+Design mobile as a primary experience, not a reduced desktop experience.
+
+Ensure:
+
+- Large touch targets.
+- Readable typography.
+- No horizontal scrolling.
+- Fast QR previews.
+- Easy file uploads.
+- Simple color selection.
+- Accessible customization.
+- Clear download buttons.
+- Appropriate keyboard types.
+- Comfortable spacing.
+- Stable layout when the keyboard opens.
+
+Test on:
+
+- iPhone Safari.
+- Android Chrome.
+- Desktop Chrome.
+- Firefox.
+- Edge.
+
+Do not claim cross-device compatibility until tested.
+
+---
+
+# 15. ACCESSIBILITY
+
+Target WCAG 2.2 AA where practical.
+
+Implement:
+
+- Keyboard navigation.
+- Visible focus indicators.
+- Accessible labels.
+- Semantic HTML.
+- Screen-reader support.
+- Sufficient color contrast.
+- Reduced-motion support.
+- Meaningful error messages.
+- Accessible dialogs.
+- Accessible form validation.
+
+Do not use color alone to communicate scanability or validation.
+
+---
+
+# 16. PERFORMANCE
+
+Optimize for real-world performance.
+
+Targets, subject to measurement:
+
+- Largest Contentful Paint under 2.5 seconds.
+- Interaction to Next Paint under 200 milliseconds.
+- Cumulative Layout Shift under 0.1.
+
+Optimize:
+
+- JavaScript bundle size.
+- Shared QR generation logic.
+- Lazy-loaded advanced tools.
+- Image compression.
+- Font loading.
+- CSS.
+- Code splitting.
+- Caching.
+- Third-party scripts.
+- Unnecessary dependencies.
+
+Do not load all 80 tools' code when the user only needs one generator.
+
+Use shared components and lazy loading.
+
+Measure before and after using appropriate tools.
+
+---
+
+# 17. TECHNICAL ARCHITECTURE
+
+Build a scalable architecture.
+
+Use:
+
+- Shared QR generation engine.
+- Reusable generator layouts.
+- Configuration-driven generator definitions.
+- Shared validation utilities.
+- Shared customization controls.
+- Shared download utilities.
+- Shared SEO components.
+- Shared FAQ components.
+- Reusable page templates.
+
+Example generator configuration concept:
+
+```javascript
+{
+  id: "wifi",
+  title: "Wi-Fi QR Code Generator",
+  description: "Help people connect without typing a password.",
+  category: "Popular",
+  fields: [
+    { name: "ssid", label: "Wi-Fi name", required: true },
+    { name: "password", label: "Password", type: "password" }
+  ]
+}
+```
+
+The configuration should control the experience, but generator-specific encoding and validation must remain correct.
+
+Do not blindly encode every tool as a generic URL when a specific QR payload standard is required.
+
+Preserve existing technologies where reasonable. Avoid unnecessary rewrites.
+
+---
+
+# 18. ANALYTICS AND GROWTH
+
+Implement privacy-respecting measurement where appropriate.
+
+Track meaningful events such as:
+
+- QR code created.
+- QR code downloaded.
+- Generator type selected.
+- Customization opened.
+- Logo added.
+- Bulk upload completed.
+- Download format selected.
+- Template selected.
+- Validation error.
+- Generator abandoned.
+
+Do not collect sensitive QR payload contents unnecessarily.
+
+Create a conversion funnel:
+
+Visit → Enter information → Generate QR code → Download.
+
+Measure:
+
+- Homepage conversion.
+- Tool-level conversion.
+- Download rate.
+- Mobile vs desktop.
+- Organic landing pages.
+- Returning visitors.
+- Most popular generators.
+- Most used customization options.
+- Pages with high abandonment.
+
+Use data to decide which tools deserve homepage visibility.
+
+---
+
+# 19. CONVERSION OPTIMIZATION
+
+Reduce friction everywhere.
+
+Do not require:
+
+- Registration.
+- Email address.
+- Payment.
+- Unnecessary confirmation.
+- Mandatory customization.
+
+Make the primary action obvious.
+
+Use clear microcopy:
+
+- Create QR Code.
+- Download QR Code.
+- Add a Logo.
+- Change Color.
+- More Options.
+- Create Another QR Code.
+
+After download, provide subtle next steps:
+
+- Create another QR code.
+- Print your QR code.
+- Try bulk generation.
+- Customize your design.
+
+Do not interrupt users with aggressive popups.
+
+---
+
+# 20. NAVIGATION
+
+Keep the header extremely simple.
+
+Suggested navigation:
+
+- QR Code Generator
+- All Tools
+- Bulk Generator
+- Customize
+- Guides
+
+Mobile navigation should be equally clear.
+
+Use a searchable tool directory for the remaining generators.
+
+The footer can contain organized links, but it should not be an overwhelming wall of keywords.
+
+---
+
+# 21. QUALITY ASSURANCE
+
+Test every important generator.
+
+For each generator:
+
+- Valid input.
+- Invalid input.
+- Empty input.
+- Special characters.
+- Long input.
+- Mobile input.
+- QR generation.
+- QR scanning.
+- Customization.
+- Download.
+- File naming.
+- Error handling.
+
+Test:
+
+- Multiple browsers.
+- Multiple devices.
+- Different screen sizes.
+- Keyboard navigation.
+- Accessibility.
+- Performance.
+- Broken links.
+- Redirects.
+- Canonical tags.
+- Sitemap.
+- Metadata.
+- Console errors.
+
+Scan generated QR codes with real devices or reliable independent scanning tools.
+
+Test common customization combinations, including logos and colored backgrounds.
+
+Do not declare the website fully tested if actual testing has not occurred.
+
+---
+
+# 22. IMPLEMENTATION PHASES
+
+Work systematically.
+
+## Phase 1 — Audit
+
+- Inspect codebase.
+- Inventory tools.
+- Identify problems.
+- Identify duplicate functionality.
+- Review SEO architecture.
+- Establish baseline performance.
+
+## Phase 2 — Foundation
+
+- Improve shared components.
+- Improve generator architecture.
+- Improve routing.
+- Establish design system.
+- Improve accessibility.
+
+## Phase 3 — Homepage
+
+- Simplify hero.
+- Implement instant generator.
+- Add popular tools.
+- Improve mobile layout.
+- Improve navigation.
+
+## Phase 4 — Generator experience
+
+- Standardize all generator pages.
+- Add progressive disclosure.
+- Improve previews.
+- Improve validation.
+- Improve downloads.
+
+## Phase 5 — Flagship tools
+
+- Customizer.
+- Bulk generator.
+- Print calculator.
+- Business templates.
+
+## Phase 6 — SEO and content
+
+- Clean URLs.
+- Redirects.
+- Metadata.
+- Internal linking.
+- Sitemap.
+- Content consolidation.
+
+## Phase 7 — Testing
+
+- Functional testing.
+- QR scanning.
+- Mobile testing.
+- Accessibility.
+- Performance.
+- SEO validation.
+
+## Phase 8 — Growth
+
+- Analytics.
+- Conversion tracking.
+- Search Console analysis.
+- Tool prioritization.
+- Continuous improvement.
+
+---
+
+# 23. REQUIRED FINAL DELIVERABLES
+
+At the end of the project, provide:
+
+1. Complete audit report.
+2. List of preserved generators.
+3. List of improved generators.
+4. List of merged or removed generators and reasons.
+5. New homepage.
+6. Shared generator design.
+7. Improved customization studio.
+8. Improved bulk generator.
+9. Clean URL architecture.
+10. Redirect mapping.
+11. SEO improvements.
+12. Accessibility improvements.
+13. Performance comparison.
+14. Testing report.
+15. Remaining limitations.
+16. Deployment instructions.
+17. Recommended next steps.
+
+Do not simply describe what should be done.
+
+Implement the improvements in the actual project where access is available.
+
+If access is unavailable, provide complete, usable implementation code and clear integration instructions.
+
+---
+
+# 24. NON-NEGOTIABLE RULES
+
+- Keep the basic generator extremely simple.
+- Preserve approximately 80 genuinely useful generators.
+- Do not display all tools at once.
+- Hide complexity behind optional controls.
+- Never sacrifice QR scanability for decoration.
+- Never invent benchmarks or test results.
+- Never claim untested functionality works.
+- Never remove existing useful features without justification.
+- Never create thin SEO pages solely to increase page count.
+- Never introduce forced subscriptions into the basic generator.
+- Never collect unnecessary user data.
+- Never make the user feel technically incompetent.
+- Prioritize clarity, trust and speed over complexity.
+- Use actual testing to support decisions.
+- Maintain a consistent experience across all generators.
+
+## Final objective
+
+Build 2QRCode into a platform that feels like the easiest QR code generator in the world while offering the depth of a professional design and bulk-generation suite.
+
+A child should understand it.
+
+A business owner should trust it.
+
+A designer should enjoy using it.
+
+A developer should find it technically reliable.
+
+An ordinary visitor should be able to create and download a QR code without reading a single tutorial.
+
+Start by auditing the existing project, then propose the implementation plan and execute the improvements systematically.

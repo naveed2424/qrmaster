@@ -412,11 +412,18 @@ export default function BatchQRGenerator({
               2qrcode.com · Bulk Operations &amp; Spreadsheet Automation
             </div>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-stone-900 leading-tight [text-wrap:balance]">
-              Batch CSV <span className="text-gold-gradient">QR Code Generator</span>
+              Bulk CSV <span className="text-gold-gradient">QR Code Generator</span>
             </h1>
             <p className="text-sm sm:text-base text-stone-700 leading-relaxed">
-              Upload any CSV or paste spreadsheet rows to generate dozens or hundreds of standardized QR codes in seconds. Lock in your brand colors, dot pattern, logo, and frame CTA once, then download everything in a single ZIP archive.
+              Create many QR codes at once from a spreadsheet, processed privately inside your browser with no signup.
             </p>
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold text-stone-700 pt-1">
+              <span><strong className="text-amber-900">1.</strong> Upload or paste your CSV</span>
+              <span aria-hidden="true">&middot;</span>
+              <span><strong className="text-amber-900">2.</strong> Choose your column &amp; style</span>
+              <span aria-hidden="true">&middot;</span>
+              <span><strong className="text-amber-900">3.</strong> Download all codes in one ZIP</span>
+            </div>
           </div>
 
           {/* Summary Metrics Strip */}

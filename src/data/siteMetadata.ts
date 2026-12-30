@@ -21,10 +21,10 @@ export interface RouteMetaEntry {
 
 export const VIEW_SEO_META: Record<string, RouteMetaEntry> = {
   directory: {
-    title: 'Free Static QR Code Generator - No Signup | 2qrcode.com',
-    description: `Create permanent static QR codes free with no signup. ${TOTAL_TOOLS_COUNT} tools (Wi-Fi, vCard, GS1, Stripe, Batch CSV) run in your browser with SVG and PNG export.`,
+    title: 'Free QR Code Generator — Never Expires, No Signup | 2qrcode.com',
+    description: `Create free QR codes that never expire. No signup, no hidden fees. Generate, customize, and download PNG, SVG, or JPG right in your browser across ${TOTAL_TOOLS_COUNT} tools.`,
     canonical: `${SITE_URL}/`,
-    h1: `Free QR Code Generator — ${TOTAL_TOOLS_COUNT} Permanent Static Tools`,
+    h1: 'Create free QR codes that never expire.',
   },
   customizer: {
     title: 'Custom QR Code Maker With Logo & Frame | 2qrcode.com',

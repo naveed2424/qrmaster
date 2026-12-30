@@ -602,6 +602,7 @@ export default function App() {
                 generators={QR_GENERATORS}
                 currentLang={currentLang}
                 onSelectTool={handleSelectTool}
+                onNavigate={handleNavigate}
               />
             )}
 

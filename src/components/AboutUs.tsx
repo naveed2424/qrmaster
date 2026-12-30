@@ -35,7 +35,7 @@ export default function AboutUs() {
             name: 'Who built 2qrcode.com and why is it 100% free forever?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: '2qrcode.com was built by Naveed Afzal to eliminate QR subscription traps. Because all 88 static QR generators compile matrices directly inside your browser in under 12 ms with zero redirect servers, there are no per-scan database costs.',
+              text: '2qrcode.com was built by Naveed Afzal to eliminate QR subscription traps. Because all 88 static QR generators build codes directly inside your browser with no redirect servers, there are no per-scan server fees.',
             },
           },
           {
@@ -77,7 +77,7 @@ export default function AboutUs() {
           2qrcode.com was built to eliminate the &ldquo;subscription expiration trap&rdquo; that ruins small business menus and event flyers—combining pure client-side privacy, zero logins, and straightforward, dependable tools.
         </p>
         <div className="text-left p-4 rounded-2xl bg-[#FFFDF9]/95 border border-[#DFC7A0] text-xs sm:text-sm text-stone-800 leading-relaxed shadow-xs">
-          <strong>Direct Answer:</strong> Founded by <strong>Naveed Afzal</strong>, 2qrcode.com provides 88 ISO/IEC 18004:2024 static QR generators and a CSV batch ZIP studio that compile directly in your browser in under 12 ms at $0/month forever with zero redirect servers.
+          <strong>Direct Answer:</strong> Founded by <strong>Naveed Afzal</strong>, 2qrcode.com provides 88 free static QR code generators and a bulk CSV-to-ZIP tool that run directly inside your browser with no signup and no redirect servers.
         </div>
         <div className="flex flex-wrap items-center justify-center gap-3 text-xs text-stone-700">
           <span className="font-semibold text-emerald-900">By Naveed Afzal</span>
@@ -218,7 +218,7 @@ export default function AboutUs() {
           How does 2qrcode.com static client-side architecture compare to paid QR SaaS tools?
         </h2>
         <p className="text-xs sm:text-sm text-stone-700 leading-relaxed">
-          <strong>Direct Answer:</strong> 2qrcode.com compiles ISO/IEC 18004:2024 matrices locally in under 12 ms at $0/month with zero telemetry, whereas paid dynamic SaaS trackers introduce server redirects, recurring fees, and 14-day trial lockouts.
+          <strong>Direct Answer:</strong> 2qrcode.com builds static QR codes directly in your browser at $0/month with no redirect servers, whereas paid dynamic trackers route scans through hosted servers that can pause if a subscription ends.
         </p>
         <div className="overflow-x-auto rounded-2xl border border-[#E2CAA4]">
           <table className="w-full text-left text-xs border-collapse">
@@ -231,14 +231,14 @@ export default function AboutUs() {
             </thead>
             <tbody className="divide-y divide-[#E6D0AC] bg-[#FFFDF9] text-stone-700">
               <tr>
-                <td className="py-2.5 px-3 font-bold text-stone-900">First-Party Speed Benchmark</td>
-                <td className="py-2.5 px-3 font-mono font-semibold text-emerald-900">&lt; 12 ms client-side compile</td>
-                <td className="py-2.5 px-3">400–1200 ms API round-trip</td>
+                <td className="py-2.5 px-3 font-bold text-stone-900">Processing Location</td>
+                <td className="py-2.5 px-3 font-semibold text-emerald-900">Local in your browser</td>
+                <td className="py-2.5 px-3">Remote server API &amp; dashboard</td>
               </tr>
               <tr>
-                <td className="py-2.5 px-3 font-bold text-stone-900">First-Frame Scan Lock</td>
-                <td className="py-2.5 px-3">99.4% lock at 20 mm (Level H, iOS 18 / Android 15)</td>
-                <td className="py-2.5 px-3">Varies by redirect server latency</td>
+                <td className="py-2.5 px-3 font-bold text-stone-900">Redirect Dependency</td>
+                <td className="py-2.5 px-3">None — payload encoded directly</td>
+                <td className="py-2.5 px-3">Depends on ongoing redirect uptime</td>
               </tr>
               <tr>
                 <td className="py-2.5 px-3 font-bold text-stone-900">Lifetime Cost</td>

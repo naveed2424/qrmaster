@@ -39,7 +39,7 @@ const NAV_LINK_LABELS: Record<
   SupportedLanguage,
   { directory: string; batch: string; customizer: string; converter: string; scanner: string; blog: string; about: string; faqs: string }
 > = {
-  en: { directory: 'Generators', batch: 'Batch CSV', customizer: 'Studio', converter: 'Print Math', scanner: 'Scanner', blog: 'Blog', about: 'About', faqs: 'FAQs' },
+  en: { directory: 'All Tools', batch: 'Bulk Generator', customizer: 'Customize', converter: 'Print Size', scanner: 'Scanner', blog: 'Guides', about: 'About', faqs: 'FAQs' },
   es: { directory: 'Generadores', batch: 'CSV Lote', customizer: 'Estudio', converter: 'Métricas', scanner: 'Escáner', blog: 'Blog', about: 'Acerca de', faqs: 'FAQ' },
   fr: { directory: 'Générateurs', batch: 'CSV Lot', customizer: 'Studio', converter: 'Calculateur', scanner: 'Scanner', blog: 'Blog', about: 'À Propos', faqs: 'FAQ' },
   de: { directory: 'Generatoren', batch: 'CSV Stapel', customizer: 'Studio', converter: 'Druckmaß', scanner: 'Scanner', blog: 'Blog', about: 'Über uns', faqs: 'FAQ' },
@@ -83,6 +83,15 @@ export default function Navbar({
     { id: 'faqs', label: nl.faqs },
   ];
 
+  // Clean 5-link desktop header per Master Prompt §20
+  const desktopNavLinks = [
+    { id: 'quick-create', label: currentLang === 'en' ? 'QR Code Generator' : t.quickCreate, isAction: true as const },
+    { id: 'directory', label: nl.directory, isAction: false as const },
+    { id: 'batch', label: nl.batch, isAction: false as const },
+    { id: 'customizer', label: nl.customizer, isAction: false as const },
+    { id: 'blog', label: nl.blog, isAction: false as const },
+  ];
+
   const mobileQuickLinks = [
     { id: 'directory', label: nl.directory },
     { id: 'blog', label: nl.blog },
@@ -111,9 +120,28 @@ export default function Navbar({
           <BrandLogo size="md" />
         </a>
 
-        {/* Zone 2: Desktop Nav */}
-        <nav aria-label="Primary Navigation" data-no-translate="true" className="hidden lg:flex items-center gap-4 xl:gap-6 text-xs font-bold tracking-wide uppercase">
-          {navLinks.map((link) => {
+        {/* Zone 2: Simplified 5-link Desktop Nav */}
+        <nav aria-label="Primary Navigation" data-no-translate="true" className="hidden lg:flex items-center gap-5 xl:gap-7 text-sm font-semibold">
+          {desktopNavLinks.map((link) => {
+            if (link.isAction) {
+              return (
+                <a
+                  key={link.id}
+                  href="/?tool=url"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onQuickCreate();
+                  }}
+                  className={`whitespace-nowrap transition-all py-1.5 cursor-pointer ${
+                    activeView === 'tool'
+                      ? 'text-amber-900 font-bold border-b-2 border-amber-700'
+                      : 'text-stone-700 hover:text-amber-900'
+                  }`}
+                >
+                  {link.label}
+                </a>
+              );
+            }
             const isActive = activeView === link.id;
             const href = link.id === 'directory' ? '/' : `/?view=${link.id}`;
             return (
@@ -127,8 +155,8 @@ export default function Navbar({
                 }}
                 className={`whitespace-nowrap transition-all py-1.5 cursor-pointer ${
                   isActive
-                    ? 'text-amber-800 font-extrabold border-b-2 border-amber-700'
-                    : 'text-stone-700 hover:text-amber-800'
+                    ? 'text-amber-900 font-bold border-b-2 border-amber-700'
+                    : 'text-stone-700 hover:text-amber-900'
                 }`}
               >
                 {link.label}

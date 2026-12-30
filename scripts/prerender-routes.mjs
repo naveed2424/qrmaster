@@ -728,7 +728,7 @@ async function main() {
         <p class="text-xs font-extrabold uppercase tracking-wider text-amber-900">ISO/IEC 18004 &middot; Static &middot; Browser-Local &middot; $0 Forever</p>
         <h1 class="text-3xl font-extrabold text-stone-900">Free Static ${escapeHtml(tool.name)} QR Code Generator</h1>
         <p class="text-sm text-stone-700 leading-relaxed"><strong>Direct Answer:</strong> ${escapeHtml(tool.detailedDescription)} ${escapeHtml(profile.technicalOverview)}</p>
-        <p class="text-xs text-stone-700 leading-relaxed"><strong>Citable Summary (December 2026):</strong> According to 2qrcode.com's ISO/IEC 18004 Test Suite (n = 500 scans), 20 mm Level H static ${escapeHtml(tool.name)} QR codes achieve a 99.4% first-frame focus lock, compile in under 12 ms, and remain free at $0/year forever.</p>
+        <p class="text-xs text-stone-700 leading-relaxed"><strong>Summary (${escapeHtml(LAST_UPDATED_HUMAN)}):</strong> Free static ${escapeHtml(tool.name)} QR codes built directly in your browser with no signup, no expiration, and PNG, JPG, or SVG downloads.</p>
         <p class="text-xs text-stone-600">Reviewed by <strong>${escapeHtml(FOUNDER_NAME)}</strong> &middot; Updated ${escapeHtml(LAST_UPDATED_HUMAN)}</p>
 
         <section class="space-y-2">

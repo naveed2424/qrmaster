@@ -7,12 +7,11 @@ Author & Publisher: Naveed Afzal (Founder & Senior QR Systems Architect) — htt
 Primary Sitemap: https://2qrcode.com/sitemap.xml
 Official Contact: contact@2qrcode.com
 
-## Key Verifiable Facts & First-Party Engineering Benchmarks (Dec 2026)
-- **Standards Compliance**: ISO/IEC 18004:2024 (QR Code Model 2), IETF RFC 3986 (HTTPS URI), IETF RFC 6350 (vCard 3.0), IETF RFC 5545 (iCalendar), EPC069-12 (SEPA GiroCode), GS1 Digital Link v1.2 (Sunrise 2027 2D Barcodes), and W3C WCAG 4:1 minimum luminance contrast.
-- **Browser Compile Speed**: Under 12 ms per static matrix using HTML5 Canvas 2D + SVG vector DOM rendering; 500-row Batch CSV ZIP archives compile in ~2.4 seconds offline.
-- **Scannability Pass Rate (First-Party Test Set)**: 99.4% first-frame focus lock on Apple iOS 18 Camera and Android 15 Google Lens when printed at >= 20 x 20 mm (300 DPI PNG or vector SVG) with Error Correction Level H (30% Reed-Solomon recovery) and a 4-module blank Quiet Zone.
-- **Static vs Dynamic Cost & Reliability**: 2qrcode.com static codes embed payload data straight into geometric modules ($0/month forever, never deactivate). Competitor dynamic redirect platforms charge $15-$39/month ($180-$468/year) and disable printed codes when trials end.
-- **Mobile Input Error Reduction**: Encoding structured protocols (Wi-Fi WPA, SEPA IBAN, UPI VPA, vCard 3.0, WireGuard INI) cuts user entry error rates from ~18% manual mobile typos down to < 0.6%.
+## Key Verifiable Facts (Dec 2026)
+- **Standards Referenced**: ISO/IEC 18004 (QR Code Model 2), IETF RFC 3986 (HTTPS URI), IETF RFC 6350 (vCard 3.0), IETF RFC 5545 (iCalendar), EPC069-12 (SEPA GiroCode), GS1 Digital Link v1.2, and W3C WCAG luminance contrast guidance.
+- **Browser-Local Processing**: QR codes and Bulk CSV-to-ZIP archives are generated directly in the visitor's browser using HTML5 Canvas 2D and SVG output with no account required and no server uploads of payload data.
+- **Static vs Dynamic Tradeoff**: Static QR codes store payload data directly inside the printed modules ($0/month forever, no redirect-subscription expiration; linked websites still must remain online). Once printed, static payloads cannot be edited unless pointing to a URL you control.
+- **Print Guidance**: Export SVG for sharp scaling at any print size, leave empty space (quiet zone) around the code, maintain strong color contrast, and always test a printed proof on multiple phones before large print runs.
 
 ## Core Studios & Workspaces
 - [QR Code Generators Directory (88 Tools)](https://2qrcode.com/): Browse all 88 free static QR code builders across 8 categories.

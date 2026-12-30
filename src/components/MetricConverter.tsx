@@ -63,8 +63,9 @@ export default function MetricConverter({ currentLang }: MetricConverterProps) {
         <p className="text-sm text-stone-700 max-w-3xl leading-relaxed">
           {t.metricConverterSub}
         </p>
-        <div className="p-4 rounded-2xl bg-[#FFFDF9]/95 border border-[#DFC7A0] text-xs sm:text-sm text-stone-800 max-w-4xl leading-relaxed">
-          <strong>Direct Answer:</strong> Following the ISO/IEC 18004:2024 10:1 Scan-Distance Rule (QR width &ge; distance &divide; 10), commercial prints require a minimum width of <strong>20 mm (0.8 in / 236 px at 300 DPI)</strong>—which achieves a 99.4% first-frame focus lock on Apple iOS 18 Camera and Android 15 Google Lens.
+        <div className="p-4 rounded-2xl bg-[#FFFDF9]/95 border border-[#DFC7A0] text-xs sm:text-sm text-stone-800 max-w-4xl leading-relaxed space-y-1.5">
+          <p><strong>Simple guide:</strong> Small (20–30 mm): business cards &middot; Medium (35–55 mm): flyers &amp; menus &middot; Large (150 mm+): posters &amp; storefront signs.</p>
+          <p className="text-stone-700">As a starting rule (10:1 distance ratio), make your printed QR code at least one-tenth as wide as the typical scanning distance, and always test a real printed proof before large runs.</p>
         </div>
         <div className="flex flex-wrap items-center gap-3 text-xs text-stone-600">
           <span className="inline-flex items-center gap-1 font-semibold text-emerald-900">

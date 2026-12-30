@@ -20,6 +20,7 @@ import {
   PRESET_LOGOS,
 } from '../utils/qrCanvas';
 import { evaluateQrScannability, validateAndReadLogoFile } from '../utils/qrSafety';
+import { QR_STYLE_PRESETS, getPlainScannabilitySummary } from '../utils/qrPresets';
 import { trackQrEvent } from '../utils/analytics';
 import { TRANSLATIONS } from '../data/translations';
 
@@ -44,7 +45,9 @@ export default function QRStudio({
   const [copied, setCopied] = useState(false);
   const [logoError, setLogoError] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<'design' | 'logo' | 'frame'>('design');
+  const [showAdvanced, setShowAdvanced] = useState(false);
   const scannability = evaluateQrScannability(customization);
+  const scanSummary = getPlainScannabilitySummary(scannability);
 
   // Deferred values for ultra-fluid 60fps rendering without UI thread blocking
   const deferredPayload = useDeferredValue(payload);
@@ -176,10 +179,10 @@ export default function QRStudio({
         <div>
           <h2 className="text-xl font-extrabold text-stone-900 flex items-center gap-2">
             <Sparkles className="w-5 h-5 text-amber-800" aria-hidden="true" />
-            <span className="text-gold-gradient">{t.studioTitle}</span>
+            <span className="text-gold-gradient">Customize Your QR Code</span>
           </h2>
           <p className="text-xs text-stone-700 mt-0.5">
-            Personalize your QR code colors, shape, logo, and Call-to-Action frame.
+            Pick a ready-made style, change colors, add a logo, or choose a frame.
           </p>
         </div>
 
@@ -225,37 +228,28 @@ export default function QRStudio({
           {/* TAB 1: DESIGN & COLOR */}
           {activeTab === 'design' && (
             <div className="space-y-6">
-              {/* Color Presets */}
+              {/* One-Click Style Presets */}
               <div>
                 <label className="block text-xs font-extrabold text-amber-900 uppercase tracking-wider mb-2.5">
-                  Luminous Color Palettes
+                  One-Click Styles
                 </label>
-                <div className="flex flex-wrap gap-2">
-                  {[
-                    { label: 'Champagne Gold', fg: '#291D0E', bg: '#FFFDF8', grad: '#92400E', name: 'Champagne Gold' },
-                    { label: 'Classic Ink', fg: '#0f172a', bg: '#ffffff', grad: '#334155', name: 'Classic Ink' },
-                    { label: 'Royal Amber', fg: '#b45309', bg: '#FFFDF8', grad: '#78350f', name: 'Royal Amber' },
-                    { label: 'Emerald Print', fg: '#047857', bg: '#ffffff', grad: '#065f46', name: 'Emerald Print' },
-                    { label: 'Sapphire Blue', fg: '#1d4ed8', bg: '#ffffff', grad: '#0369a1', name: 'Sapphire Blue' },
-                    { label: 'Imperial Noir', fg: '#facc15', bg: '#1c1917', grad: '#ca8a04', name: 'Imperial Noir' },
-                  ].map((p) => (
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                  {QR_STYLE_PRESETS.map((p) => (
                     <button
-                      key={p.name}
-                      onClick={() =>
-                        update({
-                          fgColor: p.fg,
-                          bgColor: p.bg,
-                          gradientColor2: p.grad,
-                          eyeFrameColor: p.grad,
-                          eyeBallColor: p.fg,
-                          frameColor: '#F59E0B',
-                          frameTextColor: '#1C1409',
-                        })
-                      }
-                      className="px-3 py-1.5 text-xs font-bold rounded-xl border border-[#DFC7A0] hover:border-amber-700/60 flex items-center gap-2 transition-all bg-[#FBF2E3] text-stone-800 cursor-pointer shadow-xs"
+                      key={p.id}
+                      type="button"
+                      onClick={() => update(p.patch)}
+                      className="p-2.5 text-left rounded-xl border border-[#DFC7A0] hover:border-amber-700/60 flex items-center gap-2.5 transition-all bg-[#FBF2E3] text-stone-900 cursor-pointer shadow-xs"
                     >
-                      <span className="w-3.5 h-3.5 rounded-full shrink-0 border border-stone-900/20" style={{ backgroundColor: p.fg }} />
-                      <span>{p.name}</span>
+                      <span
+                        className="w-4 h-4 rounded-full shrink-0 border border-stone-900/20"
+                        style={{ backgroundColor: p.swatch }}
+                        aria-hidden="true"
+                      />
+                      <span className="min-w-0">
+                        <span className="block text-xs font-bold leading-tight">{p.label}</span>
+                        <span className="block text-[10px] text-stone-600 truncate">{p.description}</span>
+                      </span>
                     </button>
                   ))}
                 </div>
@@ -266,7 +260,7 @@ export default function QRStudio({
                 {/* Foreground */}
                 <div className="p-3 bg-[#FBF2E3] rounded-2xl border border-[#E2CAA4] hover:border-amber-700/40">
                   <label htmlFor={fgColorInputId} className="block text-[11px] font-bold text-stone-800 mb-1">
-                    Pattern Color
+                    QR code color
                   </label>
                   <div className="flex items-center gap-2">
                     <input
@@ -425,37 +419,85 @@ export default function QRStudio({
                 </div>
               </div>
 
-              {/* Error Correction Level */}
-              <div>
-                <div className="flex items-center justify-between mb-2">
-                  <label className="text-xs font-extrabold text-amber-900 uppercase tracking-wider">
-                    Error Correction Level
-                  </label>
-                  <span className="text-[11px] text-stone-600 font-mono">
-                    Recommended: Level H for Logos
-                  </span>
-                </div>
-                <div className="grid grid-cols-4 gap-2">
-                  {[
-                    { id: 'L', label: 'Level L', desc: '7% recovery' },
-                    { id: 'M', label: 'Level M', desc: '15% recovery' },
-                    { id: 'Q', label: 'Level Q', desc: '25% recovery' },
-                    { id: 'H', label: 'Level H', desc: '30% recovery' },
-                  ].map((lvl) => (
-                    <button
-                      key={lvl.id}
-                      onClick={() => update({ errorCorrection: lvl.id as any })}
-                      className={`p-2.5 text-center rounded-xl border text-xs transition-all cursor-pointer ${
-                        customization.errorCorrection === lvl.id
-                          ? 'border-amber-700/40 bg-gradient-to-r from-amber-400 to-yellow-500 text-stone-950 font-extrabold shadow-[0_6px_16px_rgba(180,120,18,0.2)]'
-                          : 'border-[#E2CAA4] bg-[#FBF2E3] text-stone-800 hover:border-amber-700/40'
-                      }`}
-                    >
-                      <div className="font-bold">{lvl.label}</div>
-                      <div className="text-[10px] opacity-80">{lvl.desc}</div>
-                    </button>
-                  ))}
-                </div>
+              {/* Level 3: Expandable Advanced Settings */}
+              <div className="pt-3 border-t border-[#E6D0AC]">
+                <button
+                  type="button"
+                  onClick={() => setShowAdvanced((prev) => !prev)}
+                  aria-expanded={showAdvanced}
+                  className="text-xs font-bold text-amber-900 hover:text-amber-950 hover:underline cursor-pointer"
+                >
+                  {showAdvanced ? 'Hide advanced settings' : 'Show advanced settings (scan reliability & spacing)'}
+                </button>
+
+                {showAdvanced && (
+                  <div className="mt-4 space-y-4 p-4 rounded-2xl bg-[#FBF2E3]/85 border border-[#E2CAA4]">
+                    <div>
+                      <div className="flex items-center justify-between mb-2">
+                        <label className="text-xs font-bold text-stone-900">
+                          Scan reliability
+                        </label>
+                        <span className="text-[11px] text-stone-600">
+                          Use High if adding a logo
+                        </span>
+                      </div>
+                      <div className="grid grid-cols-4 gap-2">
+                        {[
+                          { id: 'L', label: 'Low', desc: '7% backup' },
+                          { id: 'M', label: 'Standard', desc: '15% backup' },
+                          { id: 'Q', label: 'Better', desc: '25% backup' },
+                          { id: 'H', label: 'High', desc: '30% backup' },
+                        ].map((lvl) => (
+                          <button
+                            key={lvl.id}
+                            type="button"
+                            onClick={() => update({ errorCorrection: lvl.id as any })}
+                            className={`p-2.5 text-center rounded-xl border text-xs transition-all cursor-pointer ${
+                              customization.errorCorrection === lvl.id
+                                ? 'border-amber-700/40 bg-gradient-to-r from-amber-400 to-yellow-500 text-stone-950 font-extrabold shadow-xs'
+                                : 'border-[#E2CAA4] bg-white text-stone-800 hover:border-amber-700/40'
+                            }`}
+                          >
+                            <div className="font-bold">{lvl.label}</div>
+                            <div className="text-[10px] opacity-80">{lvl.desc}</div>
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div>
+                      <div className="flex items-center justify-between mb-2">
+                        <label className="text-xs font-bold text-stone-900">
+                          Empty space around the code
+                        </label>
+                        <span className="text-[11px] text-stone-600">
+                          Helps phone cameras find the edges
+                        </span>
+                      </div>
+                      <div className="grid grid-cols-4 gap-2">
+                        {[
+                          { value: 16, label: 'Compact' },
+                          { value: 24, label: 'Standard' },
+                          { value: 40, label: 'Wide' },
+                          { value: 60, label: 'Extra wide' },
+                        ].map((m) => (
+                          <button
+                            key={m.value}
+                            type="button"
+                            onClick={() => update({ quietZone: m.value })}
+                            className={`py-2 px-2 text-center rounded-xl border text-xs font-bold transition-all cursor-pointer ${
+                              (customization.quietZone ?? 24) === m.value
+                                ? 'border-amber-700/40 bg-gradient-to-r from-amber-400 to-yellow-500 text-stone-950 font-extrabold shadow-xs'
+                                : 'border-[#E2CAA4] bg-white text-stone-800 hover:border-amber-700/40'
+                            }`}
+                          >
+                            {m.label}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
           )}
@@ -681,7 +723,7 @@ export default function QRStudio({
           <div className="w-full flex items-center justify-between text-xs text-stone-700 font-semibold">
             <span className="flex items-center gap-1.5 text-amber-800 font-bold">
               <Sparkles className="w-3.5 h-3.5 text-amber-800" aria-hidden="true" />
-              Live Vector Preview
+              Live Preview
             </span>
             <span className="font-mono text-[11px] text-stone-600">{customization.size} × {customization.size} px</span>
           </div>
@@ -695,7 +737,7 @@ export default function QRStudio({
             />
           </div>
 
-          {/* Live Scannability & WCAG Contrast Check */}
+          {/* Plain-English Scanability Indicator (never claims physical camera test) */}
           <div
             className={`w-full p-3 rounded-xl border text-xs space-y-1.5 ${
               scannability.status === 'optimal'
@@ -712,48 +754,36 @@ export default function QRStudio({
                 ) : (
                   <AlertTriangle className="w-4 h-4 text-amber-800 shrink-0" aria-hidden="true" />
                 )}
-                <span>
-                  Scannability:{' '}
-                  {scannability.status === 'optimal'
-                    ? 'Print-Ready'
-                    : scannability.status === 'caution'
-                    ? 'Check Lighting'
-                    : 'Scan Risk'}
-                </span>
+                <span>{scanSummary.headline}</span>
               </span>
-              <span className="font-mono text-[11px]">
-                {scannability.minContrastRatio}:1 · ECC {customization.errorCorrection}
+              <span className="text-[11px] font-medium opacity-80">
+                Contrast {scannability.minContrastRatio}:1
               </span>
             </div>
-            {scannability.warnings.length > 0 && (
-              <ul className="space-y-1 text-[11px] leading-snug">
-                {scannability.warnings.map((w, idx) => (
-                  <li key={idx}>&bull; {w}</li>
-                ))}
-              </ul>
-            )}
+            <p className="text-[11px] leading-snug opacity-90">{scanSummary.detail}</p>
             {scannability.hasLogoEcRisk && (
               <button
                 type="button"
                 onClick={() => update({ errorCorrection: 'H' })}
                 className="px-2.5 py-1 rounded-lg bg-amber-400 text-stone-950 font-extrabold text-[11px] cursor-pointer"
               >
-                Fix Error Correction to Level H
+                Switch scan reliability to High
               </button>
             )}
           </div>
 
           {/* Size / Resolution selector */}
           <div className="w-full flex flex-wrap items-center justify-between gap-2 text-xs">
-            <span className="font-bold text-stone-800">Export Res:</span>
+            <span className="font-bold text-stone-800">Download size:</span>
             <div className="flex flex-wrap items-center gap-1.5">
               {[
-                { label: '512px', size: 512 },
-                { label: '1024px', size: 1024 },
-                { label: '2048px (Print)', size: 2048 },
+                { label: '512 px', size: 512 },
+                { label: '1024 px', size: 1024 },
+                { label: '2048 px', size: 2048 },
               ].map((res) => (
                 <button
                   key={res.size}
+                  type="button"
                   onClick={() => update({ size: res.size })}
                   className={`px-2.5 sm:px-3 py-1.5 text-xs font-mono font-bold rounded-lg transition-all cursor-pointer ${
                     customization.size === res.size
@@ -767,44 +797,54 @@ export default function QRStudio({
             </div>
           </div>
 
-          {/* Action Download Buttons */}
-          <div className="w-full space-y-2 pt-2">
-            <div className="grid grid-cols-3 gap-2">
+          {/* Action Download Buttons with plain-English format guidance */}
+          <div className="w-full space-y-2.5 pt-2">
+            <button
+              type="button"
+              onClick={() => handleDownload('png')}
+              className="w-full py-3.5 px-4 bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-stone-950 border border-amber-700/25 font-extrabold rounded-xl text-sm flex items-center justify-center gap-2 transition-all shadow-[0_6px_16px_rgba(180,120,18,0.22)] cursor-pointer"
+            >
+              <Download className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span>Download PNG</span>
+              <span className="text-[11px] font-semibold opacity-80">· Everyday use</span>
+            </button>
+
+            <div className="grid grid-cols-2 gap-2">
               <button
-                onClick={() => handleDownload('png')}
-                className="py-3 px-2 bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-stone-950 border border-amber-700/25 font-extrabold rounded-xl text-xs flex items-center justify-center gap-1.5 transition-all shadow-[0_6px_16px_rgba(180,120,18,0.22)] cursor-pointer"
-                title="Download high-resolution PNG image"
-              >
-                <Download className="w-3.5 h-3.5 shrink-0" />
-                <span className="truncate">PNG</span>
-              </button>
-              <button
+                type="button"
                 onClick={() => handleDownload('svg')}
-                className="py-3 px-2 bg-white hover:bg-[#FFFDF9] border border-amber-700/35 text-amber-900 font-extrabold rounded-xl text-xs flex items-center justify-center gap-1.5 transition-all shadow-xs cursor-pointer"
-                title="Download scalable vector SVG"
+                className="py-2.5 px-2.5 bg-white hover:bg-[#FFFDF9] border border-amber-700/35 text-amber-900 font-bold rounded-xl text-xs flex flex-col items-center justify-center transition-all shadow-xs cursor-pointer"
               >
-                <Download className="w-3.5 h-3.5 shrink-0" />
-                <span className="truncate">SVG Vector</span>
+                <span className="inline-flex items-center gap-1">
+                  <Download className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  SVG
+                </span>
+                <span className="text-[10px] font-medium text-stone-600">Best for printing</span>
               </button>
               <button
+                type="button"
                 onClick={() => handleDownload('jpg')}
-                className="py-3 px-2 bg-white hover:bg-[#FFFDF9] border border-[#DFC7A0] text-stone-800 font-extrabold rounded-xl text-xs flex items-center justify-center gap-1.5 transition-all shadow-xs cursor-pointer"
-                title="Download JPG image"
+                className="py-2.5 px-2.5 bg-white hover:bg-[#FFFDF9] border border-[#DFC7A0] text-stone-800 font-bold rounded-xl text-xs flex flex-col items-center justify-center transition-all shadow-xs cursor-pointer"
               >
-                <Download className="w-3.5 h-3.5 shrink-0" />
-                <span className="truncate">JPG</span>
+                <span className="inline-flex items-center gap-1">
+                  <Download className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  JPG
+                </span>
+                <span className="text-[10px] font-medium text-stone-600">Smaller file size</span>
               </button>
             </div>
 
             <div className="grid grid-cols-2 gap-2">
               <button
+                type="button"
                 onClick={handleCopy}
                 className="w-full py-2.5 px-3 border border-[#DFC7A0] bg-white hover:bg-[#FFFDF9] text-stone-800 font-bold rounded-xl text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
               >
                 {copied ? <Check className="w-3.5 h-3.5 text-amber-800" /> : <Copy className="w-3.5 h-3.5" />}
-                <span>{copied ? 'Copied Image!' : t.copyImage}</span>
+                <span>{copied ? 'Copied!' : t.copyImage}</span>
               </button>
               <button
+                type="button"
                 onClick={handlePrint}
                 className="w-full py-2.5 px-3 border border-[#DFC7A0] bg-white hover:bg-[#FFFDF9] text-stone-800 font-bold rounded-xl text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
               >
@@ -814,8 +854,8 @@ export default function QRStudio({
             </div>
           </div>
 
-          <div className="text-[11px] text-center text-amber-800 font-semibold">
-            100% Free · No sign-up required · Unlimited lifetime scans
+          <div className="text-[11px] text-center text-stone-600 font-medium">
+            Free · No signup · Built in your browser
           </div>
         </div>
       </div>

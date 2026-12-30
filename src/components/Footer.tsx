@@ -40,11 +40,11 @@ export default function Footer({ onNavigate, onSelectTool }: FooterProps) {
           <div className="lg:col-span-2 space-y-4">
             <BrandLogo size="lg" />
             <p className="text-xs text-stone-700 leading-relaxed max-w-sm">
-              Take your business or idea to the next level with our suite of {TOTAL_TOOLS_COUNT} specialized, privacy-friendly QR code generators and {TOTAL_GUIDES_COUNT} engineering guides. Always 100% free and browser-local with zero redirect servers.
+              Free, simple, permanent QR code tools built for everyday users and small businesses. {TOTAL_TOOLS_COUNT} QR generators and {TOTAL_GUIDES_COUNT} practical guides, created right in your browser with no signup and no redirect servers.
             </p>
             <div className="flex items-center gap-2 text-xs text-amber-800 font-bold">
               <ShieldCheck className="w-4 h-4" aria-hidden="true" />
-              <span>100% Client-Side Private · Zero Server Storage</span>
+              <span>Private by design · QR codes built in your browser</span>
             </div>
           </div>
 

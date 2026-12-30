@@ -245,8 +245,8 @@ export default function FAQSection() {
                 <td className="py-2.5 px-3">$15–$49/month recurring fee</td>
               </tr>
               <tr>
-                <td className="py-2.5 px-3 font-bold text-stone-900">Offline Scan Speed</td>
-                <td className="py-2.5 px-3">Zero server hop · 99.4% first-frame lock</td>
+                <td className="py-2.5 px-3 font-bold text-stone-900">Offline Scan Support</td>
+                <td className="py-2.5 px-3">No redirect server needed</td>
                 <td className="py-2.5 px-3">Requires redirect server uptime</td>
               </tr>
               <tr>

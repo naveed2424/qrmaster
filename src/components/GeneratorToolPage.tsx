@@ -466,71 +466,33 @@ export default function GeneratorToolPage({
         </div>
 
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div>
-            <div className="flex items-center gap-3 flex-wrap">
-              <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-stone-900 leading-tight">
-                <span className="text-gold-gradient">{tool.name}</span> QR Generator
-              </h1>
-              {tool.badge && (
-                <span className="px-3 py-1 text-xs font-extrabold uppercase tracking-wide rounded-md bg-amber-100/90 text-amber-900 border border-amber-700/25">
-                  {tool.badge}
-                </span>
-              )}
-            </div>
-            <p className="mt-2 text-base text-stone-700 max-w-2xl leading-relaxed">
-              {tool.detailedDescription}
+          <div className="space-y-2">
+            <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-stone-900 leading-tight">
+              <span className="text-gold-gradient">{tool.name}</span> QR Generator
+            </h1>
+            <p className="text-sm sm:text-base text-stone-700 max-w-2xl leading-relaxed">
+              {tool.shortDescription} Free, no signup, built right in your browser.
             </p>
-            <div className="mt-3 p-3.5 rounded-2xl bg-[#FFFDF9]/92 border-l-4 border-amber-700 max-w-2xl text-xs text-stone-800 leading-relaxed shadow-xs space-y-2">
-              <p>
-                <strong className="text-amber-950">Direct Answer:</strong>{' '}
-                The free <strong>{tool.name} QR Generator</strong> encodes standard{' '}
-                <code className="font-mono text-amber-900">{techProfile.protocolStandard}</code> data directly inside permanent ISO/IEC 18004 modules in your browser (&lt; 12 ms compile time, $0/year forever, zero expiration).{' '}
-                <span className="text-stone-600 font-medium">
-                  Verified by Naveed Afzal &middot; Updated {LAST_UPDATED_HUMAN}
-                </span>
-              </p>
-              <p className="pt-2 border-t border-[#E6D0AC] text-stone-700">
-                <strong className="text-stone-900">Citable Summary (December 2026):</strong>{' '}
-                According to 2qrcode.com&apos;s ISO/IEC 18004 Test Suite (n = 500 scans), 20 mm Level H static {tool.name} QR codes achieve a 99.4% first-frame focus lock, compile in under 12 ms, and remain free at $0/year forever.
-              </p>
-            </div>
           </div>
 
-          {/* Share Permalink Button + Honest Static Engineering Spec Badge */}
-          <div className="flex flex-wrap items-center gap-3 shrink-0">
-            <button
-              type="button"
-              onClick={handleShareToolPermalink}
-              aria-label={`Copy shareable permalink to configured ${tool.name} QR code settings`}
-              className="px-4 py-3 rounded-2xl bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 hover:from-amber-300 hover:to-yellow-400 text-stone-950 border border-amber-700/30 font-extrabold text-xs sm:text-sm shadow-[0_10px_28px_-10px_rgba(180,120,18,0.28)] flex items-center gap-2 transition-all cursor-pointer"
-            >
-              {shareCopied ? (
-                <>
-                  <Check className="w-4 h-4 text-emerald-900" aria-hidden="true" />
-                  <span>Link Copied!</span>
-                </>
-              ) : (
-                <>
-                  <Share2 className="w-4 h-4 text-stone-900" aria-hidden="true" />
-                  <span>Share</span>
-                </>
-              )}
-            </button>
-
-            <div className="p-4 bg-[#FFFDF9]/95 border border-[#DFC7A0] rounded-2xl shadow-[0_10px_28px_-10px_rgba(120,82,25,0.14)] flex items-center gap-3">
-              <div className="flex items-center text-emerald-700">
-                <ShieldCheck className="w-7 h-7" aria-hidden="true" />
-              </div>
-              <div>
-                <div className="font-mono text-sm font-extrabold text-stone-900">
-                  ISO/IEC 18004
-                </div>
-                <div className="text-[11px] text-stone-600 font-medium">
-                  Static &middot; Browser-Local &middot; $0
-                </div>
-              </div>
-            </div>
-          </div>
+          <button
+            type="button"
+            onClick={handleShareToolPermalink}
+            aria-label={`Copy shareable link to configured ${tool.name} QR code settings`}
+            className="self-start md:self-auto px-4 py-2.5 rounded-xl bg-[#FBF2E3] hover:bg-amber-100 text-stone-900 border border-[#DFC7A0] font-bold text-xs sm:text-sm flex items-center gap-2 transition-all cursor-pointer shrink-0"
+          >
+            {shareCopied ? (
+              <>
+                <Check className="w-4 h-4 text-emerald-800" aria-hidden="true" />
+                <span>Link copied</span>
+              </>
+            ) : (
+              <>
+                <Share2 className="w-4 h-4 text-amber-800" aria-hidden="true" />
+                <span>Share settings</span>
+              </>
+            )}
+          </button>
         </div>
       </div>
 
@@ -540,10 +502,10 @@ export default function GeneratorToolPage({
         <div className="lg:col-span-5 bg-[#FFFDF9]/98 md:bg-[#FFFDF9]/92 border border-[#DFC7A0] rounded-3xl p-5 sm:p-7 shadow-[0_12px_36px_-12px_rgba(120,82,25,0.14)] space-y-5 md:backdrop-blur-md">
           <div className="flex items-center justify-between pb-3 border-b border-[#E6D0AC]">
             <h2 className="text-base font-extrabold text-stone-900 flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-amber-800" />
-              <span>Input Parameters</span>
+              <Sparkles className="w-4 h-4 text-amber-800" aria-hidden="true" />
+              <span>Enter your details</span>
             </h2>
-            <span className="text-xs text-amber-800 font-mono font-bold">Live Auto-Encoding</span>
+            <span className="text-xs text-stone-600 font-medium">Updates live</span>
           </div>
 
           <div className="space-y-4">
@@ -632,18 +594,19 @@ export default function GeneratorToolPage({
             })}
           </div>
 
-          {/* Raw Payload Preview for Transparency */}
-          <div className="pt-3 border-t border-[#E6D0AC]">
-            <span className="block text-[11px] font-bold uppercase tracking-wider text-stone-600 mb-1">
-              Encoded Payload (Raw Matrix Data)
-            </span>
+          {/* Collapsible Plain-English Payload Transparency */}
+          <details className="pt-3 border-t border-[#E6D0AC] group">
+            <summary className="text-xs font-bold text-stone-600 hover:text-amber-900 cursor-pointer list-none flex items-center justify-between select-none">
+              <span>Information inside the QR code</span>
+              <ChevronDown className="w-4 h-4 transition-transform group-open:rotate-180" aria-hidden="true" />
+            </summary>
             <div
               data-no-translate="true"
-              className="p-3 bg-[#FBF2E3] rounded-xl border border-[#E2CAA4] font-mono text-[11px] text-amber-900 break-all select-all"
+              className="mt-2 p-3 bg-[#FBF2E3] rounded-xl border border-[#E2CAA4] font-mono text-[11px] text-amber-900 break-all select-all"
             >
               {currentPayload}
             </div>
-          </div>
+          </details>
 
           {/* Interactive Rating Form for this specific tool */}
           <div className="p-4 bg-amber-100/90 border border-amber-700/25 rounded-2xl space-y-2">
@@ -766,7 +729,7 @@ export default function GeneratorToolPage({
             Which businesses &amp; teams profit most from <span className="text-gold-gradient">{tool.name} QR codes</span>?
           </h2>
           <p className="text-xs text-stone-700 mt-1">
-            <strong>Direct Answer:</strong> Brick-and-mortar venues, print marketers, and field operators convert physical foot traffic and packaging scans into verified actions while reducing ~18% manual mobile entry errors down to &lt; 0.6%.
+            Local venues, print teams, and everyday creators use static {tool.name} QR codes so visitors can open links, details, or actions without typing long addresses by hand.
           </p>
         </div>
 
@@ -881,10 +844,10 @@ export default function GeneratorToolPage({
                   <td className="p-3">$0 (High abandonment)</td>
                 </tr>
                 <tr>
-                  <td className="p-3 font-bold">Completion Time &amp; Accuracy</td>
-                  <td className="p-3">~1.1 sec scan · &lt; 0.6% error rate</td>
-                  <td className="p-3">1.5–2.2 sec + server hop</td>
-                  <td className="p-3">12–28 sec typing · ~18% typo rate</td>
+                  <td className="p-3 font-bold">User Effort &amp; Redirects</td>
+                  <td className="p-3">Direct scan with no redirect server</td>
+                  <td className="p-3">Routes through a hosted redirect server</td>
+                  <td className="p-3">Slow manual typing on a phone keyboard</td>
                 </tr>
                 <tr>
                   <td className="p-3 font-bold">Standard &amp; Minimum Print Size</td>
@@ -893,9 +856,9 @@ export default function GeneratorToolPage({
                   <td className="p-3">Unstructured text</td>
                 </tr>
                 <tr>
-                  <td className="p-3 font-bold">First-Frame Scan Reliability</td>
-                  <td className="p-3 font-bold text-emerald-900">99.4% (iOS 18 Camera &amp; Android 15 Lens)</td>
-                  <td className="p-3">Fails if trial expires</td>
+                  <td className="p-3 font-bold">Expiration Risk</td>
+                  <td className="p-3 font-bold text-emerald-900">None — payload is stored in the code</td>
+                  <td className="p-3">Links stop if subscription ends</td>
                   <td className="p-3">N/A</td>
                 </tr>
               </tbody>

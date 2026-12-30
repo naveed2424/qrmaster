@@ -99,27 +99,28 @@ export async function renderQRToCanvas(
   const targetBaseSize = isExport ? Math.max(320, options.size || 512) : Math.min(420, Math.max(320, options.size || 512));
   const qrBaseSize = targetBaseSize;
 
-  // Compute frame layout padding
-  let topPadding = 24;
-  let bottomPadding = 24;
-  const horizontalPadding = 24;
+  // Compute frame layout padding (respect user-configured quiet zone / margin)
+  const baseMargin = typeof options.quietZone === 'number' ? Math.max(8, Math.min(80, options.quietZone)) : 24;
+  let topPadding = baseMargin;
+  let bottomPadding = baseMargin;
+  const horizontalPadding = baseMargin;
 
   const hasFrame = options.frameType && options.frameType !== 'none';
   const frameText = (options.frameText || 'SCAN ME').trim().toUpperCase();
 
   if (hasFrame) {
     if (options.frameType === 'bottom-bar') {
-      bottomPadding = 84;
+      bottomPadding = Math.max(baseMargin + 60, 84);
     } else if (options.frameType === 'top-header') {
-      topPadding = 74;
-      bottomPadding = 24;
+      topPadding = Math.max(baseMargin + 50, 74);
+      bottomPadding = baseMargin;
     } else if (options.frameType === 'polaroid') {
-      topPadding = 28;
-      bottomPadding = 94;
+      topPadding = Math.max(baseMargin + 4, 28);
+      bottomPadding = Math.max(baseMargin + 70, 94);
     } else if (options.frameType === 'badge') {
-      bottomPadding = 72;
+      bottomPadding = Math.max(baseMargin + 48, 72);
     } else if (options.frameType === 'minimal-tag') {
-      bottomPadding = 64;
+      bottomPadding = Math.max(baseMargin + 40, 64);
     }
   }
 
@@ -629,26 +630,27 @@ export async function generateQRSvgString(
   const moduleCount = qrData.modules.size;
   const qrBaseSize = Math.max(320, options.size || 512);
 
-  let topPadding = 24;
-  let bottomPadding = 24;
-  const horizontalPadding = 24;
+  const baseMargin = typeof options.quietZone === 'number' ? Math.max(8, Math.min(80, options.quietZone)) : 24;
+  let topPadding = baseMargin;
+  let bottomPadding = baseMargin;
+  const horizontalPadding = baseMargin;
 
   const hasFrame = Boolean(options.frameType && options.frameType !== 'none');
   const frameText = (options.frameText || 'SCAN ME').trim().toUpperCase();
 
   if (hasFrame) {
     if (options.frameType === 'bottom-bar') {
-      bottomPadding = 84;
+      bottomPadding = Math.max(baseMargin + 60, 84);
     } else if (options.frameType === 'top-header') {
-      topPadding = 74;
-      bottomPadding = 24;
+      topPadding = Math.max(baseMargin + 50, 74);
+      bottomPadding = baseMargin;
     } else if (options.frameType === 'polaroid') {
-      topPadding = 28;
-      bottomPadding = 94;
+      topPadding = Math.max(baseMargin + 4, 28);
+      bottomPadding = Math.max(baseMargin + 70, 94);
     } else if (options.frameType === 'badge') {
-      bottomPadding = 72;
+      bottomPadding = Math.max(baseMargin + 48, 72);
     } else if (options.frameType === 'minimal-tag') {
-      bottomPadding = 64;
+      bottomPadding = Math.max(baseMargin + 40, 64);
     }
   }
 
