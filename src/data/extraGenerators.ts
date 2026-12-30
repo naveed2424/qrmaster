@@ -877,8 +877,15 @@ export const EXTRA_QR_GENERATORS: QRGeneratorTool[] = [
     defaultValues: { link: 'https://signal.me/#p/+15550199999' },
     defaultPayloadGenerator: (v) => {
       const raw = String(v.link || '').trim();
-      if (/^https?:\/\//i.test(raw)) return raw;
+      if (!raw) return '';
+      if (/^https?:\/\//i.test(raw)) {
+        return raw.replace(/^http:\/\//i, 'https://');
+      }
+      if (/^(?:www\.)?(signal\.me|signal\.group)\//i.test(raw)) {
+        return `https://${raw.replace(/^www\./i, '')}`;
+      }
       const digits = raw.replace(/[^\d+]/g, '');
+      if (!digits) return '';
       const normalized = digits.startsWith('+') ? digits : `+${digits}`;
       return `https://signal.me/#p/${normalized}`;
     },

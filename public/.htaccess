@@ -50,19 +50,24 @@ ErrorDocument 404 /404.html
   RewriteRule ^$ /?tool=geo [R=301,L]
 
   RewriteCond %{QUERY_STRING} (^|&)post=quishing-qr-code-phishing-scams-protection-guide-2026(&|$) [NC]
-  RewriteRule ^$ /?view=blog&post=quishing-qr-code-phishing-scams-parking-meter-security-guide [R=301,L]
+  RewriteRule ^$ /?view=blog&post=qr-code-security-risks-quishing-and-browser-local-privacy-guide [R=301,L]
 
   RewriteCond %{QUERY_STRING} (^|&)post=google-review-qr-code-get-more-5-star-reviews-2026(&|$) [NC]
-  RewriteRule ^$ /?view=blog&post=google-review-qr-code-triple-5-star-ratings-local-seo-2026 [R=301,L]
+  RewriteRule ^$ /?view=blog&post=google-reviews-booster-qr-code-generator-counters-receipts-vans [R=301,L]
 
   RewriteCond %{QUERY_STRING} (^|&)post=offline-qr-codes-wifi-vcard-ical-plaintext-without-internet(&|$) [NC]
-  RewriteRule ^$ /?view=blog&post=offline-zero-signal-qr-codes-wifi-vcard-ical-no-internet [R=301,L]
+  RewriteRule ^$ /?view=blog&post=offline-industrial-asset-tagging-plaintext-sku-clipboard-sms-qr [R=301,L]
 
   RewriteCond %{QUERY_STRING} (^|&)post=why-printed-qr-code-wont-scan-fix-12-print-ink-mistakes(&|$) [NC]
-  RewriteRule ^$ /?view=blog&post=why-qr-code-wont-scan-print-ink-contrast-troubleshooting [R=301,L]
+  RewriteRule ^$ /?view=blog&post=qr-code-contrast-quiet-zone-logo-size-print-checklist [R=301,L]
 
   RewriteCond %{QUERY_STRING} (^|&)post=free-qr-code-expired-deactivated-scam-rescue-permanent-static-qr(&|$) [NC]
-  RewriteRule ^$ /?view=blog&post=free-qr-code-expired-how-to-decode-rescue-rebuild-forever [R=301,L]
+  RewriteRule ^$ /?view=blog&post=free-qr-code-generators-no-expiration-no-signup-checklist [R=301,L]
+
+  # Return HTTP 410 Gone for permanently removed legacy blog posts (post-1 through post-30)
+  RewriteCond %{QUERY_STRING} (^|&)post=post-([1-9]|[12][0-9]|30)(&|$) [NC]
+  RewriteRule ^$ - [G,L]
+  RewriteRule ^(?:(?:en|es|fr|de|pt|it|ja|zh|hi|ru|ko|tr|id|nl|pl|ar)/)?blog/post-([1-9]|[12][0-9]|30)(\.html)?/?$ - [G,L,NC]
 
   # [AUTO-POST-ID-REDIRECTS]
 
@@ -136,6 +141,22 @@ ErrorDocument 404 /404.html
   RewriteCond %{DOCUMENT_ROOT}/prerendered/tool/%2.html -f
   RewriteRule ^$ prerendered/tool/%2.html [L]
 
+  # Return real HTTP 404 for unknown blog posts or tool IDs instead of soft-200 homepage canonical
+  RewriteCond %{QUERY_STRING} (^|&)view=blog(&|$) [NC]
+  RewriteCond %{QUERY_STRING} (^|&)post=([^&]+)(&|$) [NC]
+  RewriteCond %{DOCUMENT_ROOT}/prerendered/blog/%2.html !-f
+  RewriteRule ^$ - [R=404,L]
+
+  RewriteCond %{QUERY_STRING} (^|&)tool=([^&]+)(&|$) [NC]
+  RewriteCond %{DOCUMENT_ROOT}/prerendered/tool/%2.html !-f
+  RewriteRule ^$ - [R=404,L]
+
+  # Mark private owner route, site search, and shared cfg URLs noindex via HTTP header
+  RewriteCond %{QUERY_STRING} (^|&)view=growth(&|$) [NC]
+  RewriteRule ^ - [E=NOINDEX_PRIVATE:1]
+  RewriteCond %{QUERY_STRING} (^|&)(q|cfg)= [NC]
+  RewriteRule ^ - [E=NOINDEX_FOLLOW:1]
+
   # Always serve root / cleanly from DirectoryIndex without falling through to 404
   RewriteRule ^$ index.html [L]
 
@@ -168,10 +189,16 @@ ErrorDocument 404 /404.html
   Header set X-Content-Type-Options "nosniff"
   Header set Referrer-Policy "strict-origin-when-cross-origin"
 
+  Header set X-Robots-Tag "noindex, nofollow, noarchive" env=NOINDEX_PRIVATE
+  Header set X-Robots-Tag "noindex, follow" env=NOINDEX_FOLLOW
+
   # Keep HTML entrypoints and AdSense/SEO files fresh
   <FilesMatch "^(index\.html|video\.html|404\.html|sitemap\.html|ads\.txt|robots\.txt|sitemap\.xml|llms\.txt|a9f4c2e8b1d073654e8a9c2f8b1d0736\.txt)$">
     Header set Cache-Control "no-cache, must-revalidate"
   </FilesMatch>
+  <Files "404.html">
+    Header set X-Robots-Tag "noindex, follow"
+  </Files>
 
   # Long cache for content-hashed JS/CSS/Image bundles
   <FilesMatch "\.(js|css|jpg|jpeg|png|webp|svg|woff2)$">

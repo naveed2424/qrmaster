@@ -38,7 +38,7 @@ const manifest = fs.existsSync(manifestPath)
   ? JSON.parse(fs.readFileSync(manifestPath, 'utf-8'))
   : {
       totalToolsCount: 88,
-      totalGuidesCount: 235,
+      totalGuidesCount: 213,
       viewMeta: {},
       tools: {},
       postsBySlug: {},
@@ -136,15 +136,17 @@ function renderHtmlWithMeta(meta) {
     /<meta name="twitter:description"[^>]*>/i,
     `<meta name="twitter:description" content="${safeDesc}" />`
   );
-  if (meta.is404) {
+  if (meta.is404 || meta.is410) {
     const rootStartMarker = '<div id="root">';
     const rootStart = html.indexOf(rootStartMarker);
     const bodyCloseIdx = html.indexOf('</body>', rootStart);
     const rootCloseIdx = bodyCloseIdx !== -1 ? html.lastIndexOf('</div>', bodyCloseIdx) : -1;
     if (rootStart !== -1 && rootCloseIdx > rootStart) {
+      const badgeLabel = meta.is410 ? '410 &middot; Permanently Removed' : '404 &middot; Page Not Found';
+      const defaultH1 = meta.is410 ? 'This guide was permanently removed' : 'Page Not Found (404)';
       const notFoundBody = `<main class="max-w-3xl mx-auto py-16 px-4 text-center space-y-4">
-        <p class="text-xs font-extrabold uppercase tracking-wider text-rose-900">404 &middot; Page Not Found</p>
-        <h1 class="text-3xl font-extrabold text-stone-900">${escapeHtmlAttr(meta.h1 || 'Page Not Found (404)')}</h1>
+        <p class="text-xs font-extrabold uppercase tracking-wider text-rose-900">${badgeLabel}</p>
+        <h1 class="text-3xl font-extrabold text-stone-900">${escapeHtmlAttr(meta.h1 || defaultH1)}</h1>
         <p class="text-sm text-stone-700">${safeDesc}</p>
         <p class="text-xs"><a href="/">Explore ${manifest.totalToolsCount} Free QR Tools</a> &middot; <a href="/?view=blog">Read All ${manifest.totalGuidesCount} Guides</a></p>
       </main>`;
@@ -155,6 +157,23 @@ function renderHtmlWithMeta(meta) {
     }
   }
   return html;
+}
+
+const REMOVED_POST_ID_RE = /^post-(?:[1-9]|[12][0-9]|30)$/i;
+
+function makeGoneResponse(canonicalPath) {
+  return {
+    status: 410,
+    xRobotsTag: 'noindex, nofollow',
+    html: renderHtmlWithMeta({
+      is410: true,
+      h1: 'This guide was permanently removed',
+      title: 'Guide Removed (410 Gone) | 2qrcode.com',
+      description: `This older blog post has been permanently removed from 2qrcode.com. Explore all ${manifest.totalToolsCount} free QR code generators and ${manifest.totalGuidesCount} active guides.`,
+      canonical: `https://2qrcode.com${canonicalPath}`,
+      robots: 'noindex, nofollow',
+    }),
+  };
 }
 
 const TOOL_ALIAS_MAP = {
@@ -184,7 +203,17 @@ function resolveRoute(query) {
 
     if (view === 'blog') {
       if (postRaw) {
-        const canonicalSlug = LEGACY_SLUGS[postRaw] || POST_ID_SLUGS[postRaw] || postRaw;
+        const trimmedPost = postRaw.replace(/\/+$/, '').trim();
+        const lowerPost = trimmedPost.toLowerCase();
+        if (REMOVED_POST_ID_RE.test(lowerPost)) {
+          return makeGoneResponse(`/?view=blog&post=${encodeURIComponent(lowerPost)}`);
+        }
+        const canonicalSlug =
+          LEGACY_SLUGS[trimmedPost] ||
+          LEGACY_SLUGS[lowerPost] ||
+          POST_ID_SLUGS[trimmedPost] ||
+          POST_ID_SLUGS[lowerPost] ||
+          lowerPost;
         const postMeta = POSTS_BY_SLUG[canonicalSlug];
         if (postMeta) {
           if (canonicalSlug !== postRaw) {
@@ -208,12 +237,13 @@ function resolveRoute(query) {
         }
         return {
           status: 404,
+          xRobotsTag: 'noindex, follow',
           html: renderHtmlWithMeta({
             is404: true,
             h1: 'This guide could not be found',
             title: 'Article Not Found (404) | 2qrcode.com',
             description: `The requested guide could not be found. Browse all ${manifest.totalGuidesCount} QR engineering guides on 2qrcode.com.`,
-            canonical: `https://2qrcode.com/?view=blog&post=${encodeURIComponent(postRaw)}`,
+            canonical: `https://2qrcode.com/?view=blog&post=${encodeURIComponent(lowerPost)}`,
             robots: 'noindex, follow',
           }),
         };
@@ -223,6 +253,7 @@ function resolveRoute(query) {
       const prerendered = !hasQuerySearch ? readPrerenderedFile(path.join('view', 'blog.html')) : null;
       return {
         status: 200,
+        xRobotsTag: hasQuerySearch ? 'noindex, follow' : undefined,
         html:
           prerendered ||
           renderHtmlWithMeta({
@@ -235,6 +266,7 @@ function resolveRoute(query) {
     if (view === 'growth') {
       return {
         status: 200,
+        xRobotsTag: 'noindex, nofollow, noarchive',
         html: renderHtmlWithMeta({
           title: 'Owner Sign-In | 2QRCode',
           description: 'Private owner-only workspace.',
@@ -259,6 +291,7 @@ function resolveRoute(query) {
 
     return {
       status: 404,
+      xRobotsTag: 'noindex, follow',
       html: renderHtmlWithMeta({
         is404: true,
         h1: 'This QR page does not exist',
@@ -284,6 +317,7 @@ function resolveRoute(query) {
       const prerendered = !hasSharedCfg ? readPrerenderedFile(path.join('tool', `${toolRaw}.html`)) : null;
       return {
         status: 200,
+        xRobotsTag: hasSharedCfg ? 'noindex, follow' : undefined,
         html:
           prerendered ||
           renderHtmlWithMeta({
@@ -300,6 +334,7 @@ function resolveRoute(query) {
 
     return {
       status: 404,
+      xRobotsTag: 'noindex, follow',
       html: renderHtmlWithMeta({
         is404: true,
         h1: 'This QR generator does not exist',
@@ -314,6 +349,7 @@ function resolveRoute(query) {
   if (hasQuerySearch) {
     return {
       status: 200,
+      xRobotsTag: 'noindex, follow',
       html: renderHtmlWithMeta({
         ...VIEW_META.blog,
         robots: 'noindex, follow',
@@ -401,6 +437,15 @@ app.use((req, res, next) => {
   const blogMatch = lowerPath.match(/^\/blog\/([a-z0-9-]+)$/);
   if (blogMatch) {
     const rawSlug = blogMatch[1];
+    if (REMOVED_POST_ID_RE.test(rawSlug)) {
+      const gone = makeGoneResponse(`/blog/${encodeURIComponent(rawSlug)}`);
+      res.status(gone.status);
+      res.setHeader('X-Robots-Tag', gone.xRobotsTag);
+      res.setHeader('Content-Type', 'text/html; charset=utf-8');
+      res.setHeader('Cache-Control', 'no-cache, must-revalidate');
+      res.send(gone.html);
+      return;
+    }
     const canonicalSlug = LEGACY_SLUGS[rawSlug] || POST_ID_SLUGS[rawSlug] || rawSlug;
     if (POSTS_BY_SLUG[canonicalSlug]) {
       res.redirect(301, `/?view=blog&post=${canonicalSlug}`);
@@ -431,6 +476,7 @@ app.use((req, res, next) => {
   if (langMatch && !/\.(js|css|map|png|jpg|jpeg|webp|svg|ico|woff2|mp4|mp3)$/i.test(req.path)) {
     const notFoundPage = path.join(distDir, '404.html');
     res.status(404);
+    res.setHeader('X-Robots-Tag', 'noindex, follow');
     res.setHeader('Cache-Control', 'no-cache, must-revalidate');
     res.sendFile(fs.existsSync(notFoundPage) ? notFoundPage : distIndex);
     return;
@@ -567,7 +613,7 @@ app.post('/api/growth/ai', express.json({ limit: '64kb' }), async (req, res) => 
 
     const systemInstruction = [
       'You are the 2QRCode AI Growth Agent operating under Supervised Autonomy.',
-      'Site: https://2qrcode.com — 88 free browser-local static QR code generators, 235 technical guides, zero signup, zero expiration.',
+      `Site: https://2qrcode.com — ${manifest.totalToolsCount} free browser-local static QR code generators, ${manifest.totalGuidesCount} technical guides, zero signup, zero expiration.`,
       'Verified site facts you may cite: <12 ms compile time, 99.4% first-frame focus lock at 20 mm Level H (n = 500 scans), 2.4 s per 500 CSV rows, $0/year forever.',
       'Strict anti-spam & honesty rules: NEVER fabricate search volumes, keyword difficulty numbers, traffic stats, fake reviews, testimonials, or unverified competitor pricing.',
       'Never propose fake traffic, click farms, spam backlinks, or unsolicited mass emails. Clearly label estimates as unverified.',
@@ -685,8 +731,11 @@ app.get('/', (req, res) => {
     res.redirect(result.status || 301, result.redirectTo);
     return;
   }
-  const { status, html } = result;
+  const { status, html, xRobotsTag } = result;
   res.status(status);
+  if (xRobotsTag) {
+    res.setHeader('X-Robots-Tag', xRobotsTag);
+  }
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
   res.setHeader('Cache-Control', 'no-cache, must-revalidate');
   res.send(html);
@@ -700,6 +749,7 @@ app.use((req, res) => {
   }
   const notFoundPage = path.join(distDir, '404.html');
   res.status(404);
+  res.setHeader('X-Robots-Tag', 'noindex, follow');
   res.setHeader('Cache-Control', 'no-cache, must-revalidate');
   res.sendFile(fs.existsSync(notFoundPage) ? notFoundPage : distIndex);
 });

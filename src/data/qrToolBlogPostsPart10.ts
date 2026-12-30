@@ -437,7 +437,7 @@ Never hand raw authentication seeds over to external URL-shortener dashboards or
     author: 'Naveed Afzal',
     authorRole: 'Founder & ISO/IEC 18004 Systems Architect',
     tags: ['Zoom QR', 'Hybrid Meetings', 'Boardroom Tech', 'University Lectures', 'Webinars'],
-    relatedToolIds: ['zoom', 'calendar', 'booking', 'discord'],
+    relatedToolIds: ['zoom', 'event', 'booking', 'discord'],
     keyTakeaways: [
       'Our Zoom Meeting Quick Join QR code generator encodes full Zoom invitation URLs—including encrypted ?pwd= tokens—into crisp standee graphics that launch mobile Zoom rooms in one tap.',
       'Placing tabletop acrylic QR tents inside recurring huddle rooms and boardrooms eliminates 5-minute startup friction when guests share screens or join audio.',

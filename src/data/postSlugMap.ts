@@ -1,4 +1,4 @@
-// Canonical slug lookup and legacy slug aliasing for all 212 blog posts.
+// Canonical slug lookup and legacy slug aliasing for all 213 blog posts.
 // Kept lightweight (~5 KB) so App.tsx, GeneratorToolPage.tsx, and BlogSection.tsx
 // can normalize URLs and <a href> links without pulling the full article corpus into main chunks.
 
@@ -229,6 +229,7 @@ export const POST_ID_TO_SLUG: Record<string, string> = {
   'post-240': 'mailto-email-qr-code-generator-rfc-6068-guide',
   'post-241': 'trustpilot-evaluate-qr-code-domain-cleanup-policy-guide',
   'post-242': 'waze-navigation-qr-code-universal-link-zoom-print-guide',
+  'post-243': 'signal-qr-code-link-formats-username-privacy-guide',
 };
 
 export function resolveCanonicalPostSlug(slugOrId: string): string {
