@@ -4,7 +4,6 @@ import Footer from './components/Footer';
 import GeneratorsDirectory from './components/GeneratorsDirectory';
 import AnimatedQRBackground from './components/AnimatedQRBackground';
 import CookieConsentBanner from './components/CookieConsentBanner';
-import GlobalToolSearch from './components/GlobalToolSearch';
 import { QR_GENERATORS } from './data/generators';
 import { resolveCanonicalPostSlug } from './data/postSlugMap';
 import {
@@ -43,6 +42,7 @@ const VALID_VIEWS = new Set([
   'agent',
   'sms-generator',
   'gps-generator',
+  'pricing',
   'growth',
 ]);
 
@@ -61,7 +61,9 @@ const SemanticKeywordAgent = lazy(() => import('./components/SemanticKeywordAgen
 const SmsTextGenerator = lazy(() => import('./components/SmsTextGenerator'));
 const GpsGenerator = lazy(() => import('./components/GpsGenerator'));
 const WorkspaceToolDetails = lazy(() => import('./components/WorkspaceToolDetails'));
+const PricingPage = lazy(() => import('./components/PricingPage'));
 const GrowthCenter = lazy(() => import('./components/growth/GrowthCenter'));
+const GlobalToolSearch = lazy(() => import('./components/GlobalToolSearch'));
 
 function safeStorageGet(key: string): string | null {
   try {
@@ -313,11 +315,15 @@ export default function App() {
   useEffect(() => {
     if (manualLangSelectedRef.current || isSearchBot()) return;
     const controller = new AbortController();
-    void fetchServerGeoLanguage(controller.signal).then((detected) => {
-      if (!detected || manualLangSelectedRef.current || controller.signal.aborted) return;
-      setCurrentLang((prev) => (prev === detected ? prev : detected));
-    });
+    const timer = window.setTimeout(() => {
+      if (manualLangSelectedRef.current || controller.signal.aborted) return;
+      void fetchServerGeoLanguage(controller.signal).then((detected) => {
+        if (!detected || manualLangSelectedRef.current || controller.signal.aborted) return;
+        setCurrentLang((prev) => (prev === detected ? prev : detected));
+      });
+    }, 1500);
     return () => {
+      window.clearTimeout(timer);
       controller.abort();
     };
   }, []);
@@ -390,27 +396,32 @@ export default function App() {
   const translatorRef = useRef<GlobalDomTranslator | null>(null);
 
   useEffect(() => {
-    const rootEl = document.getElementById('root') || document.body;
-    const translator = new GlobalDomTranslator(rootEl);
-    translatorRef.current = translator;
-    translator.start(currentLang);
-    return () => {
-      translator.destroy();
-      translatorRef.current = null;
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  useEffect(() => {
     // Sync document language attribute and RTL direction for Arabic
     document.documentElement.lang = currentLang;
-    if (currentLang === 'ar') {
-      document.documentElement.dir = 'rtl';
-    } else {
-      document.documentElement.dir = 'ltr';
+    document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+
+    if (currentLang === 'en') {
+      translatorRef.current?.setLanguage('en');
+      return;
     }
-    translatorRef.current?.setLanguage(currentLang);
+
+    if (!translatorRef.current) {
+      const rootEl = document.getElementById('root') || document.body;
+      const translator = new GlobalDomTranslator(rootEl);
+      translatorRef.current = translator;
+      translator.start(currentLang);
+      return;
+    }
+
+    translatorRef.current.setLanguage(currentLang);
   }, [currentLang]);
+
+  useEffect(() => {
+    return () => {
+      translatorRef.current?.destroy();
+      translatorRef.current = null;
+    };
+  }, []);
 
   useEffect(() => {
     if (currentLang === 'en') return;
@@ -730,6 +741,10 @@ export default function App() {
                 />
               )}
 
+              {activeView === 'pricing' && (
+                <PricingPage onNavigate={handleNavigate} />
+              )}
+
               {activeView === 'growth' && <GrowthCenter />}
             </Suspense>
           </>
@@ -742,13 +757,17 @@ export default function App() {
       {/* GDPR / AdSense Cookie Consent Banner */}
       <CookieConsentBanner onNavigate={handleNavigate} />
 
-      {/* Global Site-Wide Tool Search Palette */}
-      <GlobalToolSearch
-        isOpen={searchOpen}
-        onClose={() => setSearchOpen(false)}
-        onSelectTool={(toolId) => handleSelectTool(toolId)}
-        onNavigate={(view) => handleNavigate(view)}
-      />
+      {/* Global Site-Wide Tool Search Palette (lazy-loaded on demand) */}
+      {searchOpen && (
+        <Suspense fallback={null}>
+          <GlobalToolSearch
+            isOpen={searchOpen}
+            onClose={() => setSearchOpen(false)}
+            onSelectTool={(toolId) => handleSelectTool(toolId)}
+            onNavigate={(view) => handleNavigate(view)}
+          />
+        </Suspense>
+      )}
     </div>
   );
 }

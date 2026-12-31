@@ -119,6 +119,11 @@ export default function Footer({ onNavigate, onSelectTool }: FooterProps) {
                 </a>
               </li>
               <li>
+                <a href="/?view=pricing" onClick={(e) => { e.preventDefault(); onNavigate('pricing'); }} className="hover:text-amber-900 transition-colors cursor-pointer font-semibold text-amber-900">
+                  Pricing &amp; Plans
+                </a>
+              </li>
+              <li>
                 <a href="/?view=faqs" onClick={(e) => { e.preventDefault(); onNavigate('faqs'); }} className="hover:text-amber-900 transition-colors cursor-pointer">
                   General FAQs
                 </a>
@@ -190,14 +195,14 @@ export default function Footer({ onNavigate, onSelectTool }: FooterProps) {
           <div>
             © 2026 2qrcode.com · Built by Naveed Afzal. All rights reserved.
           </div>
-          <div className="flex flex-wrap items-center justify-center sm:justify-end gap-x-4 gap-y-2">
-            <a href="/?view=privacy" onClick={(e) => { e.preventDefault(); onNavigate('privacy'); }} className="hover:text-amber-900 cursor-pointer">Privacy</a>
-            <a href="/?view=cookies" onClick={(e) => { e.preventDefault(); onNavigate('cookies'); }} className="hover:text-amber-900 cursor-pointer">Cookies</a>
-            <button type="button" onClick={() => window.dispatchEvent(new Event('2qrcode-open-cookie-settings'))} className="hover:text-amber-900 cursor-pointer">Cookie Settings</button>
-            <a href="/?view=terms" onClick={(e) => { e.preventDefault(); onNavigate('terms'); }} className="hover:text-amber-900 cursor-pointer">Terms</a>
-            <a href="/?view=contact" onClick={(e) => { e.preventDefault(); onNavigate('contact'); }} className="hover:text-amber-900 cursor-pointer">Contact</a>
-            <a href="/sitemap.html" className="hover:text-amber-900">HTML Sitemap</a>
-            <a href="/sitemap.xml" className="hover:text-amber-900">XML Sitemap</a>
+          <div className="flex flex-wrap items-center justify-center sm:justify-end gap-x-4 gap-y-1">
+            <a href="/?view=privacy" onClick={(e) => { e.preventDefault(); onNavigate('privacy'); }} className="inline-flex items-center min-h-[32px] py-1 hover:text-amber-950 cursor-pointer">Privacy</a>
+            <a href="/?view=cookies" onClick={(e) => { e.preventDefault(); onNavigate('cookies'); }} className="inline-flex items-center min-h-[32px] py-1 hover:text-amber-950 cursor-pointer">Cookies</a>
+            <button type="button" onClick={() => window.dispatchEvent(new Event('2qrcode-open-cookie-settings'))} className="inline-flex items-center min-h-[32px] py-1 hover:text-amber-950 cursor-pointer">Cookie Settings</button>
+            <a href="/?view=terms" onClick={(e) => { e.preventDefault(); onNavigate('terms'); }} className="inline-flex items-center min-h-[32px] py-1 hover:text-amber-950 cursor-pointer">Terms</a>
+            <a href="/?view=contact" onClick={(e) => { e.preventDefault(); onNavigate('contact'); }} className="inline-flex items-center min-h-[32px] py-1 hover:text-amber-950 cursor-pointer">Contact</a>
+            <a href="/sitemap.html" className="inline-flex items-center min-h-[32px] py-1 hover:text-amber-950">HTML Sitemap</a>
+            <a href="/sitemap.xml" className="inline-flex items-center min-h-[32px] py-1 hover:text-amber-950">XML Sitemap</a>
             <a
               href="/?view=growth"
               rel="nofollow"
@@ -205,12 +210,12 @@ export default function Footer({ onNavigate, onSelectTool }: FooterProps) {
                 e.preventDefault();
                 onNavigate('growth');
               }}
-              className="hover:text-amber-900 text-stone-500 cursor-pointer"
+              className="inline-flex items-center min-h-[32px] py-1 hover:text-amber-950 text-stone-700 cursor-pointer"
               title="Private Owner Sign-In"
             >
               Owner
             </a>
-            <span>&apos;QR Code&apos; is a registered trademark of DENSO WAVE INCORPORATED.</span>
+            <span className="py-1">&apos;QR Code&apos; is a registered trademark of DENSO WAVE INCORPORATED.</span>
           </div>
         </div>
       </div>

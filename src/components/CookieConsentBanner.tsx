@@ -34,8 +34,10 @@ export default function CookieConsentBanner({ onNavigate }: CookieConsentBannerP
 
   useEffect(() => {
     const saved = readConsentStorage();
+    let showTimer: number | null = null;
     if (!saved) {
-      setVisible(true);
+      syncAdSensePersonalization('essential');
+      showTimer = window.setTimeout(() => setVisible(true), 1400);
     } else {
       try {
         const parsed = JSON.parse(saved) as { mode?: 'all' | 'essential' };
@@ -43,13 +45,16 @@ export default function CookieConsentBanner({ onNavigate }: CookieConsentBannerP
           syncAdSensePersonalization(parsed.mode);
         }
       } catch {
-        // Ignore malformed legacy storage values
+        syncAdSensePersonalization('essential');
       }
     }
 
     const openHandler = () => setVisible(true);
     window.addEventListener('2qrcode-open-cookie-settings', openHandler);
-    return () => window.removeEventListener('2qrcode-open-cookie-settings', openHandler);
+    return () => {
+      if (showTimer !== null) window.clearTimeout(showTimer);
+      window.removeEventListener('2qrcode-open-cookie-settings', openHandler);
+    };
   }, []);
 
   const handleSave = (mode: 'all' | 'essential') => {
@@ -66,31 +71,31 @@ export default function CookieConsentBanner({ onNavigate }: CookieConsentBannerP
     <div
       role="dialog"
       aria-label="Cookie and Advertising Preferences"
-      className="fixed bottom-3 inset-x-3 sm:left-auto sm:right-5 sm:bottom-5 sm:max-w-md z-[80] bg-[#FFFDF9]/98 border-2 border-amber-700/45 rounded-2xl p-4 sm:p-5 shadow-[0_20px_50px_rgba(105,72,22,0.22)] backdrop-blur-xl space-y-3"
+      className="fixed bottom-3 inset-x-3 sm:left-auto sm:right-5 sm:bottom-5 sm:max-w-md z-[80] bg-[#FFFDF9]/98 border-2 border-amber-700/45 rounded-2xl p-3.5 sm:p-5 shadow-[0_20px_50px_rgba(105,72,22,0.22)] space-y-2.5"
     >
-      <div className="flex items-start gap-3">
-        <div className="w-9 h-9 rounded-xl bg-amber-100 border border-amber-700/25 text-amber-800 flex items-center justify-center shrink-0">
-          <Cookie className="w-4 h-4" />
+      <div className="flex items-start gap-2.5">
+        <div className="w-8 h-8 rounded-xl bg-amber-100 border border-amber-700/25 text-amber-900 flex items-center justify-center shrink-0">
+          <Cookie className="w-4 h-4" aria-hidden="true" />
         </div>
-        <div className="space-y-1 text-xs">
+        <div className="space-y-0.5 text-xs">
           <div className="font-extrabold text-stone-900 flex items-center gap-1.5">
             <span>Privacy &amp; AdSense Cookies</span>
-            <ShieldCheck className="w-3.5 h-3.5 text-emerald-700" />
+            <ShieldCheck className="w-3.5 h-3.5 text-emerald-700" aria-hidden="true" />
           </div>
-          <p className="text-stone-700 leading-relaxed">
-            Your QR code inputs stay 100% private inside your browser. To keep 2qrcode.com free forever, Google AdSense uses cookies for ad delivery and measurement.
+          <p className="text-stone-700 leading-snug">
+            Your QR code inputs stay private inside your browser. Google AdSense uses cookies for ad delivery and measurement.
           </p>
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+      <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
         <button
           type="button"
           onClick={() => {
             onNavigate('cookies');
             setVisible(false);
           }}
-          className="text-[11px] font-semibold text-amber-800 underline hover:text-amber-950 cursor-pointer"
+          className="min-h-[36px] inline-flex items-center text-xs font-semibold text-amber-900 underline hover:text-amber-950 cursor-pointer"
         >
           Cookie Policy &amp; Opt-Out
         </button>
@@ -99,14 +104,14 @@ export default function CookieConsentBanner({ onNavigate }: CookieConsentBannerP
           <button
             type="button"
             onClick={() => handleSave('essential')}
-            className="px-3 py-1.5 rounded-lg border border-[#D4B483] bg-[#FBF2E3] hover:bg-[#F4E3C8] text-stone-800 text-xs font-semibold cursor-pointer transition-colors"
+            className="min-h-[40px] px-3.5 py-2 rounded-lg border border-[#D4B483] bg-[#FBF2E3] hover:bg-[#F4E3C8] text-stone-900 text-xs font-semibold cursor-pointer transition-colors"
           >
             Essential Only
           </button>
           <button
             type="button"
             onClick={() => handleSave('all')}
-            className="px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-amber-400 to-yellow-500 hover:from-amber-300 hover:to-yellow-400 text-stone-950 border border-amber-700/25 text-xs font-extrabold cursor-pointer transition-colors shadow-sm"
+            className="min-h-[40px] px-4 py-2 rounded-lg bg-gradient-to-r from-amber-400 to-yellow-500 hover:from-amber-300 hover:to-yellow-400 text-stone-950 border border-amber-700/25 text-xs font-extrabold cursor-pointer transition-colors shadow-sm"
           >
             Accept All
           </button>

@@ -81,13 +81,13 @@ export default function AdSenseUnit({
   }
 
   return (
-    <div
+    <aside
       ref={containerRef}
       className={`${adStatus === 'filled' ? 'my-8' : 'my-2'} text-center ${className}`}
       aria-label="Sponsored Advertisement"
     >
       {adStatus === 'filled' && (
-        <div className="text-[10px] uppercase font-bold text-stone-600 tracking-wider mb-1.5">
+        <div className="text-[10px] uppercase font-bold text-stone-700 tracking-wider mb-1.5">
           Advertisement
         </div>
       )}
@@ -108,6 +108,6 @@ export default function AdSenseUnit({
           data-full-width-responsive="true"
         />
       </div>
-    </div>
+    </aside>
   );
 }

@@ -85,7 +85,18 @@ function markdownToSemanticHtml(md, resolvers = {}) {
   const out = [];
   for (const rawBlock of blocks) {
     const block = rawBlock.trim();
-    if (!block || /^!\[[^\]]*\]\([^)]+\)$/.test(block)) continue;
+    if (!block) continue;
+    const imgMatch = block.match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
+    if (imgMatch) {
+      const altText = escapeHtml(imgMatch[1]);
+      const imgSrc = escapeHtml(imgMatch[2].trim());
+      out.push(
+        `<figure class="my-6"><img src="${imgSrc}" alt="${altText}" loading="lazy" decoding="async" referrerpolicy="no-referrer" class="w-full h-auto rounded-2xl border border-[#DFC7A0]" />${
+          altText ? `<figcaption class="text-xs text-stone-700 mt-2">${altText}</figcaption>` : ''
+        }</figure>`
+      );
+      continue;
+    }
     if (block === '---') {
       out.push('<hr />');
       continue;
@@ -654,6 +665,21 @@ async function main() {
           <h2>Honest Scope &amp; Related Guides</h2>
           <p class="text-sm text-stone-700 leading-relaxed">Coordinate math runs locally inside your browser without uploading points to a 2qrcode.com backend. Because Haversine uses a spherical Earth model, avoid relying on it for aviation, maritime navigation, land surveying, or emergency dispatch. Read our full <a href="/?view=blog&amp;post=gps-generator-coordinates-dms-geo-uri-gpx-guide">GPS Generator Guide</a> or browse all <a href="/?view=blog">${TOTAL_GUIDES_COUNT} Guides</a> and <a href="/">${TOTAL_TOOLS_COUNT} QR Tools</a>.</p>
         </section>
+      </article>`,
+      pricing: () => `<article class="bg-[#FFFDF9]/95 border border-[#DFC7A0] rounded-3xl p-8 space-y-6">
+        <p class="text-xs font-extrabold uppercase tracking-wider text-amber-900">Pricing &amp; Plans &middot; EUR Billing via Stripe</p>
+        <h1 class="text-3xl font-extrabold text-stone-900">${escapeHtml(VIEW_SEO_META.pricing.h1)}</h1>
+        <p class="text-sm text-stone-700 leading-relaxed"><strong>Direct Answer:</strong> All ${TOTAL_TOOLS_COUNT} static QR code generators on 2qrcode.com stay 100% free forever with no signup, no watermark, and no expiration. Paid plans (Pro €9/month or €90/year; Business €39/month or €390/year; Enterprise Custom) cover server-managed dynamic editable QR codes, scan analytics, printable Bulk PDF/Avery label sheets, custom branded domains, team workspaces, and compliance workflows.</p>
+        <section class="space-y-2">
+          <h2>Plan Summary</h2>
+          <ul>
+            <li><strong>Free Forever (€0):</strong> Unlimited static QR codes across all ${TOTAL_TOOLS_COUNT} tools, PNG/SVG/JPG downloads, Customizer, Scanner, Print Calculator, and 3 free dynamic QR codes to try on launch.</li>
+            <li><strong>Pro (€9/month or €90/year):</strong> Up to 100 dynamic editable QR codes, scan analytics &amp; CSV export, printable PDF / Avery label sheets, saved brand kits, UTM builder, and Bulk CSV runs up to 5,000 rows.</li>
+            <li><strong>Business (€39/month or €390/year):</strong> Up to 1,000 dynamic QR codes, 3 custom branded domains, team workspaces (up to 10 seats), bulk employee vCard manager, broken-URL alerts, and GS1 QA PDF reports.</li>
+            <li><strong>Enterprise (Custom):</strong> Unlimited dynamic QR codes &amp; seats, REST API &amp; webhooks, SSO/SAML, audit logs, serialized anti-counterfeit tags, and annual SEPA / bank transfer invoicing.</li>
+          </ul>
+        </section>
+        <p class="text-xs text-stone-600"><a href="/">Explore All ${TOTAL_TOOLS_COUNT} Free Static Generators</a> &middot; <a href="/?view=contact">Contact for Enterprise / SEPA Invoice</a></p>
       </article>`,
     };
 

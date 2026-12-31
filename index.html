@@ -15,8 +15,31 @@
     <link rel="sitemap" type="application/xml" title="Sitemap" href="https://2qrcode.com/sitemap.xml" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8358033803354457"
-      crossorigin="anonymous"></script>
+    <script>
+      // Load Google AdSense after initial paint/interaction or idle so it never blocks FCP/LCP
+      (function() {
+        var loaded = false;
+        function loadAdSense() {
+          if (loaded) return;
+          loaded = true;
+          var s = document.createElement('script');
+          s.async = true;
+          s.crossOrigin = 'anonymous';
+          s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8358033803354457';
+          document.head.appendChild(s);
+        }
+        window.addEventListener('pointerdown', loadAdSense, { once: true, passive: true });
+        window.addEventListener('scroll', loadAdSense, { once: true, passive: true });
+        window.addEventListener('keydown', loadAdSense, { once: true, passive: true });
+        window.addEventListener('load', function() {
+          if (typeof window.requestIdleCallback === 'function') {
+            window.requestIdleCallback(loadAdSense, { timeout: 3500 });
+          } else {
+            window.setTimeout(loadAdSense, 2800);
+          }
+        }, { once: true });
+      })();
+    </script>
     <script>
       // Shim to ensure window.fetch is writable and has both getter and setter,
       // preventing browser extensions (like request interceptors) from throwing:
@@ -337,7 +360,9 @@
             'post-240': 'mailto-email-qr-code-generator-rfc-6068-guide',
             'post-241': 'trustpilot-evaluate-qr-code-domain-cleanup-policy-guide',
             'post-242': 'waze-navigation-qr-code-universal-link-zoom-print-guide',
-            'post-243': 'signal-qr-code-link-formats-username-privacy-guide'
+            'post-243': 'signal-qr-code-link-formats-username-privacy-guide',
+            'post-244': 'apple-maps-qr-code-directions-gps-coordinates-vs-address',
+            'post-245': 'sepa-epc069-12-qr-code-iban-amount-remittance-invoice-guide'
           };
           var SLUG_LOOKUP = {};
           for (var pk in POST_ID_SLUGS) SLUG_LOOKUP[POST_ID_SLUGS[pk]] = 1;
@@ -421,7 +446,6 @@
     <!-- Google Fonts (Non-Render-Blocking for Maximum PageSpeed) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" />
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
     <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" /></noscript>
 
@@ -609,7 +633,7 @@
               <a href="/?view=batch" class="hover:text-amber-900">Batch CSV</a>
               <a href="/?view=converter" class="hover:text-amber-900">Metric Converter</a>
               <a href="/?view=scanner" class="hover:text-amber-900">QR Scanner</a>
-              <a href="/?view=blog" class="hover:text-amber-900">213 Guides</a>
+              <a href="/?view=blog" class="hover:text-amber-900">215 Guides</a>
               <a href="/?view=sms-generator" class="hover:text-amber-900">SMS Generator</a>
               <a href="/?view=gps-generator" class="hover:text-amber-900">GPS Generator</a>
               <a href="/?view=agent" class="hover:text-amber-900">Tool Finder</a>
@@ -620,7 +644,7 @@
           <section class="text-center space-y-4 max-w-3xl mx-auto">
             <div class="p-4 rounded-2xl bg-[#FFFDF9]/95 border border-[#DFC7A0] text-left space-y-2.5">
               <p class="text-xs sm:text-sm text-stone-900 leading-relaxed font-medium"><strong>Summary:</strong> 2qrcode.com generates 88 types of permanent static QR codes for free, with no signup, no expiration, and no redirect servers. Every code is built directly inside your browser and downloads as PNG, JPG, or SVG.</p>
-              <p class="text-xs text-stone-700 leading-relaxed pt-2 border-t border-[#E6D0AC]"><strong>Updated December 30, 2026:</strong> Free. Simple. Permanent. Private. Static QR codes keep working as long as their encoded website link remains online.</p>
+              <p class="text-xs text-stone-700 leading-relaxed pt-2 border-t border-[#E6D0AC]"><strong>Updated December 31, 2026:</strong> Free. Simple. Permanent. Private. Static QR codes keep working as long as their encoded website link remains online.</p>
             </div>
             <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-stone-900">Create free QR codes that never expire.</h1>
             <p class="text-sm sm:text-base text-stone-700">No signup. No hidden fees. Just create, customize and download PNG, SVG, or JPG right in your browser across 88 free QR code tools.</p>
@@ -721,7 +745,7 @@
           </section>
 
           <section aria-label="Studio Workspaces & Engineering Guides" class="bg-[#FFFDF9]/90 border border-[#DFC7A0] rounded-2xl p-6 space-y-3 text-xs">
-            <h2 class="text-base font-extrabold text-stone-900">Featured Studio Workspaces &amp; 213 Technical Guides</h2>
+            <h2 class="text-base font-extrabold text-stone-900">Featured Studio Workspaces &amp; 215 Technical Guides</h2>
             <div class="flex flex-wrap gap-3 font-semibold text-stone-800">
               <a href="/?view=gps-generator">GPS Generator &amp; Coordinate Converter</a>
               <a href="/?view=sms-generator">SMS Text Message Generator</a>
@@ -731,6 +755,8 @@
               <a href="/?view=scanner">QR Scanner &amp; iCalendar Decoder</a>
               <a href="/?view=agent">Semantic Long-Tail QR Tool Finder</a>
               <a href="/?view=video">Vertical QR Promo Video Studio</a>
+              <a href="/?view=blog&amp;post=sepa-epc069-12-qr-code-iban-amount-remittance-invoice-guide">SEPA EPC069-12 QR Code Formatting Guide</a>
+              <a href="/?view=blog&amp;post=apple-maps-qr-code-directions-gps-coordinates-vs-address">Apple Maps QR: GPS Coordinates vs. Address Guide</a>
               <a href="/?view=blog&amp;post=signal-qr-code-link-formats-username-privacy-guide">Signal QR Link Formats &amp; Username Privacy Guide</a>
               <a href="/?view=blog&amp;post=mailto-email-qr-code-generator-rfc-6068-guide">Direct Email (mailto) RFC 6068 QR Guide</a>
               <a href="/?view=blog&amp;post=trustpilot-evaluate-qr-code-domain-cleanup-policy-guide">Trustpilot Evaluate QR URL &amp; Policy Guide</a>
@@ -796,12 +822,13 @@
               <a href="/?view=blog&amp;post=signal-private-chat-group-qr-code-generator-offline">Signal Private Chat &amp; Group QR Guide</a>
               <a href="/?view=blog&amp;post=mastodon-fediverse-qr-code-generator-guide">Mastodon Fediverse QR Guide</a>
               <a href="/?view=blog&amp;post=stripe-payment-link-qr-code-fees-security-deactivation">Stripe Payment Link QR Fees &amp; Safety</a>
-              <a href="/sitemap.html">Browse Complete HTML Sitemap (All 318 Pages)</a>
+              <a href="/?view=pricing">Pricing &amp; Plans (Static Free Forever)</a>
+              <a href="/sitemap.html">Browse Complete HTML Sitemap (All 321 Pages)</a>
             </div>
           </section>
 
           <section aria-label="Direct Answer FAQ & First-Party Engineering Benchmarks" class="bg-[#FFFDF9]/90 border border-[#DFC7A0] rounded-2xl p-6 space-y-4 text-xs">
-            <p class="font-bold text-amber-900">Reviewed by Naveed Afzal (Founder &amp; ISO/IEC 18004 Architect) &middot; Updated December 30, 2026</p>
+            <p class="font-bold text-amber-900">Reviewed by Naveed Afzal (Founder &amp; ISO/IEC 18004 Architect) &middot; Updated December 31, 2026</p>
             <h2 class="text-lg font-extrabold text-stone-900">How does 2qrcode.com compare with paid dynamic QR platforms?</h2>
             <p class="text-stone-700">A static QR code generated on 2qrcode.com embeds your exact payload straight into ISO/IEC 18004 modules locally in your browser—delivering unlimited lifetime scans at $0/month with zero third-party redirect dependencies.</p>
             <table class="w-full text-left border-collapse">
@@ -876,7 +903,7 @@
               <a href="/?view=about" class="hover:text-amber-900">About Us</a>
               <a href="/?view=reviews" class="hover:text-amber-900">Reviews</a>
               <a href="/?view=faqs" class="hover:text-amber-900">FAQs</a>
-              <a href="/?view=blog" class="hover:text-amber-900">213 Guides</a>
+              <a href="/?view=blog" class="hover:text-amber-900">215 Guides</a>
               <a href="/?view=agent" class="hover:text-amber-900">Tool Finder</a>
               <a href="/?view=privacy" class="hover:text-amber-900">Privacy Policy</a>
               <a href="/?view=cookies" class="hover:text-amber-900">Cookie &amp; Ad Policy</a>

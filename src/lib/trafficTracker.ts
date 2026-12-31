@@ -1,6 +1,3 @@
-import { doc, serverTimestamp, setDoc } from 'firebase/firestore';
-import { db, makeSafeDocId } from './firebase';
-
 export type TrafficEventType =
   | 'page_view'
   | 'tool_open'
@@ -208,6 +205,17 @@ function getLocalDateParts(): { dateKey: string; hour: number; dayOfWeek: number
 let lastPageKey = '';
 let lastPageTime = 0;
 
+function scheduleIdle(task: () => void): void {
+  const w = window as unknown as {
+    requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+  };
+  if (typeof w.requestIdleCallback === 'function') {
+    w.requestIdleCallback(task, { timeout: 4000 });
+  } else {
+    window.setTimeout(task, 1800);
+  }
+}
+
 export function recordTrafficEvent(
   eventType: TrafficEventType,
   extra: { toolId?: string; format?: string } = {}
@@ -238,7 +246,7 @@ export function recordTrafficEvent(
     const { timezone, regionLabel } = getTimezoneRegion();
     const { dateKey, hour, dayOfWeek } = getLocalDateParts();
 
-    const payload: Record<string, unknown> = {
+    const basePayload: Record<string, unknown> = {
       eventType,
       pagePath,
       referrerHost,
@@ -254,19 +262,30 @@ export function recordTrafficEvent(
       dateKey,
       hour,
       dayOfWeek,
-      createdAt: serverTimestamp(),
     };
 
     const toolId = cleanStr(extra.toolId || params.get('tool'), 64);
-    if (toolId) payload.toolId = toolId;
-    if (utmSource) payload.utmSource = utmSource;
-    if (utmMedium) payload.utmMedium = utmMedium;
-    if (utmCampaign) payload.utmCampaign = utmCampaign;
-    if (extra.format) payload.format = cleanStr(extra.format, 16);
+    if (toolId) basePayload.toolId = toolId;
+    if (utmSource) basePayload.utmSource = utmSource;
+    if (utmMedium) basePayload.utmMedium = utmMedium;
+    if (utmCampaign) basePayload.utmCampaign = utmCampaign;
+    if (extra.format) basePayload.format = cleanStr(extra.format, 16);
 
-    const id = makeSafeDocId('ev');
-    void setDoc(doc(db, 'traffic_events', id), payload).catch(() => {
-      // Non-blocking: never interfere with QR generation when offline or blocked
+    scheduleIdle(() => {
+      void Promise.all([
+        import('firebase/firestore'),
+        import('./firebase'),
+      ])
+        .then(([{ doc, serverTimestamp, setDoc }, { db, makeSafeDocId }]) => {
+          const id = makeSafeDocId('ev');
+          return setDoc(doc(db, 'traffic_events', id), {
+            ...basePayload,
+            createdAt: serverTimestamp(),
+          });
+        })
+        .catch(() => {
+          // Non-blocking: never interfere with QR generation when offline or blocked
+        });
     });
   } catch {
     // Non-blocking telemetry

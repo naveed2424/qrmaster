@@ -329,7 +329,7 @@ export default function GlobalToolSearch({
                       </p>
                     </div>
                   </div>
-                  <ArrowRight className={`w-4 h-4 shrink-0 transition-transform ${isActive ? 'text-amber-900 translate-x-0.5' : 'text-stone-400'}`} aria-hidden="true" />
+                  <ArrowRight className={`w-4 h-4 shrink-0 transition-transform ${isActive ? 'text-amber-900 translate-x-0.5' : 'text-stone-600'}`} aria-hidden="true" />
                 </button>
               );
             })

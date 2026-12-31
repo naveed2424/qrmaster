@@ -37,24 +37,24 @@ const LANGUAGE_CODES: SupportedLanguage[] = [
 
 const NAV_LINK_LABELS: Record<
   SupportedLanguage,
-  { directory: string; batch: string; customizer: string; converter: string; scanner: string; blog: string; about: string; faqs: string }
+  { directory: string; batch: string; customizer: string; converter: string; scanner: string; blog: string; pricing: string; about: string; faqs: string }
 > = {
-  en: { directory: 'All Tools', batch: 'Bulk Generator', customizer: 'Customize', converter: 'Print Size', scanner: 'Scanner', blog: 'Guides', about: 'About', faqs: 'FAQs' },
-  es: { directory: 'Generadores', batch: 'CSV Lote', customizer: 'Estudio', converter: 'Métricas', scanner: 'Escáner', blog: 'Blog', about: 'Acerca de', faqs: 'FAQ' },
-  fr: { directory: 'Générateurs', batch: 'CSV Lot', customizer: 'Studio', converter: 'Calculateur', scanner: 'Scanner', blog: 'Blog', about: 'À Propos', faqs: 'FAQ' },
-  de: { directory: 'Generatoren', batch: 'CSV Stapel', customizer: 'Studio', converter: 'Druckmaß', scanner: 'Scanner', blog: 'Blog', about: 'Über uns', faqs: 'FAQ' },
-  pt: { directory: 'Geradores', batch: 'CSV Lote', customizer: 'Estúdio', converter: 'Métricas', scanner: 'Leitor', blog: 'Blog', about: 'Sobre', faqs: 'FAQ' },
-  it: { directory: 'Generatori', batch: 'CSV Multiplo', customizer: 'Studio', converter: 'Calcolatore', scanner: 'Scanner', blog: 'Blog', about: 'Chi siamo', faqs: 'FAQ' },
-  ja: { directory: '生成ツール', batch: 'CSV一括', customizer: 'スタジオ', converter: '印刷計算', scanner: 'スキャン', blog: 'ブログ', about: '運営者', faqs: 'FAQ' },
-  ar: { directory: 'المولدات', batch: 'CSV دفعة', customizer: 'الاستوديو', converter: 'حاسبة الطباعة', scanner: 'الماسح', blog: 'المدونة', about: 'من نحن', faqs: 'الأسئلة' },
-  zh: { directory: '生成器', batch: '批量CSV', customizer: '工作室', converter: '印刷尺寸', scanner: '扫码解码', blog: '博客', about: '关于', faqs: '常见问题' },
-  hi: { directory: 'जनरेटर', batch: 'बैच CSV', customizer: 'स्टूडियो', converter: 'प्रिंट माप', scanner: 'स्कैनर', blog: 'ब्लॉग', about: 'परिचय', faqs: 'सवाल-जवाब' },
-  ru: { directory: 'Генераторы', batch: 'Пакет CSV', customizer: 'Студия', converter: 'Печать', scanner: 'Сканер', blog: 'Блог', about: 'О нас', faqs: 'FAQ' },
-  ko: { directory: '생성기', batch: '일괄 CSV', customizer: '스튜디오', converter: '인쇄 계산', scanner: '스캐너', blog: '블로그', about: '소개', faqs: 'FAQ' },
-  tr: { directory: 'Oluşturucular', batch: 'Toplu CSV', customizer: 'Stüdyo', converter: 'Baskı Hesap', scanner: 'Tarayıcı', blog: 'Blog', about: 'Hakkında', faqs: 'SSS' },
-  id: { directory: 'Generator', batch: 'CSV Massal', customizer: 'Studio', converter: 'Ukur Cetak', scanner: 'Pemindai', blog: 'Blog', about: 'Tentang', faqs: 'FAQ' },
-  nl: { directory: 'Generatoren', batch: 'Batch CSV', customizer: 'Studio', converter: 'Printmaat', scanner: 'Scanner', blog: 'Blog', about: 'Over ons', faqs: 'FAQ' },
-  pl: { directory: 'Generatory', batch: 'CSV Masowo', customizer: 'Studio', converter: 'Wydruk', scanner: 'Skaner', blog: 'Blog', about: 'O nas', faqs: 'FAQ' },
+  en: { directory: 'All Tools', batch: 'Bulk Generator', customizer: 'Customize', converter: 'Print Size', scanner: 'Scanner', blog: 'Guides', pricing: 'Pricing', about: 'About', faqs: 'FAQs' },
+  es: { directory: 'Generadores', batch: 'CSV Lote', customizer: 'Estudio', converter: 'Métricas', scanner: 'Escáner', blog: 'Blog', pricing: 'Precios', about: 'Acerca de', faqs: 'FAQ' },
+  fr: { directory: 'Générateurs', batch: 'CSV Lot', customizer: 'Studio', converter: 'Calculateur', scanner: 'Scanner', blog: 'Blog', pricing: 'Tarifs', about: 'À Propos', faqs: 'FAQ' },
+  de: { directory: 'Generatoren', batch: 'CSV Stapel', customizer: 'Studio', converter: 'Druckmaß', scanner: 'Scanner', blog: 'Blog', pricing: 'Preise', about: 'Über uns', faqs: 'FAQ' },
+  pt: { directory: 'Geradores', batch: 'CSV Lote', customizer: 'Estúdio', converter: 'Métricas', scanner: 'Leitor', blog: 'Blog', pricing: 'Preços', about: 'Sobre', faqs: 'FAQ' },
+  it: { directory: 'Generatori', batch: 'CSV Multiplo', customizer: 'Studio', converter: 'Calcolatore', scanner: 'Scanner', blog: 'Blog', pricing: 'Prezzi', about: 'Chi siamo', faqs: 'FAQ' },
+  ja: { directory: '生成ツール', batch: 'CSV一括', customizer: 'スタジオ', converter: '印刷計算', scanner: 'スキャン', blog: 'ブログ', pricing: '料金', about: '運営者', faqs: 'FAQ' },
+  ar: { directory: 'المولدات', batch: 'CSV دفعة', customizer: 'الاستوديو', converter: 'حاسبة الطباعة', scanner: 'الماسح', blog: 'المدونة', pricing: 'الأسعار', about: 'من نحن', faqs: 'الأسئلة' },
+  zh: { directory: '生成器', batch: '批量CSV', customizer: '工作室', converter: '印刷尺寸', scanner: '扫码解码', blog: '博客', pricing: '定价', about: '关于', faqs: '常见问题' },
+  hi: { directory: 'जनरेटर', batch: 'बैच CSV', customizer: 'स्टूडियो', converter: 'प्रिंट माप', scanner: 'स्कैनर', blog: 'ब्लॉग', pricing: 'प्लान', about: 'परिचय', faqs: 'सवाल-जवाब' },
+  ru: { directory: 'Генераторы', batch: 'Пакет CSV', customizer: 'Студия', converter: 'Печать', scanner: 'Сканер', blog: 'Блог', pricing: 'Тарифы', about: 'О нас', faqs: 'FAQ' },
+  ko: { directory: '생성기', batch: '일괄 CSV', customizer: '스튜디오', converter: '인쇄 계산', scanner: '스캐너', blog: '블로그', pricing: '요금', about: '소개', faqs: 'FAQ' },
+  tr: { directory: 'Oluşturucular', batch: 'Toplu CSV', customizer: 'Stüdyo', converter: 'Baskı Hesap', scanner: 'Tarayıcı', blog: 'Blog', pricing: 'Fiyatlar', about: 'Hakkında', faqs: 'SSS' },
+  id: { directory: 'Generator', batch: 'CSV Massal', customizer: 'Studio', converter: 'Ukur Cetak', scanner: 'Pemindai', blog: 'Blog', pricing: 'Harga', about: 'Tentang', faqs: 'FAQ' },
+  nl: { directory: 'Generatoren', batch: 'Batch CSV', customizer: 'Studio', converter: 'Printmaat', scanner: 'Scanner', blog: 'Blog', pricing: 'Prijzen', about: 'Over ons', faqs: 'FAQ' },
+  pl: { directory: 'Generatory', batch: 'CSV Masowo', customizer: 'Studio', converter: 'Wydruk', scanner: 'Skaner', blog: 'Blog', pricing: 'Cennik', about: 'O nas', faqs: 'FAQ' },
 };
 
 export default function Navbar({
@@ -79,21 +79,23 @@ export default function Navbar({
     { id: 'converter', label: nl.converter },
     { id: 'scanner', label: nl.scanner },
     { id: 'blog', label: nl.blog },
+    { id: 'pricing', label: nl.pricing },
     { id: 'about', label: nl.about },
     { id: 'faqs', label: nl.faqs },
   ];
 
-  // Clean 5-link desktop header per Master Prompt §20
+  // Clean 5-link desktop header
   const desktopNavLinks = [
-    { id: 'quick-create', label: currentLang === 'en' ? 'QR Code Generator' : t.quickCreate, isAction: true as const },
     { id: 'directory', label: nl.directory, isAction: false as const },
     { id: 'batch', label: nl.batch, isAction: false as const },
     { id: 'customizer', label: nl.customizer, isAction: false as const },
     { id: 'blog', label: nl.blog, isAction: false as const },
+    { id: 'pricing', label: nl.pricing, isAction: false as const },
   ];
 
   const mobileQuickLinks = [
     { id: 'directory', label: nl.directory },
+    { id: 'pricing', label: nl.pricing },
     { id: 'blog', label: nl.blog },
     { id: 'customizer', label: nl.customizer },
     { id: 'batch', label: nl.batch },
@@ -177,7 +179,7 @@ export default function Navbar({
             }}
             aria-label="Search QR code tools"
             title="Search all QR tools (/ or Ctrl+K)"
-            className="flex items-center gap-2 px-2 sm:px-2.5 xl:px-3 py-1.5 sm:py-2 rounded-xl border border-[#CFA96D] bg-[#FFFDF8] hover:bg-white hover:border-amber-600 text-stone-700 hover:text-amber-900 transition-all cursor-pointer shadow-xs"
+            className="min-w-[40px] min-h-[40px] flex items-center justify-center gap-2 px-2.5 xl:px-3 py-2 rounded-xl border border-[#CFA96D] bg-[#FFFDF8] hover:bg-white hover:border-amber-600 text-stone-700 hover:text-amber-900 transition-all cursor-pointer shadow-xs"
           >
             <Search className="w-4 h-4 text-amber-800 shrink-0" aria-hidden="true" />
             <span className="hidden xl:inline text-xs font-semibold whitespace-nowrap">Search tools...</span>
@@ -205,7 +207,7 @@ export default function Navbar({
               }}
               aria-expanded={langDropdownOpen}
               aria-label="Select Language"
-              className="flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1.5 sm:py-2 rounded-xl border border-[#CFA96D] bg-[#FFFDF8] hover:bg-white text-stone-900 text-xs font-extrabold transition-all cursor-pointer shadow-xs"
+              className="min-h-[40px] flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl border border-[#CFA96D] bg-[#FFFDF8] hover:bg-white text-stone-900 text-xs font-extrabold transition-all cursor-pointer shadow-xs"
               title={`Language: ${LANGUAGE_META[currentLang].label}`}
             >
               <CountryFlag lang={currentLang} className="w-4 h-3 sm:w-5 sm:h-3.5" />
@@ -233,7 +235,7 @@ export default function Navbar({
                     </div>
                     <button
                       onClick={() => setLangDropdownOpen(false)}
-                      className="p-1 rounded-lg bg-[#FFFDF9] hover:bg-amber-100 text-stone-800 cursor-pointer border border-[#D8B986]"
+                      className="min-w-[36px] min-h-[36px] inline-flex items-center justify-center p-1.5 rounded-lg bg-[#FFFDF9] hover:bg-amber-100 text-stone-800 cursor-pointer border border-[#D8B986]"
                       aria-label="Close Language Menu"
                     >
                       <X className="w-4 h-4" aria-hidden="true" />
@@ -295,7 +297,7 @@ export default function Navbar({
             }}
             aria-expanded={mobileMenuOpen}
             aria-label={mobileMenuOpen ? 'Close Menu' : 'Open Menu'}
-            className="lg:hidden inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-[#CFA96D] bg-amber-100 hover:bg-amber-200 text-stone-900 font-extrabold text-xs transition-colors cursor-pointer shrink-0 shadow-xs"
+            className="lg:hidden min-h-[40px] inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl border border-[#CFA96D] bg-amber-100 hover:bg-amber-200 text-stone-900 font-extrabold text-xs transition-colors cursor-pointer shrink-0 shadow-xs"
           >
             {mobileMenuOpen ? <X className="w-4 h-4 text-amber-950" aria-hidden="true" /> : <Menu className="w-4 h-4 text-amber-950" aria-hidden="true" />}
             <span className="hidden min-[360px]:inline">Menu</span>
@@ -307,7 +309,7 @@ export default function Navbar({
       <nav
         aria-label="Mobile Quick Navigation"
         data-no-translate="true"
-        className="lg:hidden border-t border-[#E6D0AC] bg-[#FFFDF9]/95 px-2.5 py-1.5 flex items-center gap-1.5 overflow-x-auto scrollbar-none"
+        className="lg:hidden border-t border-[#E6D0AC] bg-[#FFFDF9]/95 px-2.5 py-2 flex items-center gap-2 overflow-x-auto scrollbar-none"
       >
         {mobileQuickLinks.map((link) => {
           const isActive = activeView === link.id;
@@ -322,10 +324,10 @@ export default function Navbar({
                 onNavigate(link.id);
                 setMobileMenuOpen(false);
               }}
-              className={`inline-flex items-center gap-1 whitespace-nowrap shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-bold transition-colors cursor-pointer ${
+              className={`min-h-[36px] inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 px-3 py-2 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
                 isActive
                   ? 'bg-amber-400 text-stone-950 border border-amber-700/30 font-extrabold shadow-xs'
-                  : 'bg-[#FBF2E3] text-stone-800 hover:bg-amber-100 hover:text-amber-950 border border-[#E2CAA4]'
+                  : 'bg-[#FBF2E3] text-stone-900 hover:bg-amber-100 hover:text-amber-950 border border-[#E2CAA4]'
               }`}
             >
               {link.id === 'blog' && <BookOpen className="w-3 h-3 shrink-0" aria-hidden="true" />}

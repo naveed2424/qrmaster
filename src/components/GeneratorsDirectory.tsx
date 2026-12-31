@@ -728,14 +728,14 @@ export default function GeneratorsDirectory({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search Wi-Fi, PDF, vCard, SMS, GPS..."
-              className="w-full pl-10 pr-9 py-2.5 text-xs sm:text-sm font-medium rounded-xl border border-[#D4B483] bg-white text-stone-900 placeholder:text-stone-500 focus:outline-hidden focus:border-amber-700 focus:ring-1 focus:ring-amber-700 transition-colors shadow-xs"
+              className="w-full pl-10 pr-10 py-2.5 text-xs sm:text-sm font-medium rounded-xl border border-[#D4B483] bg-white text-stone-900 placeholder:text-stone-600 focus:outline-hidden focus:border-amber-700 focus:ring-1 focus:ring-amber-700 transition-colors shadow-xs"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery('')}
                 aria-label="Clear search"
-                className="absolute right-2.5 top-2 p-1 rounded-md text-stone-500 hover:text-stone-900 hover:bg-stone-100 cursor-pointer"
+                className="absolute right-1.5 top-1/2 -translate-y-1/2 p-1.5 min-w-[32px] min-h-[32px] inline-flex items-center justify-center rounded-md text-stone-700 hover:text-stone-950 hover:bg-stone-100 cursor-pointer"
               >
                 <X className="w-4 h-4" aria-hidden="true" />
               </button>
@@ -743,28 +743,27 @@ export default function GeneratorsDirectory({
           </div>
         </div>
 
-        {/* Category Filter Tabs with Tool Counts */}
+        {/* Category Filter Buttons with Tool Counts */}
         <div
-          role="tablist"
+          role="group"
           aria-label="QR code tool categories"
-          className="flex items-center gap-1.5 overflow-x-auto pb-2 scrollbar-none"
+          className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none"
         >
           {categoryTabs.map((tab) => {
             const isActive = selectedCategory === tab.id;
             return (
               <button
                 key={tab.id}
-                role="tab"
                 type="button"
-                aria-selected={isActive}
+                aria-pressed={isActive}
                 onClick={() => setSelectedCategory(tab.id)}
-                className={`px-3.5 py-2 text-xs font-bold rounded-xl whitespace-nowrap shrink-0 transition-all cursor-pointer tabular-nums focus-visible:outline-2 focus-visible:outline-amber-800 ${
+                className={`min-h-[40px] px-3.5 py-2 text-xs font-bold rounded-xl whitespace-nowrap shrink-0 transition-all cursor-pointer tabular-nums focus-visible:outline-2 focus-visible:outline-amber-800 ${
                   isActive
                     ? 'bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 text-stone-950 border border-amber-700/25 shadow-[0_4px_12px_rgba(180,120,18,0.2)]'
-                    : 'bg-[#FFFDF9]/90 border border-[#DFC7A0] text-stone-700 hover:text-amber-950 hover:border-amber-700/45'
+                    : 'bg-[#FFFDF9]/90 border border-[#DFC7A0] text-stone-800 hover:text-amber-950 hover:border-amber-700/45'
                 }`}
               >
-                {tab.label} <span className="opacity-70 ml-0.5">{tab.count}</span>
+                {tab.label} <span className={`ml-0.5 ${isActive ? 'text-stone-900' : 'text-stone-600'}`}>{tab.count}</span>
               </button>
             );
           })}
@@ -820,7 +819,6 @@ export default function GeneratorsDirectory({
                           e.preventDefault();
                           onSelectTool(gen.id);
                         }}
-                        aria-label={`${gen.name} — ${gen.shortDescription}`}
                         className="p-4 text-left bg-[#FFFDF9]/98 border border-[#DFC7A0] hover:border-amber-700/50 rounded-2xl hover:shadow-[0_10px_24px_-10px_rgba(180,120,18,0.2)] transition-all group flex flex-col justify-between gap-3 h-full cursor-pointer focus-visible:outline-2 focus-visible:outline-amber-800"
                       >
                         <div className="flex items-start gap-3">
@@ -837,7 +835,7 @@ export default function GeneratorsDirectory({
                           </div>
                         </div>
                         <div className="flex items-center justify-between text-[11px] pt-2 border-t border-[#EFE1C6]">
-                          <span className="font-semibold text-stone-500">Static &middot; Free</span>
+                          <span className="font-semibold text-stone-700">Static &middot; Free</span>
                           <span className="font-bold text-amber-900 group-hover:translate-x-0.5 transition-transform inline-flex items-center gap-1">
                             Open <ArrowRight className="w-3 h-3" aria-hidden="true" />
                           </span>
@@ -907,7 +905,7 @@ export default function GeneratorsDirectory({
                           </div>
                         </div>
                         <div className="flex items-center justify-between text-[11px] pt-2 border-t border-[#EFE1C6]">
-                          <span className="font-semibold text-stone-500">Workspace &middot; Free</span>
+                          <span className="font-semibold text-stone-700">Workspace &middot; Free</span>
                           <span className="font-bold text-amber-900 group-hover:translate-x-0.5 transition-transform inline-flex items-center gap-1">
                             Open <ArrowRight className="w-3 h-3" aria-hidden="true" />
                           </span>
@@ -951,7 +949,6 @@ export default function GeneratorsDirectory({
                       e.preventDefault();
                       onSelectTool(gen.id);
                     }}
-                    aria-label={`${gen.name} — ${gen.shortDescription}`}
                     className="p-4 text-left bg-[#FFFDF9]/98 border border-[#DFC7A0] hover:border-amber-700/50 rounded-2xl hover:shadow-[0_10px_24px_-10px_rgba(180,120,18,0.2)] transition-all group flex flex-col justify-between gap-3 h-full cursor-pointer focus-visible:outline-2 focus-visible:outline-amber-800"
                   >
                     <div className="flex items-start gap-3">
@@ -968,7 +965,7 @@ export default function GeneratorsDirectory({
                       </div>
                     </div>
                     <div className="flex items-center justify-between text-[11px] pt-2 border-t border-[#EFE1C6]">
-                      <span className="font-semibold text-stone-500 capitalize">
+                      <span className="font-semibold text-stone-700 capitalize">
                         {gen.category} &middot; Free
                       </span>
                       <span className="font-bold text-amber-900 group-hover:translate-x-0.5 transition-transform inline-flex items-center gap-1">
@@ -1004,7 +1001,7 @@ export default function GeneratorsDirectory({
                         </div>
                       </div>
                       <div className="flex items-center justify-between text-[11px] pt-2 border-t border-[#EFE1C6]">
-                        <span className="font-semibold text-stone-500">Workspace &middot; Free</span>
+                        <span className="font-semibold text-stone-700">Workspace &middot; Free</span>
                         <span className="font-bold text-amber-900 group-hover:translate-x-0.5 transition-transform inline-flex items-center gap-1">
                           Open <ArrowRight className="w-3 h-3" aria-hidden="true" />
                         </span>

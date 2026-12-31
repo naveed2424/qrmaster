@@ -172,7 +172,7 @@ export default function InstantHeroQR({ onOpenTool, onBrowseAll }: InstantHeroQR
                 placeholder="https://example.com"
                 aria-invalid={showInlineError}
                 aria-describedby={showInlineError ? `${inputId}-error` : undefined}
-                className="w-full py-3.5 text-sm sm:text-base font-medium bg-transparent text-stone-900 placeholder:text-stone-400 focus:outline-hidden"
+                className="w-full py-3.5 text-sm sm:text-base font-medium bg-transparent text-stone-900 placeholder:text-stone-600 focus:outline-hidden"
               />
               {rawUrl && (
                 <button
@@ -182,7 +182,7 @@ export default function InstantHeroQR({ onOpenTool, onBrowseAll }: InstantHeroQR
                     setHasInteracted(false);
                   }}
                   aria-label="Clear website link"
-                  className="p-1.5 rounded-lg text-stone-400 hover:text-stone-800 hover:bg-stone-100 cursor-pointer"
+                  className="p-2 min-w-[36px] min-h-[36px] inline-flex items-center justify-center rounded-lg text-stone-700 hover:text-stone-950 hover:bg-stone-100 cursor-pointer"
                 >
                   <X className="w-4 h-4" aria-hidden="true" />
                 </button>
@@ -233,7 +233,7 @@ export default function InstantHeroQR({ onOpenTool, onBrowseAll }: InstantHeroQR
             <button
               type="button"
               onClick={onBrowseAll}
-              className="font-semibold text-amber-900 hover:text-amber-950 hover:underline inline-flex items-center gap-1 cursor-pointer"
+              className="min-h-[36px] py-1.5 font-semibold text-amber-900 hover:text-amber-950 hover:underline inline-flex items-center gap-1 cursor-pointer"
             >
               <span>Need Wi-Fi, contact card, menu, or PDF?</span>
               <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -246,6 +246,7 @@ export default function InstantHeroQR({ onOpenTool, onBrowseAll }: InstantHeroQR
           <div className="p-4 bg-white rounded-2xl border border-[#DFC7A0] shadow-[0_10px_28px_-10px_rgba(120,82,25,0.18)] flex items-center justify-center w-full max-w-[236px]">
             <canvas
               ref={canvasRef}
+              role="img"
               aria-label={`Live QR code preview for ${effectivePayload}`}
               className="w-full h-auto aspect-auto object-contain"
             />

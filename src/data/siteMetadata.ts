@@ -6,8 +6,8 @@ export const BRAND_NAME = '2QRCode';
 export const FOUNDER_NAME = 'Naveed Afzal';
 export const FOUNDER_PORTRAIT = '/assets/aistudio/Portrait_professionnel_au_bureau_parisien_2e8850fa.png';
 export const CONTACT_EMAIL = 'contact@2qrcode.com';
-export const LAST_UPDATED_ISO = '2026-12-30';
-export const LAST_UPDATED_HUMAN = 'December 30, 2026';
+export const LAST_UPDATED_ISO = '2026-12-31';
+export const LAST_UPDATED_HUMAN = 'December 31, 2026';
 
 export const TOTAL_TOOLS_COUNT = QR_GENERATORS.length;
 export const TOTAL_GUIDES_COUNT = Object.keys(POST_ID_TO_SLUG).length;
@@ -134,5 +134,12 @@ export const VIEW_SEO_META: Record<string, RouteMetaEntry> = {
       'Generate and convert GPS coordinates between DD, DMS, DDM, RFC 5870 geo: URIs, GeoJSON, GPX waypoints, map links, and pre-filled QR codes in browser.',
     canonical: `${SITE_URL}/?view=gps-generator`,
     h1: 'GPS Generator & Coordinate Converter',
+  },
+  pricing: {
+    title: 'Pricing Plans — Static QR Free Forever | 2qrcode.com',
+    description:
+      'All 88 static QR code generators stay 100% free forever with no signup or expiry. Upgrade only for dynamic QR analytics, bulk PDF label sheets, custom domains, and team workflows.',
+    canonical: `${SITE_URL}/?view=pricing`,
+    h1: 'Static QR Codes Stay Free Forever. Pay Only for Team & Dynamic Tools.',
   },
 };

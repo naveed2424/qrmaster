@@ -116,7 +116,7 @@ export default function ToolReviewsPanel({
                   <p className="text-xs text-stone-600">{rev.role}</p>
                 </div>
 
-                <div className="flex items-center gap-0.5 shrink-0" aria-label={`Rated ${rev.rating} out of 5`}>
+                <div className="flex items-center gap-0.5 shrink-0" role="img" aria-label={`Rated ${rev.rating} out of 5`}>
                   {[...Array(rev.rating)].map((_, idx) => (
                     <Star
                       key={idx}

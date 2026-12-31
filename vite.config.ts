@@ -44,6 +44,7 @@ export default defineConfig(() => {
     build: {
       outDir: 'dist',
       emptyOutDir: true,
+      sourcemap: true,
       rollupOptions: {
         input: {
           main: path.resolve(rootDir, 'index.html'),
@@ -58,8 +59,14 @@ export default defineConfig(() => {
               if (id.includes('lucide-react')) {
                 return 'icons-vendor';
               }
-              if (id.includes('qrcode') || id.includes('jszip') || id.includes('canvas-confetti')) {
-                return 'qr-tools-vendor';
+              if (id.includes('firebase')) {
+                return 'firebase-vendor';
+              }
+              if (id.includes('/qrcode/') || id.includes('\\qrcode\\')) {
+                return 'qrcode-vendor';
+              }
+              if (id.includes('jszip') || id.includes('canvas-confetti')) {
+                return 'export-tools-vendor';
               }
             }
           },

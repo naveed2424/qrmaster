@@ -27,12 +27,47 @@ export const EXTRA_QR_GENERATORS: QRGeneratorTool[] = [
       reference: 'INV-2026-8841',
     },
     defaultPayloadGenerator: (v) => {
-      const cleanIban = String(v.iban || '').replace(/\s+/g, '').toUpperCase();
-      const cleanBic = String(v.bic || '').replace(/\s+/g, '').toUpperCase();
-      const cleanName = String(v.name || '').trim().slice(0, 70);
-      const amtNum = parseFloat(String(v.amount || '').replace(',', '.'));
-      const amountLine = !Number.isNaN(amtNum) && amtNum > 0 ? `EUR${amtNum.toFixed(2)}` : '';
-      const purpose = String(v.reference || '').trim().slice(0, 140);
+      const stripLineBreaks = (raw: unknown) =>
+        String(raw ?? '')
+          .replace(/[\r\n\t\u0000-\u001f\u007f]+/g, ' ')
+          .replace(/\s{2,}/g, ' ')
+          .trim();
+
+      const cleanIban = stripLineBreaks(v.iban)
+        .replace(/[^a-zA-Z0-9]/g, '')
+        .toUpperCase()
+        .slice(0, 34);
+      const cleanBic = stripLineBreaks(v.bic)
+        .replace(/[^a-zA-Z0-9]/g, '')
+        .toUpperCase()
+        .slice(0, 11);
+      const cleanName = stripLineBreaks(v.name).slice(0, 70);
+
+      const rawAmount = stripLineBreaks(v.amount)
+        .replace(/eur|€/gi, '')
+        .replace(/[\s\u00a0\u202f']/g, '');
+
+      let normalizedAmount = '';
+      if (rawAmount) {
+        const lastComma = rawAmount.lastIndexOf(',');
+        const lastDot = rawAmount.lastIndexOf('.');
+        let decimalReady = rawAmount;
+        if (lastComma !== -1 && lastDot !== -1) {
+          decimalReady =
+            lastComma > lastDot
+              ? rawAmount.replace(/\./g, '').replace(',', '.')
+              : rawAmount.replace(/,/g, '');
+        } else if (lastComma !== -1) {
+          const afterComma = rawAmount.slice(lastComma + 1);
+          decimalReady = afterComma.length <= 2 ? rawAmount.replace(',', '.') : rawAmount.replace(/,/g, '');
+        }
+        const amtNum = Number(decimalReady);
+        if (Number.isFinite(amtNum) && amtNum >= 0.01 && amtNum <= 999999999.99) {
+          normalizedAmount = `EUR${amtNum.toFixed(2)}`;
+        }
+      }
+
+      const purpose = stripLineBreaks(v.reference).slice(0, 140);
       return [
         'BCD',
         '002',
@@ -41,7 +76,7 @@ export const EXTRA_QR_GENERATORS: QRGeneratorTool[] = [
         cleanBic,
         cleanName,
         cleanIban,
-        amountLine,
+        normalizedAmount,
         '',
         '',
         purpose,
@@ -525,24 +560,62 @@ export const EXTRA_QR_GENERATORS: QRGeneratorTool[] = [
     fields: [
       { id: 'label', label: 'Location Name / Label', type: 'text', defaultValue: 'Central Design Pavilion', required: true },
       { id: 'address', label: 'Street Address (Optional if using GPS)', type: 'text', defaultValue: '1600 Amphitheatre Pkwy, Mountain View, CA' },
-      { id: 'lat', label: 'Latitude (Optional)', type: 'text', defaultValue: '' },
-      { id: 'lng', label: 'Longitude (Optional)', type: 'text', defaultValue: '' },
+      { id: 'lat', label: 'Latitude (Optional, -90 to 90)', type: 'text', defaultValue: '' },
+      { id: 'lng', label: 'Longitude (Optional, -180 to 180)', type: 'text', defaultValue: '' },
+      {
+        id: 'dirflg',
+        label: 'Travel Mode (Optional)',
+        type: 'select',
+        defaultValue: '',
+        options: [
+          { value: '', label: 'App Default' },
+          { value: 'd', label: 'Driving (dirflg=d)' },
+          { value: 'w', label: 'Walking (dirflg=w)' },
+          { value: 'r', label: 'Public Transit (dirflg=r)' },
+          { value: 'c', label: 'Cycling (dirflg=c)' },
+        ],
+      },
     ],
     defaultValues: {
       label: 'Central Design Pavilion',
       address: '1600 Amphitheatre Pkwy, Mountain View, CA',
       lat: '',
       lng: '',
+      dirflg: '',
     },
     defaultPayloadGenerator: (v) => {
-      const q = encodeURIComponent(String(v.label || 'Destination').trim());
-      const lat = String(v.lat || '').trim();
-      const lng = String(v.lng || '').trim();
-      if (lat && lng) {
-        return `https://maps.apple.com/?daddr=${encodeURIComponent(`${lat},${lng}`)}&q=${q}`;
+      const parseCoord = (raw: unknown) => {
+        const cleaned = String(raw || '').trim().replace(/[°,\s]+$/g, '').replace(/[^\d.+-]/g, '');
+        if (!cleaned) return null;
+        const num = Number.parseFloat(cleaned);
+        return Number.isFinite(num) ? num : null;
+      };
+      const label = String(v.label || '').trim();
+      const address = String(v.address || '').trim();
+      const latNum = parseCoord(v.lat);
+      const lngNum = parseCoord(v.lng);
+      const validLatLng =
+        latNum !== null && lngNum !== null && latNum >= -90 && latNum <= 90 && lngNum >= -180 && lngNum <= 180;
+      const modeRaw = String(v.dirflg || '').trim().toLowerCase();
+      const dirflg = ['d', 'w', 'r', 'c'].includes(modeRaw) ? modeRaw : '';
+
+      const params: string[] = [];
+      if (validLatLng) {
+        params.push(`daddr=${latNum},${lngNum}`);
+      } else if (address) {
+        params.push(`daddr=${encodeURIComponent(address)}`);
       }
-      const addr = encodeURIComponent(String(v.address || '').trim());
-      return `https://maps.apple.com/?daddr=${addr}&q=${q}`;
+
+      if (params.length > 0) {
+        if (label) params.push(`q=${encodeURIComponent(label)}`);
+        if (dirflg) params.push(`dirflg=${dirflg}`);
+        return `https://maps.apple.com/?${params.join('&')}`;
+      }
+
+      if (label) {
+        return `https://maps.apple.com/?q=${encodeURIComponent(label)}`;
+      }
+      return '';
     },
     guide: {
       wayToUse: 'Print on wedding invitations, open-house flyers, clinic appointment cards, and valet tickets so iPhone guests launch Apple Maps routes with one tap.',

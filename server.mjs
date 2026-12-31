@@ -4,6 +4,7 @@ import path from 'path';
 import { execFileSync } from 'child_process';
 import { fileURLToPath } from 'url';
 import { GoogleGenAI } from '@google/genai';
+import Stripe from 'stripe';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -38,7 +39,7 @@ const manifest = fs.existsSync(manifestPath)
   ? JSON.parse(fs.readFileSync(manifestPath, 'utf-8'))
   : {
       totalToolsCount: 88,
-      totalGuidesCount: 213,
+      totalGuidesCount: 215,
       viewMeta: {},
       tools: {},
       postsBySlug: {},
@@ -57,9 +58,14 @@ const port = Number(process.env.PORT) || 3000;
 
 app.disable('x-powered-by');
 
-app.use((_req, res, next) => {
+app.use((req, res, next) => {
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  res.setHeader('Cross-Origin-Opener-Policy', 'same-origin-allow-popups');
+  const proto = req.headers['x-forwarded-proto'];
+  if (req.secure || proto === 'https') {
+    res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+  }
   next();
 });
 
@@ -395,6 +401,8 @@ const vanityRedirects = {
   '/terms': '/?view=terms',
   '/terms-of-service': '/?view=terms',
   '/video': '/?view=video',
+  '/pricing': '/?view=pricing',
+  '/plans': '/?view=pricing',
 };
 
 app.use((req, res, next) => {
@@ -426,7 +434,6 @@ app.use((req, res, next) => {
     lowerPath === '/qr-code-generator' ||
     lowerPath === '/home' ||
     lowerPath === '/tools' ||
-    lowerPath === '/pricing' ||
     lowerPath === '/features' ||
     lowerPath === '/use-cases'
   ) {
@@ -513,6 +520,10 @@ app.use(
         filePath.endsWith('llms.txt')
       ) {
         res.setHeader('Cache-Control', 'no-cache, must-revalidate');
+      } else if (
+        /\.(?:svg|ico|png|jpe?g|webp|avif|gif|woff2?|ttf|otf|mp3|mp4|webm|wav)$/i.test(filePath)
+      ) {
+        res.setHeader('Cache-Control', 'public, max-age=2592000, stale-while-revalidate=86400');
       }
     },
   })
@@ -538,7 +549,7 @@ const OWNER_ADMIN_EMAIL = 'afzal460@gmail.com';
 const aiCallTimestamps = [];
 const AI_RATE_LIMIT_PER_HOUR = 30;
 
-async function verifyOwnerIdToken(req) {
+async function verifyFirebaseUserToken(req) {
   const authHeader = String(req.headers.authorization || '');
   if (!authHeader.startsWith('Bearer ')) return { ok: false, status: 401, error: 'Missing bearer token' };
   const idToken = authHeader.slice(7).trim();
@@ -556,11 +567,363 @@ async function verifyOwnerIdToken(req) {
   if (!resp.ok) return { ok: false, status: 401, error: 'Token verification failed' };
   const data = await resp.json();
   const user = data?.users?.[0];
-  if (!user || !user.emailVerified || String(user.email || '').toLowerCase() !== OWNER_ADMIN_EMAIL) {
+  if (!user || !user.localId || !user.email) {
+    return { ok: false, status: 401, error: 'Invalid user account' };
+  }
+  return {
+    ok: true,
+    uid: String(user.localId),
+    email: String(user.email).toLowerCase(),
+    emailVerified: Boolean(user.emailVerified),
+  };
+}
+
+async function verifyOwnerIdToken(req) {
+  const authResult = await verifyFirebaseUserToken(req);
+  if (!authResult.ok) return authResult;
+  if (!authResult.emailVerified || authResult.email !== OWNER_ADMIN_EMAIL) {
     return { ok: false, status: 403, error: 'Owner account required' };
   }
-  return { ok: true, uid: user.localId, email: user.email };
+  return authResult;
 }
+
+// ---------- Stripe Billing Configuration & Endpoints ----------
+function getStripeClient() {
+  const secretKey = String(process.env.STRIPE_SECRET_KEY || '').trim();
+  if (!secretKey) return null;
+  return new Stripe(secretKey);
+}
+
+const PLAN_PRICE_ENV = {
+  pro: {
+    month: 'STRIPE_PRICE_PRO_MONTHLY',
+    year: 'STRIPE_PRICE_PRO_ANNUAL',
+  },
+  business: {
+    month: 'STRIPE_PRICE_BUSINESS_MONTHLY',
+    year: 'STRIPE_PRICE_BUSINESS_ANNUAL',
+  },
+};
+
+function getPriceIdForPlan(plan, interval) {
+  const envName = PLAN_PRICE_ENV[plan]?.[interval];
+  if (!envName) return '';
+  return String(process.env[envName] || '').trim();
+}
+
+function resolvePlanFromPriceId(priceId, fallbackMetaPlan) {
+  if (priceId) {
+    if (priceId === getPriceIdForPlan('business', 'month') || priceId === getPriceIdForPlan('business', 'year')) {
+      return 'business';
+    }
+    if (priceId === getPriceIdForPlan('pro', 'month') || priceId === getPriceIdForPlan('pro', 'year')) {
+      return 'pro';
+    }
+  }
+  if (fallbackMetaPlan === 'business' || fallbackMetaPlan === 'pro') {
+    return fallbackMetaPlan;
+  }
+  return 'free';
+}
+
+function resolveTrustedOrigin(req) {
+  const configured = String(process.env.APP_URL || '').trim().replace(/\/+$/, '');
+  if (/^https?:\/\/[^/\s]+$/i.test(configured)) {
+    return configured;
+  }
+  const forwardedProto = String(req.headers['x-forwarded-proto'] || '').split(',')[0].trim();
+  const proto = forwardedProto === 'https' || forwardedProto === 'http' ? forwardedProto : 'https';
+  const host = String(req.headers['x-forwarded-host'] || req.headers.host || '').split(',')[0].trim();
+  if (/^[a-zA-Z0-9.-]+(?::\d{1,5})?$/.test(host)) {
+    return `${proto}://${host}`;
+  }
+  return 'https://2qrcode.com';
+}
+
+async function fetchStripeSubscriptionState(stripe, email) {
+  const customers = await stripe.customers.list({ email, limit: 5 });
+  if (!customers.data.length) {
+    return {
+      configured: true,
+      plan: 'free',
+      status: 'none',
+      interval: null,
+      currentPeriodEnd: null,
+      cancelAtPeriodEnd: false,
+      hasCustomerPortal: false,
+    };
+  }
+
+  const PLAN_RANK = { free: 0, pro: 1, business: 2 };
+  const ACTIVE_STATUSES = new Set(['active', 'trialing', 'past_due']);
+  let best = null;
+  let bestCustomerId = customers.data[0].id;
+
+  for (const customer of customers.data) {
+    const subs = await stripe.subscriptions.list({
+      customer: customer.id,
+      status: 'all',
+      limit: 10,
+    });
+    for (const sub of subs.data) {
+      if (!ACTIVE_STATUSES.has(sub.status)) continue;
+      const item = sub.items?.data?.[0];
+      const priceId = item?.price?.id || '';
+      const plan = resolvePlanFromPriceId(priceId, sub.metadata?.plan);
+      const rank = PLAN_RANK[plan] ?? 0;
+      const interval = item?.price?.recurring?.interval === 'year' ? 'year' : 'month';
+      const periodEndSec = item?.current_period_end ?? sub.current_period_end ?? null;
+      const candidate = {
+        plan,
+        status: sub.status,
+        interval,
+        currentPeriodEnd: periodEndSec ? new Date(periodEndSec * 1000).toISOString() : null,
+        cancelAtPeriodEnd: Boolean(sub.cancel_at_period_end),
+        customerId: customer.id,
+        rank,
+      };
+      if (!best || candidate.rank > best.rank || (candidate.rank === best.rank && candidate.status === 'active')) {
+        best = candidate;
+        bestCustomerId = customer.id;
+      }
+    }
+  }
+
+  if (!best) {
+    return {
+      configured: true,
+      plan: 'free',
+      status: 'none',
+      interval: null,
+      currentPeriodEnd: null,
+      cancelAtPeriodEnd: false,
+      hasCustomerPortal: Boolean(bestCustomerId),
+    };
+  }
+
+  return {
+    configured: true,
+    plan: best.plan,
+    status: best.status,
+    interval: best.interval,
+    currentPeriodEnd: best.currentPeriodEnd,
+    cancelAtPeriodEnd: best.cancelAtPeriodEnd,
+    hasCustomerPortal: true,
+  };
+}
+
+// Raw-body Stripe webhook endpoint (signature-verified; must not pass through express.json)
+app.post('/api/stripe/webhook', express.raw({ type: 'application/json', limit: '256kb' }), (req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+  const stripe = getStripeClient();
+  const webhookSecret = String(process.env.STRIPE_WEBHOOK_SECRET || '').trim();
+  if (!stripe || !webhookSecret) {
+    res.status(503).json({ error: 'Stripe webhook is not configured yet.' });
+    return;
+  }
+
+  const sig = req.headers['stripe-signature'];
+  if (!sig || typeof sig !== 'string') {
+    res.status(400).json({ error: 'Missing Stripe-Signature header.' });
+    return;
+  }
+
+  let event;
+  try {
+    event = stripe.webhooks.constructEvent(req.body, sig, webhookSecret);
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : 'Invalid signature';
+    console.warn('[stripe-webhook] Signature verification failed:', msg);
+    res.status(400).json({ error: 'Webhook signature verification failed.' });
+    return;
+  }
+
+  const relevantEvents = new Set([
+    'checkout.session.completed',
+    'customer.subscription.created',
+    'customer.subscription.updated',
+    'customer.subscription.deleted',
+    'invoice.payment_failed',
+  ]);
+  if (relevantEvents.has(event.type)) {
+    console.log(`[stripe-webhook] Verified event: ${event.type} (${event.id})`);
+  }
+
+  res.json({ received: true });
+});
+
+app.get('/api/billing/config', (_req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+  const stripeReady = Boolean(getStripeClient());
+  res.json({
+    configured: stripeReady,
+    currency: 'EUR',
+    automaticTax: process.env.STRIPE_AUTOMATIC_TAX === 'true',
+    plans: {
+      pro: {
+        monthlyEur: 9,
+        annualEur: 90,
+        monthConfigured: stripeReady && Boolean(getPriceIdForPlan('pro', 'month')),
+        yearConfigured: stripeReady && Boolean(getPriceIdForPlan('pro', 'year')),
+      },
+      business: {
+        monthlyEur: 39,
+        annualEur: 390,
+        monthConfigured: stripeReady && Boolean(getPriceIdForPlan('business', 'month')),
+        yearConfigured: stripeReady && Boolean(getPriceIdForPlan('business', 'year')),
+      },
+    },
+  });
+});
+
+app.get('/api/billing/status', async (req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+  try {
+    const authResult = await verifyFirebaseUserToken(req);
+    if (!authResult.ok) {
+      res.status(authResult.status).json({ error: authResult.error });
+      return;
+    }
+    const stripe = getStripeClient();
+    if (!stripe) {
+      res.json({
+        configured: false,
+        plan: 'free',
+        status: 'none',
+        interval: null,
+        currentPeriodEnd: null,
+        cancelAtPeriodEnd: false,
+        hasCustomerPortal: false,
+      });
+      return;
+    }
+    const state = await fetchStripeSubscriptionState(stripe, authResult.email);
+    res.json(state);
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : 'Unable to fetch billing status';
+    console.error('[billing-status]', msg);
+    res.status(502).json({ error: 'Could not verify subscription status right now.' });
+  }
+});
+
+app.post('/api/billing/checkout', express.json({ limit: '16kb' }), async (req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+  try {
+    const authResult = await verifyFirebaseUserToken(req);
+    if (!authResult.ok) {
+      res.status(authResult.status).json({ error: authResult.error });
+      return;
+    }
+    if (!authResult.emailVerified) {
+      res.status(403).json({ error: 'Please verify your email address before subscribing.' });
+      return;
+    }
+
+    const stripe = getStripeClient();
+    if (!stripe) {
+      res.status(503).json({
+        error: 'Stripe billing is not configured on this server yet. Add STRIPE_SECRET_KEY and Price IDs in Settings > Secrets.',
+      });
+      return;
+    }
+
+    const plan = String(req.body?.plan || '').trim().toLowerCase();
+    const interval = String(req.body?.interval || '').trim().toLowerCase();
+    if ((plan !== 'pro' && plan !== 'business') || (interval !== 'month' && interval !== 'year')) {
+      res.status(400).json({ error: 'Invalid plan or billing interval.' });
+      return;
+    }
+
+    const priceId = getPriceIdForPlan(plan, interval);
+    if (!priceId) {
+      res.status(503).json({
+        error: `Stripe Price ID for ${plan} (${interval}) is not configured yet.`,
+      });
+      return;
+    }
+
+    const existingCustomers = await stripe.customers.list({ email: authResult.email, limit: 1 });
+    const existingCustomer = existingCustomers.data[0] || null;
+    const origin = resolveTrustedOrigin(req);
+
+    const sessionParams = {
+      mode: 'subscription',
+      line_items: [{ price: priceId, quantity: 1 }],
+      allow_promotion_codes: true,
+      billing_address_collection: 'auto',
+      tax_id_collection: { enabled: true },
+      client_reference_id: authResult.uid,
+      metadata: {
+        firebaseUid: authResult.uid,
+        plan,
+        interval,
+      },
+      subscription_data: {
+        metadata: {
+          firebaseUid: authResult.uid,
+          plan,
+          interval,
+        },
+      },
+      success_url: `${origin}/?view=pricing&checkout=success`,
+      cancel_url: `${origin}/?view=pricing&checkout=canceled`,
+    };
+
+    if (process.env.STRIPE_AUTOMATIC_TAX === 'true') {
+      sessionParams.automatic_tax = { enabled: true };
+    }
+
+    if (existingCustomer) {
+      sessionParams.customer = existingCustomer.id;
+      sessionParams.customer_update = { address: 'auto', name: 'auto' };
+    } else {
+      sessionParams.customer_email = authResult.email;
+    }
+
+    const session = await stripe.checkout.sessions.create(sessionParams);
+    if (!session.url) {
+      res.status(502).json({ error: 'Stripe Checkout session URL was not returned.' });
+      return;
+    }
+
+    res.json({ url: session.url });
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : 'Checkout failed';
+    console.error('[billing-checkout]', msg);
+    res.status(502).json({ error: 'Unable to start Stripe Checkout right now.' });
+  }
+});
+
+app.post('/api/billing/portal', express.json({ limit: '8kb' }), async (req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+  try {
+    const authResult = await verifyFirebaseUserToken(req);
+    if (!authResult.ok) {
+      res.status(authResult.status).json({ error: authResult.error });
+      return;
+    }
+    const stripe = getStripeClient();
+    if (!stripe) {
+      res.status(503).json({ error: 'Stripe billing is not configured on this server yet.' });
+      return;
+    }
+    const customers = await stripe.customers.list({ email: authResult.email, limit: 1 });
+    if (!customers.data.length) {
+      res.status(404).json({ error: 'No Stripe billing profile found for this account yet.' });
+      return;
+    }
+    const origin = resolveTrustedOrigin(req);
+    const portalSession = await stripe.billingPortal.sessions.create({
+      customer: customers.data[0].id,
+      return_url: `${origin}/?view=pricing`,
+    });
+    res.json({ url: portalSession.url });
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : 'Billing portal error';
+    console.error('[billing-portal]', msg);
+    res.status(502).json({ error: 'Unable to open the Stripe billing portal right now.' });
+  }
+});
 
 const GROWTH_AI_ACTIONS = new Set([
   'seo_recommendations',
