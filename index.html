@@ -118,7 +118,7 @@
           var VALID_VIEWS = {
             customizer: 1, batch: 1, converter: 1, scanner: 1, blog: 1, reviews: 1,
             about: 1, faqs: 1, privacy: 1, cookies: 1, terms: 1, contact: 1, video: 1, agent: 1,
-            'sms-generator': 1, 'gps-generator': 1
+            'sms-generator': 1, 'gps-generator': 1, pricing: 1, growth: 1
           };
           var VALID_TOOLS = 'url,multilink,landing,appstore,bookmark,shortlink,form,portfolio,instagram,whatsapp,facebook,youtube,tiktok,twitter,linkedin,telegram,discord,spotify,threads,vcard,menu,coupon,business,reviews,sku,realestate,booking,job,email,sms,phone,facetime,skype,viber,mecard,pdf,mp3,video,images,presentation,ebook,event,zoom,meet,geo,boardingpass,hotel,wedding,wifi,2fa,plaintext,clipboard,github,ssh,wireguard,bitcoin,ethereum,solana,paypal,upi,venmo,cashapp,sepa,pix,podcast,twitch,pinterest,calendly,airbnb,matter,docker,rss,gs1,emergency,pettag,teams,trustpilot,applemaps,waze,stripe,snapchat,bluesky,reddit,mastodon,medium,substack,line,signal'.split(',');
           var TOOL_LOOKUP = {};
@@ -371,11 +371,37 @@
           var robotsContent = 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1';
 
           if (pathname === '/video.html') {
-            canonical = 'https://2qrcode.com/?view=video';
+            canonical = 'https://2qrcode.com/video';
             robotsContent = 'noindex, follow';
           } else if (pathname !== '/' && pathname !== '/index.html') {
-            canonical = 'https://2qrcode.com' + pathname + (loc.search || '');
-            robotsContent = 'noindex, follow';
+            // Clean canonical paths: /tools/<id>, /blog/<slug>, /<view>
+            var cleanPath = pathname.replace(/\/+$/, '') || '/';
+            var blogMatch = cleanPath.match(/^\/blog\/([a-z0-9-]+)$/i);
+            var toolMatch = cleanPath.match(/^\/tools\/([a-z0-9-]+)$/i);
+            var viewMatch = cleanPath.match(/^\/([a-z-]+)$/i);
+            if (blogMatch) {
+              var resolvedSlug = LEGACY_SLUGS[blogMatch[1]] || POST_ID_SLUGS[blogMatch[1]] || blogMatch[1];
+              canonical = 'https://2qrcode.com/blog/' + resolvedSlug;
+              if (!SLUG_LOOKUP[resolvedSlug]) robotsContent = 'noindex, follow';
+            } else if (toolMatch) {
+              var resolvedToolId = TOOL_ALIASES[toolMatch[1].toLowerCase()] || toolMatch[1].toLowerCase();
+              if (WORKSPACE_TOOL_VIEWS[resolvedToolId]) {
+                canonical = 'https://2qrcode.com/' + WORKSPACE_TOOL_VIEWS[resolvedToolId];
+              } else if (TOOL_LOOKUP[resolvedToolId]) {
+                canonical = 'https://2qrcode.com/tools/' + TOOL_LOOKUP[resolvedToolId];
+                if (params.get('cfg')) robotsContent = 'noindex, follow';
+              } else {
+                canonical = 'https://2qrcode.com/tools/' + encodeURIComponent(toolMatch[1]);
+                robotsContent = 'noindex, follow';
+              }
+            } else if (viewMatch && VALID_VIEWS[viewMatch[1].toLowerCase()]) {
+              canonical = 'https://2qrcode.com/' + viewMatch[1].toLowerCase();
+              if (viewMatch[1].toLowerCase() === 'blog' && params.get('q')) robotsContent = 'noindex, follow';
+              if (viewMatch[1].toLowerCase() === 'growth') robotsContent = 'noindex, nofollow, noarchive';
+            } else {
+              canonical = 'https://2qrcode.com' + cleanPath;
+              robotsContent = 'noindex, follow';
+            }
           } else {
             var rawView = (params.get('view') || '').toLowerCase();
             var view = rawView === 'decoder' ? 'scanner' : rawView;
@@ -390,36 +416,36 @@
                 if (post) {
                   var resolvedPost = LEGACY_SLUGS[post] || POST_ID_SLUGS[post] || post;
                   if (SLUG_LOOKUP[resolvedPost]) {
-                    canonical = 'https://2qrcode.com/?view=blog&post=' + resolvedPost;
+                    canonical = 'https://2qrcode.com/blog/' + resolvedPost;
                   } else {
-                    canonical = 'https://2qrcode.com/?view=blog&post=' + encodeURIComponent(post);
+                    canonical = 'https://2qrcode.com/blog/' + encodeURIComponent(post);
                     robotsContent = 'noindex, follow';
                   }
                 } else {
-                  canonical = 'https://2qrcode.com/?view=blog';
+                  canonical = 'https://2qrcode.com/blog';
                   if (q) robotsContent = 'noindex, follow';
                 }
               } else if (VALID_VIEWS[view]) {
-                canonical = 'https://2qrcode.com/?view=' + view;
+                canonical = 'https://2qrcode.com/' + view;
               } else {
-                canonical = 'https://2qrcode.com/?view=' + encodeURIComponent(view);
+                canonical = 'https://2qrcode.com/' + encodeURIComponent(view);
                 robotsContent = 'noindex, follow';
               }
             } else if (tool) {
               if (WORKSPACE_TOOL_VIEWS[tool]) {
-                canonical = 'https://2qrcode.com/?view=' + WORKSPACE_TOOL_VIEWS[tool];
+                canonical = 'https://2qrcode.com/' + WORKSPACE_TOOL_VIEWS[tool];
               } else {
                 var resolvedTool = TOOL_ALIASES[tool] || tool;
                 if (TOOL_LOOKUP[resolvedTool]) {
-                  canonical = 'https://2qrcode.com/?tool=' + TOOL_LOOKUP[resolvedTool];
+                  canonical = 'https://2qrcode.com/tools/' + TOOL_LOOKUP[resolvedTool];
                   if (params.get('cfg')) robotsContent = 'noindex, follow';
                 } else {
-                  canonical = 'https://2qrcode.com/?tool=' + encodeURIComponent(tool);
+                  canonical = 'https://2qrcode.com/tools/' + encodeURIComponent(tool);
                   robotsContent = 'noindex, follow';
                 }
               }
             } else if (q) {
-              canonical = 'https://2qrcode.com/?view=blog';
+              canonical = 'https://2qrcode.com/blog';
               robotsContent = 'noindex, follow';
             }
           }
@@ -464,7 +490,7 @@
             "url": "https://2qrcode.com/favicon.svg"
           },
           "sameAs": [
-            "https://2qrcode.com/?view=about",
+            "https://2qrcode.com/about",
             "https://2qrcode.com/llms.txt",
             "https://2qrcode.com/sitemap.xml",
             "https://naviseo.org/",
@@ -491,7 +517,7 @@
           },
           "potentialAction": {
             "@type": "SearchAction",
-            "target": "https://2qrcode.com/?view=blog&q={search_term_string}",
+            "target": "https://2qrcode.com/blog&q={search_term_string}",
             "query-input": "required name=search_term_string"
           }
         },
@@ -529,7 +555,7 @@
           "@id": "https://2qrcode.com/#founder",
           "name": "Naveed Afzal",
           "jobTitle": "Founder",
-          "url": "https://2qrcode.com/?view=about",
+          "url": "https://2qrcode.com/about",
           "sameAs": [
             "https://naviseo.org/",
             "https://fixpdf.org/"
@@ -629,14 +655,14 @@
             <a href="/" class="inline-flex items-center gap-2 text-lg font-extrabold tracking-tight text-stone-900 no-underline"><img src="/favicon.svg" alt="2qrcode.com Free Static QR Code Generator logo" width="28" height="28" class="w-7 h-7 rounded-lg" /><span>2qrcode.com</span></a>
             <nav aria-label="Primary" class="flex flex-wrap items-center gap-4 text-xs font-bold text-stone-700">
               <a href="/" class="hover:text-amber-900">88 Tools</a>
-              <a href="/?view=customizer" class="hover:text-amber-900">Customizer</a>
-              <a href="/?view=batch" class="hover:text-amber-900">Batch CSV</a>
-              <a href="/?view=converter" class="hover:text-amber-900">Metric Converter</a>
-              <a href="/?view=scanner" class="hover:text-amber-900">QR Scanner</a>
-              <a href="/?view=blog" class="hover:text-amber-900">215 Guides</a>
-              <a href="/?view=sms-generator" class="hover:text-amber-900">SMS Generator</a>
-              <a href="/?view=gps-generator" class="hover:text-amber-900">GPS Generator</a>
-              <a href="/?view=agent" class="hover:text-amber-900">Tool Finder</a>
+              <a href="/customizer" class="hover:text-amber-900">Customizer</a>
+              <a href="/batch" class="hover:text-amber-900">Batch CSV</a>
+              <a href="/converter" class="hover:text-amber-900">Metric Converter</a>
+              <a href="/scanner" class="hover:text-amber-900">QR Scanner</a>
+              <a href="/blog" class="hover:text-amber-900">215 Guides</a>
+              <a href="/sms-generator" class="hover:text-amber-900">SMS Generator</a>
+              <a href="/gps-generator" class="hover:text-amber-900">GPS Generator</a>
+              <a href="/agent" class="hover:text-amber-900">Tool Finder</a>
             </nav>
           </div>
         </header>
@@ -653,176 +679,176 @@
           <section aria-label="All 88 QR Code Generators" class="bg-[#FFFDF9]/90 border border-[#DFC7A0] rounded-2xl p-6 space-y-4">
             <h2 class="text-lg font-extrabold text-stone-900">All 88 Free Static QR Code Generators</h2>
             <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-2 text-xs font-semibold text-stone-800">
-              <a href="/?tool=url">Website URL QR</a>
-              <a href="/?tool=wifi">Wi-Fi Login QR</a>
-              <a href="/?tool=vcard">vCard 3.0 Contact QR</a>
-              <a href="/?tool=whatsapp">WhatsApp Chat QR</a>
-              <a href="/?tool=reviews">Google Reviews QR</a>
-              <a href="/?tool=menu">Restaurant Menu QR</a>
-              <a href="/?tool=pdf">PDF Document QR</a>
-              <a href="/?tool=multilink">Multi-Link Bio QR</a>
-              <a href="/?tool=landing">Landing Page QR</a>
-              <a href="/?tool=appstore">App Store QR</a>
-              <a href="/?tool=bookmark">Browser Bookmark QR</a>
-              <a href="/?tool=shortlink">Short Link QR</a>
-              <a href="/?tool=form">Survey &amp; Form QR</a>
-              <a href="/?tool=portfolio">Portfolio &amp; Resume QR</a>
-              <a href="/?tool=instagram">Instagram Profile QR</a>
-              <a href="/?tool=facebook">Facebook Page QR</a>
-              <a href="/?tool=youtube">YouTube Video QR</a>
-              <a href="/?tool=tiktok">TikTok Profile QR</a>
-              <a href="/?tool=twitter">X / Twitter QR</a>
-              <a href="/?tool=linkedin">LinkedIn Profile QR</a>
-              <a href="/?tool=telegram">Telegram Channel QR</a>
-              <a href="/?tool=discord">Discord Invite QR</a>
-              <a href="/?tool=spotify">Spotify Song QR</a>
-              <a href="/?tool=threads">Threads Profile QR</a>
-              <a href="/?tool=coupon">Discount Coupon QR</a>
-              <a href="/?tool=business">Business Profile QR</a>
-              <a href="/?tool=sku">Product SKU QR</a>
-              <a href="/?tool=realestate">Real Estate Tour QR</a>
-              <a href="/?tool=booking">Booking Calendar QR</a>
-              <a href="/?tool=job">Job Posting QR</a>
-              <a href="/?tool=email">Direct Email QR</a>
-              <a href="/?tool=sms">SMS Text QR</a>
-              <a href="/?tool=phone">Phone Call QR</a>
-              <a href="/?tool=facetime">FaceTime Call QR</a>
-              <a href="/?tool=skype">Skype Call QR</a>
-              <a href="/?tool=viber">Viber Chat QR</a>
-              <a href="/?tool=mecard">MeCard Contact QR</a>
-              <a href="/?tool=mp3">Audio MP3 QR</a>
-              <a href="/?tool=video">Video Stream QR</a>
-              <a href="/?tool=images">Photo Gallery QR</a>
-              <a href="/?tool=presentation">Slide Deck QR</a>
-              <a href="/?tool=ebook">eBook Reader QR</a>
-              <a href="/?tool=event">Calendar iCal QR</a>
-              <a href="/?tool=zoom">Zoom Meeting QR</a>
-              <a href="/?tool=meet">Google Meet QR</a>
-              <a href="/?tool=geo">GPS Location QR</a>
-              <a href="/?tool=boardingpass">Boarding Pass QR</a>
-              <a href="/?tool=hotel">Hotel Check-In QR</a>
-              <a href="/?tool=wedding">Wedding RSVP QR</a>
-              <a href="/?tool=2fa">2FA Authenticator QR</a>
-              <a href="/?tool=plaintext">Plain Text QR</a>
-              <a href="/?tool=clipboard">Clipboard Copy QR</a>
-              <a href="/?tool=github">GitHub Repo QR</a>
-              <a href="/?tool=ssh">SSH Server URI QR</a>
-              <a href="/?tool=wireguard">WireGuard VPN QR</a>
-              <a href="/?tool=bitcoin">Bitcoin BIP21 QR</a>
-              <a href="/?tool=ethereum">Ethereum EIP-681 QR</a>
-              <a href="/?tool=solana">Solana Pay QR</a>
-              <a href="/?tool=paypal">PayPal Checkout QR</a>
-              <a href="/?tool=upi">India UPI Pay QR</a>
-              <a href="/?tool=venmo">Venmo Handle QR</a>
-              <a href="/?tool=cashapp">Cash App QR</a>
-              <a href="/?tool=sepa">SEPA EPC Bank QR</a>
-              <a href="/?tool=pix">Brazil Pix QR</a>
-              <a href="/?tool=podcast">Podcast RSS QR</a>
-              <a href="/?tool=twitch">Twitch Live QR</a>
-              <a href="/?tool=pinterest">Pinterest Board QR</a>
-              <a href="/?tool=calendly">Calendly Booking QR</a>
-              <a href="/?tool=airbnb">Airbnb Welcome QR</a>
-              <a href="/?tool=matter">Matter Smart Home QR</a>
-              <a href="/?tool=docker">Docker Registry QR</a>
-              <a href="/?tool=rss">RSS News Feed QR</a>
-              <a href="/?tool=gs1">GS1 Digital Link QR</a>
-              <a href="/?tool=emergency">Medical Alert ICE QR</a>
-              <a href="/?tool=pettag">Lost Pet ID Tag QR</a>
-              <a href="/?tool=teams">Microsoft Teams QR</a>
-              <a href="/?tool=trustpilot">Trustpilot Review QR</a>
-              <a href="/?tool=applemaps">Apple Maps Pin QR</a>
-              <a href="/?tool=waze">Waze Route Pin QR</a>
-              <a href="/?tool=stripe">Stripe Payment QR</a>
-              <a href="/?tool=snapchat">Snapchat Profile QR</a>
-              <a href="/?tool=bluesky">Bluesky Profile QR</a>
-              <a href="/?tool=reddit">Reddit Subreddit QR</a>
-              <a href="/?tool=mastodon">Mastodon Profile QR</a>
-              <a href="/?tool=medium">Medium Article QR</a>
-              <a href="/?tool=substack">Substack Newsletter QR</a>
-              <a href="/?tool=line">LINE Official Account QR</a>
-              <a href="/?tool=signal">Signal Private Chat QR</a>
+              <a href="/tools/url">Website URL QR</a>
+              <a href="/tools/wifi">Wi-Fi Login QR</a>
+              <a href="/tools/vcard">vCard 3.0 Contact QR</a>
+              <a href="/tools/whatsapp">WhatsApp Chat QR</a>
+              <a href="/tools/reviews">Google Reviews QR</a>
+              <a href="/tools/menu">Restaurant Menu QR</a>
+              <a href="/tools/pdf">PDF Document QR</a>
+              <a href="/tools/multilink">Multi-Link Bio QR</a>
+              <a href="/tools/landing">Landing Page QR</a>
+              <a href="/tools/appstore">App Store QR</a>
+              <a href="/tools/bookmark">Browser Bookmark QR</a>
+              <a href="/tools/shortlink">Short Link QR</a>
+              <a href="/tools/form">Survey &amp; Form QR</a>
+              <a href="/tools/portfolio">Portfolio &amp; Resume QR</a>
+              <a href="/tools/instagram">Instagram Profile QR</a>
+              <a href="/tools/facebook">Facebook Page QR</a>
+              <a href="/tools/youtube">YouTube Video QR</a>
+              <a href="/tools/tiktok">TikTok Profile QR</a>
+              <a href="/tools/twitter">X / Twitter QR</a>
+              <a href="/tools/linkedin">LinkedIn Profile QR</a>
+              <a href="/tools/telegram">Telegram Channel QR</a>
+              <a href="/tools/discord">Discord Invite QR</a>
+              <a href="/tools/spotify">Spotify Song QR</a>
+              <a href="/tools/threads">Threads Profile QR</a>
+              <a href="/tools/coupon">Discount Coupon QR</a>
+              <a href="/tools/business">Business Profile QR</a>
+              <a href="/tools/sku">Product SKU QR</a>
+              <a href="/tools/realestate">Real Estate Tour QR</a>
+              <a href="/tools/booking">Booking Calendar QR</a>
+              <a href="/tools/job">Job Posting QR</a>
+              <a href="/tools/email">Direct Email QR</a>
+              <a href="/tools/sms">SMS Text QR</a>
+              <a href="/tools/phone">Phone Call QR</a>
+              <a href="/tools/facetime">FaceTime Call QR</a>
+              <a href="/tools/skype">Skype Call QR</a>
+              <a href="/tools/viber">Viber Chat QR</a>
+              <a href="/tools/mecard">MeCard Contact QR</a>
+              <a href="/tools/mp3">Audio MP3 QR</a>
+              <a href="/tools/video">Video Stream QR</a>
+              <a href="/tools/images">Photo Gallery QR</a>
+              <a href="/tools/presentation">Slide Deck QR</a>
+              <a href="/tools/ebook">eBook Reader QR</a>
+              <a href="/tools/event">Calendar iCal QR</a>
+              <a href="/tools/zoom">Zoom Meeting QR</a>
+              <a href="/tools/meet">Google Meet QR</a>
+              <a href="/tools/geo">GPS Location QR</a>
+              <a href="/tools/boardingpass">Boarding Pass QR</a>
+              <a href="/tools/hotel">Hotel Check-In QR</a>
+              <a href="/tools/wedding">Wedding RSVP QR</a>
+              <a href="/tools/2fa">2FA Authenticator QR</a>
+              <a href="/tools/plaintext">Plain Text QR</a>
+              <a href="/tools/clipboard">Clipboard Copy QR</a>
+              <a href="/tools/github">GitHub Repo QR</a>
+              <a href="/tools/ssh">SSH Server URI QR</a>
+              <a href="/tools/wireguard">WireGuard VPN QR</a>
+              <a href="/tools/bitcoin">Bitcoin BIP21 QR</a>
+              <a href="/tools/ethereum">Ethereum EIP-681 QR</a>
+              <a href="/tools/solana">Solana Pay QR</a>
+              <a href="/tools/paypal">PayPal Checkout QR</a>
+              <a href="/tools/upi">India UPI Pay QR</a>
+              <a href="/tools/venmo">Venmo Handle QR</a>
+              <a href="/tools/cashapp">Cash App QR</a>
+              <a href="/tools/sepa">SEPA EPC Bank QR</a>
+              <a href="/tools/pix">Brazil Pix QR</a>
+              <a href="/tools/podcast">Podcast RSS QR</a>
+              <a href="/tools/twitch">Twitch Live QR</a>
+              <a href="/tools/pinterest">Pinterest Board QR</a>
+              <a href="/tools/calendly">Calendly Booking QR</a>
+              <a href="/tools/airbnb">Airbnb Welcome QR</a>
+              <a href="/tools/matter">Matter Smart Home QR</a>
+              <a href="/tools/docker">Docker Registry QR</a>
+              <a href="/tools/rss">RSS News Feed QR</a>
+              <a href="/tools/gs1">GS1 Digital Link QR</a>
+              <a href="/tools/emergency">Medical Alert ICE QR</a>
+              <a href="/tools/pettag">Lost Pet ID Tag QR</a>
+              <a href="/tools/teams">Microsoft Teams QR</a>
+              <a href="/tools/trustpilot">Trustpilot Review QR</a>
+              <a href="/tools/applemaps">Apple Maps Pin QR</a>
+              <a href="/tools/waze">Waze Route Pin QR</a>
+              <a href="/tools/stripe">Stripe Payment QR</a>
+              <a href="/tools/snapchat">Snapchat Profile QR</a>
+              <a href="/tools/bluesky">Bluesky Profile QR</a>
+              <a href="/tools/reddit">Reddit Subreddit QR</a>
+              <a href="/tools/mastodon">Mastodon Profile QR</a>
+              <a href="/tools/medium">Medium Article QR</a>
+              <a href="/tools/substack">Substack Newsletter QR</a>
+              <a href="/tools/line">LINE Official Account QR</a>
+              <a href="/tools/signal">Signal Private Chat QR</a>
             </div>
           </section>
 
           <section aria-label="Studio Workspaces & Engineering Guides" class="bg-[#FFFDF9]/90 border border-[#DFC7A0] rounded-2xl p-6 space-y-3 text-xs">
             <h2 class="text-base font-extrabold text-stone-900">Featured Studio Workspaces &amp; 215 Technical Guides</h2>
             <div class="flex flex-wrap gap-3 font-semibold text-stone-800">
-              <a href="/?view=gps-generator">GPS Generator &amp; Coordinate Converter</a>
-              <a href="/?view=sms-generator">SMS Text Message Generator</a>
-              <a href="/?view=customizer">QR Customizer Studio</a>
-              <a href="/?view=batch">Bulk CSV QR Generator</a>
-              <a href="/?view=converter">10:1 Print Size Metric Converter</a>
-              <a href="/?view=scanner">QR Scanner &amp; iCalendar Decoder</a>
-              <a href="/?view=agent">Semantic Long-Tail QR Tool Finder</a>
-              <a href="/?view=video">Vertical QR Promo Video Studio</a>
-              <a href="/?view=blog&amp;post=sepa-epc069-12-qr-code-iban-amount-remittance-invoice-guide">SEPA EPC069-12 QR Code Formatting Guide</a>
-              <a href="/?view=blog&amp;post=apple-maps-qr-code-directions-gps-coordinates-vs-address">Apple Maps QR: GPS Coordinates vs. Address Guide</a>
-              <a href="/?view=blog&amp;post=signal-qr-code-link-formats-username-privacy-guide">Signal QR Link Formats &amp; Username Privacy Guide</a>
-              <a href="/?view=blog&amp;post=mailto-email-qr-code-generator-rfc-6068-guide">Direct Email (mailto) RFC 6068 QR Guide</a>
-              <a href="/?view=blog&amp;post=trustpilot-evaluate-qr-code-domain-cleanup-policy-guide">Trustpilot Evaluate QR URL &amp; Policy Guide</a>
-              <a href="/?view=blog&amp;post=waze-navigation-qr-code-universal-link-zoom-print-guide">Waze Navigation QR Deep Link &amp; Zoom Guide</a>
-              <a href="/?view=blog&amp;post=gps-generator-coordinates-dms-geo-uri-gpx-guide">GPS Generator &amp; Geo URI Guide</a>
-              <a href="/?view=blog&amp;post=sms-text-message-generator-gsm7-unicode-segments-guide">SMS Text Message Generator &amp; Segment Guide</a>
-              <a href="/?view=blog&amp;post=icalendar-qr-code-decoder-and-generator-rfc-5545-guide">iCalendar QR Decoder &amp; RFC 5545 Guide</a>
-              <a href="/?view=blog&amp;post=how-to-scan-and-decode-qr-code-from-image-or-camera-safely">Safe QR Image &amp; Camera Decoder</a>
-              <a href="/?view=blog&amp;post=qr-code-with-center-logo-error-correction-h-and-svg-export-guide">Center Logo &amp; SVG Export Guide</a>
-              <a href="/?view=blog&amp;post=what-is-a-qr-code-and-how-static-url-qr-codes-work">What Is a QR Code &amp; How URLs Work</a>
-              <a href="/?view=blog&amp;post=how-to-test-qr-code-before-printing-1000-copies-checklist">Test QR Before Mass Printing</a>
-              <a href="/?view=blog&amp;post=qr-code-security-risks-quishing-and-browser-local-privacy-guide">QR Security &amp; Browser-Local Privacy</a>
-              <a href="/?view=blog&amp;post=free-qr-code-generator-no-signup-no-expiration-explained">Static vs Dynamic QR Codes</a>
-              <a href="/?view=blog&amp;post=gs1-digital-link-qr-code-generator-sunrise-2027-gtin-guide">GS1 Sunrise 2027 2D Barcodes</a>
-              <a href="/?view=blog&amp;post=qr-code-security-risks-quishing-and-browser-local-privacy-guide">Quishing Security Guide</a>
-              <a href="/?view=blog&amp;post=qr-code-print-size-calculator-10-to-1-distance-300-dpi-guide">10:1 Print Sizing &amp; 300 DPI Math</a>
-              <a href="/?view=blog&amp;post=google-reviews-booster-qr-code-generator-counters-receipts-vans">Google Review QR Guide</a>
-              <a href="/?view=blog&amp;post=calendly-qr-code-generator-business-cards-clinics-consultants">Calendly Booking QR Guide</a>
-              <a href="/?view=blog&amp;post=thermal-receipt-shipping-label-qr-codes-203-dpi-pos-guide">203 DPI Thermal Receipt QR Guide</a>
-              <a href="/?view=blog&amp;post=airbnb-vrbo-welcome-book-wifi-qr-code-template-without-monthly-fee">Airbnb Welcome &amp; Wi-Fi Template</a>
-              <a href="/?view=blog&amp;post=fix-wifi-qr-code-not-connecting-on-android-or-hidden-ssid-routers">Fix Android &amp; Hidden SSID Wi-Fi QR</a>
-              <a href="/?view=blog&amp;post=how-to-turn-pdf-file-into-qr-code-that-never-expires-without-paying-monthly">Permanent PDF QR Without Monthly Fee</a>
-              <a href="/?view=blog&amp;post=generate-2fa-authenticator-and-wireguard-vpn-qr-code-offline-in-browser">Offline 2FA &amp; WireGuard QR Guide</a>
-              <a href="/?view=blog&amp;post=how-to-fit-long-url-onto-tiny-product-label-qr-code-without-scanning-errors">Fit Long URL on Tiny 15mm Label QR</a>
-              <a href="/?view=blog&amp;post=prefilled-warranty-email-and-emergency-tap-to-call-qr-sticker-for-service-vans">Pre-Filled Warranty Email &amp; Van Call QR</a>
-              <a href="/?view=blog&amp;post=offline-asset-tag-serial-number-and-software-license-clipboard-qr-stickers">Offline Serial &amp; License Clipboard QR</a>
-              <a href="/?view=blog&amp;post=matter-smart-home-guest-and-electrician-panel-qr-binder-without-cloud-app">Matter &amp; Breaker Panel QR Binder</a>
-              <a href="/?view=blog&amp;post=auto-repair-bay-inspection-video-and-facetime-approval-qr-tag-no-monthly-fee">Repair Bay Video &amp; FaceTime QR Tag</a>
-              <a href="/?view=blog&amp;post=gs1-digital-link-qr-code-generator-sunrise-2027-gtin-guide">GS1 Digital Link GTIN QR Guide</a>
-              <a href="/?view=blog&amp;post=medical-alert-ice-emergency-qr-code-generator-offline">Medical Alert ICE QR Guide</a>
-              <a href="/?view=blog&amp;post=lost-pet-id-collar-tag-qr-code-generator-waterproof-free">Lost Pet ID Tag QR Guide</a>
-              <a href="/?view=blog&amp;post=microsoft-teams-meeting-room-qr-code-generator-free">Microsoft Teams Room QR Guide</a>
-              <a href="/?view=blog&amp;post=trustpilot-review-qr-code-generator-receipts-packaging">Trustpilot Review QR Guide</a>
-              <a href="/?view=blog&amp;post=apple-maps-directions-qr-code-generator-iphone-invites">Apple Maps Pin QR Guide</a>
-              <a href="/?view=blog&amp;post=waze-navigation-qr-code-generator-event-parking-docks">Waze Navigation QR Guide</a>
-              <a href="/?view=blog&amp;post=stripe-payment-link-qr-code-generator-invoices-counters">Stripe Payment Link QR Guide</a>
-              <a href="/?view=blog&amp;post=snapchat-add-friend-profile-qr-code-generator-free">Snapchat Profile QR Guide</a>
-              <a href="/?view=blog&amp;post=bluesky-profile-starter-pack-qr-code-generator-free">Bluesky Profile QR Guide</a>
-              <a href="/?view=blog&amp;post=restaurant-menu-qr-code-table-tent-sizing-print-guide">Restaurant Menu QR Print Guide</a>
-              <a href="/?view=blog&amp;post=vcard-qr-code-vs-nfc-business-card-cost-comparison">vCard QR vs NFC Card Guide</a>
-              <a href="/?view=blog&amp;post=compress-link-pdf-qr-code-permanent-no-expiry">Permanent PDF QR Guide</a>
-              <a href="/?view=blog&amp;post=bulk-csv-qr-code-printing-badges-warehouse-tags">Bulk CSV QR Printing Guide</a>
-              <a href="/?view=blog&amp;post=whatsapp-business-qr-code-prefilled-message-templates">WhatsApp Business QR Templates</a>
-              <a href="/?view=blog&amp;post=qr-code-contrast-quiet-zone-logo-size-print-checklist">QR Contrast &amp; Logo Checklist</a>
-              <a href="/?view=blog&amp;post=track-static-qr-code-scans-utm-parameters-free">Track Static QR Scans With UTM</a>
-              <a href="/?view=blog&amp;post=invoice-payment-qr-codes-sepa-stripe-paypal-pix-compared">Invoice Payment QR Comparison</a>
-              <a href="/?view=blog&amp;post=airbnb-hotel-guest-qr-guide-wifi-rules-directions">Airbnb &amp; Hotel Guest QR Kit</a>
-              <a href="/?view=blog&amp;post=salon-clinic-appointment-booking-review-qr-guide">Salon &amp; Clinic Booking QR Guide</a>
-              <a href="/?view=blog&amp;post=2qrcode-vs-myqrcode-vs-paid-qr-generators-2026">2qrcode vs MyQRCode Comparison</a>
-              <a href="/?view=blog&amp;post=printable-qr-code-size-distance-300-dpi-reference-sheet">Printable QR Size &amp; DPI Reference</a>
-              <a href="/?view=blog&amp;post=wifi-qr-code-for-cafes-one-scan-guest-login-guide">Wi-Fi QR Code Guide for Cafes</a>
-              <a href="/?view=blog&amp;post=free-qr-code-generators-no-expiration-no-signup-checklist">No-Expiration Free QR Checklist</a>
-              <a href="/?view=blog&amp;post=event-check-in-ical-calendar-qr-code-guide-free">Event Check-In &amp; iCal QR Guide</a>
-              <a href="/?view=blog&amp;post=gs1-digital-link-retail-sku-qr-sunrise-2027-guide">GS1 Digital Link SKU QR Guide</a>
-              <a href="/?view=blog&amp;post=offline-2fa-totp-wireguard-ssh-qr-sysadmin-guide">Offline 2FA &amp; WireGuard QR Guide</a>
-              <a href="/?view=blog&amp;post=medical-alert-ice-lost-pet-id-tag-qr-offline-guide">Medical ICE &amp; Pet ID Tag QR Guide</a>
-              <a href="/?view=blog&amp;post=real-estate-yard-sign-qr-code-curbside-sizing-guide">Real Estate Yard Sign QR Guide</a>
-              <a href="/?view=blog&amp;post=ecommerce-unboxing-insert-qr-coupons-video-reviews">Ecommerce Unboxing QR Playbook</a>
-              <a href="/?view=blog&amp;post=reddit-subreddit-ama-qr-code-generator-free-guide">Reddit Subreddit &amp; AMA QR Guide</a>
-              <a href="/?view=blog&amp;post=social-media-qr-code-generator-instagram-facebook-all-platforms">All Social Media QR Codes Guide</a>
-              <a href="/?view=blog&amp;post=substack-medium-newsletter-qr-code-generator-books-talks">Substack &amp; Medium Newsletter QR Guide</a>
-              <a href="/?view=blog&amp;post=line-official-account-qr-code-generator-retail-japan-apac">LINE Official Account QR Guide</a>
-              <a href="/?view=blog&amp;post=signal-private-chat-group-qr-code-generator-offline">Signal Private Chat &amp; Group QR Guide</a>
-              <a href="/?view=blog&amp;post=mastodon-fediverse-qr-code-generator-guide">Mastodon Fediverse QR Guide</a>
-              <a href="/?view=blog&amp;post=stripe-payment-link-qr-code-fees-security-deactivation">Stripe Payment Link QR Fees &amp; Safety</a>
-              <a href="/?view=pricing">Pricing &amp; Plans (Static Free Forever)</a>
+              <a href="/gps-generator">GPS Generator &amp; Coordinate Converter</a>
+              <a href="/sms-generator">SMS Text Message Generator</a>
+              <a href="/customizer">QR Customizer Studio</a>
+              <a href="/batch">Bulk CSV QR Generator</a>
+              <a href="/converter">10:1 Print Size Metric Converter</a>
+              <a href="/scanner">QR Scanner &amp; iCalendar Decoder</a>
+              <a href="/agent">Semantic Long-Tail QR Tool Finder</a>
+              <a href="/video">Vertical QR Promo Video Studio</a>
+              <a href="/blog/sepa-epc069-12-qr-code-iban-amount-remittance-invoice-guide">SEPA EPC069-12 QR Code Formatting Guide</a>
+              <a href="/blog/apple-maps-qr-code-directions-gps-coordinates-vs-address">Apple Maps QR: GPS Coordinates vs. Address Guide</a>
+              <a href="/blog/signal-qr-code-link-formats-username-privacy-guide">Signal QR Link Formats &amp; Username Privacy Guide</a>
+              <a href="/blog/mailto-email-qr-code-generator-rfc-6068-guide">Direct Email (mailto) RFC 6068 QR Guide</a>
+              <a href="/blog/trustpilot-evaluate-qr-code-domain-cleanup-policy-guide">Trustpilot Evaluate QR URL &amp; Policy Guide</a>
+              <a href="/blog/waze-navigation-qr-code-universal-link-zoom-print-guide">Waze Navigation QR Deep Link &amp; Zoom Guide</a>
+              <a href="/blog/gps-generator-coordinates-dms-geo-uri-gpx-guide">GPS Generator &amp; Geo URI Guide</a>
+              <a href="/blog/sms-text-message-generator-gsm7-unicode-segments-guide">SMS Text Message Generator &amp; Segment Guide</a>
+              <a href="/blog/icalendar-qr-code-decoder-and-generator-rfc-5545-guide">iCalendar QR Decoder &amp; RFC 5545 Guide</a>
+              <a href="/blog/how-to-scan-and-decode-qr-code-from-image-or-camera-safely">Safe QR Image &amp; Camera Decoder</a>
+              <a href="/blog/qr-code-with-center-logo-error-correction-h-and-svg-export-guide">Center Logo &amp; SVG Export Guide</a>
+              <a href="/blog/what-is-a-qr-code-and-how-static-url-qr-codes-work">What Is a QR Code &amp; How URLs Work</a>
+              <a href="/blog/how-to-test-qr-code-before-printing-1000-copies-checklist">Test QR Before Mass Printing</a>
+              <a href="/blog/qr-code-security-risks-quishing-and-browser-local-privacy-guide">QR Security &amp; Browser-Local Privacy</a>
+              <a href="/blog/free-qr-code-generator-no-signup-no-expiration-explained">Static vs Dynamic QR Codes</a>
+              <a href="/blog/gs1-digital-link-qr-code-generator-sunrise-2027-gtin-guide">GS1 Sunrise 2027 2D Barcodes</a>
+              <a href="/blog/qr-code-security-risks-quishing-and-browser-local-privacy-guide">Quishing Security Guide</a>
+              <a href="/blog/qr-code-print-size-calculator-10-to-1-distance-300-dpi-guide">10:1 Print Sizing &amp; 300 DPI Math</a>
+              <a href="/blog/google-reviews-booster-qr-code-generator-counters-receipts-vans">Google Review QR Guide</a>
+              <a href="/blog/calendly-qr-code-generator-business-cards-clinics-consultants">Calendly Booking QR Guide</a>
+              <a href="/blog/thermal-receipt-shipping-label-qr-codes-203-dpi-pos-guide">203 DPI Thermal Receipt QR Guide</a>
+              <a href="/blog/airbnb-vrbo-welcome-book-wifi-qr-code-template-without-monthly-fee">Airbnb Welcome &amp; Wi-Fi Template</a>
+              <a href="/blog/fix-wifi-qr-code-not-connecting-on-android-or-hidden-ssid-routers">Fix Android &amp; Hidden SSID Wi-Fi QR</a>
+              <a href="/blog/how-to-turn-pdf-file-into-qr-code-that-never-expires-without-paying-monthly">Permanent PDF QR Without Monthly Fee</a>
+              <a href="/blog/generate-2fa-authenticator-and-wireguard-vpn-qr-code-offline-in-browser">Offline 2FA &amp; WireGuard QR Guide</a>
+              <a href="/blog/how-to-fit-long-url-onto-tiny-product-label-qr-code-without-scanning-errors">Fit Long URL on Tiny 15mm Label QR</a>
+              <a href="/blog/prefilled-warranty-email-and-emergency-tap-to-call-qr-sticker-for-service-vans">Pre-Filled Warranty Email &amp; Van Call QR</a>
+              <a href="/blog/offline-asset-tag-serial-number-and-software-license-clipboard-qr-stickers">Offline Serial &amp; License Clipboard QR</a>
+              <a href="/blog/matter-smart-home-guest-and-electrician-panel-qr-binder-without-cloud-app">Matter &amp; Breaker Panel QR Binder</a>
+              <a href="/blog/auto-repair-bay-inspection-video-and-facetime-approval-qr-tag-no-monthly-fee">Repair Bay Video &amp; FaceTime QR Tag</a>
+              <a href="/blog/gs1-digital-link-qr-code-generator-sunrise-2027-gtin-guide">GS1 Digital Link GTIN QR Guide</a>
+              <a href="/blog/medical-alert-ice-emergency-qr-code-generator-offline">Medical Alert ICE QR Guide</a>
+              <a href="/blog/lost-pet-id-collar-tag-qr-code-generator-waterproof-free">Lost Pet ID Tag QR Guide</a>
+              <a href="/blog/microsoft-teams-meeting-room-qr-code-generator-free">Microsoft Teams Room QR Guide</a>
+              <a href="/blog/trustpilot-review-qr-code-generator-receipts-packaging">Trustpilot Review QR Guide</a>
+              <a href="/blog/apple-maps-directions-qr-code-generator-iphone-invites">Apple Maps Pin QR Guide</a>
+              <a href="/blog/waze-navigation-qr-code-generator-event-parking-docks">Waze Navigation QR Guide</a>
+              <a href="/blog/stripe-payment-link-qr-code-generator-invoices-counters">Stripe Payment Link QR Guide</a>
+              <a href="/blog/snapchat-add-friend-profile-qr-code-generator-free">Snapchat Profile QR Guide</a>
+              <a href="/blog/bluesky-profile-starter-pack-qr-code-generator-free">Bluesky Profile QR Guide</a>
+              <a href="/blog/restaurant-menu-qr-code-table-tent-sizing-print-guide">Restaurant Menu QR Print Guide</a>
+              <a href="/blog/vcard-qr-code-vs-nfc-business-card-cost-comparison">vCard QR vs NFC Card Guide</a>
+              <a href="/blog/compress-link-pdf-qr-code-permanent-no-expiry">Permanent PDF QR Guide</a>
+              <a href="/blog/bulk-csv-qr-code-printing-badges-warehouse-tags">Bulk CSV QR Printing Guide</a>
+              <a href="/blog/whatsapp-business-qr-code-prefilled-message-templates">WhatsApp Business QR Templates</a>
+              <a href="/blog/qr-code-contrast-quiet-zone-logo-size-print-checklist">QR Contrast &amp; Logo Checklist</a>
+              <a href="/blog/track-static-qr-code-scans-utm-parameters-free">Track Static QR Scans With UTM</a>
+              <a href="/blog/invoice-payment-qr-codes-sepa-stripe-paypal-pix-compared">Invoice Payment QR Comparison</a>
+              <a href="/blog/airbnb-hotel-guest-qr-guide-wifi-rules-directions">Airbnb &amp; Hotel Guest QR Kit</a>
+              <a href="/blog/salon-clinic-appointment-booking-review-qr-guide">Salon &amp; Clinic Booking QR Guide</a>
+              <a href="/blog/2qrcode-vs-myqrcode-vs-paid-qr-generators-2026">2qrcode vs MyQRCode Comparison</a>
+              <a href="/blog/printable-qr-code-size-distance-300-dpi-reference-sheet">Printable QR Size &amp; DPI Reference</a>
+              <a href="/blog/wifi-qr-code-for-cafes-one-scan-guest-login-guide">Wi-Fi QR Code Guide for Cafes</a>
+              <a href="/blog/free-qr-code-generators-no-expiration-no-signup-checklist">No-Expiration Free QR Checklist</a>
+              <a href="/blog/event-check-in-ical-calendar-qr-code-guide-free">Event Check-In &amp; iCal QR Guide</a>
+              <a href="/blog/gs1-digital-link-retail-sku-qr-sunrise-2027-guide">GS1 Digital Link SKU QR Guide</a>
+              <a href="/blog/offline-2fa-totp-wireguard-ssh-qr-sysadmin-guide">Offline 2FA &amp; WireGuard QR Guide</a>
+              <a href="/blog/medical-alert-ice-lost-pet-id-tag-qr-offline-guide">Medical ICE &amp; Pet ID Tag QR Guide</a>
+              <a href="/blog/real-estate-yard-sign-qr-code-curbside-sizing-guide">Real Estate Yard Sign QR Guide</a>
+              <a href="/blog/ecommerce-unboxing-insert-qr-coupons-video-reviews">Ecommerce Unboxing QR Playbook</a>
+              <a href="/blog/reddit-subreddit-ama-qr-code-generator-free-guide">Reddit Subreddit &amp; AMA QR Guide</a>
+              <a href="/blog/social-media-qr-code-generator-instagram-facebook-all-platforms">All Social Media QR Codes Guide</a>
+              <a href="/blog/substack-medium-newsletter-qr-code-generator-books-talks">Substack &amp; Medium Newsletter QR Guide</a>
+              <a href="/blog/line-official-account-qr-code-generator-retail-japan-apac">LINE Official Account QR Guide</a>
+              <a href="/blog/signal-private-chat-group-qr-code-generator-offline">Signal Private Chat &amp; Group QR Guide</a>
+              <a href="/blog/mastodon-fediverse-qr-code-generator-guide">Mastodon Fediverse QR Guide</a>
+              <a href="/blog/stripe-payment-link-qr-code-fees-security-deactivation">Stripe Payment Link QR Fees &amp; Safety</a>
+              <a href="/pricing">Pricing &amp; Plans (Static Free Forever)</a>
               <a href="/sitemap.html">Browse Complete HTML Sitemap (All 321 Pages)</a>
             </div>
           </section>
@@ -900,15 +926,15 @@
           <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
             <span>&copy; 2026 2qrcode.com &middot; Publisher: Naveed Afzal</span>
             <nav aria-label="Legal and Editorial" class="flex flex-wrap items-center gap-4 font-semibold">
-              <a href="/?view=about" class="hover:text-amber-900">About Us</a>
-              <a href="/?view=reviews" class="hover:text-amber-900">Reviews</a>
-              <a href="/?view=faqs" class="hover:text-amber-900">FAQs</a>
-              <a href="/?view=blog" class="hover:text-amber-900">215 Guides</a>
-              <a href="/?view=agent" class="hover:text-amber-900">Tool Finder</a>
-              <a href="/?view=privacy" class="hover:text-amber-900">Privacy Policy</a>
-              <a href="/?view=cookies" class="hover:text-amber-900">Cookie &amp; Ad Policy</a>
-              <a href="/?view=terms" class="hover:text-amber-900">Terms</a>
-              <a href="/?view=contact" class="hover:text-amber-900">Contact</a>
+              <a href="/about" class="hover:text-amber-900">About Us</a>
+              <a href="/reviews" class="hover:text-amber-900">Reviews</a>
+              <a href="/faqs" class="hover:text-amber-900">FAQs</a>
+              <a href="/blog" class="hover:text-amber-900">215 Guides</a>
+              <a href="/agent" class="hover:text-amber-900">Tool Finder</a>
+              <a href="/privacy" class="hover:text-amber-900">Privacy Policy</a>
+              <a href="/cookies" class="hover:text-amber-900">Cookie &amp; Ad Policy</a>
+              <a href="/terms" class="hover:text-amber-900">Terms</a>
+              <a href="/contact" class="hover:text-amber-900">Contact</a>
               <a href="https://naviseo.org/" target="_blank" rel="noopener" class="hover:text-amber-900">NAVISEO</a>
               <a href="https://fixpdf.org/" target="_blank" rel="noopener" class="hover:text-amber-900">FixPDF</a>
               <a href="/sitemap.html" class="hover:text-amber-900">HTML Sitemap</a>

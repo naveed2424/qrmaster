@@ -318,9 +318,9 @@ Because Model 2 is backwards-compatible with every modern phone camera and retai
     relatedToolIds: ['geo', 'reviews', 'business', 'hotel'],
     keyTakeaways: [
       'For urban storefronts and cafes, a direct Google Maps Place/Directions link displays hours, photos, and parking tips alongside turn-by-turn navigation.',
-      'For rural gates, beaches, or unnumbered warehouses, exact decimal latitude/longitude inside our GPS Location QR (?tool=geo) prevents Google Maps from routing drivers to the wrong street.',
+      'For rural gates, beaches, or unnumbered warehouses, exact decimal latitude/longitude inside our GPS Location QR (/tools/geo) prevents Google Maps from routing drivers to the wrong street.',
       'Add an explicit call-to-action frame ("GET DIRECTIONS" or "FIND PARKING") so guests instantly know what scanning opens.',
-      'Once visitors arrive on-site, place a companion Google Reviews QR (?tool=reviews) at checkout to turn foot traffic into 5-star local search visibility.',
+      'Once visitors arrive on-site, place a companion Google Reviews QR (/tools/reviews) at checkout to turn foot traffic into 5-star local search visibility.',
     ],
     faqs: [
       {

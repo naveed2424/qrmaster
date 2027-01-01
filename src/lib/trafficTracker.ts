@@ -178,13 +178,13 @@ function getSanitizedPagePath(): string {
   const post = params.get('post');
   // Never store cfg/QR payloads or free-text search queries
   if (view === 'blog' && post) {
-    return cleanStr(`/?view=blog&post=${post.replace(/[^a-zA-Z0-9_-]/g, '')}`, 180);
+    return cleanStr(`/blog/${post.replace(/[^a-zA-Z0-9_-]/g, '')}`, 180);
   }
   if (view) {
-    return cleanStr(`/?view=${view.replace(/[^a-zA-Z0-9_-]/g, '')}`, 180);
+    return cleanStr(`/${view.replace(/[^a-zA-Z0-9_-]/g, '')}`, 180);
   }
   if (tool) {
-    return cleanStr(`/?tool=${tool.replace(/[^a-zA-Z0-9_-]/g, '')}`, 180);
+    return cleanStr(`/tools/${tool.replace(/[^a-zA-Z0-9_-]/g, '')}`, 180);
   }
   const path = window.location.pathname || '/';
   return cleanStr(path, 180) || '/';

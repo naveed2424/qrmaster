@@ -22,7 +22,7 @@ import pinterestBridalImg from '../assets/images/blog_pinterest_bridal_179563151
 import twitterPanelImg from '../assets/images/blog_twitter_panel_1795702709381.jpg';
 
 export const QR_TOOL_BLOG_POSTS_PART23: BlogPost[] = [
-  // POST 138 — TINY LABEL SHORT LINK QR WITHOUT SCAN ERRORS (?tool=shortlink, ?tool=url, ?tool=clipboard)
+  // POST 138 — TINY LABEL SHORT LINK QR WITHOUT SCAN ERRORS (/tools/shortlink, /tools/url, /tools/clipboard)
   {
     id: 'post-138',
     slug: 'how-to-fit-long-url-onto-tiny-product-label-qr-code-without-scanning-errors',
@@ -98,7 +98,7 @@ By trimming noisy tracking strings or routing through a clean path on your own w
 If your label also carries a quick serial or promo string shoppers need to copy into warranty forms, place an adjacent [Clipboard Copy QR](tool:clipboard) on the outer flat shipping carton rather than cramming extra text onto curved bottles. For more compact-print guides, read our [Dedicated Short Link Hangtag Guide](post:post-40) and [MeCard Tiny Stamp Density Comparison](post:post-123).`,
   },
 
-  // POST 139 — PORTFOLIO & LINKEDIN QR ON PRINTED RESUMES & PITCH DECKS (?tool=portfolio, ?tool=presentation, ?tool=linkedin)
+  // POST 139 — PORTFOLIO & LINKEDIN QR ON PRINTED RESUMES & PITCH DECKS (/tools/portfolio, /tools/presentation, /tools/linkedin)
   {
     id: 'post-139',
     slug: 'put-interactive-portfolio-and-linkedin-qr-code-on-printed-resume-size-guide',
@@ -174,7 +174,7 @@ Crucially, because 2qrcode.com renders every URL locally in your browser without
 Never shrink a resume QR below \`19mm\` or overlap decorative header borders into the **4-module blank Quiet Zone**. Need full conference speaker slide proportions? Check our [Slide Deck Keynote QR Guide](post:post-73) and [LinkedIn Conference Networking Playbook](post:post-46).`,
   },
 
-  // POST 140 — PREFILLED WARRANTY EMAIL & SERVICE VAN EMERGENCY CALL STICKERS (?tool=email, ?tool=phone, ?tool=sms, ?tool=whatsapp)
+  // POST 140 — PREFILLED WARRANTY EMAIL & SERVICE VAN EMERGENCY CALL STICKERS (/tools/email, /tools/phone, /tools/sms, /tools/whatsapp)
   {
     id: 'post-140',
     slug: 'prefilled-warranty-email-and-emergency-tap-to-call-qr-sticker-for-service-vans',
@@ -250,7 +250,7 @@ Because 2qrcode.com builds static RFC-compliant matrices purely in client-side R
 Avoid sticking tiny QR decals directly over deep corrugated body seams on cargo vans where curved shadows warp finder eyes. Explore more field workflows in our [Direct Email Warranty Guide](post:post-53) and [Emergency Call & Clinic Tel Playbook](post:post-55).`,
   },
 
-  // POST 141 — CLOSED STOREFRONT GLASS 24/7 BOOKING, HOURS & GOOGLE REVIEWS HUB (?tool=business, ?tool=booking, ?tool=calendly, ?tool=reviews)
+  // POST 141 — CLOSED STOREFRONT GLASS 24/7 BOOKING, HOURS & GOOGLE REVIEWS HUB (/tools/business, /tools/booking, /tools/calendly, /tools/reviews)
   {
     id: 'post-141',
     slug: 'turn-closed-storefront-glass-door-into-24-7-booking-and-hours-qr-hub-free',
@@ -324,7 +324,7 @@ Independent salons, chiropractic clinics, pet groomers, and tailors spend thousa
 Check our [Dedicated Business Door Hub Guide](post:post-72) and [Google Review Counter Playbook](post:post-71) for extra countertop conversion layouts.`,
   },
 
-  // POST 142 — SALON MIRROR & E-COMMERCE PACKAGING INSTAGRAM / TIKTOK FOLLOWER QR (?tool=instagram, ?tool=tiktok, ?tool=multilink, ?tool=coupon)
+  // POST 142 — SALON MIRROR & E-COMMERCE PACKAGING INSTAGRAM / TIKTOK FOLLOWER QR (/tools/instagram, /tools/tiktok, /tools/multilink, /tools/coupon)
   {
     id: 'post-142',
     slug: 'salon-mirror-and-mailer-box-instagram-tiktok-qr-code-to-grow-local-followers',
@@ -399,7 +399,7 @@ In-app nametags generated inside social apps frequently look playful or inconsis
 Test your proof sticker across both an iPhone and an Android device in dim fitting-room lighting before ordering 1,000 mailers. Want more social tactics? Read our [Instagram Mirror & Packaging Guide](post:post-37) and [Discount Coupon Thermal Receipt Playbook](post:post-38).`,
   },
 
-  // POST 143 — BOUTIQUE HOTEL ROOM KEY FOLDER CONCIERGE & VIBER / SKYPE DESK QR (?tool=hotel, ?tool=airbnb, ?tool=viber, ?tool=skype)
+  // POST 143 — BOUTIQUE HOTEL ROOM KEY FOLDER CONCIERGE & VIBER / SKYPE DESK QR (/tools/hotel, /tools/airbnb, /tools/viber, /tools/skype)
   {
     id: 'post-143',
     slug: 'boutique-hotel-room-key-folder-concierge-and-viber-desk-qr-card-free',
@@ -475,7 +475,7 @@ By compiling permanent vector SVGs locally in your browser via 2qrcode.com, hosp
 Looking to connect check-in plaques directly to 1-tap Wi-Fi? Read our [Airbnb & Hospitality Welcome Sheet Guide](post:post-118) and [Dedicated Hotel Guestroom Playbook](post:post-48).`,
   },
 
-  // POST 144 — OFFLINE SERIAL NUMBER, ASSET TAG & CLIPBOARD LICENSE KEY QR STICKERS (?tool=sku, ?tool=plaintext, ?tool=clipboard)
+  // POST 144 — OFFLINE SERIAL NUMBER, ASSET TAG & CLIPBOARD LICENSE KEY QR STICKERS (/tools/sku, /tools/plaintext, /tools/clipboard)
   {
     id: 'post-144',
     slug: 'offline-asset-tag-serial-number-and-software-license-clipboard-qr-stickers',
@@ -551,7 +551,7 @@ Because 2qrcode.com computes every geometric module locally inside your browser 
 Need to bulk-compile serialized equipment tags? Check our [Batch CSV 500-Label Workflow Guide](post:post-103) and [Offline Plain Text Machine Archive Guide](post:post-87).`,
   },
 
-  // POST 145 — CLASS SYLLABUS, LAB BOOKMARK & LECTURE SLIDE QR POSTERS (?tool=bookmark, ?tool=presentation, ?tool=appstore, ?tool=pdf)
+  // POST 145 — CLASS SYLLABUS, LAB BOOKMARK & LECTURE SLIDE QR POSTERS (/tools/bookmark, /tools/presentation, /tools/appstore, /tools/pdf)
   {
     id: 'post-145',
     slug: 'share-class-syllabus-and-workshop-slides-via-bookmark-qr-poster-no-signup',
@@ -628,7 +628,7 @@ Because every QR exported on 2qrcode.com compiles statically inside local browse
 Explore our full [Classroom & Parent Night QR Toolkit](post:post-116) and [Browser Bookmark Guide](post:post-63) for parent-teacher scheduling workflows.`,
   },
 
-  // POST 146 — WEATHERPROOF DELIVERY BAG PIX PAYMENT & WHATSAPP REORDER STICKERS (?tool=pix, ?tool=sepa, ?tool=whatsapp, ?tool=sms)
+  // POST 146 — WEATHERPROOF DELIVERY BAG PIX PAYMENT & WHATSAPP REORDER STICKERS (/tools/pix, /tools/sepa, /tools/whatsapp, /tools/sms)
   {
     id: 'post-146',
     slug: 'weatherproof-delivery-bag-pix-payment-and-whatsapp-reorder-qr-sticker',
@@ -704,7 +704,7 @@ Meanwhile, for couriers collecting cashless doorstep totals via Brazilian PIX or
 Verify your box-lid stickers under dim hallway light with both iPhone and Android cameras, and read our [203 DPI Thermal Receipt Calibration Guide](post:post-110) and [Brazil PIX Acrylic Plaque Fix](post:post-122) for related POS specs.`,
   },
 
-  // POST 147 — MODULAR CRAFT BOOTH & BRIDAL EXPO SOCIAL QR TILES: PINTEREST, FACEBOOK, TWITCH, X, THREADS (?tool=pinterest, ?tool=facebook, ?tool=twitch, ?tool=twitter, ?tool=threads)
+  // POST 147 — MODULAR CRAFT BOOTH & BRIDAL EXPO SOCIAL QR TILES: PINTEREST, FACEBOOK, TWITCH, X, THREADS (/tools/pinterest, /tools/facebook, /tools/twitch, /tools/twitter, /tools/threads)
   {
     id: 'post-147',
     slug: 'modular-craft-booth-and-bridal-expo-social-qr-tiles-pinterest-facebook-twitch',

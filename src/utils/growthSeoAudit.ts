@@ -70,7 +70,7 @@ export async function runLiveSiteSeoAudit(): Promise<{
       findings.push({
         id: `dup-tool-${key}`,
         title: `Duplicate tool ID detected: ${t.id}`,
-        url: `https://2qrcode.com/?tool=${t.id}`,
+        url: `https://2qrcode.com/tools/${t.id}`,
         category: 'architecture',
         severity: 'critical',
         evidenceType: 'confirmed_finding',
@@ -86,7 +86,7 @@ export async function runLiveSiteSeoAudit(): Promise<{
       findings.push({
         id: `thin-tool-desc-${t.id}`,
         title: `Short tool description on ${t.name}`,
-        url: `https://2qrcode.com/?tool=${t.id}`,
+        url: `https://2qrcode.com/tools/${t.id}`,
         category: 'content',
         severity: 'medium',
         evidenceType: 'confirmed_finding',
@@ -104,7 +104,7 @@ export async function runLiveSiteSeoAudit(): Promise<{
     findings.push({
       id: 'dup-post-slugs',
       title: 'Duplicate blog post slugs detected',
-      url: 'https://2qrcode.com/?view=blog',
+      url: 'https://2qrcode.com/blog',
       category: 'architecture',
       severity: 'critical',
       evidenceType: 'confirmed_finding',

@@ -55,47 +55,47 @@ export default function Footer({ onNavigate, onSelectTool }: FooterProps) {
             </h3>
             <ul className="space-y-2.5 text-xs text-stone-700">
               <li>
-                <a href="/?view=batch" onClick={(e) => { e.preventDefault(); onNavigate('batch'); }} className="hover:text-amber-900 transition-colors cursor-pointer font-semibold text-amber-900">
+                <a href="/batch" onClick={(e) => { e.preventDefault(); onNavigate('batch'); }} className="hover:text-amber-900 transition-colors cursor-pointer font-semibold text-amber-900">
                   Batch CSV QR Generator
                 </a>
               </li>
               <li>
-                <a href="/?tool=wifi" onClick={(e) => { e.preventDefault(); onSelectTool('wifi'); }} className="hover:text-amber-900 transition-colors cursor-pointer">
+                <a href="/tools/wifi" onClick={(e) => { e.preventDefault(); onSelectTool('wifi'); }} className="hover:text-amber-900 transition-colors cursor-pointer">
                   Wi-Fi QR Code
                 </a>
               </li>
               <li>
-                <a href="/?tool=vcard" onClick={(e) => { e.preventDefault(); onSelectTool('vcard'); }} className="hover:text-amber-900 transition-colors cursor-pointer">
+                <a href="/tools/vcard" onClick={(e) => { e.preventDefault(); onSelectTool('vcard'); }} className="hover:text-amber-900 transition-colors cursor-pointer">
                   vCard Digital Business Card
                 </a>
               </li>
               <li>
-                <a href="/?tool=menu" onClick={(e) => { e.preventDefault(); onSelectTool('menu'); }} className="hover:text-amber-900 transition-colors cursor-pointer">
+                <a href="/tools/menu" onClick={(e) => { e.preventDefault(); onSelectTool('menu'); }} className="hover:text-amber-900 transition-colors cursor-pointer">
                   Restaurant Menu QR
                 </a>
               </li>
               <li>
-                <a href="/?tool=reviews" onClick={(e) => { e.preventDefault(); onSelectTool('reviews'); }} className="hover:text-amber-900 transition-colors cursor-pointer">
+                <a href="/tools/reviews" onClick={(e) => { e.preventDefault(); onSelectTool('reviews'); }} className="hover:text-amber-900 transition-colors cursor-pointer">
                   Google Reviews Booster
                 </a>
               </li>
               <li>
-                <a href="/?view=converter" onClick={(e) => { e.preventDefault(); onNavigate('converter'); }} className="hover:text-amber-900 transition-colors cursor-pointer">
+                <a href="/converter" onClick={(e) => { e.preventDefault(); onNavigate('converter'); }} className="hover:text-amber-900 transition-colors cursor-pointer">
                   Print Metric Converter
                 </a>
               </li>
               <li>
-                <a href="/?view=scanner" onClick={(e) => { e.preventDefault(); onNavigate('scanner'); }} className="hover:text-amber-900 transition-colors cursor-pointer font-semibold text-amber-900">
+                <a href="/scanner" onClick={(e) => { e.preventDefault(); onNavigate('scanner'); }} className="hover:text-amber-900 transition-colors cursor-pointer font-semibold text-amber-900">
                   QR Scanner &amp; iCal Decoder
                 </a>
               </li>
               <li>
-                <a href="/?view=video" onClick={(e) => { e.preventDefault(); onNavigate('video'); }} className="hover:text-amber-900 transition-colors cursor-pointer">
+                <a href="/video" onClick={(e) => { e.preventDefault(); onNavigate('video'); }} className="hover:text-amber-900 transition-colors cursor-pointer">
                   Promo Video Studio
                 </a>
               </li>
               <li>
-                <a href="/?view=agent" onClick={(e) => { e.preventDefault(); onNavigate('agent'); }} className="hover:text-amber-900 transition-colors cursor-pointer font-semibold text-amber-900">
+                <a href="/agent" onClick={(e) => { e.preventDefault(); onNavigate('agent'); }} className="hover:text-amber-900 transition-colors cursor-pointer font-semibold text-amber-900">
                   Semantic Tool &amp; Keyword Finder
                 </a>
               </li>
@@ -109,42 +109,42 @@ export default function Footer({ onNavigate, onSelectTool }: FooterProps) {
             </h3>
             <ul className="space-y-2.5 text-xs text-stone-700">
               <li>
-                <a href="/?view=about" onClick={(e) => { e.preventDefault(); onNavigate('about'); }} className="hover:text-amber-900 transition-colors cursor-pointer">
+                <a href="/about" onClick={(e) => { e.preventDefault(); onNavigate('about'); }} className="hover:text-amber-900 transition-colors cursor-pointer">
                   About 2qrcode.com (Naveed Afzal)
                 </a>
               </li>
               <li>
-                <a href="/?view=blog" onClick={(e) => { e.preventDefault(); onNavigate('blog'); }} className="hover:text-amber-900 transition-colors cursor-pointer">
+                <a href="/blog" onClick={(e) => { e.preventDefault(); onNavigate('blog'); }} className="hover:text-amber-900 transition-colors cursor-pointer">
                   Blog &amp; Guides ({TOTAL_GUIDES_COUNT})
                 </a>
               </li>
               <li>
-                <a href="/?view=pricing" onClick={(e) => { e.preventDefault(); onNavigate('pricing'); }} className="hover:text-amber-900 transition-colors cursor-pointer font-semibold text-amber-900">
+                <a href="/pricing" onClick={(e) => { e.preventDefault(); onNavigate('pricing'); }} className="hover:text-amber-900 transition-colors cursor-pointer font-semibold text-amber-900">
                   Pricing &amp; Plans
                 </a>
               </li>
               <li>
-                <a href="/?view=faqs" onClick={(e) => { e.preventDefault(); onNavigate('faqs'); }} className="hover:text-amber-900 transition-colors cursor-pointer">
+                <a href="/faqs" onClick={(e) => { e.preventDefault(); onNavigate('faqs'); }} className="hover:text-amber-900 transition-colors cursor-pointer">
                   General FAQs
                 </a>
               </li>
               <li>
-                <a href="/?view=privacy" onClick={(e) => { e.preventDefault(); onNavigate('privacy'); }} className="hover:text-amber-900 transition-colors cursor-pointer">
+                <a href="/privacy" onClick={(e) => { e.preventDefault(); onNavigate('privacy'); }} className="hover:text-amber-900 transition-colors cursor-pointer">
                   Privacy Policy
                 </a>
               </li>
               <li>
-                <a href="/?view=cookies" onClick={(e) => { e.preventDefault(); onNavigate('cookies'); }} className="hover:text-amber-900 transition-colors cursor-pointer">
+                <a href="/cookies" onClick={(e) => { e.preventDefault(); onNavigate('cookies'); }} className="hover:text-amber-900 transition-colors cursor-pointer">
                   Cookie &amp; Ad Policy
                 </a>
               </li>
               <li>
-                <a href="/?view=terms" onClick={(e) => { e.preventDefault(); onNavigate('terms'); }} className="hover:text-amber-900 transition-colors cursor-pointer">
+                <a href="/terms" onClick={(e) => { e.preventDefault(); onNavigate('terms'); }} className="hover:text-amber-900 transition-colors cursor-pointer">
                   Terms &amp; Disclaimer
                 </a>
               </li>
               <li>
-                <a href="/?view=contact" onClick={(e) => { e.preventDefault(); onNavigate('contact'); }} className="hover:text-amber-900 transition-colors cursor-pointer">
+                <a href="/contact" onClick={(e) => { e.preventDefault(); onNavigate('contact'); }} className="hover:text-amber-900 transition-colors cursor-pointer">
                   Contact Us
                 </a>
               </li>
@@ -196,15 +196,15 @@ export default function Footer({ onNavigate, onSelectTool }: FooterProps) {
             © 2026 2qrcode.com · Built by Naveed Afzal. All rights reserved.
           </div>
           <div className="flex flex-wrap items-center justify-center sm:justify-end gap-x-4 gap-y-1">
-            <a href="/?view=privacy" onClick={(e) => { e.preventDefault(); onNavigate('privacy'); }} className="inline-flex items-center min-h-[32px] py-1 hover:text-amber-950 cursor-pointer">Privacy</a>
-            <a href="/?view=cookies" onClick={(e) => { e.preventDefault(); onNavigate('cookies'); }} className="inline-flex items-center min-h-[32px] py-1 hover:text-amber-950 cursor-pointer">Cookies</a>
+            <a href="/privacy" onClick={(e) => { e.preventDefault(); onNavigate('privacy'); }} className="inline-flex items-center min-h-[32px] py-1 hover:text-amber-950 cursor-pointer">Privacy</a>
+            <a href="/cookies" onClick={(e) => { e.preventDefault(); onNavigate('cookies'); }} className="inline-flex items-center min-h-[32px] py-1 hover:text-amber-950 cursor-pointer">Cookies</a>
             <button type="button" onClick={() => window.dispatchEvent(new Event('2qrcode-open-cookie-settings'))} className="inline-flex items-center min-h-[32px] py-1 hover:text-amber-950 cursor-pointer">Cookie Settings</button>
-            <a href="/?view=terms" onClick={(e) => { e.preventDefault(); onNavigate('terms'); }} className="inline-flex items-center min-h-[32px] py-1 hover:text-amber-950 cursor-pointer">Terms</a>
-            <a href="/?view=contact" onClick={(e) => { e.preventDefault(); onNavigate('contact'); }} className="inline-flex items-center min-h-[32px] py-1 hover:text-amber-950 cursor-pointer">Contact</a>
+            <a href="/terms" onClick={(e) => { e.preventDefault(); onNavigate('terms'); }} className="inline-flex items-center min-h-[32px] py-1 hover:text-amber-950 cursor-pointer">Terms</a>
+            <a href="/contact" onClick={(e) => { e.preventDefault(); onNavigate('contact'); }} className="inline-flex items-center min-h-[32px] py-1 hover:text-amber-950 cursor-pointer">Contact</a>
             <a href="/sitemap.html" className="inline-flex items-center min-h-[32px] py-1 hover:text-amber-950">HTML Sitemap</a>
             <a href="/sitemap.xml" className="inline-flex items-center min-h-[32px] py-1 hover:text-amber-950">XML Sitemap</a>
             <a
-              href="/?view=growth"
+              href="/growth"
               rel="nofollow"
               onClick={(e) => {
                 e.preventDefault();

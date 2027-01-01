@@ -12,7 +12,7 @@ import blogGeoWarehouseImg from '../assets/images/blog_geo_warehouse_17951839474
 import blogConverterStorefrontImg from '../assets/images/blog_converter_storefront_1795788021491.jpg';
 
 export const QR_TOOL_BLOG_POSTS_PART26: BlogPost[] = [
-  // POST 160 — ICALENDAR DECODER & RFC 5545 EVENT QR GUIDE (?view=scanner, ?tool=event)
+  // POST 160 — ICALENDAR DECODER & RFC 5545 EVENT QR GUIDE (/scanner, /tools/event)
   {
     id: 'post-160',
     slug: 'icalendar-qr-code-decoder-and-generator-rfc-5545-guide',
@@ -45,7 +45,7 @@ export const QR_TOOL_BLOG_POSTS_PART26: BlogPost[] = [
     faqs: [
       {
         question: 'How do I extract an .ics calendar file from a QR code image or screenshot?',
-        answer: 'Open the 2qrcode.com QR Scanner & iCalendar Decoder (?view=scanner), upload or paste the QR screenshot (Ctrl+V), and click Download .ics File. All parsing happens locally in browser memory with zero file uploads.',
+        answer: 'Open the 2qrcode.com QR Scanner & iCalendar Decoder (/scanner), upload or paste the QR screenshot (Ctrl+V), and click Download .ics File. All parsing happens locally in browser memory with zero file uploads.',
       },
       {
         question: 'Why does my conference venue address get cut off after a comma when scanned?',
@@ -102,7 +102,7 @@ END:VCALENDAR
 **Honest Limitation:** Because the event details sit statically in ink, any rescheduled time requires re-issuing prints. For hybrid calls where links evolve, pair physical signage with [Zoom Meeting QR](tool:zoom) or [Google Meet QR](tool:meet), or read our [Conference Room & iCal Badge Guide](post:post-133).`,
   },
 
-  // POST 161 — SAFE CLIENT-SIDE QR DECODING & ANTI-QUISHING (?view=scanner, ?tool=url)
+  // POST 161 — SAFE CLIENT-SIDE QR DECODING & ANTI-QUISHING (/scanner, /tools/url)
   {
     id: 'post-161',
     slug: 'how-to-scan-and-decode-qr-code-from-image-or-camera-safely',
@@ -135,7 +135,7 @@ END:VCALENDAR
     faqs: [
       {
         question: 'How do I scan a QR code that is already saved on my computer or phone screen?',
-        answer: 'Open the 2qrcode.com QR Scanner (?view=scanner) and either drag the image onto the dropzone, pick the file, or press Ctrl+V (Cmd+V) after copying a screenshot. Decoding completes instantly inside your browser.',
+        answer: 'Open the 2qrcode.com QR Scanner (/scanner) and either drag the image onto the dropzone, pick the file, or press Ctrl+V (Cmd+V) after copying a screenshot. Decoding completes instantly inside your browser.',
       },
       {
         question: 'What URL patterns indicate a QR phishing (quishing) attack?',
@@ -169,7 +169,7 @@ Most mobile QR camera apps display only a tiny 18-character domain snippet befor
 For deeper guidance on securing physical signs against tampering, see our [Quishing Security & Tamper-Proof Signage Guide](post:post-152) and [Website URL QR Generator](tool:url).`,
   },
 
-  // POST 162 — BRANDED CENTER LOGO + LEVEL H + SVG FIDELITY (?view=customizer, ?tool=url)
+  // POST 162 — BRANDED CENTER LOGO + LEVEL H + SVG FIDELITY (/customizer, /tools/url)
   {
     id: 'post-162',
     slug: 'qr-code-with-center-logo-error-correction-h-and-svg-export-guide',
@@ -237,7 +237,7 @@ A QR matrix is resilient, not indestructible. When designers drag a large PNG ba
 Once exported, double-check your finished file using the [QR Scanner & Decoder](view:scanner) or review our [Pre-Press 1,000-Copy Print Checklist](post:post-151).`,
   },
 
-  // POST 163 — FREE QR GENERATOR WITHOUT SIGNUP OR EXPIRATION EXPLAINED (?tool=url, ?view=batch)
+  // POST 163 — FREE QR GENERATOR WITHOUT SIGNUP OR EXPIRATION EXPLAINED (/tools/url, /batch)
   {
     id: 'post-163',
     slug: 'free-qr-code-generator-no-signup-no-expiration-explained',
@@ -310,7 +310,7 @@ When you search for a QR builder and pick a platform asking you to "create an ac
 Learn how to rescue old trial flyers in [How to Rescue Deactivated Free-Trial QR Codes](post:post-224).`,
   },
 
-  // POST 164 — SVG VS PNG VS JPG EXPORT GUIDE (?view=customizer, ?view=converter)
+  // POST 164 — SVG VS PNG VS JPG EXPORT GUIDE (/customizer, /converter)
   {
     id: 'post-164',
     slug: 'svg-vs-png-vs-jpg-qr-code-export-guide-for-designers-and-printers',
@@ -377,7 +377,7 @@ A QR code relies on razor-sharp binary transitions between dark foreground ink a
 On **203 DPI** shipping and receipt printers (Zebra, Dymo, POS thermal heads), anti-aliased scaling blurs individual dots horizontally. Keep square dot modules, avoid smooth color gradients on monochrome thermal paper, and verify dimensions in our [Metric Print Size & 300 DPI Converter](view:converter) and [203 DPI Thermal Receipt QR Guide](post:post-110).`,
   },
 
-  // POST 165 — BULK CSV TO ZIP WORKFLOW (?view=batch, ?tool=sku, ?tool=vcard)
+  // POST 165 — BULK CSV TO ZIP WORKFLOW (/batch, /tools/sku, /tools/vcard)
   {
     id: 'post-165',
     slug: 'bulk-csv-qr-code-workflow-name-badges-table-tents-warehouses',
@@ -456,7 +456,7 @@ Aisle-A2,SKU-90415,Shelf-Mid
 Need to verify your batch sizing math before sending sticker sheets to press? Run a quick calculation in our [Metric Print Size Converter](view:converter) or read [Generate 500 Standardized QR Codes From CSV](post:post-103).`,
   },
 
-  // POST 166 — COLOR CONTRAST & DARK BACKGROUND RULES (?view=customizer, ?view=scanner)
+  // POST 166 — COLOR CONTRAST & DARK BACKGROUND RULES (/customizer, /scanner)
   {
     id: 'post-166',
     slug: 'qr-code-color-contrast-wcag-luminance-and-dark-background-rules',
@@ -528,7 +528,7 @@ Smartphone QR scanners convert live video frames into high-contrast grayscale ma
 Pair color calibration with proper physical sizing using our [10:1 Print Metric Calculator](view:converter).`,
   },
 
-  // POST 167 — RESTAURANT & CAFE ZERO-FEE QR SUITE (?tool=menu, ?tool=wifi, ?tool=reviews)
+  // POST 167 — RESTAURANT & CAFE ZERO-FEE QR SUITE (/tools/menu, /tools/wifi, /tools/reviews)
   {
     id: 'post-167',
     slug: 'restaurant-cafe-free-qr-suite-menu-wifi-google-reviews-no-fees',
@@ -595,7 +595,7 @@ Hospitality owners rarely realize their menu QR vendor is holding table standees
 Explore our companion guides: [Save Menu Reprinting Costs](post:post-167) and [Fix Hidden SSID & Android Wi-Fi QR Errors](post:post-128).`,
   },
 
-  // POST 168 — GPS GEO: COORDINATES VS GOOGLE MAPS LINK (?tool=geo, ?tool=realestate)
+  // POST 168 — GPS GEO: COORDINATES VS GOOGLE MAPS LINK (/tools/geo, /tools/realestate)
   {
     id: 'post-168',
     slug: 'gps-geo-coordinates-vs-google-maps-link-qr-code-for-venues',
@@ -665,7 +665,7 @@ Large industrial parks, botanical gardens, and rural farm venues share a single 
 3. **Outdoor Weddings (\`tool:wedding\`):** Direct guests directly to pasture parking lots with a clean [Wedding RSVP & Directions Card](tool:wedding).`,
   },
 
-  // POST 169 — PRE-PRESS QR QUALITY AUDIT (?view=converter, ?view=scanner, ?view=customizer)
+  // POST 169 — PRE-PRESS QR QUALITY AUDIT (/converter, /scanner, /customizer)
   {
     id: 'post-169',
     slug: 'pre-press-qr-quality-audit-quiet-zone-density-camera-focus',
@@ -702,7 +702,7 @@ Large industrial parks, botanical gardens, and rural farm venues share a single 
       },
       {
         question: 'How do I shrink the number of tiny dots inside a small 20 mm QR code?',
-        answer: 'Shorten the encoded text! Strip unnecessary UTM parameters, switch to concise path names in Short Link QR (?tool=shortlink), or use compact MeCard (?tool=mecard) instead of full vCard 3.0 on narrow badges or stamps.',
+        answer: 'Shorten the encoded text! Strip unnecessary UTM parameters, switch to concise path names in Short Link QR (/tools/shortlink), or use compact MeCard (/tools/mecard) instead of full vCard 3.0 on narrow badges or stamps.',
       },
       {
         question: 'What should I verify during a paper proof test scan?',

@@ -62,14 +62,14 @@ function formatInlineMarkdown(text, resolvers = {}) {
     if (type === 'tool') {
       const mapped = TOOL_ALIAS_MAP[target] || target;
       href = WORKSPACE_VIEW_IDS.has(mapped)
-        ? `/?view=${encodeURIComponent(mapped)}`
-        : `/?tool=${encodeURIComponent(mapped)}`;
+        ? `/${encodeURIComponent(mapped)}`
+        : `/tools/${encodeURIComponent(mapped)}`;
     } else if (type === 'view') {
       const mappedView = target === 'decoder' ? 'scanner' : target;
-      href = `/?view=${encodeURIComponent(mappedView)}`;
+      href = `/${encodeURIComponent(mappedView)}`;
     } else {
       const canonicalSlug = legacySlugs[target] || postIdToSlug[target] || target;
-      href = `/?view=blog&amp;post=${encodeURIComponent(canonicalSlug)}`;
+      href = `/blog/${encodeURIComponent(canonicalSlug)}`;
     }
     return `<a href="${href}">${label}</a>`;
   });
@@ -153,13 +153,13 @@ function buildShellHtml(mainContentHtml, { totalTools, totalGuides, lastUpdatedH
             <a href="/" class="inline-flex items-center gap-2 text-lg font-extrabold tracking-tight text-stone-900 no-underline"><img src="/favicon.svg" alt="2qrcode.com Free Static QR Code Generator logo" width="28" height="28" class="w-7 h-7 rounded-lg" /><span>2qrcode.com</span></a>
             <nav aria-label="Primary Navigation" class="flex flex-wrap items-center gap-4 text-xs font-bold text-stone-700">
               <a href="/" class="hover:text-amber-900">${totalTools} Generators</a>
-              <a href="/?view=batch" class="hover:text-amber-900">Batch CSV</a>
-              <a href="/?view=customizer" class="hover:text-amber-900">Studio</a>
-              <a href="/?view=converter" class="hover:text-amber-900">Print Math</a>
-              <a href="/?view=scanner" class="hover:text-amber-900">Scanner</a>
-              <a href="/?view=blog" class="hover:text-amber-900">Blog (${totalGuides})</a>
-              <a href="/?view=about" class="hover:text-amber-900">About</a>
-              <a href="/?view=faqs" class="hover:text-amber-900">FAQs</a>
+              <a href="/batch" class="hover:text-amber-900">Batch CSV</a>
+              <a href="/customizer" class="hover:text-amber-900">Studio</a>
+              <a href="/converter" class="hover:text-amber-900">Print Math</a>
+              <a href="/scanner" class="hover:text-amber-900">Scanner</a>
+              <a href="/blog" class="hover:text-amber-900">Blog (${totalGuides})</a>
+              <a href="/about" class="hover:text-amber-900">About</a>
+              <a href="/faqs" class="hover:text-amber-900">FAQs</a>
             </nav>
           </div>
         </header>
@@ -171,15 +171,15 @@ function buildShellHtml(mainContentHtml, { totalTools, totalGuides, lastUpdatedH
             <span>&copy; 2026 2qrcode.com &middot; Founder: Naveed Afzal &middot; Updated ${escapeHtml(lastUpdatedHuman)}</span>
             <nav aria-label="Footer Navigation" class="flex flex-wrap items-center gap-4 font-semibold">
               <a href="/" class="hover:text-amber-900">All ${totalTools} Tools</a>
-              <a href="/?view=about" class="hover:text-amber-900">About Us</a>
-              <a href="/?view=reviews" class="hover:text-amber-900">Feedback</a>
-              <a href="/?view=faqs" class="hover:text-amber-900">FAQs</a>
-              <a href="/?view=blog" class="hover:text-amber-900">${totalGuides} Guides</a>
-              <a href="/?view=agent" class="hover:text-amber-900">Tool Finder</a>
-              <a href="/?view=privacy" class="hover:text-amber-900">Privacy Policy</a>
-              <a href="/?view=cookies" class="hover:text-amber-900">Cookie Policy</a>
-              <a href="/?view=terms" class="hover:text-amber-900">Terms</a>
-              <a href="/?view=contact" class="hover:text-amber-900">Contact</a>
+              <a href="/about" class="hover:text-amber-900">About Us</a>
+              <a href="/reviews" class="hover:text-amber-900">Feedback</a>
+              <a href="/faqs" class="hover:text-amber-900">FAQs</a>
+              <a href="/blog" class="hover:text-amber-900">${totalGuides} Guides</a>
+              <a href="/agent" class="hover:text-amber-900">Tool Finder</a>
+              <a href="/privacy" class="hover:text-amber-900">Privacy Policy</a>
+              <a href="/cookies" class="hover:text-amber-900">Cookie Policy</a>
+              <a href="/terms" class="hover:text-amber-900">Terms</a>
+              <a href="/contact" class="hover:text-amber-900">Contact</a>
               <a href="https://naviseo.org/" target="_blank" rel="noopener" class="hover:text-amber-900">NAVISEO</a>
               <a href="https://fixpdf.org/" target="_blank" rel="noopener" class="hover:text-amber-900">FixPDF</a>
               <a href="/sitemap.html" class="hover:text-amber-900">HTML Sitemap</a>
@@ -385,7 +385,7 @@ async function main() {
       '@type': 'Person',
       name: FOUNDER_NAME,
       jobTitle: 'Founder',
-      url: `${SITE_URL}/?view=about`,
+      url: `${SITE_URL}/about`,
       image: `${SITE_URL}${FOUNDER_PORTRAIT}`,
     };
 
@@ -439,7 +439,7 @@ async function main() {
         const sortedPosts = [...BLOG_POSTS].sort((a, b) => getPostNum(b.id) - getPostNum(a.id));
         const listHtml = sortedPosts.map(
           (post) =>
-            `<li><a href="/?view=blog&amp;post=${escapeHtml(post.slug)}"><strong>${escapeHtml(post.title)}</strong></a> — <span>${escapeHtml(post.category)} (${escapeHtml(post.date)})</span><p>${escapeHtml(post.excerpt)}</p></li>`
+            `<li><a href="/blog/${escapeHtml(post.slug)}"><strong>${escapeHtml(post.title)}</strong></a> — <span>${escapeHtml(post.category)} (${escapeHtml(post.date)})</span><p>${escapeHtml(post.excerpt)}</p></li>`
         ).join('\n');
         return `<article class="bg-[#FFFDF9]/95 border border-[#DFC7A0] rounded-3xl p-8 space-y-6">
           <p class="text-xs font-extrabold uppercase tracking-wider text-amber-900">Engineering Guides Archive &middot; Updated ${escapeHtml(LAST_UPDATED_HUMAN)}</p>
@@ -455,17 +455,17 @@ async function main() {
         <section class="space-y-2">
           <h2>Most Popular Static QR Deployments</h2>
           <ul>
-            <li><a href="/?tool=menu">Restaurant Digital Menu QR</a> &amp; <a href="/?tool=wifi">Offline Guest Wi-Fi QR</a> for cafes, hotels, and hospitality counters.</li>
-            <li><a href="/?tool=vcard">vCard 3.0 Business Card QR</a> &amp; <a href="/?view=batch">Batch CSV ZIP Generator</a> for trade shows and team badges.</li>
-            <li><a href="/?view=customizer">QR Customizer Studio</a> &amp; <a href="/?view=converter">300 DPI Metric Print Calculator</a> for branded packaging SVG exports.</li>
-            <li><a href="/?view=scanner">Client-Side QR Scanner &amp; iCalendar Decoder</a> for inspecting printed QR artwork and decoding calendar files locally.</li>
-            <li><a href="/?tool=reviews">Google Reviews Booster QR</a> &amp; <a href="/?tool=pix">Brazil PIX Instant Payment QR</a> for retail checkout counters.</li>
+            <li><a href="/tools/menu">Restaurant Digital Menu QR</a> &amp; <a href="/tools/wifi">Offline Guest Wi-Fi QR</a> for cafes, hotels, and hospitality counters.</li>
+            <li><a href="/tools/vcard">vCard 3.0 Business Card QR</a> &amp; <a href="/batch">Batch CSV ZIP Generator</a> for trade shows and team badges.</li>
+            <li><a href="/customizer">QR Customizer Studio</a> &amp; <a href="/converter">300 DPI Metric Print Calculator</a> for branded packaging SVG exports.</li>
+            <li><a href="/scanner">Client-Side QR Scanner &amp; iCalendar Decoder</a> for inspecting printed QR artwork and decoding calendar files locally.</li>
+            <li><a href="/tools/reviews">Google Reviews Booster QR</a> &amp; <a href="/tools/pix">Brazil PIX Instant Payment QR</a> for retail checkout counters.</li>
           </ul>
         </section>
         <section class="space-y-2">
           <h2>Why Teams Switch From Paid Dynamic QR Subscriptions</h2>
           <p class="text-sm text-stone-700 leading-relaxed">Traditional subscription QR platforms often wrap simple links behind proprietary short URLs that expire when a 14-day trial ends. Because every symbol exported on 2qrcode.com compiles strictly as static ISO/IEC 18004 Model 2 geometry inside browser RAM, printed menus, packaging boxes, and storefront decals remain scannable for decades with unlimited lifetime scans.</p>
-          <p class="text-sm text-stone-700 leading-relaxed">Explore step-by-step case studies in our <a href="/?view=blog">${TOTAL_GUIDES_COUNT} Engineering Guides</a> or test any existing printed graphic inside the <a href="/?view=scanner">Private Browser QR Scanner</a> before your next print run.</p>
+          <p class="text-sm text-stone-700 leading-relaxed">Explore step-by-step case studies in our <a href="/blog">${TOTAL_GUIDES_COUNT} Engineering Guides</a> or test any existing printed graphic inside the <a href="/scanner">Private Browser QR Scanner</a> before your next print run.</p>
         </section>
       </article>`,
       about: () => `<article class="bg-[#FFFDF9]/95 border border-[#DFC7A0] rounded-3xl p-8 space-y-6">
@@ -490,7 +490,7 @@ async function main() {
         </section>
         <section class="space-y-2">
           <h2>Editorial Review &amp; Direct Support</h2>
-          <p class="text-sm text-stone-700 leading-relaxed">Every protocol specification, sizing ratio, and troubleshooting article on 2qrcode.com is written and checked directly against real-world iOS Camera, Android Google Lens, and thermal label printer behavior. Reach out anytime at <a href="mailto:${escapeHtml(CONTACT_EMAIL)}">${escapeHtml(CONTACT_EMAIL)}</a>, browse all <a href="/">${TOTAL_TOOLS_COUNT} Free Static QR Generators</a>, or review our <a href="/?view=privacy">Privacy Policy</a> and <a href="/?view=faqs">FAQs</a>.</p>
+          <p class="text-sm text-stone-700 leading-relaxed">Every protocol specification, sizing ratio, and troubleshooting article on 2qrcode.com is written and checked directly against real-world iOS Camera, Android Google Lens, and thermal label printer behavior. Reach out anytime at <a href="mailto:${escapeHtml(CONTACT_EMAIL)}">${escapeHtml(CONTACT_EMAIL)}</a>, browse all <a href="/">${TOTAL_TOOLS_COUNT} Free Static QR Generators</a>, or review our <a href="/privacy">Privacy Policy</a> and <a href="/faqs">FAQs</a>.</p>
         </section>
       </article>`,
       faqs: () => `<article class="bg-[#FFFDF9]/95 border border-[#DFC7A0] rounded-3xl p-8 space-y-6">
@@ -500,9 +500,9 @@ async function main() {
         <section class="space-y-4">
           <div><h2>Do static QR codes created on 2qrcode.com expire?</h2><p>No. Static QR payloads encode data directly into ISO/IEC 18004 geometric modules with zero intermediary redirect servers, so printed codes never expire and carry zero scan caps.</p></div>
           <div><h2>Which QR code formats work completely offline?</h2><p>Wi-Fi (WIFI:T:WPA), vCard 3.0 contacts, Calendar iCal events (RFC 5545), MeCard, SEPA GiroCode, PIX BR Code formatting, 2FA TOTP, WireGuard, Matter pairing strings, and Plain Text decode directly inside smartphone cameras or compatible apps without internet.</p></div>
-          <div><h2>What export format is recommended for printing?</h2><p>Use crisp vector SVG for commercial packaging, offset lithography, posters, and flyers, or 300 DPI PNG at a minimum 20 x 20 mm footprint with a 4-module blank Quiet Zone. Calculate exact dimensions using our <a href="/?view=converter">10:1 Metric Print Calculator</a>.</p></div>
-          <div><h2>How safely can I add a logo to the center of a QR code?</h2><p>Switch to Error Correction Level H (30% Reed-Solomon recovery) inside our <a href="/?view=customizer">QR Customizer Studio</a>, keep the centered emblem between 18% and 24% of total width with a solid backing mask, and never obstruct the three corner finder squares.</p></div>
-          <div><h2>Can I scan and verify a QR code before printing?</h2><p>Yes. Open the <a href="/?view=scanner">Browser-Local QR Scanner &amp; Decoder</a> to inspect PNG, JPG, SVG, or live webcam QR payloads locally in RAM before going to press.</p></div>
+          <div><h2>What export format is recommended for printing?</h2><p>Use crisp vector SVG for commercial packaging, offset lithography, posters, and flyers, or 300 DPI PNG at a minimum 20 x 20 mm footprint with a 4-module blank Quiet Zone. Calculate exact dimensions using our <a href="/converter">10:1 Metric Print Calculator</a>.</p></div>
+          <div><h2>How safely can I add a logo to the center of a QR code?</h2><p>Switch to Error Correction Level H (30% Reed-Solomon recovery) inside our <a href="/customizer">QR Customizer Studio</a>, keep the centered emblem between 18% and 24% of total width with a solid backing mask, and never obstruct the three corner finder squares.</p></div>
+          <div><h2>Can I scan and verify a QR code before printing?</h2><p>Yes. Open the <a href="/scanner">Browser-Local QR Scanner &amp; Decoder</a> to inspect PNG, JPG, SVG, or live webcam QR payloads locally in RAM before going to press.</p></div>
         </section>
       </article>`,
       privacy: () => `<article class="bg-[#FFFDF9]/95 border border-[#DFC7A0] rounded-3xl p-8 space-y-6">
@@ -513,14 +513,14 @@ async function main() {
           <h2>Key Privacy Safeguards</h2>
           <ul>
             <li>Zero account registration, zero cloud credential vaults, and zero user payload databases.</li>
-            <li>Offline-capable workflows: load tools like <a href="/?tool=2fa">2FA TOTP</a>, <a href="/?tool=wifi">Wi-Fi QR</a>, or <a href="/?view=scanner">QR Scanner</a> and disconnect Wi-Fi before entering sensitive secrets.</li>
+            <li>Offline-capable workflows: load tools like <a href="/tools/2fa">2FA TOTP</a>, <a href="/tools/wifi">Wi-Fi QR</a>, or <a href="/scanner">QR Scanner</a> and disconnect Wi-Fi before entering sensitive secrets.</li>
             <li>Browser-local 2 MB SVG sanitization stripping scripts and inline event handlers from uploaded brand emblems.</li>
-            <li>Privacy-minimal aggregate analytics and transparent advertising disclosure—see our <a href="/?view=cookies">Cookie &amp; Advertising Policy</a> for full GDPR/EU consent controls.</li>
+            <li>Privacy-minimal aggregate analytics and transparent advertising disclosure—see our <a href="/cookies">Cookie &amp; Advertising Policy</a> for full GDPR/EU consent controls.</li>
           </ul>
         </section>
         <section class="space-y-2">
           <h2>Your Questions &amp; Data Inquiries</h2>
-          <p class="text-sm text-stone-700 leading-relaxed">Because 2qrcode.com stores no user QR payloads on remote servers, there is no server-side profile to request or delete. Local interface preferences (language, tone, bookmarks) stay inside your browser storage and can be cleared anytime in browser settings. Contact <a href="mailto:${escapeHtml(CONTACT_EMAIL)}">${escapeHtml(CONTACT_EMAIL)}</a> or visit <a href="/?view=contact">Contact Support</a> for any privacy questions.</p>
+          <p class="text-sm text-stone-700 leading-relaxed">Because 2qrcode.com stores no user QR payloads on remote servers, there is no server-side profile to request or delete. Local interface preferences (language, tone, bookmarks) stay inside your browser storage and can be cleared anytime in browser settings. Contact <a href="mailto:${escapeHtml(CONTACT_EMAIL)}">${escapeHtml(CONTACT_EMAIL)}</a> or visit <a href="/contact">Contact Support</a> for any privacy questions.</p>
           <h3>Does 2qrcode.com log Wi-Fi passwords, vCards, or 2FA secrets?</h3>
           <p class="text-sm text-stone-700 leading-relaxed">No. All QR generation executes inside local browser RAM using client-side JavaScript and HTML5 Canvas/SVG. You can load sensitive tools such as Wi-Fi, 2FA TOTP, WireGuard, or Signal and turn off your internet connection before entering values.</p>
         </section>
@@ -533,13 +533,13 @@ async function main() {
           <h2>Categories of Browser Storage &amp; Cookies</h2>
           <ul>
             <li><strong>Essential Local Preferences:</strong> Interface language, visual comfort settings, and optional local favorites stored solely on your device. These never hold QR payloads, passwords, or contact data.</li>
-            <li><strong>Zero QR Tracking Cookies:</strong> All static QR matrix generation, <a href="/?view=batch">Batch CSV exports</a>, and <a href="/?view=scanner">Scanner decoding</a> run purely in browser RAM with zero tracking cookies placed on exported graphics or scanned codes.</li>
+            <li><strong>Zero QR Tracking Cookies:</strong> All static QR matrix generation, <a href="/batch">Batch CSV exports</a>, and <a href="/scanner">Scanner decoding</a> run purely in browser RAM with zero tracking cookies placed on exported graphics or scanned codes.</li>
             <li><strong>Advertising &amp; Consent Choices:</strong> Google AdSense may serve contextual or personalized ads depending on your region and consent banner selection. You may opt out of personalized advertising or clear cookies directly inside your browser privacy settings.</li>
           </ul>
         </section>
         <section class="space-y-2">
           <h2>Managing Preferences &amp; Further Documentation</h2>
-          <p class="text-sm text-stone-700 leading-relaxed">Read our complete <a href="/?view=privacy">Privacy Policy</a>, check our <a href="/?view=terms">Terms of Service</a>, or write to <a href="mailto:${escapeHtml(CONTACT_EMAIL)}">${escapeHtml(CONTACT_EMAIL)}</a> with any questions about cookie usage or GDPR compliance.</p>
+          <p class="text-sm text-stone-700 leading-relaxed">Read our complete <a href="/privacy">Privacy Policy</a>, check our <a href="/terms">Terms of Service</a>, or write to <a href="mailto:${escapeHtml(CONTACT_EMAIL)}">${escapeHtml(CONTACT_EMAIL)}</a> with any questions about cookie usage or GDPR compliance.</p>
           <h3>How do I clear local storage preferences?</h3>
           <p class="text-sm text-stone-700 leading-relaxed">Open your browser site settings for 2qrcode.com and clear cookies and local storage anytime. Clearing storage removes only your language choice, visual theme, and optional local favorites—it never affects printed QR codes, which remain permanently scannable.</p>
         </section>
@@ -553,13 +553,13 @@ async function main() {
           <ul>
             <li>Unlimited lifetime scans across packaging, flyers, signage, restaurant menus, event badges, and digital assets at $0/month.</li>
             <li>Static QR codes encode your literal text or URL directly in the matrix; always test printed proofs across iOS and Android cameras before commissioning commercial press runs.</li>
-            <li>Verify sizing, 4-module Quiet Zone clearance, and contrast via our <a href="/?view=converter">Metric Print Calculator</a> and <a href="/?view=scanner">Client-Side QR Scanner</a> prior to mass printing.</li>
+            <li>Verify sizing, 4-module Quiet Zone clearance, and contrast via our <a href="/converter">Metric Print Calculator</a> and <a href="/scanner">Client-Side QR Scanner</a> prior to mass printing.</li>
             <li>Users are solely responsible for the legality, safety, and destination accuracy of encoded URLs, payment addresses, and contact records.</li>
           </ul>
         </section>
         <section class="space-y-2">
           <h2>No Warranty &amp; Contact Information</h2>
-          <p class="text-sm text-stone-700 leading-relaxed">Tools and engineering documentation are provided as-is without implied warranties for third-party destination uptime or print substrate durability. Review our <a href="/?view=privacy">Privacy Policy</a>, <a href="/?view=cookies">Cookie Policy</a>, or reach <a href="mailto:${escapeHtml(CONTACT_EMAIL)}">${escapeHtml(CONTACT_EMAIL)}</a> for legal and licensing questions.</p>
+          <p class="text-sm text-stone-700 leading-relaxed">Tools and engineering documentation are provided as-is without implied warranties for third-party destination uptime or print substrate durability. Review our <a href="/privacy">Privacy Policy</a>, <a href="/cookies">Cookie Policy</a>, or reach <a href="mailto:${escapeHtml(CONTACT_EMAIL)}">${escapeHtml(CONTACT_EMAIL)}</a> for legal and licensing questions.</p>
           <h3>Are commercial packaging and client resale runs allowed?</h3>
           <p class="text-sm text-stone-700 leading-relaxed">Yes. Designers, print shops, agencies, and product brands may embed exported SVG, PNG, and JPG QR codes on retail boxes, billboards, menus, and client deliverables with zero royalties, zero watermarks, and zero attribution required.</p>
         </section>
@@ -580,9 +580,9 @@ async function main() {
           <h2>Helpful Self-Service Resources</h2>
           <ul>
             <li><a href="/">Browse all ${TOTAL_TOOLS_COUNT} Free Static QR Generators</a> (URL, Wi-Fi, vCard, Menu, PDF, SEPA, 2FA, Batch CSV).</li>
-            <li><a href="/?view=scanner">Open Client-Side QR Scanner &amp; iCalendar Decoder</a> to inspect any printed or digital code locally in RAM.</li>
-            <li><a href="/?view=converter">Check the 10:1 Print Size Metric Converter</a> before ordering vinyl decals, yard signs, or retail packaging.</li>
-            <li><a href="/?view=blog">Read ${TOTAL_GUIDES_COUNT} Step-by-Step QR Engineering Guides</a> or visit <a href="/?view=faqs">General FAQs</a> and <a href="/?view=about">About ${escapeHtml(FOUNDER_NAME)}</a>.</li>
+            <li><a href="/scanner">Open Client-Side QR Scanner &amp; iCalendar Decoder</a> to inspect any printed or digital code locally in RAM.</li>
+            <li><a href="/converter">Check the 10:1 Print Size Metric Converter</a> before ordering vinyl decals, yard signs, or retail packaging.</li>
+            <li><a href="/blog">Read ${TOTAL_GUIDES_COUNT} Step-by-Step QR Engineering Guides</a> or visit <a href="/faqs">General FAQs</a> and <a href="/about">About ${escapeHtml(FOUNDER_NAME)}</a>.</li>
           </ul>
         </section>
       </article>`,
@@ -593,10 +593,10 @@ async function main() {
         <section class="space-y-2">
           <h2>Ready-to-Use Video QR Pairing Tools</h2>
           <ul>
-            <li><a href="/?tool=youtube">YouTube Channel &amp; Video QR</a> and <a href="/?tool=video">Vimeo / Unboxing Video QR</a> for tutorials and demo loops.</li>
-            <li><a href="/?tool=tiktok">TikTok Profile &amp; Challenge QR</a> and <a href="/?tool=instagram">Instagram Profile QR</a> for cross-channel audience growth.</li>
-            <li><a href="/?view=customizer">Customize Frames &amp; Brand Logos in SVG/PNG</a> before embedding codes inside video end-screens or retail counter displays.</li>
-            <li><a href="/?view=blog&amp;post=video-qr-code-generator-free-online-no-expiry">Read our Free Online Video QR Guide</a> for hosting tips, frame copy ideas, and packaging sizing rules.</li>
+            <li><a href="/tools/youtube">YouTube Channel &amp; Video QR</a> and <a href="/tools/video">Vimeo / Unboxing Video QR</a> for tutorials and demo loops.</li>
+            <li><a href="/tools/tiktok">TikTok Profile &amp; Challenge QR</a> and <a href="/tools/instagram">Instagram Profile QR</a> for cross-channel audience growth.</li>
+            <li><a href="/customizer">Customize Frames &amp; Brand Logos in SVG/PNG</a> before embedding codes inside video end-screens or retail counter displays.</li>
+            <li><a href="/blog/video-qr-code-generator-free-online-no-expiry">Read our Free Online Video QR Guide</a> for hosting tips, frame copy ideas, and packaging sizing rules.</li>
           </ul>
         </section>
         <section class="space-y-2">
@@ -617,15 +617,15 @@ async function main() {
         <section class="space-y-2">
           <h2>Popular Intent-to-Tool Shortcuts</h2>
           <ul>
-            <li><strong>Hospitality &amp; Guest Access:</strong> <a href="/?tool=menu">Digital Menu</a>, <a href="/?tool=wifi">Guest Wi-Fi</a>, <a href="/?tool=airbnb">Airbnb Welcome</a>, and <a href="/?tool=reviews">Google Reviews Booster</a>.</li>
-            <li><strong>Contacts, Support &amp; Hiring:</strong> <a href="/?tool=vcard">vCard 3.0</a>, <a href="/?tool=whatsapp">WhatsApp Chat</a>, <a href="/?tool=viber">Viber Support</a>, <a href="/?tool=facetime">FaceTime Call</a>, and <a href="/?tool=job">Now Hiring Window QR</a>.</li>
-            <li><strong>Payments &amp; Logistics:</strong> <a href="/?tool=sepa">SEPA GiroCode</a>, <a href="/?tool=pix">Brazil PIX BR Code</a>, <a href="/?tool=upi">India UPI</a>, <a href="/?tool=boardingpass">Boarding Pass</a>, and <a href="/?tool=sku">GS1 SKU QR</a>.</li>
-            <li><strong>Privacy &amp; DevOps:</strong> <a href="/?tool=2fa">Offline 2FA TOTP</a>, <a href="/?tool=wireguard">WireGuard VPN</a>, <a href="/?tool=ssh">SSH Server</a>, and <a href="/?tool=matter">Matter Pairing Backup</a>.</li>
+            <li><strong>Hospitality &amp; Guest Access:</strong> <a href="/tools/menu">Digital Menu</a>, <a href="/tools/wifi">Guest Wi-Fi</a>, <a href="/tools/airbnb">Airbnb Welcome</a>, and <a href="/tools/reviews">Google Reviews Booster</a>.</li>
+            <li><strong>Contacts, Support &amp; Hiring:</strong> <a href="/tools/vcard">vCard 3.0</a>, <a href="/tools/whatsapp">WhatsApp Chat</a>, <a href="/tools/viber">Viber Support</a>, <a href="/tools/facetime">FaceTime Call</a>, and <a href="/tools/job">Now Hiring Window QR</a>.</li>
+            <li><strong>Payments &amp; Logistics:</strong> <a href="/tools/sepa">SEPA GiroCode</a>, <a href="/tools/pix">Brazil PIX BR Code</a>, <a href="/tools/upi">India UPI</a>, <a href="/tools/boardingpass">Boarding Pass</a>, and <a href="/tools/sku">GS1 SKU QR</a>.</li>
+            <li><strong>Privacy &amp; DevOps:</strong> <a href="/tools/2fa">Offline 2FA TOTP</a>, <a href="/tools/wireguard">WireGuard VPN</a>, <a href="/tools/ssh">SSH Server</a>, and <a href="/tools/matter">Matter Pairing Backup</a>.</li>
           </ul>
         </section>
         <section class="space-y-2">
           <h2>Core Studio Workspaces</h2>
-          <p class="text-sm text-stone-700 leading-relaxed"><a href="/">All ${TOTAL_TOOLS_COUNT} Generators</a> &middot; <a href="/?view=customizer">Customizer Studio</a> &middot; <a href="/?view=batch">Batch CSV ZIP</a> &middot; <a href="/?view=converter">10:1 Print Converter</a> &middot; <a href="/?view=scanner">QR Scanner &amp; Decoder</a> &middot; <a href="/?view=blog">All ${TOTAL_GUIDES_COUNT} Guides</a></p>
+          <p class="text-sm text-stone-700 leading-relaxed"><a href="/">All ${TOTAL_TOOLS_COUNT} Generators</a> &middot; <a href="/customizer">Customizer Studio</a> &middot; <a href="/batch">Batch CSV ZIP</a> &middot; <a href="/converter">10:1 Print Converter</a> &middot; <a href="/scanner">QR Scanner &amp; Decoder</a> &middot; <a href="/blog">All ${TOTAL_GUIDES_COUNT} Guides</a></p>
           <h3>How does intent matching work without sending data to a server?</h3>
           <p class="text-sm text-stone-700 leading-relaxed">All keyword scoring runs deterministically inside your browser over our structured library of ${TOTAL_TOOLS_COUNT} static generators, protocol specifications, FAQs, and ${TOTAL_GUIDES_COUNT} engineering guides. No search query is logged or sent to external tracking APIs, and every recommended tool stays 100% free with zero signup.</p>
         </section>
@@ -633,37 +633,37 @@ async function main() {
       'sms-generator': () => `<article class="bg-[#FFFDF9]/95 border border-[#DFC7A0] rounded-3xl p-8 space-y-6">
         <p class="text-xs font-extrabold uppercase tracking-wider text-amber-900">Browser-Local SMS Composer &amp; Segment Checker</p>
         <h1 class="text-3xl font-extrabold text-stone-900">${escapeHtml(VIEW_SEO_META['sms-generator'].h1)}</h1>
-        <p class="text-sm text-stone-700 leading-relaxed"><strong>Direct Answer:</strong> ${escapeHtml(VIEW_SEO_META['sms-generator'].description)} Paste or draft any SMS message locally in your browser to inspect GSM-7 septet counts (160 single / 153 multi-part) versus UCS-2 Unicode counts (70 single / 67 multi-part), catch smart punctuation that triggers extra segments, copy RFC 5724 <code>sms:</code> URIs or <code>smsto:</code> QR payloads, and jump straight into the <a href="/?tool=sms">SMS QR Code Generator</a>.</p>
+        <p class="text-sm text-stone-700 leading-relaxed"><strong>Direct Answer:</strong> ${escapeHtml(VIEW_SEO_META['sms-generator'].description)} Paste or draft any SMS message locally in your browser to inspect GSM-7 septet counts (160 single / 153 multi-part) versus UCS-2 Unicode counts (70 single / 67 multi-part), catch smart punctuation that triggers extra segments, copy RFC 5724 <code>sms:</code> URIs or <code>smsto:</code> QR payloads, and jump straight into the <a href="/tools/sms">SMS QR Code Generator</a>.</p>
         <section class="space-y-2">
           <h2>Key Features of the SMS Text Message Generator</h2>
           <ul>
             <li><strong>GSM-7 &amp; UCS-2 Segment Counter:</strong> Distinguishes standard GSM-7 characters (1 septet), extended GSM-7 characters (2 septets: <code>^ { } \\ [ ~ ] | €</code>), and non-GSM Unicode characters (switching limits from 160 to 70 characters).</li>
             <li><strong>Smart Punctuation Cleanup:</strong> Detects curly quotes, em dashes, en dashes, ellipses, and non-breaking spaces and converts them to plain GSM-7 equivalents on demand.</li>
             <li><strong>Starter Templates:</strong> Includes illustrative templates for appointment reminders, pickup notices, support replies, delivery windows, opt-in confirmations, and feedback asks.</li>
-            <li><strong>Dual Link Export &amp; QR Handoff:</strong> Copy plain text, download a <code>.txt</code> draft, copy an RFC 5724 <code>sms:</code> URI, copy a <code>smsto:</code> QR payload, or open the pre-filled <a href="/?tool=sms">SMS QR Tool</a>.</li>
+            <li><strong>Dual Link Export &amp; QR Handoff:</strong> Copy plain text, download a <code>.txt</code> draft, copy an RFC 5724 <code>sms:</code> URI, copy a <code>smsto:</code> QR payload, or open the pre-filled <a href="/tools/sms">SMS QR Tool</a>.</li>
           </ul>
         </section>
         <section class="space-y-2">
           <h2>Honest Scope &amp; Related Guides</h2>
-          <p class="text-sm text-stone-700 leading-relaxed">This workspace does not send messages, verify phone numbers, or enforce messaging regulations such as TCPA or GDPR consent. Segment counts are standard-based estimates; final splitting and billing depend on your SMS provider and recipient carrier. Read our full <a href="/?view=blog&amp;post=sms-text-message-generator-gsm7-unicode-segments-guide">SMS Text Message Generator Guide</a> or explore all <a href="/?view=blog">${TOTAL_GUIDES_COUNT} Guides</a> and <a href="/">${TOTAL_TOOLS_COUNT} QR Tools</a>.</p>
+          <p class="text-sm text-stone-700 leading-relaxed">This workspace does not send messages, verify phone numbers, or enforce messaging regulations such as TCPA or GDPR consent. Segment counts are standard-based estimates; final splitting and billing depend on your SMS provider and recipient carrier. Read our full <a href="/blog/sms-text-message-generator-gsm7-unicode-segments-guide">SMS Text Message Generator Guide</a> or explore all <a href="/blog">${TOTAL_GUIDES_COUNT} Guides</a> and <a href="/">${TOTAL_TOOLS_COUNT} QR Tools</a>.</p>
         </section>
       </article>`,
       'gps-generator': () => `<article class="bg-[#FFFDF9]/95 border border-[#DFC7A0] rounded-3xl p-8 space-y-6">
         <p class="text-xs font-extrabold uppercase tracking-wider text-amber-900">Browser-Local GPS Coordinate &amp; Geo URI Generator</p>
         <h1 class="text-3xl font-extrabold text-stone-900">${escapeHtml(VIEW_SEO_META['gps-generator'].h1)}</h1>
-        <p class="text-sm text-stone-700 leading-relaxed"><strong>Direct Answer:</strong> ${escapeHtml(VIEW_SEO_META['gps-generator'].description)} Paste or type latitude and longitude coordinates locally in your browser to convert Decimal Degrees (DD), Degrees-Minutes-Seconds (DMS), Degrees-Decimal-Minutes (DDM), RFC 5870 <code>geo:</code> URIs, GeoJSON Point objects (<code>[lon, lat]</code> order), GPX 1.1 waypoints, and universal map links, calculate great-circle distance and initial bearing via the Haversine formula, and send coordinates straight to the <a href="/?tool=geo">GPS Location QR Code Generator</a>.</p>
+        <p class="text-sm text-stone-700 leading-relaxed"><strong>Direct Answer:</strong> ${escapeHtml(VIEW_SEO_META['gps-generator'].description)} Paste or type latitude and longitude coordinates locally in your browser to convert Decimal Degrees (DD), Degrees-Minutes-Seconds (DMS), Degrees-Decimal-Minutes (DDM), RFC 5870 <code>geo:</code> URIs, GeoJSON Point objects (<code>[lon, lat]</code> order), GPX 1.1 waypoints, and universal map links, calculate great-circle distance and initial bearing via the Haversine formula, and send coordinates straight to the <a href="/tools/geo">GPS Location QR Code Generator</a>.</p>
         <section class="space-y-2">
           <h2>Key Capabilities of the GPS Generator Workspace</h2>
           <ul>
             <li><strong>Multi-Format Conversion:</strong> Converts simultaneously between DD, DMS, DDM, RFC 5870 <code>geo:</code> URIs (with optional altitude and <code>;u=</code> uncertainty), RFC 7946 GeoJSON, Google Maps URLs, Apple Maps, OpenStreetMap, and Waze deep links.</li>
             <li><strong>Smart Paste &amp; Optional Geolocation:</strong> Parses pasted <code>lat, lon</code>, <code>geo:</code> URIs, or DMS strings, includes 5 landmark presets plus a random sample point generator, and offers an opt-in <em>Use My Location</em> button.</li>
             <li><strong>Distance &amp; Bearing Calculator:</strong> Computes great-circle distance (km, miles, meters, nautical miles) and initial compass bearing between Point A and Point B using a spherical Earth approximation (mean radius 6,371 km).</li>
-            <li><strong>File Export &amp; QR Handoff:</strong> Download a <code>.gpx</code> waypoint or <code>.txt</code> summary, or open the pre-filled <a href="/?tool=geo">GPS Location QR Tool</a>.</li>
+            <li><strong>File Export &amp; QR Handoff:</strong> Download a <code>.gpx</code> waypoint or <code>.txt</code> summary, or open the pre-filled <a href="/tools/geo">GPS Location QR Tool</a>.</li>
           </ul>
         </section>
         <section class="space-y-2">
           <h2>Honest Scope &amp; Related Guides</h2>
-          <p class="text-sm text-stone-700 leading-relaxed">Coordinate math runs locally inside your browser without uploading points to a 2qrcode.com backend. Because Haversine uses a spherical Earth model, avoid relying on it for aviation, maritime navigation, land surveying, or emergency dispatch. Read our full <a href="/?view=blog&amp;post=gps-generator-coordinates-dms-geo-uri-gpx-guide">GPS Generator Guide</a> or browse all <a href="/?view=blog">${TOTAL_GUIDES_COUNT} Guides</a> and <a href="/">${TOTAL_TOOLS_COUNT} QR Tools</a>.</p>
+          <p class="text-sm text-stone-700 leading-relaxed">Coordinate math runs locally inside your browser without uploading points to a 2qrcode.com backend. Because Haversine uses a spherical Earth model, avoid relying on it for aviation, maritime navigation, land surveying, or emergency dispatch. Read our full <a href="/blog/gps-generator-coordinates-dms-geo-uri-gpx-guide">GPS Generator Guide</a> or browse all <a href="/blog">${TOTAL_GUIDES_COUNT} Guides</a> and <a href="/">${TOTAL_TOOLS_COUNT} QR Tools</a>.</p>
         </section>
       </article>`,
       pricing: () => `<article class="bg-[#FFFDF9]/95 border border-[#DFC7A0] rounded-3xl p-8 space-y-6">
@@ -679,7 +679,7 @@ async function main() {
             <li><strong>Enterprise (Custom):</strong> Unlimited dynamic QR codes &amp; seats, REST API &amp; webhooks, SSO/SAML, audit logs, serialized anti-counterfeit tags, and annual SEPA / bank transfer invoicing.</li>
           </ul>
         </section>
-        <p class="text-xs text-stone-600"><a href="/">Explore All ${TOTAL_TOOLS_COUNT} Free Static Generators</a> &middot; <a href="/?view=contact">Contact for Enterprise / SEPA Invoice</a></p>
+        <p class="text-xs text-stone-600"><a href="/">Explore All ${TOTAL_TOOLS_COUNT} Free Static Generators</a> &middot; <a href="/contact">Contact for Enterprise / SEPA Invoice</a></p>
       </article>`,
     };
 
@@ -722,7 +722,7 @@ async function main() {
     let toolCount = 0;
     for (const tool of QR_GENERATORS) {
       const profile = getToolTechnicalProfile(tool);
-      const canonical = `${SITE_URL}/?tool=${tool.id}`;
+      const canonical = `${SITE_URL}/tools/${tool.id}`;
       const title = profile.seoTitle || `Create Free ${tool.name} QR Code — No Signup, Never Expires | 2qrcode.com`;
       const description = profile.metaDescription || tool.detailedDescription;
       const allFaqs = [...(tool.guide?.faqs || []), ...(profile.extraFaqs || [])];
@@ -740,13 +740,13 @@ async function main() {
         .map((f) => `<div><h3>${escapeHtml(f.question)}</h3><p>${escapeHtml(f.answer)}</p></div>`)
         .join('');
       const relatedHtml = related
-        .map((r) => `<a href="/?tool=${escapeHtml(r.id)}">${escapeHtml(r.name)} QR</a>`)
+        .map((r) => `<a href="/tools/${escapeHtml(r.id)}">${escapeHtml(r.name)} QR</a>`)
         .join(' &middot; ');
       const matchingGuides = BLOG_POSTS.filter((p) =>
         (p.relatedToolIds || []).some((tid) => (TOOL_ALIAS_MAP[tid] || tid) === tool.id)
       ).slice(0, 4);
       const matchingGuidesHtml = matchingGuides
-        .map((g) => `<li><a href="/?view=blog&amp;post=${escapeHtml(g.slug || g.id)}">${escapeHtml(g.title)}</a></li>`)
+        .map((g) => `<li><a href="/blog/${escapeHtml(g.slug || g.id)}">${escapeHtml(g.title)}</a></li>`)
         .join('');
 
       const toolArticleHtml = `<article class="bg-[#FFFDF9]/95 border border-[#DFC7A0] rounded-3xl p-8 space-y-6">
@@ -876,7 +876,7 @@ async function main() {
     let postCount = 0;
     for (const post of BLOG_POSTS) {
       const slug = post.slug || post.id;
-      const canonical = `${SITE_URL}/?view=blog&post=${slug}`;
+      const canonical = `${SITE_URL}/blog/${slug}`;
       const title = post.seoTitle || `${post.title} | 2qrcode.com`;
       const description = post.metaDescription || post.excerpt;
       const ogImage = post.featuredImage
@@ -909,16 +909,16 @@ async function main() {
               agent: 'Semantic Tool Finder',
               video: 'Promo Video Studio',
             };
-            return `<a href="/?view=${escapeHtml(tid)}">${escapeHtml(labelMap[tid] || tid)}</a>`;
+            return `<a href="/${escapeHtml(tid)}">${escapeHtml(labelMap[tid] || tid)}</a>`;
           }
           if (!validToolIdSet.has(tid)) return null;
-          return `<a href="/?tool=${escapeHtml(tid)}">${escapeHtml(tid.toUpperCase())} QR Generator</a>`;
+          return `<a href="/tools/${escapeHtml(tid)}">${escapeHtml(tid.toUpperCase())} QR Generator</a>`;
         })
         .filter(Boolean)
         .join(' &middot; ');
 
       const articleHtml = `<article class="bg-[#FFFDF9]/95 border border-[#DFC7A0] rounded-3xl p-8 space-y-6">
-        <nav aria-label="Breadcrumb" class="text-xs text-stone-600"><a href="/">Home</a> &rsaquo; <a href="/?view=blog">Engineering Blog (${TOTAL_GUIDES_COUNT})</a> &rsaquo; <span>${escapeHtml(post.category)}</span></nav>
+        <nav aria-label="Breadcrumb" class="text-xs text-stone-600"><a href="/">Home</a> &rsaquo; <a href="/blog">Engineering Blog (${TOTAL_GUIDES_COUNT})</a> &rsaquo; <span>${escapeHtml(post.category)}</span></nav>
         <p class="text-xs font-extrabold uppercase tracking-wider text-amber-900">${escapeHtml(post.category)} &middot; ${escapeHtml(post.readTime)} &middot; Updated ${escapeHtml(LAST_UPDATED_HUMAN)}</p>
         <h1 class="text-3xl font-extrabold text-stone-900">${escapeHtml(post.title)}</h1>
         <p class="text-xs text-stone-600">By <strong>${escapeHtml(post.author || FOUNDER_NAME)}</strong> (${escapeHtml(post.authorRole || 'Founder & Senior QR Systems Architect')}) &middot; Published ${escapeHtml(post.date)}</p>
@@ -964,7 +964,7 @@ async function main() {
           '@type': 'BreadcrumbList',
           itemListElement: [
             { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
-            { '@type': 'ListItem', position: 2, name: 'Editorial Blog', item: `${SITE_URL}/?view=blog` },
+            { '@type': 'ListItem', position: 2, name: 'Editorial Blog', item: `${SITE_URL}/blog` },
             { '@type': 'ListItem', position: 3, name: post.title, item: canonical },
           ],
         },
@@ -1020,6 +1020,35 @@ async function main() {
       'utf-8'
     );
 
+    // 5a. Generate dist/sitemap.xml from clean canonicals (single source of truth)
+    const sitemapUrls = [
+      { loc: `${SITE_URL}/`, priority: '1.0', changefreq: 'daily' },
+      ...Object.entries(VIEW_SEO_META)
+        .filter(([key]) => key !== 'directory')
+        .map(([, meta]) => ({ loc: meta.canonical, priority: '0.85', changefreq: 'weekly' })),
+      ...QR_GENERATORS.map((tool) => ({
+        loc: `${SITE_URL}/tools/${tool.id}`,
+        priority: '0.8',
+        changefreq: 'weekly',
+      })),
+      ...BLOG_POSTS.map((post) => ({
+        loc: `${SITE_URL}/blog/${post.slug || post.id}`,
+        priority: '0.7',
+        changefreq: 'monthly',
+      })),
+    ];
+    const sitemapXml =
+      '<?xml version="1.0" encoding="UTF-8"?>\n' +
+      '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+      sitemapUrls
+        .map(
+          (u) =>
+            `  <url>\n    <loc>${escapeHtml(u.loc)}</loc>\n    <lastmod>${LAST_UPDATED_ISO}</lastmod>\n    <changefreq>${u.changefreq}</changefreq>\n    <priority>${u.priority}</priority>\n  </url>`
+        )
+        .join('\n') +
+      '\n</urlset>\n';
+    fs.writeFileSync(path.join(distDir, 'sitemap.xml'), sitemapXml, 'utf-8');
+
     // 5. Generate complete crawlable HTML Sitemap (dist/sitemap.html) with 1-click links to all canonical URLs
     const viewLinksHtml = Object.entries(VIEW_SEO_META)
       .filter(([key]) => key !== 'directory')
@@ -1030,11 +1059,11 @@ async function main() {
       .join('\n          ');
     const toolLinksHtml = QR_GENERATORS.map(
       (tool) =>
-        `<li><a href="/?tool=${escapeHtml(tool.id)}">${escapeHtml(tool.name)} QR Generator</a></li>`
+        `<li><a href="/tools/${escapeHtml(tool.id)}">${escapeHtml(tool.name)} QR Generator</a></li>`
     ).join('\n          ');
     const blogLinksHtml = BLOG_POSTS.map(
       (post) =>
-        `<li><a href="/?view=blog&amp;post=${escapeHtml(post.slug || post.id)}">${escapeHtml(post.title)}</a> <span class="text-xs text-stone-500">(${escapeHtml(post.category)})</span></li>`
+        `<li><a href="/blog/${escapeHtml(post.slug || post.id)}">${escapeHtml(post.title)}</a> <span class="text-xs text-stone-500">(${escapeHtml(post.category)})</span></li>`
     ).join('\n          ');
 
     const sitemapMainHtml = `<article class="bg-[#FFFDF9]/95 border border-[#DFC7A0] rounded-3xl p-6 sm:p-10 space-y-8">
@@ -1097,7 +1126,7 @@ async function main() {
       if (htContent.includes('# [AUTO-POST-ID-REDIRECTS]')) {
         const postRedirectLines = Object.entries(POST_ID_TO_SLUG).map(
           ([postId, slug]) =>
-            `  RewriteCond %{QUERY_STRING} (^|&)post=${postId}(&|$) [NC]\n  RewriteRule ^$ /?view=blog&post=${slug} [R=301,L]`
+            `  RewriteCond %{QUERY_STRING} (^|&)post=${postId}(&|$) [NC]\n  RewriteRule ^$ /blog/${slug} [R=301,L]`
         );
         const updatedHt = htContent.replace(
           '# [AUTO-POST-ID-REDIRECTS]',

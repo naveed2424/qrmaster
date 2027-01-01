@@ -120,18 +120,18 @@ export default function ReviewsSection() {
       {
         '@type': 'SoftwareApplication',
         name: '2QRCode',
-        url: 'https://2qrcode.com/?view=reviews',
+        url: 'https://2qrcode.com/reviews',
         applicationCategory: 'UtilitiesApplication',
         operatingSystem: 'Web',
         offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
       },
       {
         '@type': ['Article', 'TechArticle'],
-        mainEntityOfPage: { '@type': 'WebPage', '@id': 'https://2qrcode.com/?view=reviews' },
+        mainEntityOfPage: { '@type': 'WebPage', '@id': 'https://2qrcode.com/reviews' },
         headline: 'Small Business & Creator Workflow Feedback for 2QRCode Static QR Generators',
         datePublished: '2026-11-19',
         dateModified: '2026-12-15',
-        author: { '@type': 'Person', name: 'Naveed Afzal', url: 'https://2qrcode.com/?view=about' },
+        author: { '@type': 'Person', name: 'Naveed Afzal', url: 'https://2qrcode.com/about' },
         publisher: { '@type': 'Organization', name: '2QRCode', url: 'https://2qrcode.com/' },
       },
       {

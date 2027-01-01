@@ -114,7 +114,7 @@ Switching from \`+\` (1 byte) to \`%20\` (3 bytes) and from \`%0A\` (3 bytes) to
 
 ## Step-by-Step: Build a Clean \`mailto:\` QR Code on 2qrcode.com
 
-These steps match the live fields inside [Direct Email (mailto)](tool:email) (\`/?tool=email\`):
+These steps match the live fields inside [Direct Email (mailto)](tool:email) (\`/tools/email\`):
 
 1. **Open the tool:** Go to [Direct Email (mailto)](tool:email) directly—or type \`email\` or \`mailto\` into the site search bar.
 2. **Enter \`Recipient Email Address\` (required):** Use a durable team or role alias on a domain you own (for example, \`support@example.com\` or \`billing@example.com\`), never a temporary personal inbox.
@@ -137,7 +137,7 @@ When a \`mailto:\` QR code sits on a printed invoice, manual, or brochure alongs
 
 Because \`mailto:\` URIs are often shared publicly on printed packaging, signage, and PDFs, keep these RFC 6068 rules in mind:
 
-- **Only standard safe headers belong in public QR codes:** Under **RFC 6068 Section 4**, mail user agents should ignore originator (\`From\`, \`Date\`), routing (\`Resent-*\`), trace, and MIME headers (\`MIME-Version\`, \`Content-*\`), and may drop dangerous or unrecognized fields altogether. Keeping your QR focused on \`to\`, \`subject\`, and \`body\` (which is exactly what \`/?tool=email\` generates) maximizes compatibility and avoids blocked drafts.
+- **Only standard safe headers belong in public QR codes:** Under **RFC 6068 Section 4**, mail user agents should ignore originator (\`From\`, \`Date\`), routing (\`Resent-*\`), trace, and MIME headers (\`MIME-Version\`, \`Content-*\`), and may drop dangerous or unrecognized fields altogether. Keeping your QR focused on \`to\`, \`subject\`, and \`body\` (which is exactly what \`/tools/email\` generates) maximizes compatibility and avoids blocked drafts.
 - **No silent auto-sending:** Under **RFC 6068 Section 7**, a \`mailto:\` URI is strictly a *draft template*. A compliant mail app opens the message for human review—never sending it automatically upon scan.
 - **Standard email is not encrypted by default:** Never instruct customers to put passwords, payment card numbers, government ID numbers, or sensitive medical records into a pre-filled email body. As RFC 6068 Section 7 notes, standard email messages can be logged and read in transit unless encrypted separately.
 - **Browser-local generation vs. site requests:** Compiling the \`mailto:\` payload and QR code matrix happens locally in your browser via JavaScript, HTML5 Canvas, and SVG. Loading the surrounding webpage still generates normal web-hosting requests, Google Fonts, Google AdSense scripts, and lightweight site analytics.

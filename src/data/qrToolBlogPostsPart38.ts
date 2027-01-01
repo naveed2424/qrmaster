@@ -150,7 +150,7 @@ One degree of latitude covers roughly 111.32 km on Earth. Longitude spacing star
 
 ## Privacy, Accuracy, and Limitations (Verified From Source Code)
 
-- **Browser-local math & optional geolocation:** Inside \`src/components/GpsGenerator.tsx\`, coordinate parsing, format conversions, Haversine distance/bearing math, and \`.gpx\` / \`.txt\` generation execute inside browser JavaScript without sending coordinates to a 2qrcode.com server. Clicking **Turn Into Scannable GPS QR Code** encodes the label and coordinates inside a local \`cfg\` URL parameter opened on \`/?tool=geo\`.
+- **Browser-local math & optional geolocation:** Inside \`src/components/GpsGenerator.tsx\`, coordinate parsing, format conversions, Haversine distance/bearing math, and \`.gpx\` / \`.txt\` generation execute inside browser JavaScript without sending coordinates to a 2qrcode.com server. Clicking **Turn Into Scannable GPS QR Code** encodes the label and coordinates inside a local \`cfg\` URL parameter opened on \`/tools/geo\`.
 - **The surrounding webpage:** Loading 2qrcode.com still initiates standard web requests—including hosting delivery, Google Fonts stylesheets, Google AdSense advertising scripts (\`pagead2.googlesyndication.com\`), and lightweight site event analytics. Because of those surrounding assets, it would be inaccurate to describe the entire website as free of network requests or cookies.
 - **Not navigation or survey software:** Haversine assumes a spherical Earth (6,371 km mean radius). Do not rely on these outputs for aviation, marine navigation, legal land surveying, or emergency dispatch.
 - **Protect private locations:** Avoid publishing exact home addresses or sensitive personal coordinates on public flyers, websites, or open source repositories.

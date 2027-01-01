@@ -8,49 +8,49 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=batch</loc>
+    <loc>https://2qrcode.com/batch</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=customizer</loc>
+    <loc>https://2qrcode.com/customizer</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=converter</loc>
+    <loc>https://2qrcode.com/converter</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=scanner</loc>
+    <loc>https://2qrcode.com/scanner</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog</loc>
+    <loc>https://2qrcode.com/blog</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=reviews</loc>
+    <loc>https://2qrcode.com/reviews</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=video</loc>
+    <loc>https://2qrcode.com/video</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=agent</loc>
+    <loc>https://2qrcode.com/agent</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -58,1200 +58,1200 @@
 
   <!-- High-Search-Volume Specialized QR Generators -->
   <url>
-    <loc>https://2qrcode.com/?tool=url</loc>
+    <loc>https://2qrcode.com/tools/url</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?tool=multilink</loc>
+    <loc>https://2qrcode.com/tools/multilink</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?tool=landing</loc>
+    <loc>https://2qrcode.com/tools/landing</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?tool=appstore</loc>
+    <loc>https://2qrcode.com/tools/appstore</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?tool=bookmark</loc>
+    <loc>https://2qrcode.com/tools/bookmark</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?tool=form</loc>
+    <loc>https://2qrcode.com/tools/form</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?tool=portfolio</loc>
+    <loc>https://2qrcode.com/tools/portfolio</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?tool=instagram</loc>
+    <loc>https://2qrcode.com/tools/instagram</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?tool=wifi</loc>
+    <loc>https://2qrcode.com/tools/wifi</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?tool=vcard</loc>
+    <loc>https://2qrcode.com/tools/vcard</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?tool=reviews</loc>
+    <loc>https://2qrcode.com/tools/reviews</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?tool=menu</loc>
+    <loc>https://2qrcode.com/tools/menu</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?tool=pdf</loc>
+    <loc>https://2qrcode.com/tools/pdf</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?tool=2fa</loc>
+    <loc>https://2qrcode.com/tools/2fa</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?tool=whatsapp</loc>
+    <loc>https://2qrcode.com/tools/whatsapp</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?tool=upi</loc>
+    <loc>https://2qrcode.com/tools/upi</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?tool=bitcoin</loc>
+    <loc>https://2qrcode.com/tools/bitcoin</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?tool=sku</loc>
+    <loc>https://2qrcode.com/tools/sku</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?tool=event</loc>
+    <loc>https://2qrcode.com/tools/event</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?tool=geo</loc>
+    <loc>https://2qrcode.com/tools/geo</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?tool=plaintext</loc>
+    <loc>https://2qrcode.com/tools/plaintext</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?tool=wireguard</loc>
+    <loc>https://2qrcode.com/tools/wireguard</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?tool=shortlink</loc>
+    <loc>https://2qrcode.com/tools/shortlink</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?tool=coupon</loc>
+    <loc>https://2qrcode.com/tools/coupon</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?tool=booking</loc>
+    <loc>https://2qrcode.com/tools/booking</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?tool=realestate</loc>
+    <loc>https://2qrcode.com/tools/realestate</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?tool=wedding</loc>
+    <loc>https://2qrcode.com/tools/wedding</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?tool=hotel</loc>
+    <loc>https://2qrcode.com/tools/hotel</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?tool=tiktok</loc>
+    <loc>https://2qrcode.com/tools/tiktok</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?tool=presentation</loc>
+    <loc>https://2qrcode.com/tools/presentation</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?tool=ebook</loc>
+    <loc>https://2qrcode.com/tools/ebook</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?tool=youtube</loc>
+    <loc>https://2qrcode.com/tools/youtube</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?tool=linkedin</loc>
+    <loc>https://2qrcode.com/tools/linkedin</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?tool=paypal</loc>
+    <loc>https://2qrcode.com/tools/paypal</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?tool=email</loc>
+    <loc>https://2qrcode.com/tools/email</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?tool=sms</loc>
+    <loc>https://2qrcode.com/tools/sms</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?tool=phone</loc>
+    <loc>https://2qrcode.com/tools/phone</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?tool=spotify</loc>
+    <loc>https://2qrcode.com/tools/spotify</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?tool=discord</loc>
+    <loc>https://2qrcode.com/tools/discord</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?tool=github</loc>
+    <loc>https://2qrcode.com/tools/github</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?tool=zoom</loc>
+    <loc>https://2qrcode.com/tools/zoom</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?tool=facebook</loc>
+    <loc>https://2qrcode.com/tools/facebook</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?tool=business</loc>
+    <loc>https://2qrcode.com/tools/business</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?tool=meet</loc>
+    <loc>https://2qrcode.com/tools/meet</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?tool=sepa</loc>
+    <loc>https://2qrcode.com/tools/sepa</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?tool=pix</loc>
+    <loc>https://2qrcode.com/tools/pix</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?tool=venmo</loc>
+    <loc>https://2qrcode.com/tools/venmo</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?tool=cashapp</loc>
+    <loc>https://2qrcode.com/tools/cashapp</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?tool=airbnb</loc>
+    <loc>https://2qrcode.com/tools/airbnb</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?tool=podcast</loc>
+    <loc>https://2qrcode.com/tools/podcast</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?tool=calendly</loc>
+    <loc>https://2qrcode.com/tools/calendly</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?tool=pinterest</loc>
+    <loc>https://2qrcode.com/tools/pinterest</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?tool=images</loc>
+    <loc>https://2qrcode.com/tools/images</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?tool=twitch</loc>
+    <loc>https://2qrcode.com/tools/twitch</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?tool=mp3</loc>
+    <loc>https://2qrcode.com/tools/mp3</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?tool=twitter</loc>
+    <loc>https://2qrcode.com/tools/twitter</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?tool=ethereum</loc>
+    <loc>https://2qrcode.com/tools/ethereum</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?tool=matter</loc>
+    <loc>https://2qrcode.com/tools/matter</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?tool=video</loc>
+    <loc>https://2qrcode.com/tools/video</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?tool=clipboard</loc>
+    <loc>https://2qrcode.com/tools/clipboard</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?tool=boardingpass</loc>
+    <loc>https://2qrcode.com/tools/boardingpass</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?tool=solana</loc>
+    <loc>https://2qrcode.com/tools/solana</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?tool=ssh</loc>
+    <loc>https://2qrcode.com/tools/ssh</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?tool=docker</loc>
+    <loc>https://2qrcode.com/tools/docker</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?tool=rss</loc>
+    <loc>https://2qrcode.com/tools/rss</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?tool=telegram</loc>
+    <loc>https://2qrcode.com/tools/telegram</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?tool=threads</loc>
+    <loc>https://2qrcode.com/tools/threads</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?tool=job</loc>
+    <loc>https://2qrcode.com/tools/job</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?tool=facetime</loc>
+    <loc>https://2qrcode.com/tools/facetime</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?tool=skype</loc>
+    <loc>https://2qrcode.com/tools/skype</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?tool=viber</loc>
+    <loc>https://2qrcode.com/tools/viber</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?tool=mecard</loc>
+    <loc>https://2qrcode.com/tools/mecard</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.85</priority>
   </url>
 
   <!-- 6 Search Query CTR Guides: GPS, 2QR, Video QR, QRCode2, Google Maps & TOTP 2FA (Dec 19, 2026) -->
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=gps-qr-code-generator-exact-coordinates-offline</loc>
+    <loc>https://2qrcode.com/blog/gps-qr-code-generator-exact-coordinates-offline</loc>
     <lastmod>2026-12-19</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=2qr-free-qr-code-generator-no-signup-never-expires</loc>
+    <loc>https://2qrcode.com/blog/2qr-free-qr-code-generator-no-signup-never-expires</loc>
     <lastmod>2026-12-19</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=video-qr-code-generator-free-online-no-expiry</loc>
+    <loc>https://2qrcode.com/blog/video-qr-code-generator-free-online-no-expiry</loc>
     <lastmod>2026-12-19</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=qrcode2-model-2-static-qr-code-generator-guide</loc>
+    <loc>https://2qrcode.com/blog/qrcode2-model-2-static-qr-code-generator-guide</loc>
     <lastmod>2026-12-19</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=google-maps-location-qr-code-generator-exact-pin</loc>
+    <loc>https://2qrcode.com/blog/google-maps-location-qr-code-generator-exact-pin</loc>
     <lastmod>2026-12-19</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=totp-qr-code-generator-offline-2fa-authenticator-setup</loc>
+    <loc>https://2qrcode.com/blog/totp-qr-code-generator-offline-2fa-authenticator-setup</loc>
     <lastmod>2026-12-19</lastmod>
     <priority>0.95</priority>
   </url>
 
   <!-- 5 Practical Guides: Weddings, Clinics, Real Estate, Nonprofits & Classrooms (Dec 18, 2026) -->
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=wedding-event-guest-qr-guide-rsvp-photos-ical-venue-map</loc>
+    <loc>https://2qrcode.com/blog/wedding-event-guest-qr-guide-rsvp-photos-ical-venue-map</loc>
     <lastmod>2026-12-18</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=clinic-pharmacy-patient-intake-pdf-booking-phone-qr-guide</loc>
+    <loc>https://2qrcode.com/blog/clinic-pharmacy-patient-intake-pdf-booking-phone-qr-guide</loc>
     <lastmod>2026-12-18</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=real-estate-open-house-sign-rider-tour-whatsapp-geo-qr</loc>
+    <loc>https://2qrcode.com/blog/real-estate-open-house-sign-rider-tour-whatsapp-geo-qr</loc>
     <lastmod>2026-12-18</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=charity-fundraiser-nonprofit-donation-qr-paypal-sepa-venmo-rss</loc>
+    <loc>https://2qrcode.com/blog/charity-fundraiser-nonprofit-donation-qr-paypal-sepa-venmo-rss</loc>
     <lastmod>2026-12-18</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=school-university-classroom-qr-kit-bookmark-pdf-github-rss</loc>
+    <loc>https://2qrcode.com/blog/school-university-classroom-qr-kit-bookmark-pdf-github-rss</loc>
     <lastmod>2026-12-18</lastmod>
     <priority>0.95</priority>
   </url>
 
   <!-- 10 Playbook & Workflow Guides: Audio, Payments, Hospitality, Events, DevOps & Creators (Dec 17, 2026) -->
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=podcast-audiobook-mp3-qr-codes-authors-museums-retail</loc>
+    <loc>https://2qrcode.com/blog/podcast-audiobook-mp3-qr-codes-authors-museums-retail</loc>
     <lastmod>2026-12-17</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=freelancer-payment-qr-kit-paypal-venmo-cashapp-sepa-invoices</loc>
+    <loc>https://2qrcode.com/blog/freelancer-payment-qr-kit-paypal-venmo-cashapp-sepa-invoices</loc>
     <lastmod>2026-12-17</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=airbnb-vacation-rental-welcome-kit-wifi-hotel-guide-booking-qr</loc>
+    <loc>https://2qrcode.com/blog/airbnb-vacation-rental-welcome-kit-wifi-hotel-guide-booking-qr</loc>
     <lastmod>2026-12-17</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=hybrid-event-zoom-google-meet-slides-calendly-qr-playbook</loc>
+    <loc>https://2qrcode.com/blog/hybrid-event-zoom-google-meet-slides-calendly-qr-playbook</loc>
     <lastmod>2026-12-17</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=ecommerce-unboxing-experience-coupon-video-warranty-email-qr</loc>
+    <loc>https://2qrcode.com/blog/ecommerce-unboxing-experience-coupon-video-warranty-email-qr</loc>
     <lastmod>2026-12-17</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=devops-selfhosted-ssh-docker-wireguard-2fa-totp-offline-qr-cards</loc>
+    <loc>https://2qrcode.com/blog/devops-selfhosted-ssh-docker-wireguard-2fa-totp-offline-qr-cards</loc>
     <lastmod>2026-12-17</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=crypto-wallet-payment-qr-bitcoin-bip21-ethereum-wei-solana-safety</loc>
+    <loc>https://2qrcode.com/blog/crypto-wallet-payment-qr-bitcoin-bip21-ethereum-wei-solana-safety</loc>
     <lastmod>2026-12-17</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=creative-portfolio-job-poster-linkedin-vcard-qr-networking-kit</loc>
+    <loc>https://2qrcode.com/blog/creative-portfolio-job-poster-linkedin-vcard-qr-networking-kit</loc>
     <lastmod>2026-12-17</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=offline-industrial-asset-tagging-plaintext-sku-clipboard-sms-qr</loc>
+    <loc>https://2qrcode.com/blog/offline-industrial-asset-tagging-plaintext-sku-clipboard-sms-qr</loc>
     <lastmod>2026-12-17</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=community-creator-cross-channel-qr-discord-telegram-twitch-youtube</loc>
+    <loc>https://2qrcode.com/blog/community-creator-cross-channel-qr-discord-telegram-twitch-youtube</loc>
     <lastmod>2026-12-17</lastmod>
     <priority>0.95</priority>
   </url>
 
   <!-- 10 Engineering, Scanner & Pre-Press QR Guides (Dec 16, 2026) -->
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=icalendar-qr-code-decoder-and-generator-rfc-5545-guide</loc>
+    <loc>https://2qrcode.com/blog/icalendar-qr-code-decoder-and-generator-rfc-5545-guide</loc>
     <lastmod>2026-12-16</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=how-to-scan-and-decode-qr-code-from-image-or-camera-safely</loc>
+    <loc>https://2qrcode.com/blog/how-to-scan-and-decode-qr-code-from-image-or-camera-safely</loc>
     <lastmod>2026-12-16</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=qr-code-with-center-logo-error-correction-h-and-svg-export-guide</loc>
+    <loc>https://2qrcode.com/blog/qr-code-with-center-logo-error-correction-h-and-svg-export-guide</loc>
     <lastmod>2026-12-16</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=free-qr-code-generator-no-signup-no-expiration-explained</loc>
+    <loc>https://2qrcode.com/blog/free-qr-code-generator-no-signup-no-expiration-explained</loc>
     <lastmod>2026-12-16</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=svg-vs-png-vs-jpg-qr-code-export-guide-for-designers-and-printers</loc>
+    <loc>https://2qrcode.com/blog/svg-vs-png-vs-jpg-qr-code-export-guide-for-designers-and-printers</loc>
     <lastmod>2026-12-16</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=bulk-csv-qr-code-workflow-name-badges-table-tents-warehouses</loc>
+    <loc>https://2qrcode.com/blog/bulk-csv-qr-code-workflow-name-badges-table-tents-warehouses</loc>
     <lastmod>2026-12-16</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=qr-code-color-contrast-wcag-luminance-and-dark-background-rules</loc>
+    <loc>https://2qrcode.com/blog/qr-code-color-contrast-wcag-luminance-and-dark-background-rules</loc>
     <lastmod>2026-12-16</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=restaurant-cafe-free-qr-suite-menu-wifi-google-reviews-no-fees</loc>
+    <loc>https://2qrcode.com/blog/restaurant-cafe-free-qr-suite-menu-wifi-google-reviews-no-fees</loc>
     <lastmod>2026-12-16</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=gps-geo-coordinates-vs-google-maps-link-qr-code-for-venues</loc>
+    <loc>https://2qrcode.com/blog/gps-geo-coordinates-vs-google-maps-link-qr-code-for-venues</loc>
     <lastmod>2026-12-16</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=pre-press-qr-quality-audit-quiet-zone-density-camera-focus</loc>
+    <loc>https://2qrcode.com/blog/pre-press-qr-quality-audit-quiet-zone-density-camera-focus</loc>
     <lastmod>2026-12-16</lastmod>
     <priority>0.95</priority>
   </url>
 
   <!-- 10 Dedicated Tool-Focused Long-Tail SEO & Backlink Blog Guides (Nov 26, 2026) -->
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=x-twitter-profile-prefilled-post-qr-code-generator-events-media</loc>
+    <loc>https://2qrcode.com/blog/x-twitter-profile-prefilled-post-qr-code-generator-events-media</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=ethereum-erc20-eip681-payment-qr-code-generator-galleries-freelancers</loc>
+    <loc>https://2qrcode.com/blog/ethereum-erc20-eip681-payment-qr-code-generator-galleries-freelancers</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=matter-smart-home-setup-code-qr-generator-switches-binders</loc>
+    <loc>https://2qrcode.com/blog/matter-smart-home-setup-code-qr-generator-switches-binders</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=video-stream-vimeo-cloud-qr-code-generator-unboxing-luxury</loc>
+    <loc>https://2qrcode.com/blog/video-stream-vimeo-cloud-qr-code-generator-unboxing-luxury</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=clipboard-copy-action-qr-code-generator-license-keys-promos</loc>
+    <loc>https://2qrcode.com/blog/clipboard-copy-action-qr-code-generator-license-keys-promos</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=flight-boarding-pass-roster-qr-code-generator-charters-tours</loc>
+    <loc>https://2qrcode.com/blog/flight-boarding-pass-roster-qr-code-generator-charters-tours</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=solana-wallet-sol-usdc-payment-qr-code-generator-retail-popups</loc>
+    <loc>https://2qrcode.com/blog/solana-wallet-sol-usdc-payment-qr-code-generator-retail-popups</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=ssh-server-connection-uri-qr-code-generator-racks-homelabs</loc>
+    <loc>https://2qrcode.com/blog/ssh-server-connection-uri-qr-code-generator-racks-homelabs</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=docker-container-registry-qr-code-generator-workshops-devops</loc>
+    <loc>https://2qrcode.com/blog/docker-container-registry-qr-code-generator-workshops-devops</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=rss-atom-news-feed-qr-code-generator-zines-changelogs</loc>
+    <loc>https://2qrcode.com/blog/rss-atom-news-feed-qr-code-generator-zines-changelogs</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
 
   <!-- 10 Tool-Focused SEO/GEO & Educational Guides (Dec 15, 2026) -->
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=what-is-a-qr-code-and-how-static-url-qr-codes-work</loc>
+    <loc>https://2qrcode.com/blog/what-is-a-qr-code-and-how-static-url-qr-codes-work</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=how-to-test-qr-code-before-printing-1000-copies-checklist</loc>
+    <loc>https://2qrcode.com/blog/how-to-test-qr-code-before-printing-1000-copies-checklist</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=qr-code-security-risks-quishing-and-browser-local-privacy-guide</loc>
+    <loc>https://2qrcode.com/blog/qr-code-security-risks-quishing-and-browser-local-privacy-guide</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=best-qr-code-format-for-app-downloads-multi-link-inserts-and-manuals</loc>
+    <loc>https://2qrcode.com/blog/best-qr-code-format-for-app-downloads-multi-link-inserts-and-manuals</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=free-cafe-wifi-and-digital-menu-qr-codes-step-by-step-guide</loc>
+    <loc>https://2qrcode.com/blog/free-cafe-wifi-and-digital-menu-qr-codes-step-by-step-guide</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=feedback-survey-and-patient-intake-form-qr-codes-free-guide</loc>
+    <loc>https://2qrcode.com/blog/feedback-survey-and-patient-intake-form-qr-codes-free-guide</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=whatsapp-chat-and-mailto-email-qr-codes-for-customer-support-packaging</loc>
+    <loc>https://2qrcode.com/blog/whatsapp-chat-and-mailto-email-qr-codes-for-customer-support-packaging</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=trade-show-landing-page-multilink-and-portfolio-qr-badges-guide</loc>
+    <loc>https://2qrcode.com/blog/trade-show-landing-page-multilink-and-portfolio-qr-badges-guide</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=instagram-short-link-and-mailer-box-qr-stickers-for-ecommerce</loc>
+    <loc>https://2qrcode.com/blog/instagram-short-link-and-mailer-box-qr-stickers-for-ecommerce</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=bookmark-handbook-gps-location-and-batch-csv-qr-operations-guide</loc>
+    <loc>https://2qrcode.com/blog/bookmark-handbook-gps-location-and-batch-csv-qr-operations-guide</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
 
   <!-- 10 Vertical Search-Magnet, E-E-A-T & LLM Blog Guides (Nov 28, 2026) -->
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=ugc-promo-video-qr-code-studio-reels-tiktok-shorts-guide</loc>
+    <loc>https://2qrcode.com/blog/ugc-promo-video-qr-code-studio-reels-tiktok-shorts-guide</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=calendly-qr-code-generator-business-cards-clinics-consultants</loc>
+    <loc>https://2qrcode.com/blog/calendly-qr-code-generator-business-cards-clinics-consultants</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=thermal-receipt-shipping-label-qr-codes-203-dpi-pos-guide</loc>
+    <loc>https://2qrcode.com/blog/thermal-receipt-shipping-label-qr-codes-203-dpi-pos-guide</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=qr-codes-vs-nfc-tags-cost-compatibility-hybrid-signage-guide</loc>
+    <loc>https://2qrcode.com/blog/qr-codes-vs-nfc-tags-cost-compatibility-hybrid-signage-guide</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=healthcare-clinic-patient-intake-pharmacy-pdf-qr-code-guide</loc>
+    <loc>https://2qrcode.com/blog/healthcare-clinic-patient-intake-pharmacy-pdf-qr-code-guide</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=trade-show-booth-lead-capture-qr-kit-exhibitor-badges-guide</loc>
+    <loc>https://2qrcode.com/blog/trade-show-booth-lead-capture-qr-kit-exhibitor-badges-guide</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=osha-sds-chemical-binder-heavy-equipment-inspection-qr-tags</loc>
+    <loc>https://2qrcode.com/blog/osha-sds-chemical-binder-heavy-equipment-inspection-qr-tags</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=museum-art-gallery-botanical-trail-audio-tour-qr-code-guide</loc>
+    <loc>https://2qrcode.com/blog/museum-art-gallery-botanical-trail-audio-tour-qr-code-guide</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=classroom-university-syllabus-parent-night-qr-code-toolkit</loc>
+    <loc>https://2qrcode.com/blog/classroom-university-syllabus-parent-night-qr-code-toolkit</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=nonprofit-charity-gala-church-zero-fee-donation-qr-code-guide</loc>
+    <loc>https://2qrcode.com/blog/nonprofit-charity-gala-church-zero-fee-donation-qr-code-guide</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
 
   <!-- 2 Ultra-Long-Tail Smart Home & Service Bay Workflow Guides (Dec 7, 2026) -->
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=matter-smart-home-guest-and-electrician-panel-qr-binder-without-cloud-app</loc>
+    <loc>https://2qrcode.com/blog/matter-smart-home-guest-and-electrician-panel-qr-binder-without-cloud-app</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=auto-repair-bay-inspection-video-and-facetime-approval-qr-tag-no-monthly-fee</loc>
+    <loc>https://2qrcode.com/blog/auto-repair-bay-inspection-video-and-facetime-approval-qr-tag-no-monthly-fee</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
 
   <!-- 10 Ultra-Long-Tail Product, Service, Storefront & Offline Workflow Guides (Dec 6, 2026) -->
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=how-to-fit-long-url-onto-tiny-product-label-qr-code-without-scanning-errors</loc>
+    <loc>https://2qrcode.com/blog/how-to-fit-long-url-onto-tiny-product-label-qr-code-without-scanning-errors</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=put-interactive-portfolio-and-linkedin-qr-code-on-printed-resume-size-guide</loc>
+    <loc>https://2qrcode.com/blog/put-interactive-portfolio-and-linkedin-qr-code-on-printed-resume-size-guide</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=prefilled-warranty-email-and-emergency-tap-to-call-qr-sticker-for-service-vans</loc>
+    <loc>https://2qrcode.com/blog/prefilled-warranty-email-and-emergency-tap-to-call-qr-sticker-for-service-vans</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=turn-closed-storefront-glass-door-into-24-7-booking-and-hours-qr-hub-free</loc>
+    <loc>https://2qrcode.com/blog/turn-closed-storefront-glass-door-into-24-7-booking-and-hours-qr-hub-free</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=salon-mirror-and-mailer-box-instagram-tiktok-qr-code-to-grow-local-followers</loc>
+    <loc>https://2qrcode.com/blog/salon-mirror-and-mailer-box-instagram-tiktok-qr-code-to-grow-local-followers</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=boutique-hotel-room-key-folder-concierge-and-viber-desk-qr-card-free</loc>
+    <loc>https://2qrcode.com/blog/boutique-hotel-room-key-folder-concierge-and-viber-desk-qr-card-free</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=offline-asset-tag-serial-number-and-software-license-clipboard-qr-stickers</loc>
+    <loc>https://2qrcode.com/blog/offline-asset-tag-serial-number-and-software-license-clipboard-qr-stickers</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=share-class-syllabus-and-workshop-slides-via-bookmark-qr-poster-no-signup</loc>
+    <loc>https://2qrcode.com/blog/share-class-syllabus-and-workshop-slides-via-bookmark-qr-poster-no-signup</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=weatherproof-delivery-bag-pix-payment-and-whatsapp-reorder-qr-sticker</loc>
+    <loc>https://2qrcode.com/blog/weatherproof-delivery-bag-pix-payment-and-whatsapp-reorder-qr-sticker</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=modular-craft-booth-and-bridal-expo-social-qr-tiles-pinterest-facebook-twitch</loc>
+    <loc>https://2qrcode.com/blog/modular-craft-booth-and-bridal-expo-social-qr-tiles-pinterest-facebook-twitch</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
 
   <!-- 10 Ultra-Long-Tail Workflow Fix & Privacy Guides (Dec 4, 2026) -->
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=fix-wifi-qr-code-not-connecting-on-android-or-hidden-ssid-routers</loc>
+    <loc>https://2qrcode.com/blog/fix-wifi-qr-code-not-connecting-on-android-or-hidden-ssid-routers</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=how-to-turn-pdf-file-into-qr-code-that-never-expires-without-paying-monthly</loc>
+    <loc>https://2qrcode.com/blog/how-to-turn-pdf-file-into-qr-code-that-never-expires-without-paying-monthly</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=generate-2fa-authenticator-and-wireguard-vpn-qr-code-offline-in-browser</loc>
+    <loc>https://2qrcode.com/blog/generate-2fa-authenticator-and-wireguard-vpn-qr-code-offline-in-browser</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=add-sepa-epc-girocode-bank-transfer-qr-code-to-pdf-invoices-free</loc>
+    <loc>https://2qrcode.com/blog/add-sepa-epc-girocode-bank-transfer-qr-code-to-pdf-invoices-free</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=how-to-put-podcast-episode-and-spotify-song-qr-code-on-book-or-vinyl</loc>
+    <loc>https://2qrcode.com/blog/how-to-put-podcast-episode-and-spotify-song-qr-code-on-book-or-vinyl</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=conference-room-zoom-google-meet-qr-sign-and-ical-calendar-badge-free</loc>
+    <loc>https://2qrcode.com/blog/conference-room-zoom-google-meet-qr-sign-and-ical-calendar-badge-free</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=prevent-expired-discord-invite-and-telegram-group-qr-code-on-posters</loc>
+    <loc>https://2qrcode.com/blog/prevent-expired-discord-invite-and-telegram-group-qr-code-on-posters</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=why-real-estate-yard-sign-qr-code-wont-scan-from-car-size-calculator</loc>
+    <loc>https://2qrcode.com/blog/why-real-estate-yard-sign-qr-code-wont-scan-from-car-size-calculator</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=free-wedding-rsvp-and-guest-photo-upload-qr-code-without-paid-apps</loc>
+    <loc>https://2qrcode.com/blog/free-wedding-rsvp-and-guest-photo-upload-qr-code-without-paid-apps</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=safe-bitcoin-usdc-solana-and-upi-counter-payment-qr-code-no-tampering</loc>
+    <loc>https://2qrcode.com/blog/safe-bitcoin-usdc-solana-and-upi-counter-payment-qr-code-no-tampering</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
 
   <!-- 10 Ultra-Long-Tail Workflow Pain-Point & Privacy Guides (Dec 3, 2026) -->
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=airbnb-vrbo-welcome-book-wifi-qr-code-template-without-monthly-fee</loc>
+    <loc>https://2qrcode.com/blog/airbnb-vrbo-welcome-book-wifi-qr-code-template-without-monthly-fee</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=save-backup-matter-smart-home-pairing-qr-codes-before-losing-manual</loc>
+    <loc>https://2qrcode.com/blog/save-backup-matter-smart-home-pairing-qr-codes-before-losing-manual</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=how-to-put-hiring-apply-now-qr-code-on-storefront-window-without-signup</loc>
+    <loc>https://2qrcode.com/blog/how-to-put-hiring-apply-now-qr-code-on-storefront-window-without-signup</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=one-qr-code-for-ios-app-store-and-google-play-without-monthly-subscription</loc>
+    <loc>https://2qrcode.com/blog/one-qr-code-for-ios-app-store-and-google-play-without-monthly-subscription</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=fix-pix-copia-e-cola-qr-code-wont-scan-on-acrylic-stand-brazil</loc>
+    <loc>https://2qrcode.com/blog/fix-pix-copia-e-cola-qr-code-wont-scan-on-acrylic-stand-brazil</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=how-to-fit-contact-qr-code-on-tiny-wristband-rubber-stamp-mecard-vs-vcard</loc>
+    <loc>https://2qrcode.com/blog/how-to-fit-contact-qr-code-on-tiny-wristband-rubber-stamp-mecard-vs-vcard</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=one-scan-video-call-qr-code-for-elderly-parents-and-hotel-concierge-ipad</loc>
+    <loc>https://2qrcode.com/blog/one-scan-video-call-qr-code-for-elderly-parents-and-hotel-concierge-ipad</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=qr-code-inside-luxury-unboxing-box-for-assembly-video-and-changelog-rss</loc>
+    <loc>https://2qrcode.com/blog/qr-code-inside-luxury-unboxing-box-for-assembly-video-and-changelog-rss</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=free-charter-bus-tour-group-luggage-tag-and-itinerary-qr-code-no-app</loc>
+    <loc>https://2qrcode.com/blog/free-charter-bus-tour-group-luggage-tag-and-itinerary-qr-code-no-app</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=free-creator-and-local-shop-social-qr-kit-twitch-pinterest-facebook-threads-x</loc>
+    <loc>https://2qrcode.com/blog/free-creator-and-local-shop-social-qr-kit-twitch-pinterest-facebook-threads-x</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
 
   <!-- 10 Tool-Focused Long-Tail SEO, E-E-A-T & LLM Blog Guides (Nov 27, 2026) -->
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=threads-profile-post-qr-code-generator-events-creators</loc>
+    <loc>https://2qrcode.com/blog/threads-profile-post-qr-code-generator-events-creators</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=facetime-video-call-qr-code-generator-concierge-family-support</loc>
+    <loc>https://2qrcode.com/blog/facetime-video-call-qr-code-generator-concierge-family-support</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=skype-call-chat-qr-code-generator-global-consulting-desks</loc>
+    <loc>https://2qrcode.com/blog/skype-call-chat-qr-code-generator-global-consulting-desks</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=viber-chat-call-qr-code-generator-courier-hospitality-support</loc>
+    <loc>https://2qrcode.com/blog/viber-chat-call-qr-code-generator-courier-hospitality-support</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=mecard-compact-contact-qr-code-generator-tiny-badges-stamps</loc>
+    <loc>https://2qrcode.com/blog/mecard-compact-contact-qr-code-generator-tiny-badges-stamps</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=batch-csv-bulk-qr-code-generator-inventory-badges-zip-export</loc>
+    <loc>https://2qrcode.com/blog/batch-csv-bulk-qr-code-generator-inventory-badges-zip-export</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=branded-qr-code-customizer-logos-gradients-contrast-guide</loc>
+    <loc>https://2qrcode.com/blog/branded-qr-code-customizer-logos-gradients-contrast-guide</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=qr-code-print-size-calculator-10-to-1-distance-300-dpi-guide</loc>
+    <loc>https://2qrcode.com/blog/qr-code-print-size-calculator-10-to-1-distance-300-dpi-guide</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=qr-code-hospitality-funnel-menus-wifi-google-reviews-guide</loc>
+    <loc>https://2qrcode.com/blog/qr-code-hospitality-funnel-menus-wifi-google-reviews-guide</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=developer-devops-qr-provisioning-totp-wireguard-ssh-docker</loc>
+    <loc>https://2qrcode.com/blog/developer-devops-qr-provisioning-totp-wireguard-ssh-docker</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
 
   <!-- 2 Additional Tool-Focused Long-Tail SEO & Backlink Blog Guides (Nov 25, 2026) -->
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=audio-stream-mp3-qr-code-generator-museums-gardens-books</loc>
+    <loc>https://2qrcode.com/blog/audio-stream-mp3-qr-code-generator-museums-gardens-books</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=plain-text-offline-note-qr-code-generator-machinery-archives</loc>
+    <loc>https://2qrcode.com/blog/plain-text-offline-note-qr-code-generator-machinery-archives</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
 
   <!-- 5 Dedicated Tool-Focused Long-Tail SEO & Backlink Blog Guides (Nov 25, 2026) -->
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=calendly-1-on-1-scheduling-booking-link-qr-code-generator</loc>
+    <loc>https://2qrcode.com/blog/calendly-1-on-1-scheduling-booking-link-qr-code-generator</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=pinterest-board-idea-pin-qr-code-generator-showrooms-bridal</loc>
+    <loc>https://2qrcode.com/blog/pinterest-board-idea-pin-qr-code-generator-showrooms-bridal</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=photo-gallery-album-qr-code-generator-weddings-exhibitions-tours</loc>
+    <loc>https://2qrcode.com/blog/photo-gallery-album-qr-code-generator-weddings-exhibitions-tours</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=ebook-epub-reader-qr-code-generator-bookstores-authors-libraries</loc>
+    <loc>https://2qrcode.com/blog/ebook-epub-reader-qr-code-generator-bookstores-authors-libraries</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=twitch-live-channel-qr-code-generator-gaming-expos-creators</loc>
+    <loc>https://2qrcode.com/blog/twitch-live-channel-qr-code-generator-gaming-expos-creators</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
 
   <!-- 10 Dedicated Tool-Focused Long-Tail SEO & Backlink Blog Guides (Nov 24, 2026) -->
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=google-reviews-booster-qr-code-generator-counters-receipts-vans</loc>
+    <loc>https://2qrcode.com/blog/google-reviews-booster-qr-code-generator-counters-receipts-vans</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=business-profile-hub-qr-code-generator-storefronts-reception-doors</loc>
+    <loc>https://2qrcode.com/blog/business-profile-hub-qr-code-generator-storefronts-reception-doors</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=slide-deck-pitch-deck-qr-code-generator-keynotes-boardrooms</loc>
+    <loc>https://2qrcode.com/blog/slide-deck-pitch-deck-qr-code-generator-keynotes-boardrooms</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=google-meet-direct-join-qr-code-generator-huddle-rooms-campus</loc>
+    <loc>https://2qrcode.com/blog/google-meet-direct-join-qr-code-generator-huddle-rooms-campus</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=sepa-epc-bank-transfer-eur-qr-code-generator-girocode-invoices</loc>
+    <loc>https://2qrcode.com/blog/sepa-epc-bank-transfer-eur-qr-code-generator-girocode-invoices</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=pix-instant-payment-br-code-qr-code-generator-brazil-counters</loc>
+    <loc>https://2qrcode.com/blog/pix-instant-payment-br-code-qr-code-generator-brazil-counters</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=venmo-payment-handle-qr-code-generator-markets-salons-tips</loc>
+    <loc>https://2qrcode.com/blog/venmo-payment-handle-qr-code-generator-markets-salons-tips</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=cash-app-cashtag-qr-code-generator-barbershops-merch-tables</loc>
+    <loc>https://2qrcode.com/blog/cash-app-cashtag-qr-code-generator-barbershops-merch-tables</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=vacation-rental-welcome-rules-qr-code-generator-airbnb-vrbo</loc>
+    <loc>https://2qrcode.com/blog/vacation-rental-welcome-rules-qr-code-generator-airbnb-vrbo</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=podcast-show-episode-qr-code-generator-books-studios-events</loc>
+    <loc>https://2qrcode.com/blog/podcast-show-episode-qr-code-generator-books-studios-events</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
 
   <!-- 10 Dedicated Tool-Focused Long-Tail SEO & Backlink Blog Guides (Nov 23, 2026) -->
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=feedback-survey-form-qr-code-generator-hotels-clinics-cafes</loc>
+    <loc>https://2qrcode.com/blog/feedback-survey-form-qr-code-generator-hotels-clinics-cafes</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=portfolio-resume-link-qr-code-generator-architects-designers-cvs</loc>
+    <loc>https://2qrcode.com/blog/portfolio-resume-link-qr-code-generator-architects-designers-cvs</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=browser-bookmark-qr-code-generator-docs-syllabi-recipes</loc>
+    <loc>https://2qrcode.com/blog/browser-bookmark-qr-code-generator-docs-syllabi-recipes</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=facebook-page-group-qr-code-generator-local-stores-community-events</loc>
+    <loc>https://2qrcode.com/blog/facebook-page-group-qr-code-generator-local-stores-community-events</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=telegram-channel-chat-qr-code-generator-meetups-alerts-creators</loc>
+    <loc>https://2qrcode.com/blog/telegram-channel-chat-qr-code-generator-meetups-alerts-creators</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=inventory-sku-product-batch-qr-code-generator-warehouse-logistics</loc>
+    <loc>https://2qrcode.com/blog/inventory-sku-product-batch-qr-code-generator-warehouse-logistics</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=job-posting-careers-qr-code-generator-storefronts-career-fairs</loc>
+    <loc>https://2qrcode.com/blog/job-posting-careers-qr-code-generator-storefronts-career-fairs</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=wireguard-vpn-config-qr-code-generator-zero-knowledge-onboarding</loc>
+    <loc>https://2qrcode.com/blog/wireguard-vpn-config-qr-code-generator-zero-knowledge-onboarding</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=upi-quick-pay-india-qr-code-generator-gpay-phonepe-paytm</loc>
+    <loc>https://2qrcode.com/blog/upi-quick-pay-india-qr-code-generator-gpay-phonepe-paytm</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=bitcoin-wallet-payment-qr-code-generator-bip21-pos-invoices</loc>
+    <loc>https://2qrcode.com/blog/bitcoin-wallet-payment-qr-code-generator-bip21-pos-invoices</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
 
   <!-- 10 Dedicated Tool-Focused Long-Tail SEO & Backlink Blog Guides (Nov 22, 2026) -->
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=free-website-url-qr-code-generator-utm-attribution-print-svg</loc>
+    <loc>https://2qrcode.com/blog/free-website-url-qr-code-generator-utm-attribution-print-svg</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=dynamic-landing-page-qr-code-generator-campaign-attribution-waitlists</loc>
+    <loc>https://2qrcode.com/blog/dynamic-landing-page-qr-code-generator-campaign-attribution-waitlists</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=direct-email-mailto-qr-code-generator-support-warranty-b2b-quotes</loc>
+    <loc>https://2qrcode.com/blog/direct-email-mailto-qr-code-generator-support-warranty-b2b-quotes</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=sms-text-message-qr-code-generator-vip-optins-contests-retail</loc>
+    <loc>https://2qrcode.com/blog/sms-text-message-qr-code-generator-vip-optins-contests-retail</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=one-tap-phone-call-tel-qr-code-generator-emergency-service-clinics</loc>
+    <loc>https://2qrcode.com/blog/one-tap-phone-call-tel-qr-code-generator-emergency-service-clinics</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=spotify-song-playlist-qr-code-generator-vinyl-cafes-merch</loc>
+    <loc>https://2qrcode.com/blog/spotify-song-playlist-qr-code-generator-vinyl-cafes-merch</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=discord-server-invite-qr-code-generator-esports-creators-hackathons</loc>
+    <loc>https://2qrcode.com/blog/discord-server-invite-qr-code-generator-esports-creators-hackathons</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=github-repository-release-qr-code-generator-talks-hackathons-swag</loc>
+    <loc>https://2qrcode.com/blog/github-repository-release-qr-code-generator-talks-hackathons-swag</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=two-factor-authentication-totp-qr-code-generator-airgapped-devops</loc>
+    <loc>https://2qrcode.com/blog/two-factor-authentication-totp-qr-code-generator-airgapped-devops</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=zoom-meeting-quick-join-qr-code-generator-boardrooms-hybrid-campus</loc>
+    <loc>https://2qrcode.com/blog/zoom-meeting-quick-join-qr-code-generator-boardrooms-hybrid-campus</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
 
   <!-- 10 Dedicated Tool-Focused Long-Tail SEO & Backlink Blog Guides (Nov 21, 2026) -->
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=wifi-qr-code-generator-instant-guest-network-login-cafes-airbnb</loc>
+    <loc>https://2qrcode.com/blog/wifi-qr-code-generator-instant-guest-network-login-cafes-airbnb</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=vcard-3-digital-business-card-qr-code-generator-networking-guide</loc>
+    <loc>https://2qrcode.com/blog/vcard-3-digital-business-card-qr-code-generator-networking-guide</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=restaurant-digital-menu-qr-code-generator-tables-bars-allergens</loc>
+    <loc>https://2qrcode.com/blog/restaurant-digital-menu-qr-code-generator-tables-bars-allergens</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=youtube-video-qr-code-generator-unboxing-tutorials-museums</loc>
+    <loc>https://2qrcode.com/blog/youtube-video-qr-code-generator-unboxing-tutorials-museums</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=tiktok-profile-challenge-qr-code-generator-retail-events</loc>
+    <loc>https://2qrcode.com/blog/tiktok-profile-challenge-qr-code-generator-retail-events</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=linkedin-profile-company-qr-code-generator-conferences-keynotes</loc>
+    <loc>https://2qrcode.com/blog/linkedin-profile-company-qr-code-generator-conferences-keynotes</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=real-estate-property-tour-qr-code-generator-yard-signs-flyers</loc>
+    <loc>https://2qrcode.com/blog/real-estate-property-tour-qr-code-generator-yard-signs-flyers</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=hotel-check-in-concierge-guide-qr-code-generator-guest-rooms</loc>
+    <loc>https://2qrcode.com/blog/hotel-check-in-concierge-guide-qr-code-generator-guest-rooms</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=wedding-rsvp-registry-qr-code-generator-invitations-photos</loc>
+    <loc>https://2qrcode.com/blog/wedding-rsvp-registry-qr-code-generator-invitations-photos</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=paypal-instant-pay-qr-code-generator-markets-freelancers-salons</loc>
+    <loc>https://2qrcode.com/blog/paypal-instant-pay-qr-code-generator-markets-freelancers-salons</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
 
   <!-- 10 Dedicated Tool-Focused Long-Tail SEO & Backlink Blog Guides (Nov 20, 2026) -->
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=whatsapp-direct-chat-qr-code-generator-prefilled-message-guide</loc>
+    <loc>https://2qrcode.com/blog/whatsapp-direct-chat-qr-code-generator-prefilled-message-guide</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=multi-link-tree-bio-qr-code-generator-creators-business-cards</loc>
+    <loc>https://2qrcode.com/blog/multi-link-tree-bio-qr-code-generator-creators-business-cards</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=app-store-play-store-qr-code-generator-mobile-app-installs</loc>
+    <loc>https://2qrcode.com/blog/app-store-play-store-qr-code-generator-mobile-app-installs</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=pdf-to-qr-code-generator-permanent-manuals-menus-brochures</loc>
+    <loc>https://2qrcode.com/blog/pdf-to-qr-code-generator-permanent-manuals-menus-brochures</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=calendar-event-ical-qr-code-generator-events-weddings-webinars</loc>
+    <loc>https://2qrcode.com/blog/calendar-event-ical-qr-code-generator-events-weddings-webinars</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=google-maps-gps-location-qr-code-generator-directions-guide</loc>
+    <loc>https://2qrcode.com/blog/google-maps-gps-location-qr-code-generator-directions-guide</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=instagram-profile-qr-code-generator-branded-logo-salon-packaging</loc>
+    <loc>https://2qrcode.com/blog/instagram-profile-qr-code-generator-branded-logo-salon-packaging</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=discount-coupon-promo-qr-code-generator-receipts-unboxing-mailers</loc>
+    <loc>https://2qrcode.com/blog/discount-coupon-promo-qr-code-generator-receipts-unboxing-mailers</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=appointment-booking-calendly-qr-code-generator-salons-clinics</loc>
+    <loc>https://2qrcode.com/blog/appointment-booking-calendly-qr-code-generator-salons-clinics</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=short-link-redirect-qr-code-generator-low-density-tiny-prints</loc>
+    <loc>https://2qrcode.com/blog/short-link-redirect-qr-code-generator-low-density-tiny-prints</loc>
     <lastmod>2026-12-15</lastmod>
     <priority>0.95</priority>
   </url>
@@ -1260,419 +1260,419 @@
 
   <!-- Editorial Archive Articles (Posts 1-24 Canonical Slugs) -->
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=charter-bus-shuttle-boarding-pass-qr-code-offline-guide</loc>
+    <loc>https://2qrcode.com/blog/charter-bus-shuttle-boarding-pass-qr-code-offline-guide</loc>
     <lastmod>2026-12-19</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=facebook-page-group-qr-code-generator-local-community</loc>
+    <loc>https://2qrcode.com/blog/facebook-page-group-qr-code-generator-local-community</loc>
     <lastmod>2026-12-19</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=x-twitter-profile-prefilled-post-qr-code-generator-events</loc>
+    <loc>https://2qrcode.com/blog/x-twitter-profile-prefilled-post-qr-code-generator-events</loc>
     <lastmod>2026-12-19</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=now-hiring-apply-now-window-qr-code-generator-free</loc>
+    <loc>https://2qrcode.com/blog/now-hiring-apply-now-window-qr-code-generator-free</loc>
     <lastmod>2026-12-19</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=apple-facetime-call-qr-code-generator-seniors-concierge</loc>
+    <loc>https://2qrcode.com/blog/apple-facetime-call-qr-code-generator-seniors-concierge</loc>
     <lastmod>2026-12-19</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=viber-contact-support-qr-code-generator-couriers-hotels</loc>
+    <loc>https://2qrcode.com/blog/viber-contact-support-qr-code-generator-couriers-hotels</loc>
     <lastmod>2026-12-19</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=pix-br-code-qr-generator-brazil-instant-payment-stands</loc>
+    <loc>https://2qrcode.com/blog/pix-br-code-qr-generator-brazil-instant-payment-stands</loc>
     <lastmod>2026-12-19</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=pinterest-qr-code-swatch-tags-interior-design-bridal-diy</loc>
+    <loc>https://2qrcode.com/blog/pinterest-qr-code-swatch-tags-interior-design-bridal-diy</loc>
     <lastmod>2026-12-19</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=matter-smart-home-setup-qr-backup-offline-guide</loc>
+    <loc>https://2qrcode.com/blog/matter-smart-home-setup-qr-backup-offline-guide</loc>
     <lastmod>2026-12-19</lastmod>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=app-store-google-play-single-qr-code-no-monthly-fee</loc>
+    <loc>https://2qrcode.com/blog/app-store-google-play-single-qr-code-no-monthly-fee</loc>
     <lastmod>2026-12-19</lastmod>
     <priority>0.95</priority>
   </url>
 
   <!-- Company, Trust & Compliance Pages -->
   <url>
-    <loc>https://2qrcode.com/?view=about</loc>
+    <loc>https://2qrcode.com/about</loc>
     <lastmod>2026-12-19</lastmod>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=faqs</loc>
+    <loc>https://2qrcode.com/faqs</loc>
     <lastmod>2026-12-19</lastmod>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=privacy</loc>
+    <loc>https://2qrcode.com/privacy</loc>
     <lastmod>2026-12-19</lastmod>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=cookies</loc>
+    <loc>https://2qrcode.com/cookies</loc>
     <lastmod>2026-12-19</lastmod>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=terms</loc>
+    <loc>https://2qrcode.com/terms</loc>
     <lastmod>2026-12-19</lastmod>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=contact</loc>
+    <loc>https://2qrcode.com/contact</loc>
     <lastmod>2026-12-20</lastmod>
     <priority>0.5</priority>
   </url>
 
   <!-- 10 New Long-Tail QR Code Generators (Dec 20, 2026) -->
   <url>
-    <loc>https://2qrcode.com/?tool=gs1</loc>
+    <loc>https://2qrcode.com/tools/gs1</loc>
     <lastmod>2026-12-20</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?tool=emergency</loc>
+    <loc>https://2qrcode.com/tools/emergency</loc>
     <lastmod>2026-12-20</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?tool=pettag</loc>
+    <loc>https://2qrcode.com/tools/pettag</loc>
     <lastmod>2026-12-20</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?tool=teams</loc>
+    <loc>https://2qrcode.com/tools/teams</loc>
     <lastmod>2026-12-20</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?tool=trustpilot</loc>
+    <loc>https://2qrcode.com/tools/trustpilot</loc>
     <lastmod>2026-12-20</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?tool=applemaps</loc>
+    <loc>https://2qrcode.com/tools/applemaps</loc>
     <lastmod>2026-12-20</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?tool=waze</loc>
+    <loc>https://2qrcode.com/tools/waze</loc>
     <lastmod>2026-12-20</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?tool=stripe</loc>
+    <loc>https://2qrcode.com/tools/stripe</loc>
     <lastmod>2026-12-20</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?tool=snapchat</loc>
+    <loc>https://2qrcode.com/tools/snapchat</loc>
     <lastmod>2026-12-20</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?tool=bluesky</loc>
+    <loc>https://2qrcode.com/tools/bluesky</loc>
     <lastmod>2026-12-20</lastmod>
     <priority>0.85</priority>
   </url>
 
   <!-- 10 Matching Guides (post-201 to post-210, Dec 20, 2026) -->
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=gs1-digital-link-qr-code-generator-sunrise-2027-gtin-guide</loc>
+    <loc>https://2qrcode.com/blog/gs1-digital-link-qr-code-generator-sunrise-2027-gtin-guide</loc>
     <lastmod>2026-12-20</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=medical-alert-ice-emergency-qr-code-generator-offline</loc>
+    <loc>https://2qrcode.com/blog/medical-alert-ice-emergency-qr-code-generator-offline</loc>
     <lastmod>2026-12-20</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=lost-pet-id-collar-tag-qr-code-generator-waterproof-free</loc>
+    <loc>https://2qrcode.com/blog/lost-pet-id-collar-tag-qr-code-generator-waterproof-free</loc>
     <lastmod>2026-12-20</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=microsoft-teams-meeting-room-qr-code-generator-free</loc>
+    <loc>https://2qrcode.com/blog/microsoft-teams-meeting-room-qr-code-generator-free</loc>
     <lastmod>2026-12-20</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=trustpilot-review-qr-code-generator-receipts-packaging</loc>
+    <loc>https://2qrcode.com/blog/trustpilot-review-qr-code-generator-receipts-packaging</loc>
     <lastmod>2026-12-20</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=apple-maps-directions-qr-code-generator-iphone-invites</loc>
+    <loc>https://2qrcode.com/blog/apple-maps-directions-qr-code-generator-iphone-invites</loc>
     <lastmod>2026-12-20</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=waze-navigation-qr-code-generator-event-parking-docks</loc>
+    <loc>https://2qrcode.com/blog/waze-navigation-qr-code-generator-event-parking-docks</loc>
     <lastmod>2026-12-20</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=stripe-payment-link-qr-code-generator-invoices-counters</loc>
+    <loc>https://2qrcode.com/blog/stripe-payment-link-qr-code-generator-invoices-counters</loc>
     <lastmod>2026-12-20</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=snapchat-add-friend-profile-qr-code-generator-free</loc>
+    <loc>https://2qrcode.com/blog/snapchat-add-friend-profile-qr-code-generator-free</loc>
     <lastmod>2026-12-20</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=bluesky-profile-starter-pack-qr-code-generator-free</loc>
+    <loc>https://2qrcode.com/blog/bluesky-profile-starter-pack-qr-code-generator-free</loc>
     <lastmod>2026-12-20</lastmod>
     <priority>0.85</priority>
   </url>
 
   <!-- 10 Tool-Focused Practical Guides (post-211 to post-220, Dec 21, 2026) -->
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=restaurant-menu-qr-code-table-tent-sizing-print-guide</loc>
+    <loc>https://2qrcode.com/blog/restaurant-menu-qr-code-table-tent-sizing-print-guide</loc>
     <lastmod>2026-12-21</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=vcard-qr-code-vs-nfc-business-card-cost-comparison</loc>
+    <loc>https://2qrcode.com/blog/vcard-qr-code-vs-nfc-business-card-cost-comparison</loc>
     <lastmod>2026-12-21</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=compress-link-pdf-qr-code-permanent-no-expiry</loc>
+    <loc>https://2qrcode.com/blog/compress-link-pdf-qr-code-permanent-no-expiry</loc>
     <lastmod>2026-12-21</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=bulk-csv-qr-code-printing-badges-warehouse-tags</loc>
+    <loc>https://2qrcode.com/blog/bulk-csv-qr-code-printing-badges-warehouse-tags</loc>
     <lastmod>2026-12-21</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=whatsapp-business-qr-code-prefilled-message-templates</loc>
+    <loc>https://2qrcode.com/blog/whatsapp-business-qr-code-prefilled-message-templates</loc>
     <lastmod>2026-12-21</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=qr-code-contrast-quiet-zone-logo-size-print-checklist</loc>
+    <loc>https://2qrcode.com/blog/qr-code-contrast-quiet-zone-logo-size-print-checklist</loc>
     <lastmod>2026-12-21</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=track-static-qr-code-scans-utm-parameters-free</loc>
+    <loc>https://2qrcode.com/blog/track-static-qr-code-scans-utm-parameters-free</loc>
     <lastmod>2026-12-21</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=invoice-payment-qr-codes-sepa-stripe-paypal-pix-compared</loc>
+    <loc>https://2qrcode.com/blog/invoice-payment-qr-codes-sepa-stripe-paypal-pix-compared</loc>
     <lastmod>2026-12-21</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=airbnb-hotel-guest-qr-guide-wifi-rules-directions</loc>
+    <loc>https://2qrcode.com/blog/airbnb-hotel-guest-qr-guide-wifi-rules-directions</loc>
     <lastmod>2026-12-21</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=salon-clinic-appointment-booking-review-qr-guide</loc>
+    <loc>https://2qrcode.com/blog/salon-clinic-appointment-booking-review-qr-guide</loc>
     <lastmod>2026-12-21</lastmod>
     <priority>0.85</priority>
   </url>
 
   <!-- 10 Free-First Growth, Comparison & Tool Playbook Guides (post-221 to post-230, Dec 21, 2026) -->
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=2qrcode-vs-myqrcode-vs-paid-qr-generators-2026</loc>
+    <loc>https://2qrcode.com/blog/2qrcode-vs-myqrcode-vs-paid-qr-generators-2026</loc>
     <lastmod>2026-12-21</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=printable-qr-code-size-distance-300-dpi-reference-sheet</loc>
+    <loc>https://2qrcode.com/blog/printable-qr-code-size-distance-300-dpi-reference-sheet</loc>
     <lastmod>2026-12-21</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=wifi-qr-code-for-cafes-one-scan-guest-login-guide</loc>
+    <loc>https://2qrcode.com/blog/wifi-qr-code-for-cafes-one-scan-guest-login-guide</loc>
     <lastmod>2026-12-21</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=free-qr-code-generators-no-expiration-no-signup-checklist</loc>
+    <loc>https://2qrcode.com/blog/free-qr-code-generators-no-expiration-no-signup-checklist</loc>
     <lastmod>2026-12-21</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=event-check-in-ical-calendar-qr-code-guide-free</loc>
+    <loc>https://2qrcode.com/blog/event-check-in-ical-calendar-qr-code-guide-free</loc>
     <lastmod>2026-12-21</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=gs1-digital-link-retail-sku-qr-sunrise-2027-guide</loc>
+    <loc>https://2qrcode.com/blog/gs1-digital-link-retail-sku-qr-sunrise-2027-guide</loc>
     <lastmod>2026-12-21</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=offline-2fa-totp-wireguard-ssh-qr-sysadmin-guide</loc>
+    <loc>https://2qrcode.com/blog/offline-2fa-totp-wireguard-ssh-qr-sysadmin-guide</loc>
     <lastmod>2026-12-21</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=medical-alert-ice-lost-pet-id-tag-qr-offline-guide</loc>
+    <loc>https://2qrcode.com/blog/medical-alert-ice-lost-pet-id-tag-qr-offline-guide</loc>
     <lastmod>2026-12-21</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=real-estate-yard-sign-qr-code-curbside-sizing-guide</loc>
+    <loc>https://2qrcode.com/blog/real-estate-yard-sign-qr-code-curbside-sizing-guide</loc>
     <lastmod>2026-12-21</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=ecommerce-unboxing-insert-qr-coupons-video-reviews</loc>
+    <loc>https://2qrcode.com/blog/ecommerce-unboxing-insert-qr-coupons-video-reviews</loc>
     <lastmod>2026-12-21</lastmod>
     <priority>0.85</priority>
   </url>
 
   <!-- 6 New Social Media QR Code Generators (Dec 23, 2026) -->
   <url>
-    <loc>https://2qrcode.com/?tool=reddit</loc>
+    <loc>https://2qrcode.com/tools/reddit</loc>
     <lastmod>2026-12-23</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?tool=mastodon</loc>
+    <loc>https://2qrcode.com/tools/mastodon</loc>
     <lastmod>2026-12-23</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?tool=medium</loc>
+    <loc>https://2qrcode.com/tools/medium</loc>
     <lastmod>2026-12-23</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?tool=substack</loc>
+    <loc>https://2qrcode.com/tools/substack</loc>
     <lastmod>2026-12-23</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?tool=line</loc>
+    <loc>https://2qrcode.com/tools/line</loc>
     <lastmod>2026-12-23</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?tool=signal</loc>
+    <loc>https://2qrcode.com/tools/signal</loc>
     <lastmod>2026-12-23</lastmod>
     <priority>0.85</priority>
   </url>
 
   <!-- 5 New Social Media QR Playbook Guides (post-231 to post-235, Dec 23, 2026) -->
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=reddit-subreddit-ama-qr-code-generator-free-guide</loc>
+    <loc>https://2qrcode.com/blog/reddit-subreddit-ama-qr-code-generator-free-guide</loc>
     <lastmod>2026-12-23</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=social-media-qr-code-generator-instagram-facebook-all-platforms</loc>
+    <loc>https://2qrcode.com/blog/social-media-qr-code-generator-instagram-facebook-all-platforms</loc>
     <lastmod>2026-12-23</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=substack-medium-newsletter-qr-code-generator-books-talks</loc>
+    <loc>https://2qrcode.com/blog/substack-medium-newsletter-qr-code-generator-books-talks</loc>
     <lastmod>2026-12-23</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=line-official-account-qr-code-generator-retail-japan-apac</loc>
+    <loc>https://2qrcode.com/blog/line-official-account-qr-code-generator-retail-japan-apac</loc>
     <lastmod>2026-12-23</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=signal-private-chat-group-qr-code-generator-offline</loc>
+    <loc>https://2qrcode.com/blog/signal-private-chat-group-qr-code-generator-offline</loc>
     <lastmod>2026-12-23</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=mastodon-fediverse-qr-code-generator-guide</loc>
+    <loc>https://2qrcode.com/blog/mastodon-fediverse-qr-code-generator-guide</loc>
     <lastmod>2026-12-24</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=stripe-payment-link-qr-code-fees-security-deactivation</loc>
+    <loc>https://2qrcode.com/blog/stripe-payment-link-qr-code-fees-security-deactivation</loc>
     <lastmod>2026-12-24</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=sms-generator</loc>
+    <loc>https://2qrcode.com/sms-generator</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=sms-text-message-generator-gsm7-unicode-segments-guide</loc>
+    <loc>https://2qrcode.com/blog/sms-text-message-generator-gsm7-unicode-segments-guide</loc>
     <lastmod>2026-12-25</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=gps-generator</loc>
+    <loc>https://2qrcode.com/gps-generator</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=gps-generator-coordinates-dms-geo-uri-gpx-guide</loc>
+    <loc>https://2qrcode.com/blog/gps-generator-coordinates-dms-geo-uri-gpx-guide</loc>
     <lastmod>2026-12-25</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=mailto-email-qr-code-generator-rfc-6068-guide</loc>
+    <loc>https://2qrcode.com/blog/mailto-email-qr-code-generator-rfc-6068-guide</loc>
     <lastmod>2026-12-26</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=trustpilot-evaluate-qr-code-domain-cleanup-policy-guide</loc>
+    <loc>https://2qrcode.com/blog/trustpilot-evaluate-qr-code-domain-cleanup-policy-guide</loc>
     <lastmod>2026-12-27</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=waze-navigation-qr-code-universal-link-zoom-print-guide</loc>
+    <loc>https://2qrcode.com/blog/waze-navigation-qr-code-universal-link-zoom-print-guide</loc>
     <lastmod>2026-12-28</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=signal-qr-code-link-formats-username-privacy-guide</loc>
+    <loc>https://2qrcode.com/blog/signal-qr-code-link-formats-username-privacy-guide</loc>
     <lastmod>2026-12-30</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=apple-maps-qr-code-directions-gps-coordinates-vs-address</loc>
+    <loc>https://2qrcode.com/blog/apple-maps-qr-code-directions-gps-coordinates-vs-address</loc>
     <lastmod>2026-12-31</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=pricing</loc>
+    <loc>https://2qrcode.com/pricing</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://2qrcode.com/?view=blog&amp;post=sepa-epc069-12-qr-code-iban-amount-remittance-invoice-guide</loc>
+    <loc>https://2qrcode.com/blog/sepa-epc069-12-qr-code-iban-amount-remittance-invoice-guide</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

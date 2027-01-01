@@ -22,7 +22,7 @@ import bitcoinCounterImg from '../assets/images/blog_bitcoin_counter_17954643401
 import upiCafeImg from '../assets/images/blog_upi_cafe_1795464340960.jpg';
 
 export const QR_TOOL_BLOG_POSTS_PART22: BlogPost[] = [
-  // POST 128 — WIFI ANDROID / HIDDEN SSID / SPECIAL CHARACTER FIX (?tool=wifi, ?tool=plaintext, ?tool=clipboard)
+  // POST 128 — WIFI ANDROID / HIDDEN SSID / SPECIAL CHARACTER FIX (/tools/wifi, /tools/plaintext, /tools/clipboard)
   {
     id: 'post-128',
     slug: 'fix-wifi-qr-code-not-connecting-on-android-or-hidden-ssid-routers',
@@ -97,7 +97,7 @@ Across coffee shops, boutique dental waiting rooms, and short-term rentals, rout
 Print tabletop cards in pure \`#000000\` black on uncoated matte ivory cardstock (\`#FFFDF8\`) with Error Correction Level H, following the [W3C Contrast Minimum Specs](https://www.w3.org/TR/WCAG21/#contrast-minimum) and sizing rules inside our [10:1 Metric Print Converter](view:converter). If you manage multiple units or hotel rooms, explore our [Airbnb Welcome Book & Wi-Fi Template](post:post-118) and our [Dedicated Wi-Fi Guest Login Guide](post:post-41).`,
   },
 
-  // POST 129 — PDF TO PERMANENT QR WITHOUT PAYING MONTHLY (?tool=pdf, ?tool=ebook, ?tool=menu)
+  // POST 129 — PDF TO PERMANENT QR WITHOUT PAYING MONTHLY (/tools/pdf, /tools/ebook, /tools/menu)
   {
     id: 'post-129',
     slug: 'how-to-turn-pdf-file-into-qr-code-that-never-expires-without-paying-monthly',
@@ -174,7 +174,7 @@ On 2qrcode.com, nothing is uploaded anywhere. You maintain 100% custody of your 
 Never print tiny \`14mm\` codes beside long nested SharePoint URLs: keep your URL path short, select Error Correction Level Q or H, and print at least \`25mm × 25mm\` on table tents or equipment binders. Want industry-specific manual setups? Explore our [OSHA SDS & Equipment PDF Tag Guide](post:post-114) and [Dedicated PDF QR Code Manual Playbook](post:post-34).`,
   },
 
-  // POST 130 — 2FA TOTP & WIREGUARD VPN OFFLINE IN BROWSER (?tool=2fa, ?tool=wireguard, ?tool=ssh, ?tool=docker)
+  // POST 130 — 2FA TOTP & WIREGUARD VPN OFFLINE IN BROWSER (/tools/2fa, /tools/wireguard, /tools/ssh, /tools/docker)
   {
     id: 'post-130',
     slug: 'generate-2fa-authenticator-and-wireguard-vpn-qr-code-offline-in-browser',
@@ -251,7 +251,7 @@ On 2qrcode.com, there is **no backend QR rendering endpoint**. Every pixel and S
 Never store an emergency TOTP QR labeled visibly with the exact bank URL beside it; use an internal vault nickname (\`Vault-Primary-01\`) so an unauthorized viewer cannot correlate the account. For deeper DevOps provisioning workflows across teams, read our [Complete DevOps QR Provisioning Guide](post:post-107) and [Dedicated WireGuard Onboarding Post](post:post-68).`,
   },
 
-  // POST 131 — SEPA EPC GIROCODE + PAYPAL / VENMO / CASHAPP ON PDF INVOICES (?tool=sepa, ?tool=paypal, ?tool=venmo, ?tool=cashapp)
+  // POST 131 — SEPA EPC GIROCODE + PAYPAL / VENMO / CASHAPP ON PDF INVOICES (/tools/sepa, /tools/paypal, /tools/venmo, /tools/cashapp)
   {
     id: 'post-131',
     slug: 'add-sepa-epc-girocode-bank-transfer-qr-code-to-pdf-invoices-free',
@@ -326,7 +326,7 @@ Independent designers, photographers, and tradespeople lose days chasing overdue
 Make sure your invoice PDF leaves at least \`4 modules\` of solid white padding around the QR code and verify every amount line uses standard dot decimals (\`149.50\`) per EPC069-12 specifications. For more payment workflows, see our [Dedicated SEPA Invoice Guide](post:post-75) and [Charity & Nonprofit Zero-Fee Donation Kit](post:post-117).`,
   },
 
-  // POST 132 — PODCAST EPISODE & SPOTIFY MUSIC QR ON BOOKS, VINYL & COFFEE SLEEVES (?tool=podcast, ?tool=mp3, ?tool=spotify)
+  // POST 132 — PODCAST EPISODE & SPOTIFY MUSIC QR ON BOOKS, VINYL & COFFEE SLEEVES (/tools/podcast, /tools/mp3, /tools/spotify)
   {
     id: 'post-132',
     slug: 'how-to-put-podcast-episode-and-spotify-song-qr-code-on-book-or-vinyl',
@@ -400,7 +400,7 @@ Every indie publisher knows the heartbreak of discovering that an expensive firs
 Check your physical proof copy under warm bedroom lamp light AND bright store overhead spotlights before approving the print plate. Need museum or outdoor trail audio tips too? Check our [Museum & Botanical Trail Audio Tour Guide](post:post-115) and [Dedicated Podcast QR Playbook](post:post-80).`,
   },
 
-  // POST 133 — ZOOM & GOOGLE MEET CONFERENCE ROOM WALL SIGN + ICAL BADGE (?tool=zoom, ?tool=meet, ?tool=event, ?tool=calendly)
+  // POST 133 — ZOOM & GOOGLE MEET CONFERENCE ROOM WALL SIGN + ICAL BADGE (/tools/zoom, /tools/meet, /tools/event, /tools/calendly)
   {
     id: 'post-133',
     slug: 'conference-room-zoom-google-meet-qr-sign-and-ical-calendar-badge-free',
@@ -476,7 +476,7 @@ Pairing our browser-local [Zoom](tool:zoom) and [Google Meet](tool:meet) room ge
 Double-check timezone settings inside your \`VEVENT\` calendar dates before mass-printing conference lanyards, and read our [Dedicated Zoom Campus Playbook](post:post-60) and [Calendly Clinic & Business Card Guide](post:post-109).`,
   },
 
-  // POST 134 — DISCORD PERMANENT INVITE, TELEGRAM CHANNEL & GITHUB REPO SLIDE QR (?tool=discord, ?tool=telegram, ?tool=github)
+  // POST 134 — DISCORD PERMANENT INVITE, TELEGRAM CHANNEL & GITHUB REPO SLIDE QR (/tools/discord, /tools/telegram, /tools/github)
   {
     id: 'post-134',
     slug: 'prevent-expired-discord-invite-and-telegram-group-qr-code-on-posters',
@@ -552,7 +552,7 @@ Use our free, zero-signup developer & community tools—[Discord Invite QR](tool
 For deeper community growth setups, check our [Dedicated Discord Expo Guide](post:post-57), [Telegram Meetup Guide](post:post-65), and [GitHub Swag Sticker Playbook](post:post-58).`,
   },
 
-  // POST 135 — REAL ESTATE YARD SIGN WON'T SCAN FROM CAR + RURAL GPS PIN (?tool=realestate, ?tool=geo, ?tool=booking)
+  // POST 135 — REAL ESTATE YARD SIGN WON'T SCAN FROM CAR + RURAL GPS PIN (/tools/realestate, /tools/geo, /tools/booking)
   {
     id: 'post-135',
     slug: 'why-real-estate-yard-sign-qr-code-wont-scan-from-car-size-calculator',
@@ -628,7 +628,7 @@ Put a huge, uncluttered \`10-inch\` matte-white QR rider right on top of the pos
 Looking for more property and hospitality templates? Read our [Dedicated Real Estate Yard Sign Guide](post:post-47) and [GPS Coordinates Warehouse & Property Playbook](post:post-36).`,
   },
 
-  // POST 136 — FREE WEDDING RSVP & GUEST PHOTO ALBUM QR WITHOUT PAID APPS (?tool=wedding, ?tool=images, ?tool=event)
+  // POST 136 — FREE WEDDING RSVP & GUEST PHOTO ALBUM QR WITHOUT PAID APPS (/tools/wedding, /tools/images, /tools/event)
   {
     id: 'post-136',
     slug: 'free-wedding-rsvp-and-guest-photo-upload-qr-code-without-paid-apps',
@@ -702,7 +702,7 @@ Planning a wedding already stretches budgets thin without paying $69–$99 to a 
 Always upload a high-resolution SVG into Canva, Minted, or your local letterpress printer and test a printed proof card in a darkened dining room using both an older Android phone and an iPhone before ordering 150 invitations. For more event ideas, explore our [Dedicated Wedding QR Guide](post:post-49) and [Photo Gallery Album Playbook](post:post-83).`,
   },
 
-  // POST 137 — TAMPER-SAFE CRYPTO (BTC/ETH/SOL) & INDIA UPI COUNTER PAY STANDEES (?tool=bitcoin, ?tool=ethereum, ?tool=solana, ?tool=upi)
+  // POST 137 — TAMPER-SAFE CRYPTO (BTC/ETH/SOL) & INDIA UPI COUNTER PAY STANDEES (/tools/bitcoin, /tools/ethereum, /tools/solana, /tools/upi)
   {
     id: 'post-137',
     slug: 'safe-bitcoin-usdc-solana-and-upi-counter-payment-qr-code-no-tampering',

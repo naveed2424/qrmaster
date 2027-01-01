@@ -251,8 +251,8 @@ export default function SemanticKeywordAgent({
                 {discovery.matches.map((match, idx) => {
                   const targetHref =
                     match.targetType === 'view'
-                      ? `?view=${match.id}`
-                      : `?tool=${match.id}`;
+                      ? `/${match.id}`
+                      : `/tools/${match.id}`;
                   return (
                     <article
                       key={`${match.targetType}:${match.id}`}
@@ -299,7 +299,7 @@ export default function SemanticKeywordAgent({
                               {match.recommendedGuides.map((g) => (
                                 <a
                                   key={g.id}
-                                  href={`?view=blog&post=${g.slug}`}
+                                  href={`/blog/${g.slug}`}
                                   onClick={(e) => {
                                     e.preventDefault();
                                     onNavigate('blog', g.id);
@@ -385,8 +385,8 @@ export default function SemanticKeywordAgent({
             {filteredClusters.map((cluster) => {
               const targetHref =
                 cluster.targetType === 'view'
-                  ? `?view=${cluster.targetId}`
-                  : `?tool=${cluster.targetId}`;
+                  ? `/${cluster.targetId}`
+                  : `/tools/${cluster.targetId}`;
               const guideSlug = resolveCanonicalPostSlug(cluster.recommendedPostId);
 
               return (
@@ -449,7 +449,7 @@ export default function SemanticKeywordAgent({
                       <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                     </a>
                     <a
-                      href={`?view=blog&post=${guideSlug}`}
+                      href={`/blog/${guideSlug}`}
                       onClick={(e) => {
                         e.preventDefault();
                         onNavigate('blog', cluster.recommendedPostId);

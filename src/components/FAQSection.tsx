@@ -118,7 +118,7 @@ export default function FAQSection() {
         author: {
           '@type': 'Person',
           name: 'Naveed Afzal',
-          url: 'https://2qrcode.com/?view=about',
+          url: 'https://2qrcode.com/about',
         },
         publisher: {
           '@type': 'Organization',
@@ -259,7 +259,7 @@ export default function FAQSection() {
         </div>
         <p className="text-xs text-stone-600 pt-1">
           Authored &amp; technically verified by{' '}
-          <a href="/?view=about" className="font-bold text-amber-800 underline underline-offset-2 hover:text-amber-950">
+          <a href="/about" className="font-bold text-amber-800 underline underline-offset-2 hover:text-amber-950">
             Naveed Afzal
           </a>{' '}
           (Founder &amp; Senior Systems Architect, 2qrcode.com) &middot; ISO/IEC 18004:2024 Specification.

@@ -33,8 +33,8 @@ export const QR_TOOL_BLOG_POSTS_PART28: BlogPost[] = [
     relatedToolIds: ['wedding', 'images', 'event', 'geo'],
     keyTakeaways: [
       'Static wedding QR codes never expire mid-engagement or lock your RSVP behind a monthly trial paywall—ideal for invitations printed 6–12 months ahead.',
-      'Use an offline RFC 5545 Calendar iCal QR (?tool=event) on Save-the-Date cards so guests save the ceremony date, time, and address even without cellular signal.',
-      'For rural vineyards, barns, or estate entrances, encode exact GPS latitude/longitude (?tool=geo) instead of vague street names so ride-shares stop at the right gate.',
+      'Use an offline RFC 5545 Calendar iCal QR (/tools/event) on Save-the-Date cards so guests save the ceremony date, time, and address even without cellular signal.',
+      'For rural vineyards, barns, or estate entrances, encode exact GPS latitude/longitude (/tools/geo) instead of vague street names so ride-shares stop at the right gate.',
       'Skip pale gold foil or light sage dots on cream cardstock—low contrast fails in dim reception halls; keep dot-to-paper luminance contrast at 4:1 or higher.',
     ],
     faqs: [
@@ -107,8 +107,8 @@ Before printing your full suite, run a single test sheet through our [Client-Sid
     keyTakeaways: [
       'Pure static QR codes send patients straight from their camera to your clinic’s own HTTPS form portal—never through an ad-tech or QR vendor redirect server.',
       'Print disinfectant-safe laminated check-in stands (at least 45–60 mm wide) so patients standing across the reception desk can scan comfortably.',
-      'Keep medication guides and post-op instructions hosted at permanent URLs on your clinic domain, encoded as static PDF QR stickers (?tool=pdf) for pharmacy bags.',
-      'Add a one-tap Phone Call QR (?tool=phone) on discharge magnets so elderly patients reach triage or refill desks without mistyping 10 digits.',
+      'Keep medication guides and post-op instructions hosted at permanent URLs on your clinic domain, encoded as static PDF QR stickers (/tools/pdf) for pharmacy bags.',
+      'Add a one-tap Phone Call QR (/tools/phone) on discharge magnets so elderly patients reach triage or refill desks without mistyping 10 digits.',
     ],
     faqs: [
       {
@@ -177,9 +177,9 @@ Healthcare environments have stricter trust expectations than retail flyers. Eve
     relatedToolIds: ['realestate', 'whatsapp', 'geo', 'vcard'],
     keyTakeaways: [
       'Apply the 10:1 distance ratio strictly on outdoor signage: a buyer scanning from 3 meters (10 ft) away needs a QR code roughly 300 mm (12 inches) wide—never a tiny 2-inch sticker.',
-      'Re-use permanent domain slugs (e.g., agency.com/sign-14) with static Real Estate Tour QR codes (?tool=realestate) so metal yard riders stay usable across dozens of listings.',
-      'Add a pre-filled WhatsApp Chat QR (?tool=whatsapp) on window brochures so Sunday drive-by buyers message the listing agent with the exact street address in one tap.',
-      'Pair an offline vCard 3.0 QR (?tool=vcard) on open-house sign-in cards so prospects save your brokerage number even inside concrete basements or rural listings.',
+      'Re-use permanent domain slugs (e.g., agency.com/sign-14) with static Real Estate Tour QR codes (/tools/realestate) so metal yard riders stay usable across dozens of listings.',
+      'Add a pre-filled WhatsApp Chat QR (/tools/whatsapp) on window brochures so Sunday drive-by buyers message the listing agent with the exact street address in one tap.',
+      'Pair an offline vCard 3.0 QR (/tools/vcard) on open-house sign-in cards so prospects save your brokerage number even inside concrete basements or rural listings.',
     ],
     faqs: [
       {
@@ -249,9 +249,9 @@ Empty brochure boxes outside a listed home waste warm leads. When a serious buye
     relatedToolIds: ['paypal', 'sepa', 'venmo', 'landing'],
     keyTakeaways: [
       'Pure static donation QR codes keep 100% of donor intent intact with zero middleman QR fees or expired campaign redirects.',
-      'In Europe, EPC069-12 SEPA GiroCode QRs (?tool=sepa) pre-fill IBAN, BIC, recipient name, and reference straight inside native banking apps with zero card-processing fees.',
+      'In Europe, EPC069-12 SEPA GiroCode QRs (/tools/sepa) pre-fill IBAN, BIC, recipient name, and reference straight inside native banking apps with zero card-processing fees.',
       'Give donors a concrete reason beside the frame ("$25 FUNDS 10 MEALS" beats a bare "SCAN TO GIVE") to drive higher table-tent participation.',
-      'Match payment rails to your audience region: PayPal/Venmo for North America, SEPA GiroCode for EU banks, or a multi-option Campaign Landing Hub (?tool=landing).',
+      'Match payment rails to your audience region: PayPal/Venmo for North America, SEPA GiroCode for EU banks, or a multi-option Campaign Landing Hub (/tools/landing).',
     ],
     faqs: [
       {
@@ -264,7 +264,7 @@ Empty brochure boxes outside a listed home waste warm leads. When a serious buye
       },
       {
         question: 'Should we place three payment QR codes side by side on a tiny postcard?',
-        answer: 'Avoid crowding small cards with multiple QRs right next to each other—cameras may lock onto the wrong square. For multi-region drives, point one spacious QR to a clean donation hub page (?tool=landing) listing PayPal, Venmo, Cash App, and bank options clearly.',
+        answer: 'Avoid crowding small cards with multiple QRs right next to each other—cameras may lock onto the wrong square. For multi-region drives, point one spacious QR to a clean donation hub page (/tools/landing) listing PayPal, Venmo, Cash App, and bank options clearly.',
       },
     ],
     content: `### Keep Every Dollar Focused on the Mission
@@ -318,10 +318,10 @@ Fundraising committees often sign up for "free" QR platforms only to have table-
     tags: ['Education QR', 'Classrooms', 'GitHub', 'RSS Feeds', 'Libraries', 'Print Audit'],
     relatedToolIds: ['bookmark', 'rss', 'github', 'scanner'],
     keyTakeaways: [
-      'Pin reusable evergreen URLs (such as university.edu/cs101/syllabus) into static Bookmark QR posters (?tool=bookmark) so corridor signage stays accurate every semester.',
-      'Computer science labs and hackathons speed up onboarding by placing 60–90 mm GitHub Repository QRs (?tool=github) beside classroom monitors and slide decks.',
-      'Public libraries and school clubs broadcast fresh book arrivals or schedule changes via RSS Feed QRs (?tool=rss) without relying on social media logins.',
-      'Always test a grayscale photocopy proof using our browser-local QR Scanner (?view=scanner) before printing 300 student packets on low-toner school copiers.',
+      'Pin reusable evergreen URLs (such as university.edu/cs101/syllabus) into static Bookmark QR posters (/tools/bookmark) so corridor signage stays accurate every semester.',
+      'Computer science labs and hackathons speed up onboarding by placing 60–90 mm GitHub Repository QRs (/tools/github) beside classroom monitors and slide decks.',
+      'Public libraries and school clubs broadcast fresh book arrivals or schedule changes via RSS Feed QRs (/tools/rss) without relying on social media logins.',
+      'Always test a grayscale photocopy proof using our browser-local QR Scanner (/scanner) before printing 300 student packets on low-toner school copiers.',
     ],
     faqs: [
       {

@@ -129,7 +129,7 @@ export default function Navbar({
               return (
                 <a
                   key={link.id}
-                  href="/?tool=url"
+                  href="/tools/url"
                   onClick={(e) => {
                     e.preventDefault();
                     onQuickCreate();
@@ -145,7 +145,7 @@ export default function Navbar({
               );
             }
             const isActive = activeView === link.id;
-            const href = link.id === 'directory' ? '/' : `/?view=${link.id}`;
+            const href = link.id === 'directory' ? '/' : `/${link.id}`;
             return (
               <a
                 key={link.id}
@@ -313,7 +313,7 @@ export default function Navbar({
       >
         {mobileQuickLinks.map((link) => {
           const isActive = activeView === link.id;
-          const href = link.id === 'directory' ? '/' : `/?view=${link.id}`;
+          const href = link.id === 'directory' ? '/' : `/${link.id}`;
           return (
             <a
               key={link.id}
@@ -354,7 +354,7 @@ export default function Navbar({
           <nav aria-label="Mobile Navigation" data-no-translate="true" className="grid grid-cols-2 gap-1.5">
             {navLinks.map((link) => {
               const isActive = activeView === link.id;
-              const href = link.id === 'directory' ? '/' : `/?view=${link.id}`;
+              const href = link.id === 'directory' ? '/' : `/${link.id}`;
               return (
                 <a
                   key={link.id}

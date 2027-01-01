@@ -11,7 +11,7 @@ export default function AboutUs() {
       {
         '@type': 'AboutPage',
         name: 'About Naveed Afzal & 2qrcode.com Free Static QR Code Studio',
-        url: 'https://2qrcode.com/?view=about',
+        url: 'https://2qrcode.com/about',
         datePublished: '2025-10-01',
         dateModified: '2026-12-26',
         mainEntity: {
@@ -19,7 +19,7 @@ export default function AboutUs() {
           name: 'Naveed Afzal',
           jobTitle: 'Founder',
           email: 'mailto:contact@2qrcode.com',
-          url: 'https://2qrcode.com/?view=about',
+          url: 'https://2qrcode.com/about',
           sameAs: ['https://naviseo.org/', 'https://fixpdf.org/'],
           image: FOUNDER_PORTRAIT.startsWith('http')
             ? FOUNDER_PORTRAIT
