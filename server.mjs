@@ -154,7 +154,7 @@ function renderHtmlWithMeta(meta) {
         <p class="text-xs font-extrabold uppercase tracking-wider text-rose-900">${badgeLabel}</p>
         <h1 class="text-3xl font-extrabold text-stone-900">${escapeHtmlAttr(meta.h1 || defaultH1)}</h1>
         <p class="text-sm text-stone-700">${safeDesc}</p>
-        <p class="text-xs"><a href="/">Explore ${manifest.totalToolsCount} Free QR Tools</a> &middot; <a href="/?view=blog">Read All ${manifest.totalGuidesCount} Guides</a></p>
+        <p class="text-xs"><a href="/">Explore ${manifest.totalToolsCount} Free QR Tools</a> &middot; <a href="/blog">Read All ${manifest.totalGuidesCount} Guides</a></p>
       </main>`;
       html =
         html.slice(0, rootStart + rootStartMarker.length) +
@@ -199,7 +199,7 @@ function resolveRoute(query) {
   const hasSharedCfg = typeof query.cfg === 'string' && query.cfg.trim().length > 0;
 
   if (rawView === 'decoder') {
-    return { status: 301, redirectTo: '/?view=scanner' };
+    return { status: 301, redirectTo: '/scanner' };
   }
 
   if (view) {
@@ -212,7 +212,7 @@ function resolveRoute(query) {
         const trimmedPost = postRaw.replace(/\/+$/, '').trim();
         const lowerPost = trimmedPost.toLowerCase();
         if (REMOVED_POST_ID_RE.test(lowerPost)) {
-          return makeGoneResponse(`/?view=blog&post=${encodeURIComponent(lowerPost)}`);
+          return makeGoneResponse(`/blog/${encodeURIComponent(lowerPost)}`);
         }
         const canonicalSlug =
           LEGACY_SLUGS[trimmedPost] ||
@@ -222,24 +222,7 @@ function resolveRoute(query) {
           lowerPost;
         const postMeta = POSTS_BY_SLUG[canonicalSlug];
         if (postMeta) {
-          if (canonicalSlug !== postRaw) {
-            return {
-              status: 301,
-              redirectTo: `/?view=blog&post=${encodeURIComponent(canonicalSlug)}`,
-            };
-          }
-          const prerendered = readPrerenderedFile(path.join('blog', `${canonicalSlug}.html`));
-          return {
-            status: 200,
-            html:
-              prerendered ||
-              renderHtmlWithMeta({
-                title: postMeta.seoTitle,
-                description: postMeta.description,
-                canonical: postMeta.canonical,
-                robots: INDEX_ROBOTS,
-              }),
-          };
+          return { status: 301, redirectTo: `/blog/${encodeURIComponent(canonicalSlug)}` };
         }
         return {
           status: 404,
@@ -249,50 +232,24 @@ function resolveRoute(query) {
             h1: 'This guide could not be found',
             title: 'Article Not Found (404) | 2qrcode.com',
             description: `The requested guide could not be found. Browse all ${manifest.totalGuidesCount} QR engineering guides on 2qrcode.com.`,
-            canonical: `https://2qrcode.com/?view=blog&post=${encodeURIComponent(lowerPost)}`,
+            canonical: `https://2qrcode.com/blog/${encodeURIComponent(lowerPost)}`,
             robots: 'noindex, follow',
           }),
         };
       }
 
-      const blogMeta = VIEW_META.blog;
-      const prerendered = !hasQuerySearch ? readPrerenderedFile(path.join('view', 'blog.html')) : null;
       return {
-        status: 200,
-        xRobotsTag: hasQuerySearch ? 'noindex, follow' : undefined,
-        html:
-          prerendered ||
-          renderHtmlWithMeta({
-            ...blogMeta,
-            robots: hasQuerySearch ? 'noindex, follow' : INDEX_ROBOTS,
-          }),
+        status: 301,
+        redirectTo: hasQuerySearch ? `/blog?q=${encodeURIComponent(String(query.q))}` : '/blog',
       };
     }
 
     if (view === 'growth') {
-      return {
-        status: 200,
-        xRobotsTag: 'noindex, nofollow, noarchive',
-        html: renderHtmlWithMeta({
-          title: 'Owner Sign-In | 2QRCode',
-          description: 'Private owner-only workspace.',
-          canonical: 'https://2qrcode.com/?view=growth',
-          robots: 'noindex, nofollow, noarchive',
-        }),
-      };
+      return { status: 301, redirectTo: '/growth' };
     }
 
     if (VIEW_META[view]) {
-      const prerendered = readPrerenderedFile(path.join('view', `${view}.html`));
-      return {
-        status: 200,
-        html:
-          prerendered ||
-          renderHtmlWithMeta({
-            ...VIEW_META[view],
-            robots: INDEX_ROBOTS,
-          }),
-      };
+      return { status: 301, redirectTo: `/${view}` };
     }
 
     return {
@@ -303,7 +260,7 @@ function resolveRoute(query) {
         h1: 'This QR page does not exist',
         title: 'Page Not Found (404) | 2qrcode.com',
         description: VIEW_META.directory?.description || 'Page not found on 2qrcode.com.',
-        canonical: `https://2qrcode.com/?view=${encodeURIComponent(view)}`,
+        canonical: `https://2qrcode.com/${encodeURIComponent(view)}`,
         robots: 'noindex, follow',
       }),
     };
@@ -311,31 +268,18 @@ function resolveRoute(query) {
 
   if (toolRaw) {
     if (toolRaw === 'decoder') {
-      return { status: 301, redirectTo: '/?view=scanner' };
+      return { status: 301, redirectTo: '/scanner' };
     }
     const aliasedTool = TOOL_ALIAS_MAP[toolRaw];
+    const cfgSuffix = hasSharedCfg ? `?cfg=${encodeURIComponent(String(query.cfg))}` : '';
     if (aliasedTool && TOOLS_META[aliasedTool]) {
-      const cfgSuffix = hasSharedCfg ? `&cfg=${encodeURIComponent(String(query.cfg))}` : '';
-      return { status: 301, redirectTo: `/?tool=${aliasedTool}${cfgSuffix}` };
+      return { status: 301, redirectTo: `/tools/${aliasedTool}${cfgSuffix}` };
     }
-    const toolMeta = TOOLS_META[toolRaw];
-    if (toolMeta) {
-      const prerendered = !hasSharedCfg ? readPrerenderedFile(path.join('tool', `${toolRaw}.html`)) : null;
-      return {
-        status: 200,
-        xRobotsTag: hasSharedCfg ? 'noindex, follow' : undefined,
-        html:
-          prerendered ||
-          renderHtmlWithMeta({
-            title: toolMeta.title,
-            description: toolMeta.description,
-            canonical: toolMeta.canonical,
-            robots: hasSharedCfg ? 'noindex, follow' : INDEX_ROBOTS,
-          }),
-      };
+    if (TOOLS_META[toolRaw]) {
+      return { status: 301, redirectTo: `/tools/${toolRaw}${cfgSuffix}` };
     }
     if (VIEW_META[toolRaw] && toolRaw !== 'directory') {
-      return { status: 301, redirectTo: `/?view=${toolRaw}` };
+      return { status: 301, redirectTo: `/${toolRaw}` };
     }
 
     return {
@@ -346,21 +290,14 @@ function resolveRoute(query) {
         h1: 'This QR generator does not exist',
         title: 'QR Generator Not Found (404) | 2qrcode.com',
         description: VIEW_META.directory?.description || 'QR generator not found on 2qrcode.com.',
-        canonical: `https://2qrcode.com/?tool=${encodeURIComponent(toolRaw)}`,
+        canonical: `https://2qrcode.com/tools/${encodeURIComponent(toolRaw)}`,
         robots: 'noindex, follow',
       }),
     };
   }
 
   if (hasQuerySearch) {
-    return {
-      status: 200,
-      xRobotsTag: 'noindex, follow',
-      html: renderHtmlWithMeta({
-        ...VIEW_META.blog,
-        robots: 'noindex, follow',
-      }),
-    };
+    return { status: 301, redirectTo: `/blog?q=${encodeURIComponent(String(query.q))}` };
   }
 
   return {
@@ -378,66 +315,66 @@ app.get('/index.html', (req, res) => {
   res.redirect(301, `/${qs}`);
 });
 
-// 301 Redirect clean vanity paths & /en/* routes to canonical query routes
-const vanityRedirects = {
-  '/blog': '/?view=blog',
-  '/batch': '/?view=batch',
-  '/customizer': '/?view=customizer',
-  '/converter': '/?view=converter',
-  '/scanner': '/?view=scanner',
-  '/decoder': '/?view=scanner',
-  '/qr-code-scanner': '/?view=scanner',
-  '/qr-code-decoder': '/?view=scanner',
-  '/agent': '/?view=agent',
-  '/about': '/?view=about',
-  '/faq': '/?view=faqs',
-  '/faqs': '/?view=faqs',
-  '/reviews': '/?view=reviews',
-  '/contact': '/?view=contact',
-  '/privacy': '/?view=privacy',
-  '/privacy-policy': '/?view=privacy',
-  '/cookies': '/?view=cookies',
-  '/cookies-policy': '/?view=cookies',
-  '/terms': '/?view=terms',
-  '/terms-of-service': '/?view=terms',
-  '/video': '/?view=video',
-  '/pricing': '/?view=pricing',
-  '/plans': '/?view=pricing',
+// Clean canonical paths: /tools/<id>, /blog/<slug>, /<view> serve prerendered HTML (200).
+// Legacy aliases / language prefixes 301 to the clean canonical in one hop.
+const aliasRedirects = {
+  '/decoder': '/scanner',
+  '/qr-code-scanner': '/scanner',
+  '/qr-code-decoder': '/scanner',
+  '/faq': '/faqs',
+  '/about-us': '/about',
+  '/privacy-policy': '/privacy',
+  '/cookies-policy': '/cookies',
+  '/terms-of-service': '/terms',
+  '/plans': '/pricing',
+  '/sitemap': '/sitemap.html',
+  '/qr-generator': '/',
+  '/qr-code-generator': '/',
+  '/generators': '/',
+  '/tools': '/',
+  '/features': '/',
+  '/use-cases': '/',
+  '/home': '/',
+  '/directory': '/',
 };
 
+function sendPrerendered(res, relPath, meta, xRobotsTag) {
+  const prerendered = readPrerenderedFile(relPath);
+  res.status(200);
+  if (xRobotsTag) res.setHeader('X-Robots-Tag', xRobotsTag);
+  res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  res.setHeader('Cache-Control', 'no-cache, must-revalidate');
+  res.send(prerendered || renderHtmlWithMeta({ ...meta, robots: xRobotsTag || INDEX_ROBOTS }));
+}
+
+function sendNotFound(res) {
+  const notFoundPage = path.join(distDir, '404.html');
+  res.status(404);
+  res.setHeader('X-Robots-Tag', 'noindex, follow');
+  res.setHeader('Cache-Control', 'no-cache, must-revalidate');
+  res.sendFile(fs.existsSync(notFoundPage) ? notFoundPage : distIndex);
+}
+
 app.use((req, res, next) => {
+  if (req.method !== 'GET' && req.method !== 'HEAD') return next();
   const rawClean = req.path.length > 1 && req.path.endsWith('/') ? req.path.slice(0, -1) : req.path;
   const lowerRaw = rawClean.toLowerCase().replace(/\.html$/, '');
-
-  // Strip optional /en, /es, /fr, etc. language prefix with clean 301 redirect
+  if (lowerRaw === '/' || lowerRaw === '/index' || lowerRaw === '/video') {
+    if (lowerRaw === '/video' && req.path !== '/video') {
+      // /video.html handled by dedicated route below; /video is canonical view
+    } else if (lowerRaw !== '/') {
+      return next();
+    } else {
+      return next();
+    }
+  }
   const langMatch = lowerRaw.match(/^\/(en|es|fr|de|pt|it|ja|zh|hi|ru|ko|tr|id|nl|pl|ar)(\/.*)?$/);
-  if (langMatch && !langMatch[2]) {
-    const qs = req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : '';
-    res.redirect(301, `/${qs}`);
-    return;
-  }
   const lowerPath = langMatch && langMatch[2] ? langMatch[2] : lowerRaw;
+  const cfg = typeof req.query.cfg === 'string' && req.query.cfg ? `?cfg=${encodeURIComponent(req.query.cfg)}` : '';
+  const q = typeof req.query.q === 'string' && req.query.q ? `?q=${encodeURIComponent(req.query.q)}` : '';
 
-  const target = vanityRedirects[lowerPath];
-  if (target) {
-    res.redirect(301, target);
-    return;
-  }
-
-  if (lowerPath === '/sitemap') {
-    res.redirect(301, '/sitemap.html');
-    return;
-  }
-
-  if (
-    lowerPath === '/qr-generator' ||
-    lowerPath === '/qr-code-generator' ||
-    lowerPath === '/home' ||
-    lowerPath === '/tools' ||
-    lowerPath === '/features' ||
-    lowerPath === '/use-cases'
-  ) {
-    res.redirect(301, '/');
+  if (aliasRedirects[lowerPath]) {
+    res.redirect(301, aliasRedirects[lowerPath]);
     return;
   }
 
@@ -454,41 +391,87 @@ app.use((req, res, next) => {
       return;
     }
     const canonicalSlug = LEGACY_SLUGS[rawSlug] || POST_ID_SLUGS[rawSlug] || rawSlug;
-    if (POSTS_BY_SLUG[canonicalSlug]) {
-      res.redirect(301, `/?view=blog&post=${canonicalSlug}`);
+    if (!POSTS_BY_SLUG[canonicalSlug]) return sendNotFound(res);
+    if (canonicalSlug !== rawSlug || langMatch || req.path !== lowerPath) {
+      res.redirect(301, `/blog/${canonicalSlug}`);
       return;
     }
-  }
-
-  const toolMatch = lowerPath.match(/^\/(?:tools?|qr|generator)\/([a-z0-9-]+)$/);
-  if (toolMatch) {
-    const rawId = toolMatch[1];
-    const id = TOOL_ALIAS_MAP[rawId] || rawId;
-    if (id === 'decoder') {
-      res.redirect(301, '/?view=scanner');
-      return;
-    }
-    if (TOOLS_META[id]) {
-      const qs = req.url.includes('?') ? '&' + req.url.slice(req.url.indexOf('?') + 1) : '';
-      res.redirect(301, `/?tool=${id}${qs}`);
-      return;
-    }
-    if (VIEW_META[id] && id !== 'directory') {
-      res.redirect(301, `/?view=${id}`);
-      return;
-    }
-  }
-
-  // If request had /<lang>/ prefix and mapped nowhere valid, return real HTTP 404
-  if (langMatch && !/\.(js|css|map|png|jpg|jpeg|webp|svg|ico|woff2|mp4|mp3)$/i.test(req.path)) {
-    const notFoundPage = path.join(distDir, '404.html');
-    res.status(404);
-    res.setHeader('X-Robots-Tag', 'noindex, follow');
-    res.setHeader('Cache-Control', 'no-cache, must-revalidate');
-    res.sendFile(fs.existsSync(notFoundPage) ? notFoundPage : distIndex);
+    const postMeta = POSTS_BY_SLUG[canonicalSlug];
+    sendPrerendered(res, path.join('blog', `${canonicalSlug}.html`), {
+      title: postMeta.seoTitle,
+      description: postMeta.description,
+      canonical: postMeta.canonical,
+    });
     return;
   }
 
+  const toolMatch = lowerPath.match(/^\/(tools?|qr|generator)\/([a-z0-9-]+)$/);
+  if (toolMatch) {
+    const rawId = toolMatch[2];
+    const id = TOOL_ALIAS_MAP[rawId] || rawId;
+    if (id === 'decoder') {
+      res.redirect(301, '/scanner');
+      return;
+    }
+    if (VIEW_META[id] && id !== 'directory' && !TOOLS_META[id]) {
+      res.redirect(301, `/${id}`);
+      return;
+    }
+    if (!TOOLS_META[id]) return sendNotFound(res);
+    if (toolMatch[1] !== 'tools' || id !== rawId || langMatch || req.path !== lowerPath) {
+      res.redirect(301, `/tools/${id}${cfg}`);
+      return;
+    }
+    const toolMeta = TOOLS_META[id];
+    sendPrerendered(
+      res,
+      path.join('tool', `${id}.html`),
+      { title: toolMeta.title, description: toolMeta.description, canonical: toolMeta.canonical },
+      cfg ? 'noindex, follow' : undefined
+    );
+    return;
+  }
+
+  const viewMatch = lowerPath.match(/^\/([a-z-]+)$/);
+  if (viewMatch) {
+    const view = viewMatch[1];
+    if (view === 'growth') {
+      if (langMatch || req.path !== lowerPath) {
+        res.redirect(301, '/growth');
+        return;
+      }
+      res.status(200);
+      res.setHeader('X-Robots-Tag', 'noindex, nofollow, noarchive');
+      res.setHeader('Content-Type', 'text/html; charset=utf-8');
+      res.setHeader('Cache-Control', 'no-cache, must-revalidate');
+      res.send(
+        renderHtmlWithMeta({
+          title: 'Owner Sign-In | 2QRCode',
+          description: 'Private owner-only workspace.',
+          canonical: 'https://2qrcode.com/growth',
+          robots: 'noindex, nofollow, noarchive',
+        })
+      );
+      return;
+    }
+    if (VIEW_META[view] && view !== 'directory') {
+      if (langMatch || req.path !== lowerPath) {
+        res.redirect(301, `/${view}${view === 'blog' ? q : ''}`);
+        return;
+      }
+      sendPrerendered(
+        res,
+        path.join('view', `${view}.html`),
+        VIEW_META[view],
+        view === 'blog' && q ? 'noindex, follow' : undefined
+      );
+      return;
+    }
+  }
+
+  if (langMatch && !/\.(js|css|map|png|jpg|jpeg|webp|svg|ico|woff2|mp4|mp3)$/i.test(req.path)) {
+    return sendNotFound(res);
+  }
   next();
 });
 
@@ -865,8 +848,8 @@ app.post('/api/billing/checkout', express.json({ limit: '16kb' }), async (req, r
           interval,
         },
       },
-      success_url: `${origin}/?view=pricing&checkout=success`,
-      cancel_url: `${origin}/?view=pricing&checkout=canceled`,
+      success_url: `${origin}/pricing?checkout=success`,
+      cancel_url: `${origin}/pricing?checkout=canceled`,
     };
 
     if (process.env.STRIPE_AUTOMATIC_TAX === 'true') {
@@ -915,7 +898,7 @@ app.post('/api/billing/portal', express.json({ limit: '8kb' }), async (req, res)
     const origin = resolveTrustedOrigin(req);
     const portalSession = await stripe.billingPortal.sessions.create({
       customer: customers.data[0].id,
-      return_url: `${origin}/?view=pricing`,
+      return_url: `${origin}/pricing`,
     });
     res.json({ url: portalSession.url });
   } catch (err) {

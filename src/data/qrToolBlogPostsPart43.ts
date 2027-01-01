@@ -75,7 +75,7 @@ export const QR_TOOL_BLOG_POSTS_PART43: BlogPost[] = [
 
 Use **decimal GPS coordinates** (\`https://maps.apple.com/?daddr=lat,lng&q=Label\`) whenever visitors need to reach an exact parking gate, courtyard entrance, trailhead, or loading dock—and use a **street address** only when the postal doorway matches the arrival point. Add the optional **\`dirflg\`** parameter (\`d\` driving, \`w\` walking, \`r\` public transit, \`c\` cycling) when the route type is obvious, such as a sidewalk walking pin to a downtown café.
 
-While auditing \`src/data/extraGenerators.ts\` on **2qrcode.com**, we upgraded the live [Apple Maps Directions & Pin](tool:applemaps) generator (\`/?tool=applemaps\`) after spotting four practical edge cases: unvalidated latitude/longitude inputs, unnecessary \`%2C\` encoding on coordinate commas, missing \`dirflg\` travel-mode support, and blank-destination URLs (\`?daddr=&q=Destination\`). This guide by **Naveed Afzal**, Founder of 2qrcode.com, explains the exact syntax differences grounded in [Apple’s Map Links Documentation](https://developer.apple.com/library/archive/featuredarticles/iPhoneURLScheme_Reference/MapLinks/MapLinks.html) and walks through reliable print QA for storefronts and outdoor events.
+While auditing \`src/data/extraGenerators.ts\` on **2qrcode.com**, we upgraded the live [Apple Maps Directions & Pin](tool:applemaps) generator (\`/tools/applemaps\`) after spotting four practical edge cases: unvalidated latitude/longitude inputs, unnecessary \`%2C\` encoding on coordinate commas, missing \`dirflg\` travel-mode support, and blank-destination URLs (\`?daddr=&q=Destination\`). This guide by **Naveed Afzal**, Founder of 2qrcode.com, explains the exact syntax differences grounded in [Apple’s Map Links Documentation](https://developer.apple.com/library/archive/featuredarticles/iPhoneURLScheme_Reference/MapLinks/MapLinks.html) and walks through reliable print QA for storefronts and outdoor events.
 
 If you are looking for a quick starter checklist for iPhone invitations, read our earlier overview on [Apple Maps Directions QR Codes for Invites](post:apple-maps-directions-qr-code-generator-iphone-invites). This article dives deeper into **GPS coordinates vs. addresses, \`dirflg\` modes, URL validation fixes, and cross-platform signage**.
 
@@ -154,7 +154,7 @@ An Apple Maps link is ideal when you know your guests primarily use iOS—such a
 
 ### Step-by-Step: Build, Verify & Size Your Apple Maps QR Code
 
-1. **Open [Apple Maps Directions & Pin](tool:applemaps)** (\`/?tool=applemaps\`).
+1. **Open [Apple Maps Directions & Pin](tool:applemaps)** (\`/tools/applemaps\`).
 2. **Enter your short Location Name** (for example, *“Courtyard Gate B”*). Avoid long descriptive sentences here because every extra character adds QR grid density.
 3. **Paste either GPS coordinates or a street address:** Leave Latitude and Longitude blank if using a street address; fill both decimal values if pinning a specific entrance or rural gate.
 4. **Pick an optional Travel Mode (\`dirflg\`):** Choose Driving, Walking, Public Transit, Cycling, or leave blank for App Default.

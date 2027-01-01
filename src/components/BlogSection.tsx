@@ -98,6 +98,12 @@ function findBlogPostByParam(postParam: string | null): BlogPost | null {
   return BLOG_POSTS.find((p) => p.id === normalized || p.slug === normalized) || null;
 }
 
+function getPostParamFromUrl(): string | null {
+  const pathMatch = window.location.pathname.match(/^\/blog\/([a-z0-9-]+)\/?$/i);
+  if (pathMatch) return pathMatch[1];
+  return new URLSearchParams(window.location.search).get('post');
+}
+
 export default function BlogSection({
   currentLang = 'en',
   onSelectTool,
@@ -105,13 +111,11 @@ export default function BlogSection({
 }: BlogSectionProps) {
   const [selectedPost, setSelectedPost] = useState<BlogPost | null>(() => {
     if (typeof window === 'undefined') return null;
-    const params = new URLSearchParams(window.location.search);
-    return findBlogPostByParam(params.get('post'));
+    return findBlogPostByParam(getPostParamFromUrl());
   });
   const [missingPostParam, setMissingPostParam] = useState<string | null>(() => {
     if (typeof window === 'undefined') return null;
-    const params = new URLSearchParams(window.location.search);
-    const postParam = params.get('post');
+    const postParam = getPostParamFromUrl();
     if (!postParam) return null;
     return findBlogPostByParam(postParam) ? null : postParam;
   });
@@ -136,11 +140,10 @@ export default function BlogSection({
   // Normalize legacy slugs or post-N IDs in the URL to their canonical slug
   useEffect(() => {
     if (typeof window === 'undefined' || !selectedPost) return;
-    const params = new URLSearchParams(window.location.search);
-    const postParam = params.get('post');
+    const postParam = getPostParamFromUrl();
     const canonicalSlug = selectedPost.slug || selectedPost.id;
     if (postParam && postParam !== canonicalSlug) {
-      window.history.replaceState(null, '', `?view=blog&post=${canonicalSlug}`);
+      window.history.replaceState(null, '', `/blog/${canonicalSlug}`);
     }
   }, [selectedPost]);
 
@@ -148,7 +151,7 @@ export default function BlogSection({
   useEffect(() => {
     const syncPostFromUrl = () => {
       const params = new URLSearchParams(window.location.search);
-      const postParam = params.get('post');
+      const postParam = getPostParamFromUrl();
       if (!postParam) {
         setSelectedPost(null);
         setMissingPostParam(null);
@@ -194,7 +197,7 @@ export default function BlogSection({
     const existingScript = document.getElementById('article-structured-data');
     if (selectedPost) {
       const slugOrId = selectedPost.slug || selectedPost.id;
-      const canonicalUrl = `https://2qrcode.com/?view=blog&post=${slugOrId}`;
+      const canonicalUrl = `https://2qrcode.com/blog/${slugOrId}`;
       const pageTitle = optimizeSeoTitle(selectedPost.seoTitle || `${selectedPost.title} | 2qrcode.com`, 60);
       const metaDesc = optimizeMetaDescription(selectedPost.metaDescription || selectedPost.excerpt);
       const imageAbs = selectedPost.featuredImage
@@ -246,7 +249,7 @@ export default function BlogSection({
             '@type': 'Person',
             name: selectedPost.author || 'Naveed Afzal',
             jobTitle: selectedPost.authorRole || 'Founder & Senior QR Systems Architect',
-            url: 'https://2qrcode.com/?view=about',
+            url: 'https://2qrcode.com/about',
             image: `https://2qrcode.com${FOUNDER_PORTRAIT}`,
             knowsAbout: [
               'ISO/IEC 18004 QR Codes',
@@ -279,13 +282,13 @@ export default function BlogSection({
               '@type': 'ListItem',
               position: 2,
               name: 'Editorial Blog',
-              item: 'https://2qrcode.com/?view=blog',
+              item: 'https://2qrcode.com/blog',
             },
             {
               '@type': 'ListItem',
               position: 3,
               name: selectedPost.category,
-              item: 'https://2qrcode.com/?view=blog',
+              item: 'https://2qrcode.com/blog',
             },
             {
               '@type': 'ListItem',
@@ -327,7 +330,7 @@ export default function BlogSection({
       }
       const notFoundTitle = 'Article Not Found (404) | 2qrcode.com';
       const notFoundDesc = `The requested guide could not be found. Browse all ${BLOG_POSTS.length} QR engineering guides on 2qrcode.com.`;
-      const selfUrl = `https://2qrcode.com/?view=blog&post=${encodeURIComponent(missingPostParam)}`;
+      const selfUrl = `https://2qrcode.com/blog/${encodeURIComponent(missingPostParam)}`;
       document.title = notFoundTitle;
       upsertMetaTag('name', 'robots', 'noindex, follow');
       upsertMetaTag('name', 'description', notFoundDesc);
@@ -349,9 +352,9 @@ export default function BlogSection({
       upsertMetaTag('property', 'og:type', 'website');
       upsertMetaTag('property', 'og:title', catalogTitle);
       upsertMetaTag('property', 'og:description', catalogDesc);
-      upsertMetaTag('property', 'og:url', 'https://2qrcode.com/?view=blog');
+      upsertMetaTag('property', 'og:url', 'https://2qrcode.com/blog');
       upsertMetaTag('property', 'og:image', 'https://2qrcode.com/images/blog/post25-hero.svg');
-      upsertCanonical('https://2qrcode.com/?view=blog');
+      upsertCanonical('https://2qrcode.com/blog');
     }
 
     return () => {
@@ -519,10 +522,10 @@ export default function BlogSection({
         const postHrefSlug = targetPost ? targetPost.slug || targetPost.id : resolvedId;
         const href =
           isWorkspaceLink
-            ? `?view=${resolvedId}`
+            ? `/${resolvedId}`
             : typeLower === 'post'
-            ? `?view=blog&post=${postHrefSlug}`
-            : `?tool=${resolvedId}`;
+            ? `/blog/${postHrefSlug}`
+            : `/tools/${resolvedId}`;
         return (
           <a
             key={i}
@@ -534,7 +537,7 @@ export default function BlogSection({
                   setSelectedPost(targetPost);
                   setMissingPostParam(null);
                   setExpandedFaqIndex(null);
-                  window.history.pushState(null, '', `?view=blog&post=${targetPost.slug || targetPost.id}`);
+                  window.history.pushState(null, '', `/blog/${targetPost.slug || targetPost.id}`);
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }
               } else if (typeLower === 'view' && onNavigate) {
@@ -615,7 +618,7 @@ export default function BlogSection({
               type="button"
               onClick={() => {
                 setMissingPostParam(null);
-                window.history.pushState(null, '', '?view=blog');
+                window.history.pushState(null, '', '/blog');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
               className="px-5 py-2.5 bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 text-stone-950 border border-amber-700/25 font-extrabold rounded-xl text-xs cursor-pointer shadow-sm"
@@ -649,7 +652,7 @@ export default function BlogSection({
           <button
             onClick={() => {
               setSelectedPost(null);
-              window.history.pushState(null, '', '?view=blog');
+              window.history.pushState(null, '', '/blog');
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
             className="inline-flex items-center gap-2 text-xs font-bold text-amber-800 hover:text-amber-950 transition-colors cursor-pointer group"
@@ -1096,7 +1099,7 @@ export default function BlogSection({
                     onClick={() => {
                       setSelectedPost(ra);
                       setExpandedFaqIndex(null);
-                      window.history.pushState(null, '', `?view=blog&post=${ra.slug || ra.id}`);
+                      window.history.pushState(null, '', `/blog/${ra.slug || ra.id}`);
                       window.scrollTo({ top: 0, behavior: 'smooth' });
                     }}
                     className="p-4 bg-[#FBF2E3] hover:bg-[#F4E3C8] border border-[#E2CAA4] hover:border-amber-700/45 rounded-xl text-left transition-all cursor-pointer group"
@@ -1116,7 +1119,7 @@ export default function BlogSection({
             <button
               onClick={() => {
                 setSelectedPost(null);
-                window.history.pushState(null, '', '?view=blog');
+                window.history.pushState(null, '', '/blog');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
               className="text-xs font-bold text-stone-700 hover:text-amber-900 transition-colors cursor-pointer"
@@ -1283,7 +1286,7 @@ export default function BlogSection({
         <>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
             {displayedPosts.map((post) => {
-              const postHref = `?view=blog&post=${post.slug || post.id}`;
+              const postHref = `/blog/${post.slug || post.id}`;
               return (
                 <article
                   key={post.id}

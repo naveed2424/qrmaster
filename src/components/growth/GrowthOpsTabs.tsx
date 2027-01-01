@@ -344,7 +344,7 @@ export function KeywordsTab(props: GrowthOpsSharedProps) {
   const [keyword, setKeyword] = useState('');
   const [cluster, setCluster] = useState('Wi-Fi & Hospitality');
   const [intent, setIntent] = useState<'commercial' | 'informational' | 'transactional' | 'navigational'>('commercial');
-  const [targetUrl, setTargetUrl] = useState('https://2qrcode.com/?tool=wifi');
+  const [targetUrl, setTargetUrl] = useState('https://2qrcode.com/tools/wifi');
   const [score, setScore] = useState(75);
 
   const handleAdd = async (e: React.FormEvent) => {
@@ -505,7 +505,7 @@ export function ContentStudioTab(props: GrowthOpsSharedProps & { filterSocial?: 
       actionType: item.contentType.startsWith('social_') ? 'social_post' : 'publish_content',
       title: item.title,
       explanation: `Review before publishing ${item.contentType}. Hash locked to exact content.`,
-      targetUrl: item.slug ? `https://2qrcode.com/?view=blog&post=${item.slug}` : 'https://2qrcode.com/',
+      targetUrl: item.slug ? `https://2qrcode.com/blog/${item.slug}` : 'https://2qrcode.com/',
       previewText: preview,
       contentHash: hash,
       evidence: `Main keyword: ${item.mainKeyword || 'none'}`,
@@ -643,7 +643,7 @@ export function LandingPagesTab() {
               </div>
               <p className="text-xs text-stone-700">
                 {match
-                  ? `Strengthen /?tool=${match.id} (${match.name}) with targeted examples & internal links instead of duplicating.`
+                  ? `Strengthen /tools/${match.id} (${match.name}) with targeted examples & internal links instead of duplicating.`
                   : `No exact tool match found for "${c.match}". Consider a dedicated guide or landing page.`}
               </p>
             </div>
@@ -916,7 +916,7 @@ export function ConversionsTab(props: GrowthOpsSharedProps) {
 export function CampaignsTab(props: GrowthOpsSharedProps) {
   const [name, setName] = useState('');
   const [objective, setObjective] = useState('');
-  const [targetPages, setTargetPages] = useState('/?tool=wifi');
+  const [targetPages, setTargetPages] = useState('/tools/wifi');
 
   return (
     <div className="space-y-5">

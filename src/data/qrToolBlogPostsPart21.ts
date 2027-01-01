@@ -22,7 +22,7 @@ import pinterestShowroomImg from '../assets/images/blog_pinterest_showroom_17956
 import twitchExpoImg from '../assets/images/blog_twitch_expo_1795631515204.jpg';
 
 export const QR_TOOL_BLOG_POSTS_PART21: BlogPost[] = [
-  // POST 118 — AIRBNB & VRBO PRIVACY-FIRST WELCOME & WIFI SHEET (?tool=airbnb, ?tool=wifi, ?tool=menu, ?tool=sms)
+  // POST 118 — AIRBNB & VRBO PRIVACY-FIRST WELCOME & WIFI SHEET (/tools/airbnb, /tools/wifi, /tools/menu, /tools/sms)
   {
     id: 'post-118',
     slug: 'airbnb-vrbo-welcome-book-wifi-qr-code-template-without-monthly-fee',
@@ -99,7 +99,7 @@ Hosts on Reddit and Superhost forums frequently bookmark this exact 3-code archi
 Glossy photo frames sitting directly opposite bay windows bounce sunlight straight into smartphone autofocus sensors. Export crisp vector **SVG** inside our [Branded QR Code Customizer](view:customizer) with dark espresso modules (\`#1C1409\`) on matte cream cardstock (\`#FFFDF8\`) and add a human-readable caption below each square ("SCAN TO JOIN WI-FI", "10 AM CHECKOUT STEPS"). Before sealing frames across multiple cabins, check contrast rules in the [W3C WCAG Luminance Contrast Standard](https://www.w3.org/TR/WCAG21/#contrast-minimum) and explore how hosts bundle Google Reviews seamlessly in our [Hospitality Funnel Playbook](post:post-106) and [Dedicated Airbnb QR Guide](post:post-79).`,
   },
 
-  // POST 119 — MATTER SMART HOME BACKUP SHEET BEFORE LOSING BOX MANUALS (?tool=matter)
+  // POST 119 — MATTER SMART HOME BACKUP SHEET BEFORE LOSING BOX MANUALS (/tools/matter)
   {
     id: 'post-119',
     slug: 'save-backup-matter-smart-home-pairing-qr-codes-before-losing-manual',
@@ -175,7 +175,7 @@ Generating clean replacement sheets via our [Matter Smart Home Setup QR Generato
 Check the official [Connectivity Standards Alliance (CSA) Matter Onboarding Specification](https://csa-iot.org/all-solutions/matter/) for \`MT:\` alphanumeric encoding hygiene, and keep each label separated by at least \`6mm\` of white space so iPhone Apple Home cameras do not accidentally read an adjacent room's switch code. Looking to isolate your whole home lab? Read our dedicated [Matter Smart Home QR Architecture Guide](post:post-90) and [Offline Zero-Signal QR Playbook](post:post-178).`,
   },
 
-  // POST 120 — STOREFRONT "NOW HIRING — APPLY IN 60 SECONDS" WINDOW QR (?tool=job, ?tool=form, ?tool=vcard)
+  // POST 120 — STOREFRONT "NOW HIRING — APPLY IN 60 SECONDS" WINDOW QR (/tools/job, /tools/form, /tools/vcard)
   {
     id: 'post-120',
     slug: 'how-to-put-hiring-apply-now-qr-code-on-storefront-window-without-signup',
@@ -252,7 +252,7 @@ Building your hiring poster inside our [Job Posting & Careers QR Code Generator]
 Most hourly and local retail applicants walk past without a formatted PDF resume saved on their phone. Link your [Job Posting QR](tool:job) or [Quick Survey Form QR](tool:form) to a 3-question form (Full Name, Best Mobile Number, Available Shifts) following clear accessibility sizing guidelines from the [U.S. Web Design System Mobile Form Touch Guidance](https://designsystem.digital.gov/components/text-input/). Export sharp print vector art in our [Branded QR Code Customizer](view:customizer) with the bottom banner CTA **"SCAN TO APPLY — 60 SEC"**, and read more recruiting strategies in our [Complete Job Posting & Career Fair QR Guide](post:post-67).`,
   },
 
-  // POST 121 — ONE QR FOR BOTH IOS APP STORE & GOOGLE PLAY FREE FOREVER (?tool=appstore, ?tool=shortlink, ?tool=landing)
+  // POST 121 — ONE QR FOR BOTH IOS APP STORE & GOOGLE PLAY FREE FOREVER (/tools/appstore, /tools/shortlink, /tools/landing)
   {
     id: 'post-121',
     slug: 'one-qr-code-for-ios-app-store-and-google-play-without-monthly-subscription',
@@ -339,7 +339,7 @@ Using our [App Store & Play Store QR Generator](tool:appstore) or [Compact Short
 On moving escalators and bustling retail aisles, travelers rarely stand closer than \`1.5 meters\` from wall displays. Keep URL paths brief (under 28 characters) so matrices remain compact at Version 2 (\`25×25\` modules), export pure vector **SVG**, and explore full onboarding box mechanics in our [App Store & Play Store Install Funnel Playbook](post:post-33).`,
   },
 
-  // POST 122 — FIXING BLURRY PIX BRAZIL COPIA E COLA QR CODE ON ACRYLIC STANDS (?tool=pix, ?tool=sepa, ?tool=paypal)
+  // POST 122 — FIXING BLURRY PIX BRAZIL COPIA E COLA QR CODE ON ACRYLIC STANDS (/tools/pix, /tools/sepa, /tools/paypal)
   {
     id: 'post-122',
     slug: 'fix-pix-copia-e-cola-qr-code-wont-scan-on-acrylic-stand-brazil',
@@ -415,7 +415,7 @@ When you paste your exact **Copia e Cola** string into our free [PIX Instant Pay
 Apartment entrances and porch lights at dusk leave mobile cameras struggling to resolve tiny modules on wrinkled paper delivery bags. Generating lossless SVG files inside our [Branded QR Code Customizer](view:customizer) with sharp \`Square\` dots, solid \`#000000\` black ink, and a bold **"PAGUE COM PIX"** frame ensures instant first-frame recognition—even from an arm's length away. Explore regional payment setups in our dedicated [Brazil PIX Merchant Guide](post:post-76) and [Payment QR Comparison](post:post-218).`,
   },
 
-  // POST 123 — FIT CONTACT QR ON TINY WRISTBAND OR RUBBER STAMP: MECARD VS VCARD 3.0 (?tool=mecard, ?tool=vcard, ?tool=phone)
+  // POST 123 — FIT CONTACT QR ON TINY WRISTBAND OR RUBBER STAMP: MECARD VS VCARD 3.0 (/tools/mecard, /tools/vcard, /tools/phone)
   {
     id: 'post-123',
     slug: 'how-to-fit-contact-qr-code-on-tiny-wristband-rubber-stamp-mecard-vs-vcard',
@@ -491,7 +491,7 @@ Opening our free [MeCard Compact Contact QR Generator](tool:mecard) compiles com
 When manufacturing deep-etched polymer or laser-cut rubber stamps, verify character formatting rules against the [IETF RFC 6350 vCard & Compact Contact Interop Spec](https://datatracker.ietf.org/doc/html/rfc6350) and request pure vector **SVG** artwork. Never stamp onto textured burlap or glossy coated labels; uncoated matte paper absorbs crisp oil-based pigment ink cleanly. For fuller networking funnels, compare our [vCard vs Paper Card Playbook](post:post-42) and [Dedicated MeCard Badge Guide](post:post-102).`,
   },
 
-  // POST 124 — ONE-SCAN VIDEO CALL QR FOR ELDERLY PARENTS & HOTEL CONCIERGE (?tool=facetime, ?tool=skype, ?tool=viber, ?tool=sms)
+  // POST 124 — ONE-SCAN VIDEO CALL QR FOR ELDERLY PARENTS & HOTEL CONCIERGE (/tools/facetime, /tools/skype, /tools/viber, /tools/sms)
   {
     id: 'post-124',
     slug: 'one-scan-video-call-qr-code-for-elderly-parents-and-hotel-concierge-ipad',
@@ -567,7 +567,7 @@ Generate private calling cards inside our [Apple FaceTime Call QR Generator](too
 Verify deep-link formatting rules via official [Apple URL Scheme Documentation for FaceTime](https://developer.apple.com/library/archive/featuredarticles/iPhoneURLScheme_Reference/FacetimeLinks/FacetimeLinks.html) and add bold readable labels ("TOUCH BANNER AT TOP OF SCREEN TO CALL") below the matrix inside our [Branded QR Code Customizer](view:customizer). For global concierge comparisons, explore our [FaceTime Support Guide](post:post-99), [Viber Courier Guide](post:post-101), and [Skype Desk Playbook](post:post-100).`,
   },
 
-  // POST 125 — PACKAGING ASSEMBLY VIDEO & DEVELOPER RSS CHANGELOG QR (?tool=video, ?tool=rss, ?tool=youtube)
+  // POST 125 — PACKAGING ASSEMBLY VIDEO & DEVELOPER RSS CHANGELOG QR (/tools/video, /tools/rss, /tools/youtube)
   {
     id: 'post-125',
     slug: 'qr-code-inside-luxury-unboxing-box-for-assembly-video-and-changelog-rss',
@@ -643,7 +643,7 @@ Generating clean unboxing codes via our [Video Stream (Vimeo/Cloud) QR Generator
 Never print dark QR ink directly onto dark brown recycled kraft cardboard unless you underprint a solid matte white rectangle (\`>= 4 modules\` past all edges) beneath the code. Brown kraft paper only offers roughly a \`2.1:1\` contrast ratio against black ink—well below the safe \`4:1\` threshold verified inside our [Branded QR Code Customizer](view:customizer). Explore step-by-step unboxing tactics in our [Watchbox & Packaging Video Guide](post:post-91) and [RSS Indie Zine Playbook](post:post-97).`,
   },
 
-  // POST 126 — OFFLINE TOUR GROUP LUGGAGE TAG & CHARTER ROSTER QR (?tool=boardingpass, ?tool=hotel, ?tool=geo)
+  // POST 126 — OFFLINE TOUR GROUP LUGGAGE TAG & CHARTER ROSTER QR (/tools/boardingpass, /tools/hotel, /tools/geo)
   {
     id: 'post-126',
     slug: 'free-charter-bus-tour-group-luggage-tag-and-itinerary-qr-code-no-app',
@@ -719,7 +719,7 @@ Encoding concise baggage IDs, coach numbers, and emergency coordinator hotlines 
 If your excursion manages 80+ individual bags or badges at once, format a quick spreadsheet with columns (\`GroupName\`, \`LuggagePayload\`) and compile all tags offline in ~2 seconds into a single ZIP via our [Batch CSV Bulk QR Generator](view:batch). Need more hospitality travel tools? Check our [Charter & Boarding Pass QR Guide](post:post-93) and [Hotel Guestroom QR Playbook](post:post-48).`,
   },
 
-  // POST 127 — PERMANENT MULTI-PLATFORM SOCIAL FOLLOW STANDEE: TWITCH, PINTEREST, FACEBOOK, X, THREADS (?tool=twitch, ?tool=pinterest, ?tool=facebook, ?tool=twitter, ?tool=threads)
+  // POST 127 — PERMANENT MULTI-PLATFORM SOCIAL FOLLOW STANDEE: TWITCH, PINTEREST, FACEBOOK, X, THREADS (/tools/twitch, /tools/pinterest, /tools/facebook, /tools/twitter, /tools/threads)
   {
     id: 'post-127',
     slug: 'free-creator-and-local-shop-social-qr-kit-twitch-pinterest-facebook-threads-x',

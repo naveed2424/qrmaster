@@ -28,7 +28,7 @@ export default function WorkspaceToolDetails({
 }: WorkspaceToolDetailsProps) {
   const profile = getWorkspaceProfile(workspaceId);
   const [expandedFaqIndex, setExpandedFaqIndex] = useState<number | null>(0);
-  const canonicalUrl = `https://2qrcode.com/?view=${workspaceId}`;
+  const canonicalUrl = `https://2qrcode.com/${workspaceId}`;
 
   // Inject SoftwareApplication + FAQPage + TechArticle Schema.org JSON-LD for workspace tools
   useEffect(() => {
@@ -67,7 +67,7 @@ export default function WorkspaceToolDetails({
         author: {
           '@type': 'Person',
           name: 'Naveed Afzal',
-          url: 'https://2qrcode.com/?view=about',
+          url: 'https://2qrcode.com/about',
         },
         publisher: {
           '@type': 'Organization',

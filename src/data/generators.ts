@@ -821,7 +821,7 @@ export const QR_GENERATORS: QRGeneratorTool[] = [
     category: 'communication',
     iconName: 'MessageCircle',
     shortDescription: 'Send a text message with pre-written text to your business phone number.',
-    detailedDescription: 'Great for SMS marketing opt-ins, contest entries, and rapid customer support. Need GSM-7 vs Unicode segment counting, smart-punctuation cleanup, or starter templates first? Use the SMS Text Message Generator workspace (/?view=sms-generator).',
+    detailedDescription: 'Great for SMS marketing opt-ins, contest entries, and rapid customer support. Need GSM-7 vs Unicode segment counting, smart-punctuation cleanup, or starter templates first? Use the SMS Text Message Generator workspace (/sms-generator).',
     rating: 4.7,
     ratingCount: 2210,
     fields: [
@@ -1194,7 +1194,7 @@ export const QR_GENERATORS: QRGeneratorTool[] = [
     iconName: 'MapPin',
     badge: 'Navigation',
     shortDescription: 'Opens turn-by-turn navigation directly to your exact coordinates or business address.',
-    detailedDescription: 'Guides drivers, tourists, and delivery couriers straight to your door with GPS accuracy. Need DD/DMS/DDM conversion, GeoJSON, GPX waypoints, or distance math? Use our companion GPS Generator at /?view=gps-generator.',
+    detailedDescription: 'Guides drivers, tourists, and delivery couriers straight to your door with GPS accuracy. Need DD/DMS/DDM conversion, GeoJSON, GPX waypoints, or distance math? Use our companion GPS Generator at /gps-generator.',
     rating: 4.9,
     ratingCount: 4190,
     fields: [

@@ -6,7 +6,7 @@ import facetimeConciergeImg from '../assets/images/blog_facetime_concierge_17957
 import mecardBadgeImg from '../assets/images/blog_mecard_badge_1795788144032.jpg';
 
 export const QR_TOOL_BLOG_POSTS_PART24: BlogPost[] = [
-  // POST 148 — ELECTRICAL BREAKER PANEL & MATTER SMART HOME BUYER HANDOFF QR BINDER (?tool=matter, ?tool=wifi, ?tool=pdf, ?tool=plaintext)
+  // POST 148 — ELECTRICAL BREAKER PANEL & MATTER SMART HOME BUYER HANDOFF QR BINDER (/tools/matter, /tools/wifi, /tools/pdf, /tools/plaintext)
   {
     id: 'post-148',
     slug: 'matter-smart-home-guest-and-electrician-panel-qr-binder-without-cloud-app',
@@ -83,7 +83,7 @@ Because 2qrcode.com builds every module grid strictly inside browser RAM with ze
 Always test-scan every printed Matter tile against your phone before disposing of packaging inserts. For step-by-step backup extraction rules, read our [Save & Backup Matter Setup Codes Guide](post:post-119) and [Dedicated Matter Switch Binder Playbook](post:post-90).`,
   },
 
-  // POST 149 — AUTO REPAIR BAY & BENCH INSPECTION VIDEO + 1-TAP FACETIME APPROVAL TAGS (?tool=facetime, ?tool=video, ?tool=skype, ?tool=mecard)
+  // POST 149 — AUTO REPAIR BAY & BENCH INSPECTION VIDEO + 1-TAP FACETIME APPROVAL TAGS (/tools/facetime, /tools/video, /tools/skype, /tools/mecard)
   {
     id: 'post-149',
     slug: 'auto-repair-bay-inspection-video-and-facetime-approval-qr-tag-no-monthly-fee',

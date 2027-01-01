@@ -97,56 +97,56 @@ const STUDIO_TOOLS: StudioToolCard[] = [
     id: 'customizer',
     name: 'QR Customizer Studio',
     description: 'Style dots, corner eyes, gradients, center logos, and call-to-action frames with live contrast checks.',
-    href: '/?view=customizer',
+    href: '/customizer',
     icon: Palette,
   },
   {
     id: 'batch',
     name: 'Batch CSV to ZIP',
     description: 'Upload a CSV spreadsheet and export hundreds of print-ready static QR codes in one offline ZIP archive.',
-    href: '/?view=batch',
+    href: '/batch',
     icon: FileSpreadsheet,
   },
   {
     id: 'scanner',
     name: 'QR Scanner & Decoder',
     description: 'Scan screenshots, SVG proofs, or webcam feeds privately in browser RAM to inspect Wi-Fi, vCard, and iCal.',
-    href: '/?view=scanner',
+    href: '/scanner',
     icon: ScanLine,
   },
   {
     id: 'converter',
     name: 'Print Size Calculator',
     description: 'Convert scan distance into exact print millimeters, inches, and 300 DPI pixels using the 10:1 rule.',
-    href: '/?view=converter',
+    href: '/converter',
     icon: Ruler,
   },
   {
     id: 'sms-generator',
     name: 'SMS Message Generator',
     description: 'Draft SMS text messages, check GSM-7 vs Unicode segment counts, and hand off to pre-filled SMS QR codes.',
-    href: '/?view=sms-generator',
+    href: '/sms-generator',
     icon: MessageSquareText,
   },
   {
     id: 'gps-generator',
     name: 'GPS Coordinate Generator',
     description: 'Convert DD, DMS, DDM, geo: URIs, GeoJSON, and GPX waypoints, then launch exact location QR codes.',
-    href: '/?view=gps-generator',
+    href: '/gps-generator',
     icon: Compass,
   },
   {
     id: 'video',
     name: 'QR Promo Video Maker',
     description: 'Create ready-to-share vertical QR call-to-action clips for storefront displays, Reels, and Shorts.',
-    href: '/?view=video',
+    href: '/video',
     icon: Film,
   },
   {
     id: 'agent',
     name: 'Semantic Tool Finder',
     description: 'Describe any business workflow or print issue to match the best free static generator and guide.',
-    href: '/?view=agent',
+    href: '/agent',
     icon: Sparkles,
   },
 ];
@@ -455,7 +455,7 @@ export default function GeneratorsDirectory({
           {POPULAR_TYPES.map(({ id, label, desc, icon: Icon }) => (
             <a
               key={id}
-              href={`/?tool=${id}`}
+              href={`/tools/${id}`}
               onClick={(e) => {
                 e.preventDefault();
                 onSelectTool(id);
@@ -640,7 +640,7 @@ export default function GeneratorsDirectory({
                   return (
                     <a
                       key={lk.toolId}
-                      href={isView ? `/?view=${lk.toolId}` : `/?tool=${lk.toolId}`}
+                      href={isView ? `/${lk.toolId}` : `/tools/${lk.toolId}`}
                       onClick={(e) => {
                         e.preventDefault();
                         onSelectTool(lk.toolId);
@@ -814,7 +814,7 @@ export default function GeneratorsDirectory({
                     {visibleItems.map((gen) => (
                       <a
                         key={gen.id}
-                        href={`/?tool=${gen.id}`}
+                        href={`/tools/${gen.id}`}
                         onClick={(e) => {
                           e.preventDefault();
                           onSelectTool(gen.id);
@@ -944,7 +944,7 @@ export default function GeneratorsDirectory({
                 {filteredGenerators.map((gen) => (
                   <a
                     key={gen.id}
-                    href={`/?tool=${gen.id}`}
+                    href={`/tools/${gen.id}`}
                     onClick={(e) => {
                       e.preventDefault();
                       onSelectTool(gen.id);
@@ -1053,7 +1053,7 @@ export default function GeneratorsDirectory({
             </div>
 
             <a
-              href="/?view=about"
+              href="/about"
               className="flex items-center gap-3 px-3.5 py-2 rounded-2xl bg-[#FBF2E3] border border-[#E2CAA4] hover:border-amber-700/45 transition-colors shrink-0"
             >
               <img
@@ -1212,7 +1212,7 @@ export default function GeneratorsDirectory({
             </p>
           </div>
           <a
-            href="/?view=blog"
+            href="/blog"
             onClick={(e) => {
               if (!onNavigate) return;
               e.preventDefault();

@@ -325,7 +325,7 @@ Your best future barista, technician, or retail associate already walks past you
     faqs: [
       {
         question: 'Does a FaceTime QR code work on Android smartphones?',
-        answer: 'Native facetime:// call links launch only on Apple devices (iPhone, iPad, Mac). If callers may use Android phones, pair your FaceTime card with a standard Phone Call QR (?tool=phone), Viber QR (?tool=viber), or WhatsApp chat code right beside it.',
+        answer: 'Native facetime:// call links launch only on Apple devices (iPhone, iPad, Mac). If callers may use Android phones, pair your FaceTime card with a standard Phone Call QR (/tools/phone), Viber QR (/tools/viber), or WhatsApp chat code right beside it.',
       },
       {
         question: 'Can I set the QR code to start a FaceTime Audio call instead of video?',
@@ -395,7 +395,7 @@ Accessibility means removing unnecessary taps. For an 84-year-old parent using a
     faqs: [
       {
         question: 'Can tourists message our hotel desk on Viber without local cellular service?',
-        answer: 'Yes. As soon as arriving guests connect to your property Wi-Fi (pair with our ?tool=wifi code!), scanning your Viber QR lets them send photos of late check-in requests, luggage tags, or AC questions free over Wi-Fi.',
+        answer: 'Yes. As soon as arriving guests connect to your property Wi-Fi (pair with our /tools/wifi code!), scanning your Viber QR lets them send photos of late check-in requests, luggage tags, or AC questions free over Wi-Fi.',
       },
       {
         question: 'What phone number format works best inside a Viber QR code?',

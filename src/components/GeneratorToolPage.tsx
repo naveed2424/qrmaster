@@ -198,7 +198,7 @@ export default function GeneratorToolPage({
 
   // Inject dynamic Schema.org @graph JSON-LD (SoftwareApplication + Review[] + HowTo + TechArticle + FAQPage + BreadcrumbList)
   useEffect(() => {
-    const toolUrl = `https://2qrcode.com/?tool=${tool.id}`;
+    const toolUrl = `https://2qrcode.com/tools/${tool.id}`;
     const keywordsStr = seoGuide
       ? [seoGuide.primaryKeyword, ...seoGuide.longTailKeywords].join(', ')
       : `${tool.name} qr code generator, ${techProfile.protocolStandard}, free static ${tool.id} qr code, 2qrcode.com`;
@@ -270,7 +270,7 @@ export default function GeneratorToolPage({
           '@type': 'Person',
           name: seoGuide.author,
           jobTitle: seoGuide.authorRole,
-          url: 'https://2qrcode.com/?view=about',
+          url: 'https://2qrcode.com/about',
           image: `https://2qrcode.com${FOUNDER_PORTRAIT}`,
         },
         publisher: {
@@ -353,7 +353,7 @@ export default function GeneratorToolPage({
       if (onNavigate) {
         onNavigate('blog', canonicalSlug);
       } else {
-        window.history.pushState(null, '', `?view=blog&post=${canonicalSlug}`);
+        window.history.pushState(null, '', `/blog/${canonicalSlug}`);
         window.dispatchEvent(new PopStateEvent('popstate'));
       }
     } else if (targetType === 'view') {
@@ -380,10 +380,10 @@ export default function GeneratorToolPage({
         const canonicalTarget = targetType === 'post' ? resolveCanonicalPostSlug(targetId) : targetId;
         const href =
           targetType === 'view'
-            ? `?view=${canonicalTarget}`
+            ? `/${canonicalTarget}`
             : targetType === 'post'
-            ? `?view=blog&post=${canonicalTarget}`
-            : `?tool=${canonicalTarget}`;
+            ? `/blog/${canonicalTarget}`
+            : `/tools/${canonicalTarget}`;
         return (
           <a
             key={i}
@@ -765,7 +765,7 @@ export default function GeneratorToolPage({
             </h2>
           </div>
           <a
-            href={`?tool=${tool.id}`}
+            href={`/tools/${tool.id}`}
             onClick={(e) => {
               e.preventDefault();
               void handleShareToolPermalink();
@@ -774,7 +774,7 @@ export default function GeneratorToolPage({
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FBF2E3] hover:bg-amber-100 border border-[#E2CAA4] font-mono text-[11px] font-bold text-amber-900 transition-colors cursor-pointer"
           >
             <Link2 className="w-3.5 h-3.5 text-amber-800" aria-hidden="true" />
-            <span>https://2qrcode.com/?tool={tool.id}</span>
+            <span>https://2qrcode.com/tools/{tool.id}</span>
           </a>
         </div>
 
@@ -920,7 +920,7 @@ export default function GeneratorToolPage({
             {/* Clickable Author E-E-A-T Byline */}
             <div className="flex items-center gap-3 pt-1">
               <a
-                href="/?view=about"
+                href="/about"
                 onClick={(e) => {
                   e.preventDefault();
                   navigateTarget('view', 'about');
@@ -1175,10 +1175,10 @@ export default function GeneratorToolPage({
                 const href = isExt
                   ? linkItem.target
                   : linkItem.targetType === 'view'
-                  ? `/?view=${resolvedTarget}`
+                  ? `/${resolvedTarget}`
                   : linkItem.targetType === 'post'
-                  ? `/?view=blog&post=${resolvedTarget}`
-                  : `/?tool=${resolvedTarget}`;
+                  ? `/blog/${resolvedTarget}`
+                  : `/tools/${resolvedTarget}`;
 
                 return (
                   <a
@@ -1230,7 +1230,7 @@ export default function GeneratorToolPage({
                 Naveed Afzal is the founder and systems architect of 2qrcode.com, specializing in ISO/IEC 18004 QR algorithms, client-side Canvas rendering, GS1 Digital Link standards, and zero-tracking print workflows.
               </p>
               <a
-                href="/?view=about"
+                href="/about"
                 onClick={(e) => {
                   e.preventDefault();
                   navigateTarget('view', 'about');
@@ -1321,7 +1321,7 @@ export default function GeneratorToolPage({
             {relatedTools.slice(0, 4).map((rel) => (
               <a
                 key={rel.id}
-                href={`/?tool=${rel.id}`}
+                href={`/tools/${rel.id}`}
                 onClick={(e) => {
                   e.preventDefault();
                   onSelectTool(rel.id);

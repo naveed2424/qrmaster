@@ -32,92 +32,136 @@
   [headers.values]
     Cache-Control = "no-cache, must-revalidate"
 
-# Deterministic query-parameter canonical redirects on Netlify
+# Clean canonical URLs: /tools/<id>, /blog/<slug>, /<view>.
+# Legacy query URLs 301 to clean; clean paths rewrite 200 to prerendered HTML.
+# NOTE: production is hosting.com static FTP deploy; this file is kept consistent only.
+
 [[redirects]]
   from = "/"
-  to = "/?view=scanner"
+  to = "/scanner"
   status = 301
   force = true
   query = { view = "decoder" }
 
 [[redirects]]
   from = "/"
-  to = "/?view=batch"
+  to = "/"
+  status = 301
+  force = true
+  query = { view = "directory" }
+
+[[redirects]]
+  from = "/"
+  to = "/batch"
   status = 301
   force = true
   query = { tool = "batch" }
 
 [[redirects]]
   from = "/"
-  to = "/?view=customizer"
+  to = "/customizer"
   status = 301
   force = true
   query = { tool = "customizer" }
 
 [[redirects]]
   from = "/"
-  to = "/?view=converter"
+  to = "/converter"
   status = 301
   force = true
   query = { tool = "converter" }
 
 [[redirects]]
   from = "/"
-  to = "/?view=scanner"
+  to = "/scanner"
   status = 301
   force = true
   query = { tool = "scanner" }
 
 [[redirects]]
   from = "/"
-  to = "/?view=scanner"
-  status = 301
-  force = true
-  query = { tool = "decoder" }
-
-[[redirects]]
-  from = "/"
-  to = "/?view=agent"
+  to = "/agent"
   status = 301
   force = true
   query = { tool = "agent" }
 
 [[redirects]]
   from = "/"
-  to = "/?tool=reviews"
+  to = "/sms-generator"
+  status = 301
+  force = true
+  query = { tool = "sms-generator" }
+
+[[redirects]]
+  from = "/"
+  to = "/gps-generator"
+  status = 301
+  force = true
+  query = { tool = "gps-generator" }
+
+[[redirects]]
+  from = "/"
+  to = "/scanner"
+  status = 301
+  force = true
+  query = { tool = "decoder" }
+
+[[redirects]]
+  from = "/"
+  to = "/tools/reviews"
   status = 301
   force = true
   query = { tool = "google-review" }
 
 [[redirects]]
   from = "/"
-  to = "/?tool=event"
+  to = "/tools/event"
   status = 301
   force = true
   query = { tool = "calendar" }
 
 [[redirects]]
   from = "/"
-  to = "/?tool=sku"
+  to = "/tools/sku"
   status = 301
   force = true
   query = { tool = "barcode" }
 
 [[redirects]]
   from = "/"
-  to = "/?tool=sku"
+  to = "/tools/sku"
   status = 301
   force = true
   query = { tool = "product" }
 
 [[redirects]]
   from = "/"
-  to = "/?tool=geo"
+  to = "/tools/geo"
   status = 301
   force = true
   query = { tool = "location" }
 
-# Canonical /en/ and vanity path redirects matching Apache .htaccess
+[[redirects]]
+  from = "/"
+  to = "/blog/:post"
+  status = 301
+  force = true
+  query = { view = "blog", post = ":post" }
+
+[[redirects]]
+  from = "/"
+  to = "/:view"
+  status = 301
+  force = true
+  query = { view = ":view" }
+
+[[redirects]]
+  from = "/"
+  to = "/tools/:tool"
+  status = 301
+  force = true
+  query = { tool = ":tool" }
+
 [[redirects]]
   from = "/en"
   to = "/"
@@ -125,72 +169,22 @@
 
 [[redirects]]
   from = "/en/blog"
-  to = "/?view=blog"
+  to = "/blog"
   status = 301
 
 [[redirects]]
   from = "/en/blog/:post"
-  to = "/?view=blog&post=:post"
-  status = 301
-
-[[redirects]]
-  from = "/en/about"
-  to = "/?view=about"
-  status = 301
-
-[[redirects]]
-  from = "/en/faqs"
-  to = "/?view=faqs"
-  status = 301
-
-[[redirects]]
-  from = "/en/scanner"
-  to = "/?view=scanner"
-  status = 301
-
-[[redirects]]
-  from = "/en/decoder"
-  to = "/?view=scanner"
-  status = 301
-
-[[redirects]]
-  from = "/en/qr-generator"
-  to = "/"
-  status = 301
-
-[[redirects]]
-  from = "/en/qr-code-generator"
-  to = "/"
-  status = 301
-
-[[redirects]]
-  from = "/en/tools/google-review"
-  to = "/?tool=reviews"
-  status = 301
-
-[[redirects]]
-  from = "/en/tools/calendar"
-  to = "/?tool=event"
-  status = 301
-
-[[redirects]]
-  from = "/en/tools/barcode"
-  to = "/?tool=sku"
-  status = 301
-
-[[redirects]]
-  from = "/en/tools/product"
-  to = "/?tool=sku"
-  status = 301
-
-[[redirects]]
-  from = "/en/tools/location"
-  to = "/?tool=geo"
+  to = "/blog/:post"
   status = 301
 
 [[redirects]]
   from = "/en/tools/:tool"
-  to = "/?tool=:tool"
+  to = "/tools/:tool"
+  status = 301
+
+[[redirects]]
+  from = "/en/:view"
+  to = "/:view"
   status = 301
 
 [[redirects]]
@@ -199,8 +193,18 @@
   status = 301
 
 [[redirects]]
-  from = "/pricing"
-  to = "/"
+  from = "/faq"
+  to = "/faqs"
+  status = 301
+
+[[redirects]]
+  from = "/plans"
+  to = "/pricing"
+  status = 301
+
+[[redirects]]
+  from = "/decoder"
+  to = "/scanner"
   status = 301
 
 [[redirects]]
@@ -211,122 +215,6 @@
 [[redirects]]
   from = "/use-cases"
   to = "/"
-  status = 301
-
-[[redirects]]
-  from = "/blog/:post"
-  to = "/?view=blog&post=:post"
-  status = 301
-
-[[redirects]]
-  from = "/blog"
-  to = "/?view=blog"
-  status = 301
-
-[[redirects]]
-  from = "/batch"
-  to = "/?view=batch"
-  status = 301
-
-[[redirects]]
-  from = "/customizer"
-  to = "/?view=customizer"
-  status = 301
-
-[[redirects]]
-  from = "/converter"
-  to = "/?view=converter"
-  status = 301
-
-[[redirects]]
-  from = "/scanner"
-  to = "/?view=scanner"
-  status = 301
-
-[[redirects]]
-  from = "/decoder"
-  to = "/?view=scanner"
-  status = 301
-
-[[redirects]]
-  from = "/agent"
-  to = "/?view=agent"
-  status = 301
-
-[[redirects]]
-  from = "/about"
-  to = "/?view=about"
-  status = 301
-
-[[redirects]]
-  from = "/faq"
-  to = "/?view=faqs"
-  status = 301
-
-[[redirects]]
-  from = "/faqs"
-  to = "/?view=faqs"
-  status = 301
-
-[[redirects]]
-  from = "/reviews"
-  to = "/?view=reviews"
-  status = 301
-
-[[redirects]]
-  from = "/contact"
-  to = "/?view=contact"
-  status = 301
-
-[[redirects]]
-  from = "/privacy"
-  to = "/?view=privacy"
-  status = 301
-
-[[redirects]]
-  from = "/cookies"
-  to = "/?view=cookies"
-  status = 301
-
-[[redirects]]
-  from = "/terms"
-  to = "/?view=terms"
-  status = 301
-
-[[redirects]]
-  from = "/video"
-  to = "/?view=video"
-  status = 301
-
-# Workspace view redirects MUST precede generic /tools/:tool
-[[redirects]]
-  from = "/tools/batch"
-  to = "/?view=batch"
-  status = 301
-
-[[redirects]]
-  from = "/tools/customizer"
-  to = "/?view=customizer"
-  status = 301
-
-[[redirects]]
-  from = "/tools/converter"
-  to = "/?view=converter"
-  status = 301
-
-[[redirects]]
-  from = "/tools/scanner"
-  to = "/?view=scanner"
-  status = 301
-
-[[redirects]]
-  from = "/tools/decoder"
-  to = "/?view=scanner"
-  status = 301
-
-[[redirects]]
-  from = "/tools/agent"
-  to = "/?view=agent"
   status = 301
 
 [[redirects]]
@@ -341,51 +229,182 @@
 
 [[redirects]]
   from = "/tools/google-review"
-  to = "/?tool=reviews"
+  to = "/tools/reviews"
   status = 301
 
 [[redirects]]
   from = "/tools/calendar"
-  to = "/?tool=event"
+  to = "/tools/event"
   status = 301
 
 [[redirects]]
   from = "/tools/barcode"
-  to = "/?tool=sku"
+  to = "/tools/sku"
   status = 301
 
 [[redirects]]
   from = "/tools/product"
-  to = "/?tool=sku"
+  to = "/tools/sku"
   status = 301
 
 [[redirects]]
   from = "/tools/location"
-  to = "/?tool=geo"
+  to = "/tools/geo"
   status = 301
 
 [[redirects]]
-  from = "/tools/:tool"
-  to = "/?tool=:tool"
+  from = "/tools/batch"
+  to = "/batch"
+  status = 301
+
+[[redirects]]
+  from = "/tools/customizer"
+  to = "/customizer"
+  status = 301
+
+[[redirects]]
+  from = "/tools/converter"
+  to = "/converter"
+  status = 301
+
+[[redirects]]
+  from = "/tools/scanner"
+  to = "/scanner"
+  status = 301
+
+[[redirects]]
+  from = "/tools/agent"
+  to = "/agent"
+  status = 301
+
+[[redirects]]
+  from = "/tools/sms-generator"
+  to = "/sms-generator"
+  status = 301
+
+[[redirects]]
+  from = "/tools/gps-generator"
+  to = "/gps-generator"
   status = 301
 
 [[redirects]]
   from = "/tool/:tool"
-  to = "/?tool=:tool"
+  to = "/tools/:tool"
   status = 301
 
 [[redirects]]
   from = "/qr/:tool"
-  to = "/?tool=:tool"
+  to = "/tools/:tool"
   status = 301
 
 [[redirects]]
   from = "/generator/:tool"
-  to = "/?tool=:tool"
+  to = "/tools/:tool"
   status = 301
+
+[[redirects]]
+  from = "/tools/:tool"
+  to = "/prerendered/tool/:tool.html"
+  status = 200
+
+[[redirects]]
+  from = "/blog/:post"
+  to = "/prerendered/blog/:post.html"
+  status = 200
+
+[[redirects]]
+  from = "/customizer"
+  to = "/prerendered/view/customizer.html"
+  status = 200
+
+[[redirects]]
+  from = "/batch"
+  to = "/prerendered/view/batch.html"
+  status = 200
+
+[[redirects]]
+  from = "/converter"
+  to = "/prerendered/view/converter.html"
+  status = 200
+
+[[redirects]]
+  from = "/scanner"
+  to = "/prerendered/view/scanner.html"
+  status = 200
+
+[[redirects]]
+  from = "/blog"
+  to = "/prerendered/view/blog.html"
+  status = 200
+
+[[redirects]]
+  from = "/reviews"
+  to = "/prerendered/view/reviews.html"
+  status = 200
+
+[[redirects]]
+  from = "/about"
+  to = "/prerendered/view/about.html"
+  status = 200
+
+[[redirects]]
+  from = "/faqs"
+  to = "/prerendered/view/faqs.html"
+  status = 200
+
+[[redirects]]
+  from = "/privacy"
+  to = "/prerendered/view/privacy.html"
+  status = 200
+
+[[redirects]]
+  from = "/cookies"
+  to = "/prerendered/view/cookies.html"
+  status = 200
+
+[[redirects]]
+  from = "/terms"
+  to = "/prerendered/view/terms.html"
+  status = 200
+
+[[redirects]]
+  from = "/contact"
+  to = "/prerendered/view/contact.html"
+  status = 200
+
+[[redirects]]
+  from = "/video"
+  to = "/prerendered/view/video.html"
+  status = 200
+
+[[redirects]]
+  from = "/agent"
+  to = "/prerendered/view/agent.html"
+  status = 200
+
+[[redirects]]
+  from = "/sms-generator"
+  to = "/prerendered/view/sms-generator.html"
+  status = 200
+
+[[redirects]]
+  from = "/gps-generator"
+  to = "/prerendered/view/gps-generator.html"
+  status = 200
+
+[[redirects]]
+  from = "/pricing"
+  to = "/prerendered/view/pricing.html"
+  status = 200
+
+[[redirects]]
+  from = "/growth"
+  to = "/index.html"
+  status = 200
 
 # Serve real HTTP 404 for unknown routes instead of soft-404 index.html
 [[redirects]]
   from = "/*"
   to = "/404.html"
   status = 404
+

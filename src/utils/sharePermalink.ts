@@ -59,7 +59,7 @@ export function buildToolSharePermalink(
     typeof window !== 'undefined' && window.location.origin
       ? window.location.origin
       : 'https://2qrcode.com';
-  return `${origin}/?tool=${encodeURIComponent(toolId)}&cfg=${encoded}`;
+  return `${origin}/tools/${encodeURIComponent(toolId)}?cfg=${encoded}`;
 }
 
 export function parseToolShareConfig(cfgParam: string | null): SharedQRConfig | null {

@@ -22,7 +22,7 @@ import charityGalaImg from '../assets/images/blog_charity_gala_1795882113983.jpg
 import foodDriveImg from '../assets/images/blog_food_drive_1795882114020.jpg';
 
 export const QR_TOOL_BLOG_POSTS_PART20: BlogPost[] = [
-  // POST 108 — UGC PROMO VIDEO STUDIO (?view=video)
+  // POST 108 — UGC PROMO VIDEO STUDIO (/video)
   {
     id: 'post-108',
     slug: 'ugc-promo-video-qr-code-studio-reels-tiktok-shorts-guide',
@@ -97,7 +97,7 @@ Glossy laminated standees placed underneath halogen track lights create mirror g
 Equally critical for screen-based loops is bitrate and corner Quiet Zone preservation. Follow official guidance in the [W3C Web Content Accessibility & Media Contrast Guidelines](https://www.w3.org/TR/WCAG21/#contrast-minimum) by setting your foreground modules to deep charcoal (\`#1C1409\`) against pure warm white (\`#FFFDF8\`). Even on compressed social uploads, dark-on-light contrast prevents chroma subsampling from blurring the outer corner finder eyes—ensuring anyone scanning your demo reel or counter sign reaches your checkout page on the very first attempt.`,
   },
 
-  // POST 109 — CALENDLY 1-ON-1 SCHEDULING QR CODE (?tool=calendly)
+  // POST 109 — CALENDLY 1-ON-1 SCHEDULING QR CODE (/tools/calendly)
   {
     id: 'post-109',
     slug: 'calendly-qr-code-generator-business-cards-clinics-consultants',
@@ -172,7 +172,7 @@ Entrance doors and backlit windows pose a notorious scanning trap: transparent g
 For high-trust executive outreach, apply standard [Calendly Event Type Routing Best Practices](https://help.calendly.com/hc/en-us/articles/223147007-How-to-set-up-your-Calendly-event-types) by linking straight to a focused 15-minute or 30-minute slot rather than a cluttered six-option lobby page. Looking for broader salon, clinic, or repair-desk appointment tools beyond Calendly? Compare multi-provider booking workflows inside our [Appointment & Acuity Scheduling QR Playbook](post:post-81).`,
   },
 
-  // POST 110 — 203 DPI THERMAL RECEIPT & DYMO/ZEBRA LABEL QR (?tool=coupon, ?tool=sku)
+  // POST 110 — 203 DPI THERMAL RECEIPT & DYMO/ZEBRA LABEL QR (/tools/coupon, /tools/sku)
   {
     id: 'post-110',
     slug: 'thermal-receipt-shipping-label-qr-codes-203-dpi-pos-guide',
@@ -323,7 +323,7 @@ Avoid overpaying $29/month SaaS "smart card" startups that brick your card's URL
 Following guidance published by the [NFC Forum Technical Specification Overview](https://nfc-forum.org/build/specifications) alongside [Apple CoreNFC Background Tag Reading](https://developer.apple.com/documentation/corenfc/adding_support_for_background_tag_reading), always place the QR engraving at least 20mm away from curved edges with generous Quiet Zones. Need one physical card to share guest router credentials too? Pair hybrid counter stands effortlessly with our [Zero-Signal Wi-Fi QR Code Guide](post:post-41).`,
   },
 
-  // POST 112 — HEALTHCARE CLINIC, DENTAL & PHARMACY PATIENT INTAKE QR (?tool=form, ?tool=pdf)
+  // POST 112 — HEALTHCARE CLINIC, DENTAL & PHARMACY PATIENT INTAKE QR (/tools/form, /tools/pdf)
   {
     id: 'post-112',
     slug: 'healthcare-clinic-patient-intake-pharmacy-pdf-qr-code-guide',
@@ -398,7 +398,7 @@ Medical environments demand both crystal-clear legibility and physical sticker i
 To guard against physical sticker replacement attacks documented in our [Quishing Phishing & Physical Tampering Security Playbook](post:post-152), place lobby intake placards behind sealed acrylic panes or behind the staffed reception glass rather than outdoors in unmonitored hallways. For independent pharmacies printing custom thermal bag tags at the counter, verify dot crispness using our [203 DPI Thermal Receipt & Label Calibration Guide](post:post-110).`,
   },
 
-  // POST 113 — TRADE SHOW BOOTH & EXHIBITOR LEAD CAPTURE KIT (?tool=landing, ?tool=vcard, ?tool=presentation)
+  // POST 113 — TRADE SHOW BOOTH & EXHIBITOR LEAD CAPTURE KIT (/tools/landing, /tools/vcard, /tools/presentation)
   {
     id: 'post-113',
     slug: 'trade-show-booth-lead-capture-qr-kit-exhibitor-badges-guide',
@@ -473,7 +473,7 @@ Exhibit halls combine harsh overhead halide spotlights with notoriously congeste
 Second, because convention hall basements frequently choke live cellular data, make sure every salesperson's wearable lanyard badge uses our pure offline [vCard 3.0 Digital Business Card Playbook](post:post-42) rather than an online-only bio page. Even with zero Wi-Fi bars, iOS and Android phones decode full vCard records right out of the black-and-white squares! Follow exhibitor accessibility principles outlined in the [UFI Global Exhibition Digitalization Guidelines](https://www.ufi.org/) and mass-produce matching crew badges in seconds with our [Batch CSV Bulk QR Code Workflow](post:post-103).`,
   },
 
-  // POST 114 — OSHA SDS CHEMICAL BINDERS & HEAVY EQUIPMENT INSPECTION QR (?tool=pdf, ?tool=sku, ?tool=plaintext)
+  // POST 114 — OSHA SDS CHEMICAL BINDERS & HEAVY EQUIPMENT INSPECTION QR (/tools/pdf, /tools/sku, /tools/plaintext)
   {
     id: 'post-114',
     slug: 'osha-sds-chemical-binder-heavy-equipment-inspection-qr-tags',
@@ -548,7 +548,7 @@ Bright noon sunlight reflecting off glossy plastic pouches creates white specula
 When equipping an entire fleet of 200 rental generators or warehouse aisles at once, prepare one spreadsheet listing every equipment unit URL and compile your complete print pack inside our [Batch CSV Bulk ZIP Studio](view:batch). Need subterranean or zero-connectivity reliability for elevator shafts and boiler rooms? Combine online PDF plaques with our [Zero-Signal Offline QR Engineering Playbook](post:post-178).`,
   },
 
-  // POST 115 — MUSEUM, ART GALLERY & BOTANICAL TRAIL AUDIO TOUR QR (?tool=mp3, ?tool=images, ?tool=geo)
+  // POST 115 — MUSEUM, ART GALLERY & BOTANICAL TRAIL AUDIO TOUR QR (/tools/mp3, /tools/images, /tools/geo)
   {
     id: 'post-115',
     slug: 'museum-art-gallery-botanical-trail-audio-tour-qr-code-guide',
@@ -623,7 +623,7 @@ Outdoor arboretums and heritage trails test physical QR resilience across rain, 
 Furthermore, museums adopting inclusive standards recommended by the [Smithsonian Guidelines for Accessible Exhibition Design](https://www.si.edu/accessibility/design) should place plaques consistently between 1,000mm and 1,200mm above floor level for comfortable wheelchair camera angles, and verify quiet gallery lighting eliminates acrylic reflections. Explore tactile multi-sensory audio streaming workflows further in our [Dedicated Audio & Museum Plaque Deep Dive](post:post-86).`,
   },
 
-  // POST 116 — K-12 CLASSROOM, UNIVERSITY SYLLABUS & CAMPUS EVENT QR (?tool=bookmark, ?tool=zoom, ?tool=event)
+  // POST 116 — K-12 CLASSROOM, UNIVERSITY SYLLABUS & CAMPUS EVENT QR (/tools/bookmark, /tools/zoom, /tools/event)
   {
     id: 'post-116',
     slug: 'classroom-university-syllabus-parent-night-qr-code-toolkit',
@@ -698,7 +698,7 @@ School copy machines flatten subtle brand colors into muddy grays and shrink mar
 Following student data safeguards championed by the [U.S. Department of Education FERPA Privacy Guidelines](https://studentprivacy.ed.gov/), direct static linking protects student devices from unauthorized third-party tracking beacons. Need dedicated tutorials for campus clubs or lecture slide handoffs too? Explore our [University Workshop Bookmark Guide](post:post-63) and [Hybrid Classroom Google Meet QR Playbook](post:post-74).`,
   },
 
-  // POST 117 — NON-PROFIT, CHURCH & CHARITY GALA ZERO-FEE DONATION QR (?tool=paypal, ?tool=venmo, ?tool=sepa, ?tool=cashapp)
+  // POST 117 — NON-PROFIT, CHURCH & CHARITY GALA ZERO-FEE DONATION QR (/tools/paypal, /tools/venmo, /tools/sepa, /tools/cashapp)
   {
     id: 'post-117',
     slug: 'nonprofit-charity-gala-church-zero-fee-donation-qr-code-guide',

@@ -39,7 +39,7 @@ export const QR_TOOL_BLOG_POSTS_PART27: BlogPost[] = [
     keyTakeaways: [
       'Point static Podcast or MP3 QR codes straight to lightweight mobile audio players or direct HTTPS MP3 files—zero custom mobile app downloads required.',
       'Print audio-tour plaques and book flap QR stickers at least 22–28 mm wide with Error Correction Q or H so warm gallery spotlights or matte paper texture do not slow camera lock.',
-      'Pair book sleeve eBook previews (?tool=ebook) with bonus author commentary (?tool=podcast) to convert window shoppers inside indie bookshops.',
+      'Pair book sleeve eBook previews (/tools/ebook) with bonus author commentary (/tools/podcast) to convert window shoppers inside indie bookshops.',
       'Host MP3 tracks on your own domain or stable CDN path rather than expiring trial shortlinks so hardcover editions stay playable for years.',
     ],
     faqs: [
@@ -183,7 +183,7 @@ Read our specialized invoices guide: [Add SEPA EPC GiroCodes to PDF Invoices Fre
     keyTakeaways: [
       'Place an offline WIFI:T:WPA card right beside the front entry and bedroom nightstand so tired international travelers connect before unpacking without cellular roaming.',
       'Combine an Airbnb Rental Rules QR for smart-lock/thermostat tutorials with a Hotel & Concierge Guide QR for vetted local bakeries, pharmacy hours, and trail maps.',
-      'Tuck a fridge magnet or checkout card linked to your direct booking calendar (?tool=booking) so happy guests rebook next summer with zero OTA middleman fees.',
+      'Tuck a fridge magnet or checkout card linked to your direct booking calendar (/tools/booking) so happy guests rebook next summer with zero OTA middleman fees.',
       'Print high-contrast 35–40 mm matte laminated cards or vector SVG acrylic signs so bedside lamp glare never blocks camera focus.',
     ],
     faqs: [
@@ -252,8 +252,8 @@ Even the most thorough pre-arrival message goes unread when travelers arrive at 
     relatedToolIds: ['zoom', 'meet', 'presentation', 'calendly'],
     keyTakeaways: [
       'Tabletop boardroom cards for Zoom and Google Meet let late arrivals join screenshare audio in seconds without typing long ?pwd= tokens.',
-      'Projector final slides carrying a Slide Deck QR (?tool=presentation) must follow the 10:1 distance ratio—a 20-meter auditorium demands a slide QR at least 2 meters tall or crisp seat handouts.',
-      'Pairing an offline RFC 5545 Event Calendar QR (?tool=event) with a 1-on-1 Calendly QR (?tool=calendly) on speaker badges locks in post-event discovery calls immediately.',
+      'Projector final slides carrying a Slide Deck QR (/tools/presentation) must follow the 10:1 distance ratio—a 20-meter auditorium demands a slide QR at least 2 meters tall or crisp seat handouts.',
+      'Pairing an offline RFC 5545 Event Calendar QR (/tools/event) with a 1-on-1 Calendly QR (/tools/calendly) on speaker badges locks in post-event discovery calls immediately.',
       'Use our Metric Print Calculator to verify projector and banner sizing before walking onstage.',
     ],
     faqs: [
@@ -267,7 +267,7 @@ Even the most thorough pre-arrival message goes unread when travelers arrive at 
       },
       {
         question: 'Can attendees save a follow-up workshop date if conference hall Wi-Fi drops?',
-        answer: 'Yes—if you generate an RFC 5545 Event Calendar QR (?tool=event) instead of a web registration link, the date, room, and summary save directly to Apple/Google Calendar offline.',
+        answer: 'Yes—if you generate an RFC 5545 Event Calendar QR (/tools/event) instead of a web registration link, the date, room, and summary save directly to Apple/Google Calendar offline.',
       },
     ],
     content: `### Keep Hybrid Meetings On Time and Capture Every Stage Lead
@@ -322,8 +322,8 @@ Manual meeting IDs with mixed-case passcodes guarantee friction in university le
     relatedToolIds: ['coupon', 'video', 'email', 'reviews'],
     keyTakeaways: [
       'Placing a 90-second Video Setup QR on top of inner box foam prevents frustration returns caused by misassembled parts.',
-      'A prefilled Email Warranty QR (?tool=email) pre-populates product SKU and subject tags so support teams resolve claims in one message.',
-      'Keep Discount Coupon QR (?tool=coupon) UTM tags concise (?utm_source=box) rather than bloated 160-character tracking URLs so small 24 mm stickers stay ultra-sparse and fast to scan.',
+      'A prefilled Email Warranty QR (/tools/email) pre-populates product SKU and subject tags so support teams resolve claims in one message.',
+      'Keep Discount Coupon QR (/tools/coupon) UTM tags concise (?utm_source=box) rather than bloated 160-character tracking URLs so small 24 mm stickers stay ultra-sparse and fast to scan.',
       'Keep printed inserts strictly platform-compliant when selling on third-party marketplaces—never incentivize conditioned positive ratings.',
     ],
     faqs: [
@@ -406,7 +406,7 @@ Paid acquisition brings a buyer through the checkout once; physical packaging de
       },
       {
         question: 'What is the safest way to inspect a suspicious SSH or URL QR code on a server rack?',
-        answer: 'Drop a photo of the sticker or scan it directly inside our Client-Side QR Scanner (?view=scanner), which displays the raw text URI verbatim before your terminal or phone executes anything.',
+        answer: 'Drop a photo of the sticker or scan it directly inside our Client-Side QR Scanner (/scanner), which displays the raw text URI verbatim before your terminal or phone executes anything.',
       },
     ],
     content: `### Zero-Upload Provisioning for Engineers & Homelabs
@@ -478,7 +478,7 @@ Explore our engineering deep dive: [Offline 2FA Authenticator & WireGuard QR Cod
       },
       {
         question: 'When should I use a raw Clipboard QR instead of BIP-21 / EIP-681?',
-        answer: 'If customers frequently paste a multi-chain deposit string or Lightning LNURL into specialized desktop apps that do not register custom URI handlers, a simple Clipboard Copy QR (?tool=clipboard) or raw address text works cleanly.',
+        answer: 'If customers frequently paste a multi-chain deposit string or Lightning LNURL into specialized desktop apps that do not register custom URI handlers, a simple Clipboard Copy QR (/tools/clipboard) or raw address text works cleanly.',
       },
     ],
     content: `### Precision URI Formatting Prevents Costly Wallet Errors
@@ -534,7 +534,7 @@ Hand-typing \`0x...\` or \`bc1q...\` strings at a busy pop-up counter guarantees
     keyTakeaways: [
       'Storefront "Now Hiring" posters printed at >= 50 mm wide capture evening pedestrian traffic around the clock without requiring managers at the counter.',
       'Architects, photographers, and engineers boost interview callbacks by linking a tiny 20 mm Portfolio QR on top of a one-page PDF resume directly to live interactive case studies.',
-      'Choose vCard 3.0 (?tool=vcard) for rich business cards containing job title, website, and office address; switch to MeCard (?tool=mecard) on narrow 18–20 mm rubber stamps and wristbands.',
+      'Choose vCard 3.0 (/tools/vcard) for rich business cards containing job title, website, and office address; switch to MeCard (/tools/mecard) on narrow 18–20 mm rubber stamps and wristbands.',
       'Always test window decals through storefront glass from outside the door during bright afternoon sunlight before finalizing permanent vinyl.',
     ],
     faqs: [
@@ -548,7 +548,7 @@ Hand-typing \`0x...\` or \`bc1q...\` strings at a busy pop-up counter guarantees
       },
       {
         question: 'Why does a dense vCard look tiny on a 20 mm badge corner?',
-        answer: 'Adding a 40-word bio note and full street address inflates a vCard to 350+ characters. Strip optional fields on tiny badges or use compact MeCard syntax (?tool=mecard) to keep dots big and effortless to scan.',
+        answer: 'Adding a 40-word bio note and full street address inflates a vCard to 350+ characters. Strip optional fields on tiny badges or use compact MeCard syntax (/tools/mecard) to keep dots big and effortless to scan.',
       },
     ],
     content: `### Turn Every Glass Door, Resume & Lanyard Into an Instant Pipeline
@@ -603,9 +603,9 @@ Paper introductions die when a candidate has to type a 34-character URL from mem
     tags: ['Manufacturing', 'Asset Tags', 'SKU', 'Plain Text', 'Offline QR'],
     relatedToolIds: ['plaintext', 'sku', 'clipboard', 'sms'],
     keyTakeaways: [
-      'Plain Text QR codes (?tool=plaintext) display filter sizes, torque specs, breaker schedules, and lockout steps directly on screen inside zero-signal basements.',
-      'Inventory SKU QR labels (?tool=sku) pair cleanly with Batch CSV spreadsheet automation (?view=batch) to label 1,000+ warehouse pallet locations in minutes.',
-      'SMS Fault Report QR codes (?tool=sms) pre-populate the maintenance dispatch number and unit ID so field crews file issues via basic cellular text even when web portals cannot load.',
+      'Plain Text QR codes (/tools/plaintext) display filter sizes, torque specs, breaker schedules, and lockout steps directly on screen inside zero-signal basements.',
+      'Inventory SKU QR labels (/tools/sku) pair cleanly with Batch CSV spreadsheet automation (/batch) to label 1,000+ warehouse pallet locations in minutes.',
+      'SMS Fault Report QR codes (/tools/sms) pre-populate the maintenance dispatch number and unit ID so field crews file issues via basic cellular text even when web portals cannot load.',
       'Thermal 203 DPI industrial labels require crisp square dots, Level Q/H redundancy for oil smudges, and durable matte polyester stock.',
     ],
     faqs: [
@@ -619,7 +619,7 @@ Paper introductions die when a candidate has to type a 34-character URL from mem
       },
       {
         question: 'How can our warehouse team print 800 bin location SKU tags without uploading inventory spreadsheets online?',
-        answer: 'Use our Batch CSV QR Generator (?view=batch), which converts comma- or semicolon-delimited spreadsheets into named PNG/SVG labels or printable A4/Letter sheets 100% locally in browser memory.',
+        answer: 'Use our Batch CSV QR Generator (/batch), which converts comma- or semicolon-delimited spreadsheets into named PNG/SVG labels or printable A4/Letter sheets 100% locally in browser memory.',
       },
     ],
     content: `### Build Field Tags That Still Work Inside Concrete Basements
@@ -676,7 +676,7 @@ Cloud-only SaaS asset platforms look impressive on Wi-Fi laptops until an HVAC t
       'Set Discord invite links to "Never Expire / Unlimited Uses" before generating printed posters so 7-day default tokens never go dead mid-tour.',
       'Pair specific action frames ("JOIN DISCORD", "WATCH LIVE", "SUBSCRIBE") with 30–100 mm vector SVG prints matching booth/backdrop viewing distance.',
       'Use Telegram Group/Channel QR codes for instant meetup alerts and speaker slide broadcasts without collecting attendee phone numbers.',
-      'If promoting all 5 social handles on one tiny merch sticker, link a single Multi-Link Bio QR (?tool=multilink) instead of squeezing five unreadable micro-squares.',
+      'If promoting all 5 social handles on one tiny merch sticker, link a single Multi-Link Bio QR (/tools/multilink) instead of squeezing five unreadable micro-squares.',
     ],
     faqs: [
       {
@@ -689,7 +689,7 @@ Cloud-only SaaS asset platforms look impressive on Wi-Fi laptops until an HVAC t
       },
       {
         question: 'What if I want fans to tweet or post on X / Threads about our live booth automatically?',
-        answer: 'Use our X (Twitter) QR (?tool=twitter) or Threads QR (?tool=threads) generators to pre-fill an event hashtag or mention, slashing typing friction during booth giveaways.',
+        answer: 'Use our X (Twitter) QR (/tools/twitter) or Threads QR (/tools/threads) generators to pre-fill an event hashtag or mention, slashing typing friction during booth giveaways.',
       },
     ],
     content: `### Convert Live Event Foot Traffic Into Owned Community Members

@@ -21,35 +21,35 @@ export const CORE_STUDIO_SUMMARIES: StudioToolSummary[] = [
     name: 'Batch CSV Bulk QR Code Generator',
     category: 'studio',
     shortDescription: 'Import a CSV spreadsheet and export hundreds of branded static QR codes in a single local ZIP archive.',
-    canonicalUrl: 'https://2qrcode.com/?view=batch',
+    canonicalUrl: 'https://2qrcode.com/batch',
   },
   {
     id: 'customizer',
     name: 'Full-Featured QR Customizer Studio',
     category: 'studio',
     shortDescription: 'Design linear gradients, rounded dots, centered logos with Error Correction H, and CTA print frames.',
-    canonicalUrl: 'https://2qrcode.com/?view=customizer',
+    canonicalUrl: 'https://2qrcode.com/customizer',
   },
   {
     id: 'converter',
     name: 'Metric Print Size & 300 DPI Converter',
     category: 'studio',
     shortDescription: 'Calculate minimum millimeter, inch, and 300 DPI pixel print sizes using the 10:1 scanning distance ratio.',
-    canonicalUrl: 'https://2qrcode.com/?view=converter',
+    canonicalUrl: 'https://2qrcode.com/converter',
   },
   {
     id: 'scanner',
     name: 'QR Scanner & Structured Decoder (iCalendar, Wi-Fi, Anti-Quishing)',
     category: 'studio',
     shortDescription: 'Decode QR screenshots, uploads, or live webcam frames locally in browser RAM—extracts iCalendar .ics events, Wi-Fi, vCard, and flags phishing URLs.',
-    canonicalUrl: 'https://2qrcode.com/?view=scanner',
+    canonicalUrl: 'https://2qrcode.com/scanner',
   },
   {
     id: 'video',
     name: 'UGC Promo Video Maker Studio',
     category: 'studio',
     shortDescription: 'Create ready-to-share vertical Reels, TikTok, and Shorts QR promotional videos and countertop loop concepts.',
-    canonicalUrl: 'https://2qrcode.com/?view=video',
+    canonicalUrl: 'https://2qrcode.com/video',
   },
 ];
 
@@ -190,7 +190,7 @@ export function runSemanticToolDiscovery(rawQuery: string, limit = 6): {
           tool.name,
           tool.category,
           tool.shortDescription,
-          `https://2qrcode.com/?tool=${tool.id}`,
+          `https://2qrcode.com/tools/${tool.id}`,
           18,
           term,
           `Direct match on tool identifier "${tool.id}"`
@@ -203,7 +203,7 @@ export function runSemanticToolDiscovery(rawQuery: string, limit = 6): {
           tool.name,
           tool.category,
           tool.shortDescription,
-          `https://2qrcode.com/?tool=${tool.id}`,
+          `https://2qrcode.com/tools/${tool.id}`,
           14,
           term,
           `Matches "${term}" in primary tool capability`
@@ -218,7 +218,7 @@ export function runSemanticToolDiscovery(rawQuery: string, limit = 6): {
           tool.name,
           tool.category,
           tool.shortDescription,
-          `https://2qrcode.com/?tool=${tool.id}`,
+          `https://2qrcode.com/tools/${tool.id}`,
           8,
           term,
           `Solves "${term}" workflow in tool description`
@@ -233,7 +233,7 @@ export function runSemanticToolDiscovery(rawQuery: string, limit = 6): {
           tool.name,
           tool.category,
           tool.shortDescription,
-          `https://2qrcode.com/?tool=${tool.id}`,
+          `https://2qrcode.com/tools/${tool.id}`,
           6,
           term,
           `Recommended for real-world "${term}" deployment`
@@ -249,7 +249,7 @@ export function runSemanticToolDiscovery(rawQuery: string, limit = 6): {
             tool.name,
             tool.category,
             tool.shortDescription,
-            `https://2qrcode.com/?tool=${tool.id}`,
+            `https://2qrcode.com/tools/${tool.id}`,
             syn === term || rawLower.includes(syn) ? 15 : 7,
             syn,
             `Semantic intent match for "${syn}"`
@@ -319,8 +319,8 @@ export function runSemanticToolDiscovery(rawQuery: string, limit = 6): {
     if (toolMatch) {
       const canonical =
         cluster.targetType === 'tool'
-          ? `https://2qrcode.com/?tool=${toolMatch.id}`
-          : `https://2qrcode.com/?view=${toolMatch.id}`;
+          ? `https://2qrcode.com/tools/${toolMatch.id}`
+          : `https://2qrcode.com/${toolMatch.id}`;
       addScore(
         key,
         cluster.targetType,
@@ -362,7 +362,7 @@ export function runSemanticToolDiscovery(rawQuery: string, limit = 6): {
             slug,
             title: post.title,
             primaryKeyword: primaryKw,
-            canonicalUrl: `https://2qrcode.com/?view=blog&post=${slug}`,
+            canonicalUrl: `https://2qrcode.com/blog/${slug}`,
           };
         });
 
@@ -397,10 +397,10 @@ export function runSemanticToolDiscovery(rawQuery: string, limit = 6): {
 export function buildAnswerEngineSnippet(cluster: SemanticKeywordCluster): string {
   const targetUrl =
     cluster.targetType === 'tool'
-      ? `https://2qrcode.com/?tool=${cluster.targetId}`
-      : `https://2qrcode.com/?view=${cluster.targetId}`;
+      ? `https://2qrcode.com/tools/${cluster.targetId}`
+      : `https://2qrcode.com/${cluster.targetId}`;
   const guideSlug = resolveCanonicalPostSlug(cluster.recommendedPostId);
-  const guideUrl = `https://2qrcode.com/?view=blog&post=${guideSlug}`;
+  const guideUrl = `https://2qrcode.com/blog/${guideSlug}`;
 
   const schema = {
     '@context': 'https://schema.org',

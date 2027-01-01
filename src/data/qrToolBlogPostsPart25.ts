@@ -22,7 +22,7 @@ import toolBookmarkHandbookImg from '../assets/images/tool_bookmark_handbook_179
 import blogGeoWarehouseImg from '../assets/images/blog_geo_warehouse_1795183947468.jpg';
 
 export const QR_TOOL_BLOG_POSTS_PART25: BlogPost[] = [
-  // POST 150 — WHAT IS A QR CODE & HOW WEBSITE URL + UTM STATIC QRs WORK (?tool=url, ?tool=shortlink, ?view=customizer, ?view=converter)
+  // POST 150 — WHAT IS A QR CODE & HOW WEBSITE URL + UTM STATIC QRs WORK (/tools/url, /tools/shortlink, /customizer, /converter)
   {
     id: 'post-150',
     slug: 'what-is-a-qr-code-and-how-static-url-qr-codes-work',
@@ -113,7 +113,7 @@ Small product brands frequently pair a clean URL path—such as \`brand.com/care
 - **No Built-In SaaS Dashboard:** Because 2qrcode.com never routes your visitors through tracking servers, scan counts are not collected by our site—use GA4 UTM parameters or your own server analytics instead.`,
   },
 
-  // POST 151 — HOW TO TEST QR CODES BEFORE MASS PRINTING (?view=converter, ?view=customizer, ?view=batch, ?tool=url)
+  // POST 151 — HOW TO TEST QR CODES BEFORE MASS PRINTING (/converter, /customizer, /batch, /tools/url)
   {
     id: 'post-151',
     slug: 'how-to-test-qr-code-before-printing-1000-copies-checklist',
@@ -196,7 +196,7 @@ Backlit monitors fool designers into thinking light pastel gradients, razor-thin
 - **203 DPI Thermal Dithering:** Low-resolution thermal printers cannot print soft gradients or rounded micro-dots cleanly. Keep high-contrast pure black squares when printing thermal stickers; see our [203 DPI Thermal Calibration Guide](post:post-110).`,
   },
 
-  // POST 152 — QR CODE SECURITY & PRIVACY ARCHITECTURE (?tool=url, ?tool=2fa, ?tool=wireguard, ?tool=plaintext)
+  // POST 152 — QR CODE SECURITY & PRIVACY ARCHITECTURE (/tools/url, /tools/2fa, /tools/wireguard, /tools/plaintext)
   {
     id: 'post-152',
     slug: 'qr-code-security-risks-quishing-and-browser-local-privacy-guide',
@@ -282,7 +282,7 @@ When businesses hear warnings about "QR phishing" (often called **quishing**), i
 - **UI Translation Network Requests:** While QR inputs stay 100% in local RAM, switching 2qrcode.com's optional interface language away from English sends UI labels (never your QR inputs) to translation services, as transparently documented in our [Privacy Policy](view:privacy).`,
   },
 
-  // POST 153 — APP STORE, MULTI-LINK BIO & DIGITAL HANDBOOK FORMATS (?tool=appstore, ?tool=multilink, ?tool=bookmark, ?tool=landing)
+  // POST 153 — APP STORE, MULTI-LINK BIO & DIGITAL HANDBOOK FORMATS (/tools/appstore, /tools/multilink, /tools/bookmark, /tools/landing)
   {
     id: 'post-153',
     slug: 'best-qr-code-format-for-app-downloads-multi-link-inserts-and-manuals',
@@ -361,7 +361,7 @@ Many product teams print two separate tiny codes side-by-side for iPhone and And
 - **App Store Tracking Parameters:** Extremely long Apple App Store or UTM campaign links increase module count rapidly. Shorten the printed link via a clean path on your own site before encoding so tiny manual squares remain scannable.`,
   },
 
-  // POST 154 — GUEST WI-FI & DIGITAL RESTAURANT MENU QRs (?tool=wifi, ?tool=menu, ?tool=reviews, ?tool=url)
+  // POST 154 — GUEST WI-FI & DIGITAL RESTAURANT MENU QRs (/tools/wifi, /tools/menu, /tools/reviews, /tools/url)
   {
     id: 'post-154',
     slug: 'free-cafe-wifi-and-digital-menu-qr-codes-step-by-step-guide',
@@ -446,7 +446,7 @@ Hospitality operators frequently fall into two avoidable traps: asking staff to 
 - **Keep Paper Backup Menus Accessible:** Always maintain a small stack of large-print physical menus for guests with dead batteries, accessibility needs, or preferences against scanning at the table.`,
   },
 
-  // POST 155 — FEEDBACK SURVEY & PATIENT INTAKE FORM QR CODES (?tool=form, ?tool=reviews, ?tool=calendly, ?tool=booking)
+  // POST 155 — FEEDBACK SURVEY & PATIENT INTAKE FORM QR CODES (/tools/form, /tools/reviews, /tools/calendly, /tools/booking)
   {
     id: 'post-155',
     slug: 'feedback-survey-and-patient-intake-form-qr-codes-free-guide',
@@ -530,7 +530,7 @@ For healthcare-specific deployment details, see our dedicated [Clinic Patient In
 - **Paper Alternative Required:** Always maintain readable paper clipboards and staff assistance for patients or guests without smartphones, visual accessibility needs, or weak indoor cellular reception.`,
   },
 
-  // POST 156 — WHATSAPP BUSINESS & DIRECT EMAIL SUPPORT QRs (?tool=whatsapp, ?tool=email, ?tool=phone, ?tool=sms)
+  // POST 156 — WHATSAPP BUSINESS & DIRECT EMAIL SUPPORT QRs (/tools/whatsapp, /tools/email, /tools/phone, /tools/sms)
   {
     id: 'post-156',
     slug: 'whatsapp-chat-and-mailto-email-qr-codes-for-customer-support-packaging',
@@ -612,7 +612,7 @@ See also our dedicated [WhatsApp Pre-Filled Message Playbook](post:post-31) and 
 - **Platform Availability:** WhatsApp links rely on the recipient having WhatsApp installed; B2B desktop buyers scanning with a phone often prefer \`mailto:\` or \`tel:\` triggers.`,
   },
 
-  // POST 157 — TRADE SHOW LANDING PAGES, MULTI-LINK LANYARDS & PORTFOLIO BADGES (?tool=landing, ?tool=multilink, ?tool=portfolio, ?tool=vcard)
+  // POST 157 — TRADE SHOW LANDING PAGES, MULTI-LINK LANYARDS & PORTFOLIO BADGES (/tools/landing, /tools/multilink, /tools/portfolio, /tools/vcard)
   {
     id: 'post-157',
     slug: 'trade-show-landing-page-multilink-and-portfolio-qr-badges-guide',
@@ -686,7 +686,7 @@ Read our [Trade Show Lead Capture Kit](post:post-113) and [Printed Resume QR Siz
 - **Overhead Convention Spotlights:** Glossy banner stands reflect harsh arena lights directly into phone lenses. Specify matte anti-glare fabric backdrops whenever possible.`,
   },
 
-  // POST 158 — INSTAGRAM, SHORT LINK & LANDING MAILER PACKAGING STICKERS (?tool=instagram, ?tool=shortlink, ?tool=landing, ?tool=coupon)
+  // POST 158 — INSTAGRAM, SHORT LINK & LANDING MAILER PACKAGING STICKERS (/tools/instagram, /tools/shortlink, /tools/landing, /tools/coupon)
   {
     id: 'post-158',
     slug: 'instagram-short-link-and-mailer-box-qr-stickers-for-ecommerce',
@@ -769,7 +769,7 @@ See also our [Salon Mirror & Mailer Box Social QR Guide](post:post-142).
 - **Thermal Shipping Label Wear:** Avoid printing customer-facing promo QR codes on exterior thermal shipping stickers exposed to rain, friction, and courier scanner rollers.`,
   },
 
-  // POST 159 — BOOKMARK HANDBOOK, GPS LOCATION & BATCH SKU OPERATIONS (?tool=bookmark, ?tool=geo, ?tool=sku, ?view=batch)
+  // POST 159 — BOOKMARK HANDBOOK, GPS LOCATION & BATCH SKU OPERATIONS (/tools/bookmark, /tools/geo, /tools/sku, /batch)
   {
     id: 'post-159',
     slug: 'bookmark-handbook-gps-location-and-batch-csv-qr-operations-guide',

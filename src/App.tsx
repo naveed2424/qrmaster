@@ -157,13 +157,13 @@ export default function App() {
         if (cleanRest === 'decoder') {
           setIsNotFound(false);
           setActiveView('scanner');
-          window.history.replaceState(null, '', '/?view=scanner');
+          window.history.replaceState(null, '', '/scanner');
           return;
         }
         if (VALID_VIEWS.has(cleanRest) && cleanRest !== 'directory') {
           setIsNotFound(false);
           setActiveView(cleanRest);
-          window.history.replaceState(null, '', `/?view=${cleanRest}`);
+          window.history.replaceState(null, '', `/${cleanRest}`);
           return;
         }
       }
@@ -173,7 +173,7 @@ export default function App() {
         const canonicalSlug = resolveCanonicalPostSlug(blogPathMatch[1]);
         setIsNotFound(false);
         setActiveView('blog');
-        window.history.replaceState(null, '', `/?view=blog&post=${canonicalSlug}`);
+        window.history.replaceState(null, '', `/blog/${canonicalSlug}`);
         return;
       }
 
@@ -184,7 +184,7 @@ export default function App() {
         if (candidateId === 'decoder') {
           setIsNotFound(false);
           setActiveView('scanner');
-          window.history.replaceState(null, '', '/?view=scanner');
+          window.history.replaceState(null, '', '/scanner');
           return;
         }
         const toolMatch = QR_GENERATORS.find((g) => g.id.toLowerCase() === candidateId);
@@ -196,18 +196,43 @@ export default function App() {
           window.history.replaceState(
             null,
             '',
-            cfgParam ? `/?tool=${toolMatch.id}&cfg=${encodeURIComponent(cfgParam)}` : `/?tool=${toolMatch.id}`
+            cfgParam ? `/tools/${toolMatch.id}?cfg=${encodeURIComponent(cfgParam)}` : `/tools/${toolMatch.id}`
           );
           return;
         }
         if (VALID_VIEWS.has(candidateId) && candidateId !== 'directory') {
           setIsNotFound(false);
           setActiveView(candidateId);
-          window.history.replaceState(null, '', `/?view=${candidateId}`);
+          window.history.replaceState(null, '', `/${candidateId}`);
           return;
         }
         setIsNotFound(true);
         return;
+      }
+
+      const viewPathMatch = normalizedPath.match(/^\/([a-z-]+)\/?$/i);
+      if (viewPathMatch) {
+        const rawView = viewPathMatch[1].toLowerCase();
+        const cleanView = rawView === 'decoder' ? 'scanner' : rawView === 'faq' ? 'faqs' : rawView;
+        if (cleanView === 'directory' || cleanView === 'home' || cleanView === 'index') {
+          setIsNotFound(false);
+          setActiveView('directory');
+          window.history.replaceState(null, '', '/');
+          return;
+        }
+        if (VALID_VIEWS.has(cleanView)) {
+          setIsNotFound(false);
+          setActiveView(cleanView);
+          const qParam = params.get('q');
+          const cleanUrl =
+            cleanView === 'blog' && qParam ? `/blog?q=${encodeURIComponent(qParam)}` : `/${cleanView}`;
+          if (pathname !== cleanUrl) window.history.replaceState(null, '', cleanUrl);
+          return;
+        }
+        if (normalizedPath !== '/video.html') {
+          setIsNotFound(true);
+          return;
+        }
       }
 
       if (normalizedPath !== '/' && normalizedPath !== '/index.html' && normalizedPath !== '/video.html') {
@@ -230,15 +255,19 @@ export default function App() {
         } else if (normalizedView === 'decoder') {
           setIsNotFound(false);
           setActiveView('scanner');
-          window.history.replaceState(null, '', '/?view=scanner');
+          window.history.replaceState(null, '', '/scanner');
         } else if (VALID_VIEWS.has(normalizedView)) {
           setIsNotFound(false);
           setActiveView(normalizedView);
-          if (viewParam !== normalizedView) {
-            const nextParams = new URLSearchParams(window.location.search);
-            nextParams.set('view', normalizedView);
-            window.history.replaceState(null, '', `/?${nextParams.toString()}`);
-          }
+          const postParam = params.get('post');
+          const qParam = params.get('q');
+          const cleanUrl =
+            normalizedView === 'blog' && postParam
+              ? `/blog/${resolveCanonicalPostSlug(postParam)}`
+              : normalizedView === 'blog' && qParam
+                ? `/blog?q=${encodeURIComponent(qParam)}`
+                : `/${normalizedView}`;
+          window.history.replaceState(null, '', cleanUrl);
         } else {
           setIsNotFound(true);
         }
@@ -248,7 +277,7 @@ export default function App() {
         if (mappedToolLower === 'decoder') {
           setIsNotFound(false);
           setActiveView('scanner');
-          window.history.replaceState(null, '', '/?view=scanner');
+          window.history.replaceState(null, '', '/scanner');
           return;
         }
         const match = QR_GENERATORS.find(
@@ -268,15 +297,15 @@ export default function App() {
               }));
             }
           }
-          if (explicitToolParam !== match.id) {
-            const nextParams = new URLSearchParams(window.location.search);
-            nextParams.set('tool', match.id);
-            window.history.replaceState(null, '', `/?${nextParams.toString()}`);
-          }
+          window.history.replaceState(
+            null,
+            '',
+            cfgParam ? `/tools/${match.id}?cfg=${encodeURIComponent(cfgParam)}` : `/tools/${match.id}`
+          );
         } else if (VALID_VIEWS.has(mappedToolLower) && mappedToolLower !== 'directory') {
           setIsNotFound(false);
           setActiveView(mappedToolLower);
-          window.history.replaceState(null, '', `/?view=${mappedToolLower}`);
+          window.history.replaceState(null, '', `/${mappedToolLower}`);
         } else {
           setIsNotFound(true);
         }
@@ -358,11 +387,11 @@ export default function App() {
       window.history.pushState(null, '', '/');
     } else if (toolId === 'batch' || toolId === 'customizer' || toolId === 'converter' || toolId === 'scanner' || toolId === 'agent' || toolId === 'video' || toolId === 'sms-generator' || toolId === 'gps-generator') {
       setActiveView(toolId);
-      window.history.pushState(null, '', `/?view=${toolId}`);
+      window.history.pushState(null, '', `/${toolId}`);
     } else {
       setSelectedToolId(toolId);
       setActiveView('tool');
-      window.history.pushState(null, '', `/?tool=${toolId}`);
+      window.history.pushState(null, '', `/tools/${toolId}`);
       if (initialUrl && toolId === 'url') {
         const urlTool = QR_GENERATORS.find((g) => g.id === 'url');
         if (urlTool) {
@@ -379,9 +408,9 @@ export default function App() {
     if (view === 'directory') {
       window.history.pushState(null, '', '/');
     } else if (postId) {
-      window.history.pushState(null, '', `/?view=${view}&post=${resolveCanonicalPostSlug(postId)}`);
+      window.history.pushState(null, '', `/blog/${resolveCanonicalPostSlug(postId)}`);
     } else {
-      window.history.pushState(null, '', `/?view=${view}`);
+      window.history.pushState(null, '', `/${view}`);
     }
     window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
   };
@@ -454,7 +483,7 @@ export default function App() {
 
     // BlogSection manages its own dynamic per-article SEO metadata when viewing a post
     const params = new URLSearchParams(window.location.search);
-    if (activeView === 'blog' && params.get('post')) {
+    if (activeView === 'blog' && /^\/blog\/[^/]+/.test(window.location.pathname)) {
       return;
     }
 
@@ -519,13 +548,13 @@ export default function App() {
     const toolMeta = {
       title: `Create Free ${currentTool.name} QR Code — No Signup, Never Expires | 2qrcode.com`,
       description: `${currentTool.detailedDescription} Runs locally in your browser with vector SVG/300 DPI PNG export and zero monthly fees.`,
-      canonical: `https://2qrcode.com/?tool=${currentTool.id}`,
+      canonical: `https://2qrcode.com/tools/${currentTool.id}`,
     };
 
     const growthMeta = {
       title: 'Owner Sign-In | 2QRCode',
       description: 'Private owner-only workspace.',
-      canonical: 'https://2qrcode.com/?view=growth',
+      canonical: 'https://2qrcode.com/growth',
     };
 
     const meta =
